@@ -1,0 +1,11 @@
+# Runtime architecture
+
+PyAV uses decoded presentation timestamps. The one-class YOLOX-Nano adapter maps backend results to source-pixel boxes. Association maintains a timestamp-aware Kalman state, uses high-confidence detections for primary matches and low-confidence detections to recover recently observed tracks. The BoT-SORT adaptation adds background affine motion compensation and a lightweight HSV appearance descriptor. Detector observations and tracker estimates have distinct output states. Track IDs remain unique after a cut or reset.
+
+The camera estimator uses forward-backward background feature tracks, foreground masks, robust affine fitting, and configurable inlier, spatial spread, residual, motion and drift checks. The `static` override is recorded as an operator assertion. Camera/reference changes clear trajectory histories. An affine transform is an approximation for planar image motion and can fail under parallax or changing depth.
+
+Forecasts use the centre of the visible bounding box. Arms and body deformation can change this centre while the mantle is stationary. Runtime sampling uses only observations available at each sample time. The default 5 Hz observation window spans 11 samples over two seconds. Matched and confirmed tracks with enough history get up to ten strictly future points. Lost tracks, stale observations, and unreliable camera references produce a status and null forecast. Forecaster inputs and targets use one scale, the source/reference diagonal. Positions and radii in exported predictions are in reference pixels. Projection uses the current camera view.
+
+The renderer replays source frames against typed per-frame records and validates the input SHA-256, frame count, timestamps and dimensions. It draws measured confidence only from linked detections. Trails contain observation gaps. Predictions remain unclipped in JSON and are clipped when drawn. MP4 starts at zero while preserving the original PTS spacing and last-frame duration. H.264 with 4:2:0 pads a single row or column when the input dimension is odd. Audio is opt-in.
+
+A run starts with `run.json` and writes partial JSONL and Parquet. Success finalizes files and records checksums. Interrupted and failed runs retain diagnostic metadata. Baseline-only replay and video output do not load PyTorch.

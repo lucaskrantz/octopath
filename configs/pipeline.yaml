@@ -1,0 +1,24 @@
+detector:
+  model: yolox-nano
+  input_size: 416
+  confidence: 0.1
+  nms_iou: 0.45
+  device: auto
+tracker:
+  backend: bytetrack
+  high_confidence: 0.5
+  low_confidence: 0.1
+  minimum_confirmed_observations: 3
+  lost_seconds: 0.8
+camera:
+  mode: auto
+forecast:
+  sample_rate_hz: 5
+  observation_seconds: 2.0
+  prediction_seconds: 2.0
+  min_valid_history_fraction: 0.8
+  max_observation_gap_seconds: 0.4
+render:
+  preset: compact
+  visible_confidence: 0.5
+  audio: false

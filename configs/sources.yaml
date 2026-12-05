@@ -1,0 +1,79 @@
+schema_version: 1
+sources:
+  - source_id: furvus-zenodo
+    reference: https://zenodo.org/records/15863053
+    creator: C. E. O'Brien, Emily Lekas and Tatiana Leite
+    version: v2 (2025-07-07)
+    license: CC BY 4.0
+    attribution: "O'Brien, C. E., Lekas, E. and Leite, T. (2025). Videos used in creating ethograms for Callistoctopus furvus (v2). Zenodo. https://doi.org/10.5281/zenodo.15863053"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: https
+    status: verified
+    notes: Creator-produced supplementary clips selected. Other files and third-party media excluded pending per-file review and grouping.
+    assets:
+      - asset_id: furvus-bipedal-04
+        recording_group_id: furvus-tci-ethogram-pilot
+        media_type: video
+        reference: https://zenodo.org/api/records/15863053/files/Supplementary_video__4_bipedal_locomotion.mp4/content
+        size_bytes: 31811821
+        sha256: fa0944b55fc8c439dba0f88b40b7ef8219608df0ee3c58fd0aa73b845a5306a2
+        md5: 63348e46314b90dcf10cf1857a7b2be5
+      - asset_id: furvus-eyebrow-01
+        recording_group_id: furvus-tci-ethogram-pilot
+        media_type: video
+        reference: https://zenodo.org/api/records/15863053/files/Supplementary_video__1_Eyebrow_pulse_1.MP4/content
+        size_bytes: 62585366
+        sha256: 83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4
+        md5: 30d9a866d24e4b3b41b5d432f63c6179
+      - asset_id: furvus-trumpetfish-06
+        recording_group_id: furvus-tci-ethogram-pilot
+        media_type: video
+        reference: https://zenodo.org/api/records/15863053/files/Supplementary_video__6_potential_trumpetfish_mimicry.MP4/content
+        size_bytes: 98464470
+        sha256: 4171550e28c79f470f5163cf87447f9b3fcc6e065886dcc8076ca58df0973c91
+        md5: b81f41e021ca7f5b32ee0020ebf5dd4c
+  - source_id: furvus-dryad
+    reference: https://doi.org/10.5061/dryad.83bk3jb2x
+    creator: C. E. O'Brien, Emily Lekas and Tatiana Leite
+    access: manual
+    status: unknown
+    notes: Tables and metadata recorded separately. The actual downloadable pilot video is registered under furvus-zenodo.
+  - source_id: roboflow-octopus-workspace
+    reference: https://universe.roboflow.com/octopus-dataset
+    access: manual
+    status: unknown
+    notes: Workspace contains separate projects including arm labels. Asset rights, full-body exhaustiveness, grouping and version need review.
+  - source_id: roboflow-underwater-objects
+    reference: https://universe.roboflow.com/underwater-jofhu/annotation_of_underwater_objects
+    creator: UNDERWATER
+    access: manual
+    status: unknown
+    notes: Includes Octopus class. Asset-level rights, original recording groups and exhaustive labels are unverified.
+  - source_id: roboflow-underwater-detection
+    reference: https://universe.roboflow.com/object-detection-in-underwater-marine-environment/underwater-detection-irtsw-dljx0
+    access: manual
+    status: unknown
+    notes: Includes octopus class. Asset-level rights, original recording groups and exhaustive labels are unverified.
+
+  - source_id: uvot400
+    reference: https://github.com/BasitAlawode/UVOT400
+    creator: Abdulbasit Alawode and collaborators
+    access: manual
+    status: unknown
+    notes: Reviewed single-object boxes are described. Individual footage rights, octopus coverage and exhaustiveness are unverified.
+  - source_id: fathomnet-clef-2026
+    reference: https://www.imageclef.org/FathomNetCLEF2026
+    creator: FathomNet contributors
+    access: manual
+    status: unknown
+    notes: Octopus images have per-image and per-annotation rights, and the challenge uses positive-unlabeled detection. Requires license filtering and exhaustive octopus review.
+  - source_id: mbari-octopus-garden
+    reference: https://zenodo.org/records/10795493
+    creator: MBARI Bioinspiration Lab
+    version: 2022-08-26 recording
+    license: CC BY 4.0
+    attribution: Muusoctopus robustus crawling data from Davidson Seamount, 2022-08-26. Zenodo. https://doi.org/10.5281/zenodo.10795493
+    permitted_uses: [annotation, training, evaluation]
+    access: manual
+    status: verified
+    notes: Source is published as large multi-view archives from one expedition. Landmark tracking exists but exhaustive visible boxes and independent sequence splits are unavailable.

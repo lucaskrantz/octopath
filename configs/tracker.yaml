@@ -1,0 +1,8 @@
+backend: bytetrack
+high_confidence: 0.5
+low_confidence: 0.1
+high_match_iou: 0.25
+low_match_iou: 0.3
+minimum_confirmed_observations: 3
+lost_seconds: 0.8
+appearance_weight: 0.35

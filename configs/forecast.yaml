@@ -1,0 +1,17 @@
+sample_rate_hz: 5
+observation_seconds: 2.0
+prediction_seconds: 2.0
+min_valid_history_fraction: 0.8
+max_observation_gap_seconds: 0.4
+minimum_confirmed_observations: 3
+velocity_window_s: 0.8
+max_target_gap_s: 0.25
+moving_threshold_diagonal: 0.012
+noninferiority_fraction: 0.05
+max_epochs: 100
+patience: 15
+device: cpu
+seed: 42
+nominal_coverage: 0.9
+minimum_calibration_groups: 5
+minimum_calibration_samples: 30

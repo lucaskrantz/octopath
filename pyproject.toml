@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "octopath"
+version = "0.1.0"
+description = "Causal video detection, tracking and image-plane forecasting for octopuses"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "av>=15,<18",
+  "defusedxml==0.7.1",
+  "numpy>=2.3.2,<3",
+  "opencv-python>=4.11,<5",
+  "pyarrow>=19,<25",
+  "pydantic>=2.11,<3",
+  "PyYAML>=6,<7",
+  "scipy>=1.15,<2",
+]
+
+[project.optional-dependencies]
+ml = ["libreyolo==1.6.0", "matplotlib>=3.9,<4", "torch==2.8.0", "torchvision==0.23.0"]
+cuda = ["libreyolo==1.6.0", "matplotlib>=3.9,<4", "torch==2.8.0", "torchvision==0.23.0"]
+evaluation = ["trackeval==1.1.0"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.13,<1", "pyright>=1.1.400,<2"]
+
+[project.scripts]
+octopus = "octopus.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/octopus"]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+conflicts = [[{ extra = "ml" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "ml", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cu128", extra = "cuda", marker = "sys_platform == 'linux'" },
+]
+torchvision = [
+  { index = "pytorch-cpu", extra = "ml", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cu128", extra = "cuda", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pyright]
+include = ["src"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+reportMissingImports = "none"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real: requires explicitly configured licensed assets", "training: runs the one-epoch synthetic detector contract check"]

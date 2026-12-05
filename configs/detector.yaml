@@ -1,0 +1,14 @@
+model: yolox-nano
+num_classes: 1
+class_names: [octopus]
+input_size: 416
+max_epochs: 100
+patience: 20
+batch_size: auto
+seed: 42
+pretrained: true
+device: auto
+confidence: 0.1
+nms_iou: 0.45
+optimizer: SGD
+learning_rate: 0.01
