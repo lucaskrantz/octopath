@@ -13,3 +13,54 @@ jobs:
       - run: uv sync --locked --extra ml --extra evaluation
       - run: make doctor lint typecheck
       - run: uv run --no-sync pytest -m 'not real and not training'
+
+  tickets:
+    name: Ticket checks
+    if: >-
+      (github.event_name == 'push' && github.ref_type == 'branch' &&
+        (github.ref_name == github.event.repository.default_branch ||
+         startsWith(github.ref_name, 'ticket/') || startsWith(github.ref_name, 'landing/'))) ||
+      (github.event_name == 'pull_request' &&
+        (startsWith(github.head_ref, 'landing/') ||
+         (github.base_ref == github.event.repository.default_branch && startsWith(github.head_ref, 'ticket/'))))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Validate landing pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$BRANCH" == ticket/* ]]; then
+            echo 'Open the pull request from the prepared landing branch.'
+            exit 1
+          fi
+          test "$(git rev-parse HEAD^1)" = "$PR_BASE"
+          test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          if [[ "$(git rev-parse "$PR_HEAD^1")" != "$PR_BASE" ]]; then
+            echo 'The base advanced. Prepare a new landing branch.'
+            exit 1
+          fi
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.4"
+      - name: Install pinned ticket queue
+        run: |
+          uv venv
+          uv pip install --python .venv/bin/python -r requirements-tickets.txt
+      - name: Check ticket queue
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if [[ "$BRANCH" == ticket/* ]]; then
+            .venv/bin/tickets check --topic
+          else
+            .venv/bin/tickets check
+          fi

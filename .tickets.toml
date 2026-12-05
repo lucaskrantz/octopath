@@ -1,0 +1,5 @@
+directory = "tickets"
+base_branch = "main"
+remote = "origin"
+landing = "pull-request"
+roadmap = "docs/status.md"

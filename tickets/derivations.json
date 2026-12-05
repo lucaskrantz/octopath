@@ -1,0 +1,9 @@
+{
+  "schema": "ticket-derivations-v1",
+  "tickets": {
+    "T-001": {
+      "authority": "docs/status.md",
+      "sha256": "529f8b75ae7c71c9701ba7dd3e02fc849be2d4fe79bb045e006e2bb704d53ba4"
+    }
+  }
+}
