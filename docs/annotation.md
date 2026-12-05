@@ -1,14 +1,16 @@
 # CVAT annotation and review
 
-Use your authorized CVAT instance and keep the original file and decoded frame numbering. Create one video task per asset ID with one rectangle label named `octopus`. Use track mode and exclude frame skipping during task creation. Mark camera mode in the source registration following review. Record challenge tags such as camouflage, motion blur, low light, small specimen, and partial visibility. [CVAT track mode](https://www.cvat.ai/academy/track-mode)
+Use your authorized CVAT instance and keep the original file and decoded frame numbering. Create one video task per asset ID with one rectangle label named `octopus`. Use track mode with every frame included. Record challenge tags such as camouflage, motion blur, low light, small specimen, and partial visibility. [CVAT track mode](https://www.cvat.ai/academy/track-mode)
 
-1. Draw one tight box around each octopus's visible extent. Clip at image edges and mark `truncated`. Label occlusions and visibility on each affected frame. Set outside when the animal is fully hidden.
+1. Draw one tight box around each octopus's visible extent. Clip at image edges and mark `truncated`. Label occlusions and use `visibility` in the range `(0, 1]` for boxes that remain visible. Set outside when the animal is fully hidden.
 2. Keep the same track ID through a gap only when identity is certain. Mark ambiguous frames with `identity_ambiguous=true` or start a new track as appropriate. Ambiguous boxes remain eligible for detection, while tracking and forecasting exclude their identities.
 3. Inspect every interpolated segment and verify negative intervals. Capture hard negatives such as rock, reef, kelp, other cephalopods, crabs and empty habitat. Have an independent reviewer review all test intervals and spot-check training and validation.
-4. Export **CVAT for video XML** as `<asset-id>.xml`. Extract the XML from CVAT's export archive. Put it in `data/annotations/incoming` alongside a review JSON with the same base filename and `.review.json` suffix. The importer resolves frame indices to the original video's decoded presentation timestamps.
-5. For still images or optional mantle landmarks, use canonical JSON. A still uses frame index and timestamp zero. Null mantle coordinates are appropriate when the landmark is invisible or ambiguous.
+4. Export **CVAT for video XML** as `<asset-id>.xml`. Extract the XML from CVAT's export archive and check that it contains the visible boxes for every reviewed frame. Put it in `data/annotations/incoming` alongside a review JSON with the same base filename and `.review.json` suffix. The importer reads the exported boxes and resolves frame indices to the original video's decoded presentation timestamps.
+5. For still images or optional mantle landmarks, use canonical JSON. A still uses frame index and timestamp zero and a reviewed range of `[[0, 0]]`. A reviewed negative still has an empty annotations array. Leave mantle coordinates null when the landmark is invisible or ambiguous.
 
-The sidecar below shows the format. Replace the illustrative reviewed ranges with the actual inclusive decoded frame ranges.
+Record a verified camera mode in the source asset before acquisition. For an already acquired asset, update its `camera_mode` in `data/manifests/media.json` after review and rerun validation. Accepted values are `static`, `stabilised`, `moving`, and `unknown`.
+
+The sidecar below shows the format. Replace the illustrative range with the actual inclusive, zero-based decoded frame ranges. A video XML import without a sidecar remains a draft.
 
 ```json
 {

@@ -1,22 +1,40 @@
 # Local runbook
 
-Start with the [quick start](../README.md). Run commands inside the repository root. On systems with Docker and a compatible x86-64 image platform, build with `docker build -t octopath .` and mount inputs and work directories under `/work`. Installing without ML or evaluation extras supports acquisition, validation, replay and the network-free synthetic pipeline tests.
+Start with the [quick start](../README.md) and run commands from the repository root. The core installation supports acquisition, validation, independent replay and the network-free synthetic pipeline tests.
 
 ```bash
 uv sync --locked
 uv run --no-sync pytest -m 'not training and not real'
 ```
 
-Use the identical config and artifact paths plus `--resume` after an interrupted detector or GRU training run. Detector training resumes from the backend's `training/weights/last.pt`. The GRU saves the model, optimizer and data-loader state at each epoch. Rerunning processing writes a separately numbered directory when the same configuration already has a run. Keep `run.json` with its corresponding records.
+For Docker, target Linux x86-64 with `docker build --platform linux/amd64 -t octopath .`. Mount datasets and outputs at subpaths such as `/work/data` and `/work/outputs` to keep the image's environment under `/work` available. [Platform verification](status.md)
+
+## Resume training
+
+Use the same dataset, config and artifact paths plus `--resume` after an interrupted detector or GRU training run. Detector training resumes from the experiment's `training/weights/last.pt`. The GRU saves the model, optimizer and data-loader state at each epoch. Keep the detector's `selection.json` alongside the detector checkpoint for forecast training, calibration and evaluation.
+
+## Replay and benchmark
+
+`process` prints the run directory and uses a numbered suffix for repeated runs with the same configuration. Set `octopath_run` to that directory. Replay checks the source video's checksum and uses `frames.jsonl` with the corresponding `run.json`.
 
 ```bash
+octopath_run='outputs/run-0123456789abcdef'
 uv run --no-sync octopus render --input specimen.mp4 \
-  --records outputs/<run-id>/frames.jsonl --metadata outputs/<run-id>/run.json \
-  --output outputs/<run-id>/rerendered.mp4
+  --records "$octopath_run/frames.jsonl" --metadata "$octopath_run/run.json" \
+  --output "$octopath_run/rerendered.mp4"
 
 uv run --no-sync octopus benchmark --input specimen.mp4 --config configs/pipeline.yaml \
   --detector artifacts/detector/best.pt --forecaster artifacts/forecaster \
   --output artifacts/evaluation/benchmark
 ```
 
-Use `--render-preset diagnostic` for timestamp, track count, camera status and latency. Set `--preserve-audio` only when permitted by the source. If a selected forecast checkpoint is missing, `--baseline-fallback constant_velocity` can resume inference with an explicit uncalibrated baseline. Remove the calibration argument for a baseline fallback. An incompatible checkpoint, changed camera policy with calibration, or illegal forecast horizon exits with an error.
+Use `--render-preset diagnostic` with `process` or `benchmark` for timestamp, track count, camera status and latency. Set `--preserve-audio` only when permitted by the source. If selected forecast files are missing, pass `--baseline-fallback constant_velocity` and omit `--calibration` to process with an uncalibrated baseline. An incompatible checkpoint, changed camera policy with calibration, or invalid forecast horizon exits with an error.
+
+## Run the optional real-video test
+
+Once you have licensed footage and a trained detector, point the opt-in test at both files.
+
+```bash
+OCTOPUS_REAL_VIDEO=specimen.mp4 OCTOPUS_REAL_CHECKPOINT=artifacts/detector/best.pt \
+  uv run --no-sync pytest -m real
+```

@@ -1,6 +1,6 @@
 # Implementation status
 
-Octopath has a tested CPU implementation. Real model performance, calibration and release gates are pending reviewed data.
+Octopath has a tested CPU implementation. Real model performance, calibration and release gates are pending reviewed data. The implementation and local verification artifacts are recorded as of December 5, 2026.
 
 | Milestone | Status | Evidence |
 | --- | --- | --- |
@@ -13,23 +13,33 @@ Octopath has a tested CPU implementation. Real model performance, calibration an
 | M6 · Evaluation | Code available, field gates unverified | Test-set mAP, IDF1, HOTA, forecast errors, empirical coverage and CUDA throughput require a trained detector and reviewed held-out clips. Local diagnostics measured 30.0 FPS for decode plus upstream COCO inference only, over 140 measured frames at 1280×720 on an Apple M3 CPU. |
 | M7 · Release | Pending | The training and test cohorts, field model artifacts, licensed real-inference demo and performance decision are pending. |
 
-The pilot assets are in `data/raw/furvus-zenodo/`. Source provenance, checksums, quality results and the annotation queue are in `data/manifests/`. The preparation gate returned exit status 1 with `prepare requires reviewed labels on all train/val/test candidate assets`. The current three files share one group. An initial frozen split needs at least three reviewed independent groups and positives in train and validation. Forecast selection and evaluation require sufficiently long, reviewed test and validation sequences; uncertainty requires additional independent calibration groups. See [annotation.md](annotation.md) and [dataset.md](dataset.md).
+The pilot assets are in `data/raw/furvus-zenodo/`. Source provenance, checksums, the current validation report and the acquisition-time review queue are in `data/manifests/`. Both preparation and detector training exited with status 1. Preparation requires reviewed labels, and detector training requires a frozen split. The initial split needs at least three reviewed independent recording groups, and detector training needs reviewed positives in train and validation. Forecast selection and evaluation require eligible time windows in reviewed sequences. Uncertainty needs enough eligible origins across the reserved calibration groups. [Annotation workflow](annotation.md) · [Data requirements](dataset.md)
 
 ## Verification commands and artifacts
 
 ```bash
-git init --initial-branch=main
-git remote add origin https://github.com/lucaskrantz/octopath
 uv lock --check
 UV_PROJECT_ENVIRONMENT=artifacts/verification/clean-venv uv sync --locked --extra ml --extra evaluation
-uv run --no-sync octopus doctor
+artifacts/verification/clean-venv/bin/octopus doctor
 uv run --no-sync octopus data acquire --sources configs/sources.yaml --output data
 uv run --no-sync octopus data validate --dataset data --pre-split
 uv run --no-sync octopus data prepare --dataset data --seed 42
+uv run --no-sync octopus train detector --config configs/detector.yaml \
+  --dataset data --output artifacts/detector
 make lint typecheck
-uv run --no-sync pytest -q --basetemp artifacts/verification/synthetic-tests
+artifacts/verification/clean-venv/bin/pytest -q --basetemp artifacts/verification/synthetic-tests-final
 ```
 
-The test run passed 15 tests, with the opt-in licensed real-video and trained-detector test skipped. Test fixtures and outputs are in `artifacts/verification/synthetic-tests/`. The capability report, pre-split report, preparation failure, and upstream checkpoint timing are under `artifacts/verification/`. CPU and H.264 worked. macOS detected MPS, while the supported YOLOX paths use CPU or CUDA. This host has no CUDA. PyAV and OpenCV's macOS wheels warn about duplicate AVFoundation class names at import; file decoding and encoding passed the checks above.
+The full CPU suite passed 15 tests and skipped the opt-in real-video test. The core-only suite passed 12 tests, skipped two cases that require optional packages, and deselected the training and real-video cases.
 
-The remote was configured locally. Repository publication is outside these verification steps. Linux CI and the Docker build are configured but have yet to run on a Linux host.
+| Local evidence | Artifact |
+| --- | --- |
+| CPU and H.264 capability on implementation commit `7f17ce0` | `artifacts/verification/doctor.json` |
+| Pre-split validation and training blockers | `artifacts/verification/pre-split.json`, `artifacts/verification/prepare.stderr.log` and `artifacts/verification/detector-blocked.stderr.log` |
+| Full CPU suite fixtures and outputs | `artifacts/verification/synthetic-tests-final/` |
+| Core-only suite fixtures and outputs | `artifacts/verification/docs-core-tests/` |
+| CPU decode and upstream COCO inference timing | `artifacts/verification/upstream-cpu-probe.json` |
+
+These artifacts are local and excluded from Git. The Apple M3 host detected MPS and has no CUDA device. YOLOX uses the CPU or CUDA path. PyAV and OpenCV's macOS wheels emitted duplicate AVFoundation class warnings at import. File decoding and encoding passed verification.
+
+Git `origin` points to `https://github.com/lucaskrantz/octopath`. The implementation commit is local. Linux CI and the Docker build remain unverified.

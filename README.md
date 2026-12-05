@@ -2,7 +2,7 @@
 
 Octopath detects octopuses in underwater video, keeps track IDs across frames, and forecasts up to two seconds of bounding-box-centre motion in a stable image reference. It exports H.264 playback, frame records and Parquet trajectories.
 
-The pipeline and CPU tests run locally. The acquired footage awaits reviewed annotations and additional recording groups before real training and held-out evaluation. See the [milestone status](docs/status.md) and [implementation spec](octopus-agent-spec.md).
+The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local pilot contains three CC BY 4.0 clips from one recording group. Real training and evaluation need reviewed annotations and additional independent recording groups. [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
 
 ## Quick start
 
@@ -16,7 +16,7 @@ uv run --no-sync octopus data acquire --sources configs/sources.yaml --output da
 uv run --no-sync octopus data validate --dataset data --pre-split
 ```
 
-Add independently recorded clips and stills with verified rights. Review the acquired assets using the [annotation protocol](docs/annotation.md), save the exports in `data/annotations/incoming`, and run the following from the repository root. Additional settings and resumption commands are in the [runbook](docs/runbook.md).
+Register additional recordings and stills with verified rights, then review and export annotations into `data/annotations/incoming`. The commands below require at least three reviewed recording groups to create the split, reviewed positives in train and validation for detector training, and eligible training and validation sequences for forecast selection. [Dataset setup](docs/dataset.md) · [Annotation protocol](docs/annotation.md)
 
 ```bash
 uv run --no-sync octopus data import --input data/annotations/incoming --dataset data
@@ -40,7 +40,7 @@ uv run --no-sync octopus process --input specimen.mp4 --output outputs \
   --camera-mode auto --predict-horizon 2.0 --visualize
 ```
 
-For baseline inference with a trained detector, pass `--forecast-model stationary`, `constant_velocity` or `kalman` in place of the forecaster and calibration options. For offline replay, point `octopus render` at the source video, `frames.jsonl`, and `run.json`. Replay works with the core installation alone.
+`process` prints the run directory containing `frames.jsonl`, `trajectories.parquet`, `summary.json` and, with `--visualize`, `annotated.mp4`. For an explicit baseline, pass one of `--forecast-model stationary`, `--forecast-model constant_velocity`, or `--forecast-model kalman` and omit the forecaster and calibration options. All inference modes require a trained detector. Independent replay works with the core installation. [Run and replay commands](docs/runbook.md)
 
 ## Reference
 
@@ -49,3 +49,4 @@ For baseline inference with a trained detector, pass `--forecast-model stationar
 - [Architecture and coordinate conventions](docs/architecture.md)
 - [Evaluation and thresholds](docs/evaluation.md)
 - [Runbook](docs/runbook.md)
+- [Milestone status and verification](docs/status.md)
