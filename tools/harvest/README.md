@@ -7,6 +7,7 @@ so files are staged under `data/staging/<source_id>/` and registered as `access:
 ```bash
 uv run --no-sync python tools/harvest/plan.py    # rebuild plan.json from the cached searches
 uv run --no-sync python tools/harvest/stage.py commons figshare inat
+uv run --no-sync python tools/harvest/attribution.py   # per-photograph credit for the iNaturalist stills
 uv run --no-sync python tools/harvest/emit.py    # append staged assets to configs/sources.yaml
 uv run --no-sync octopus data acquire --sources configs/sources.yaml --output data
 uv run --no-sync octopus data validate --dataset data --pre-split
@@ -19,30 +20,32 @@ uv run --no-sync octopus data validate --dataset data --pre-split
 | `emit.py` | Renders staged assets into `configs/sources.yaml` |
 | `commons*.py`, `cw.py` | Cached, rate-limit-aware Wikimedia Commons searches |
 | `inat_sel.py` | iNaturalist Octopoda sampling (selection only; staging is `stage.py inat`) |
+| `attribution.py` | Photograph-level credits for the iNaturalist set in `data/manifests/attribution.json` |
 | `*.json` | Cached API results and the current plan |
 
 `stage.py` skips files already staged, so a rerun resumes. Wikimedia limits bulk downloads; its clips are
-fetched one at a time with `Retry-After` backoff. The iNaturalist photograph set still needs a generated
-`data/manifests/attribution.json` for per-observer credits before it is emitted.
+fetched one at a time with `Retry-After` backoff.
 
 ## Continue here
 
-The corpus holds 63 videos from 24 sources in 46 recording groups (2.15 GB, 39.3 minutes) and
-`octopus data validate --dataset data --pre-split` exits 0. Pick up in this order.
+The corpus holds 71 videos from 27 sources and 1,600 iNaturalist photographs from 5 sources, in 1,392
+recording groups (4.60 GB of video, 41.0 minutes, plus 0.81 GB of stills) and
+`octopus data validate --dataset data --pre-split` exits 0. The harvest and emission steps below are done;
+nothing is staged but unemitted.
 
-1. **Finish Wikimedia.** Eight clips never downloaded before rate limiting: the four
-   `commons-kora27-red-sea` clips (2.4 GB, the best field footage still missing) and the two pairs in
-   `commons-plos-puzzle-octopus` and `commons-plos-sucker-morphology`. Run
-   `uv run --no-sync python tools/harvest/stage.py commons`, then `emit.py`, then `data acquire`. Expect
-   several `429` retries; the backoff is intentional and a rerun resumes at the first missing file.
-2. **Add the iNaturalist photographs.** `plan.json` already lists 1,600 observations, one `large.jpg` per
-   observation, grouped by observer, date and place. Before emitting, write
-   `data/manifests/attribution.json` mapping each `inat-<obs_id>` to its photographer, licence, observation
-   URL and taxon, and reference it from the five `inat-octopoda-<licence>` sources. Those photos are mostly
-   CC BY-NC, which is why the manifest keeps them out of `demo`.
-3. **Only then widen.** Roboflow workspaces, UVOT400, FathomNet CLEF and the MBARI Davidson Seamount release
-   stay quarantined in `configs/sources.yaml`: each needs registration or per-file rights review, and MBARI
-   ships multi-terabyte split archives rather than clip files.
+1. **Wikimedia is complete.** All 47 planned clips are staged (3.34 GB), including the four
+   `commons-kora27-red-sea` clips and the two pairs in `commons-plos-puzzle-octopus` and
+   `commons-plos-sucker-morphology`. On a fresh machine rerun `stage.py commons`, then `emit.py`, then
+   `data acquire`; several `429` retries and truncated-packet retries are normal and the backoff is
+   intentional.
+2. **The iNaturalist photographs are in.** `stage.py inat` fetched all 1,600 `large.jpg` files, and
+   `attribution.py` wrote `data/manifests/attribution.json` mapping each `inat-<obs_id>` to its photographer,
+   licence, observation URL and taxon. The five `inat-octopoda-<licence>` sources reference that manifest in
+   their `attribution` field. Those photos are mostly CC BY-NC, which is why the NC and SA sources are not
+   permitted for `demo`.
+3. **Widening is next, if wanted.** Roboflow workspaces, UVOT400, FathomNet CLEF and the MBARI Davidson
+   Seamount release stay quarantined in `configs/sources.yaml`: each needs registration or per-file rights
+   review, and MBARI ships multi-terabyte split archives rather than clip files.
 
 Things that will bite:
 
@@ -52,6 +55,8 @@ Things that will bite:
   machine, rerun `stage.py` first; `plan.json` retains every publisher URL, so nothing is lost.
 - Validation decodes every frame of every unannotated video. A failing decode aborts the whole run, so trim
   broken files from `configs/sources.yaml` and `data/manifests/media.json` (and delete the staged and raw
-  copies) rather than leaving them for the next agent.
+  copies) rather than leaving them for the next agent. Check with `ffmpeg -v error -i <file> -f null -`
+  first: Ogg/Theora files built from empty packets decode fine here, so a PyAV-only failure is a decoder
+  bug, not a corrupt download.
 - Assets are still `unannotated`; `data prepare` and detector training keep failing until reviewed CVAT
   exports land in `data/annotations/incoming` (ticket `T-001`).

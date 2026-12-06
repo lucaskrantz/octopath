@@ -36,21 +36,29 @@ class Decoder:
             if not container.streams.video:
                 raise ValueError(f"no video stream in {self.path}")
             previous = None
-            for index, frame in enumerate(container.decode(video=0)):
-                if frame.pts is None or not frame.time_base:
-                    raise ValueError(f"missing presentation timestamp at frame {index}")
-                timestamp = frame.pts * frame.time_base
-                if previous is not None and timestamp <= previous:
-                    raise ValueError(f"non-monotonic presentation timestamp at frame {index}")
-                previous = timestamp
-                yield VideoFrame(
-                    index,
-                    frame.pts,
-                    frame.time_base,
-                    frame.duration * frame.time_base
-                    if frame.duration and frame.duration > 0
-                    else None,
-                    cast(Image, frame.to_ndarray(format="bgr24")),
-                )
+            index = 0
+            for packet in container.demux(video=0):
+                # Ogg/Theora streams carry empty packets for repeated frames; the demuxer's
+                # trailing flush packet is also empty but has no decoding timestamp, and
+                # dropping it would lose frames still buffered by the decoder.
+                if packet.size == 0 and packet.dts is not None:
+                    continue
+                for frame in packet.decode():
+                    if frame.pts is None or not frame.time_base:
+                        raise ValueError(f"missing presentation timestamp at frame {index}")
+                    timestamp = frame.pts * frame.time_base
+                    if previous is not None and timestamp <= previous:
+                        raise ValueError(f"non-monotonic presentation timestamp at frame {index}")
+                    previous = timestamp
+                    yield VideoFrame(
+                        index,
+                        frame.pts,
+                        frame.time_base,
+                        frame.duration * frame.time_base
+                        if frame.duration and frame.duration > 0
+                        else None,
+                        cast(Image, frame.to_ndarray(format="bgr24")),
+                    )
+                    index += 1
             if previous is None:
                 raise ValueError(f"no decoded frames in {self.path}")
