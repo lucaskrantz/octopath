@@ -1,0 +1,133 @@
+{
+ "annotator": "pi-agent/session-annotate-pilot (visual estimate, no tool assistance)",
+ "frames": [
+  {
+   "asset_id": "furvus-bipedal-04",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      640.0,
+      285.0,
+      910.0,
+      480.0
+     ],
+     "label": "an octopus",
+     "score": 0.9
+    }
+   ],
+   "frame_index": 235,
+   "sha256": "b5df139b5f804042fc7e56160159923dadcc9e046f33a169e0b3a92ff7606cc6"
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      400.0,
+      440.0,
+      1225.0,
+      955.0
+     ],
+     "label": "an octopus",
+     "score": 0.85
+    }
+   ],
+   "frame_index": 362,
+   "sha256": "a4577fd39f7ab1527b5d39c3f5f61ba81bdae735a2babc0d946aaf74674aac9d"
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      600.0,
+      650.0,
+      1210.0,
+      830.0
+     ],
+     "label": "an octopus",
+     "score": 0.7
+    }
+   ],
+   "frame_index": 572,
+   "sha256": "ddce7ce1a1836fc416941e6a7976eb16edd0d98671bf971eee30fc3d8e50a465"
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "boxes": [],
+   "frame_index": 1833,
+   "sha256": "c646f28d2d0b232105a8b324cf1523972671006fc7378f5eaba7087e0e37766a"
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      795.0,
+      495.0,
+      1120.0,
+      800.0
+     ],
+     "label": "an octopus",
+     "score": 0.9
+    }
+   ],
+   "frame_index": 611,
+   "sha256": "baeb5140407530b61dfff30eb93f6b84a3601b5161cb617c1eba9585f67beeca"
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      880.0,
+      350.0,
+      1145.0,
+      955.0
+     ],
+     "label": "an octopus",
+     "score": 0.8
+    }
+   ],
+   "frame_index": 971,
+   "sha256": "7956b68a833f20b41cf59b6ed29964bda61c2d1b019021234f9d054ba15b0e70"
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      885.0,
+      295.0,
+      1405.0,
+      795.0
+     ],
+     "label": "an octopus",
+     "score": 0.95
+    }
+   ],
+   "frame_index": 675,
+   "sha256": "e391c1e31e2c2e0ffa55e30fe0e0fa4344d58d6c5bc1b1775af1e1b2eae7174a"
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "boxes": [
+    {
+     "bbox_xyxy": [
+      930.0,
+      550.0,
+      1060.0,
+      790.0
+     ],
+     "label": "an octopus",
+     "score": 0.4
+    }
+   ],
+   "frame_index": 1155,
+   "sha256": "f4e14c6e9f25d0fbd63b5b8c4c27f0e5da16b4d40d92e54487087c44ad9c5273"
+  }
+ ],
+ "query": "an octopus",
+ "schema_version": 1,
+ "seconds": 0.0
+}

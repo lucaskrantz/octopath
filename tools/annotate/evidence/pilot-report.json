@@ -1,0 +1,66 @@
+{
+ "caveat": "No ground truth exists for these frames; every number is agreement or self-consistency, never accuracy. Agent route frames were judged by eye.",
+ "clips": [
+  "furvus-bipedal-04",
+  "furvus-eyebrow-01",
+  "furvus-trumpetfish-06",
+  "krake-octopus-vulgaris-im-roten-en-dscf1592",
+  "krake-octopus-vulgaris-im-roten-en-dscf1708",
+  "krake-octopus-vulgaris-im-roten-en-dscf1712",
+  "krake-octopus-vulgaris-im-roten-en-dscf1713"
+ ],
+ "cross_route": {
+  "agent vs owlv2": {
+   "frames": 7,
+   "median_iou": 0.13
+  },
+  "agent vs track-mil": {
+   "frames": 6,
+   "median_iou": 0.129
+  },
+  "owlv2 vs track-mil": {
+   "frames": 69,
+   "median_iou": 0.392
+  }
+ },
+ "pilot_frames": 84,
+ "routes": {
+  "agent": {
+   "boxes": 7,
+   "boxes_per_frame": 0.88,
+   "coverage": 0.875,
+   "frames": 8,
+   "inside_image": 1.0,
+   "median_area_fraction": 0.057,
+   "median_aspect": 0.94,
+   "seconds": 0.0,
+   "seconds_per_frame": 0.0,
+   "temporal_iou": null
+  },
+  "owlv2": {
+   "boxes": 297,
+   "boxes_per_frame": 3.54,
+   "coverage": 0.94,
+   "frames": 84,
+   "inside_image": 1.0,
+   "median_area_fraction": 0.255,
+   "median_aspect": 0.71,
+   "seconds": 17.5,
+   "seconds_per_frame": 0.21,
+   "temporal_iou": 0.904
+  },
+  "track-mil": {
+   "boxes": 72,
+   "boxes_per_frame": 0.86,
+   "coverage": 0.857,
+   "frames": 84,
+   "inside_image": 1.0,
+   "median_area_fraction": 0.311,
+   "median_aspect": 0.68,
+   "seconds": 612.7,
+   "seconds_per_frame": 7.29,
+   "temporal_iou": 0.989
+  }
+ },
+ "schema_version": 1
+}

@@ -12,6 +12,12 @@ Record a verified camera mode in the source asset before acquisition. For an alr
 
 The sidecar below shows the format. Replace the illustrative range with the actual inclusive, zero-based decoded frame ranges. A video XML import without a sidecar remains a draft.
 
+An automated reviewer may hold `reviewed_by` when its identity and inputs are recorded: write
+`agent:<model-or-agent-id>@<prompt-sha256-prefix>`, keep the prompt, response and frame hashes as
+evidence, and never use a person's name. Machine output that covers only part of a clip, or that
+omits explicit negatives, stays `draft`. See [annotation automation](annotation-automation.md) for the
+operator decision and the measured comparison of candidate routes.
+
 ```json
 {
   "reviewed_by": "Reviewer name",

@@ -1,0 +1,858 @@
+{
+ "clips": [
+  "furvus-bipedal-04",
+  "furvus-eyebrow-01",
+  "furvus-trumpetfish-06",
+  "krake-octopus-vulgaris-im-roten-en-dscf1592",
+  "krake-octopus-vulgaris-im-roten-en-dscf1708",
+  "krake-octopus-vulgaris-im-roten-en-dscf1712",
+  "krake-octopus-vulgaris-im-roten-en-dscf1713"
+ ],
+ "created_by": "tools/annotate/pilot.py sample",
+ "frames": [
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 0,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000000.jpg",
+   "sha256": "d720be512eaf771dd4c0cfa4da58ccdc9f45836c28605ff820122375f42cde98",
+   "timestamp_s": 0.0,
+   "width": 1280,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 1,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000001.jpg",
+   "sha256": "136c93692d2d7b6228965f08fbbe3080da15cf818f48571c810b395fd81e9282",
+   "timestamp_s": 0.03333333333333333,
+   "width": 1280,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 2,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000002.jpg",
+   "sha256": "acbee87f53137a3062a4179bdcd685f5f8bb583683845dcb5ca0409448c71049",
+   "timestamp_s": 0.06666666666666667,
+   "width": 1280,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 235,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000235.jpg",
+   "sha256": "b5df139b5f804042fc7e56160159923dadcc9e046f33a169e0b3a92ff7606cc6",
+   "timestamp_s": 7.833266666666667,
+   "width": 1280,
+   "window_start": 235
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 236,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000236.jpg",
+   "sha256": "38651bc1f3b0aebf52bb83ede24fd0595476fa74f74a52f47deb64e61a7babbb",
+   "timestamp_s": 7.8666,
+   "width": 1280,
+   "window_start": 235
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 237,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000237.jpg",
+   "sha256": "454ee346bf6d441fc7e7aeb2d048689389e4d5ab4c5e9cc0583d209aa4839b4f",
+   "timestamp_s": 7.899933333333333,
+   "width": 1280,
+   "window_start": 235
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 470,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000470.jpg",
+   "sha256": "40a044c98067e7b7bb7d3b26795346376d48aa03fa87f99178ee178ad3a60a70",
+   "timestamp_s": 15.666533333333334,
+   "width": 1280,
+   "window_start": 470
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 471,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000471.jpg",
+   "sha256": "c10e0333a4081701e1fde0da0ed911fa5767384357f944846f5d4c6237f4fb1a",
+   "timestamp_s": 15.699866666666667,
+   "width": 1280,
+   "window_start": 470
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 472,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000472.jpg",
+   "sha256": "0eb249c3d45cc723ebd460283ba3d5609d75b75f6b714364d41b04c1a1ea2594",
+   "timestamp_s": 15.7332,
+   "width": 1280,
+   "window_start": 470
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 705,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000705.jpg",
+   "sha256": "d8ba27784d00245f97d3e089862720ea56074a5edf54175663fa471af29e18d4",
+   "timestamp_s": 23.499766666666666,
+   "width": 1280,
+   "window_start": 705
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 706,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000706.jpg",
+   "sha256": "e2359a61ba081ca2a18b5153eed284c8d89712e199037b18293231defefd45b7",
+   "timestamp_s": 23.5331,
+   "width": 1280,
+   "window_start": 705
+  },
+  {
+   "asset_id": "furvus-bipedal-04",
+   "frame_index": 707,
+   "height": 720,
+   "path": "data/pilot/frames/furvus-bipedal-04/000707.jpg",
+   "sha256": "bf958256ec10982d5590e7ae6d1ba47691169b0300895adb4422b39e85679139",
+   "timestamp_s": 23.566433333333332,
+   "width": 1280,
+   "window_start": 705
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 0,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000000.jpg",
+   "sha256": "3ec747aa489f2cfcbde39782f54e595abd7a865821b891cdd947551cb4a2a37c",
+   "timestamp_s": 0.0,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 1,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000001.jpg",
+   "sha256": "ad44b8550710372badcf2ad0743844f54c5992be955309089e64eacf2243fed3",
+   "timestamp_s": 0.025525525525525526,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 2,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000002.jpg",
+   "sha256": "226908a31038e2173ee52f40ec6f9df9f3cba42e532733ee4bded853fa3593ae",
+   "timestamp_s": 0.058892225558892224,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 181,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000181.jpg",
+   "sha256": "653d0258ebcbdc05668251095fd6cd693cd1a60d727fcc026e6c7830c8d47a15",
+   "timestamp_s": 6.031531531531532,
+   "width": 1920,
+   "window_start": 181
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 182,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000182.jpg",
+   "sha256": "9ef970a26b5b5ee297f58f18c46619db11ea41343e22a4e91ef3788ff9000638",
+   "timestamp_s": 6.064898231564898,
+   "width": 1920,
+   "window_start": 181
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 183,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000183.jpg",
+   "sha256": "92f9e04dca026d2db9f23ad790027b4835e332be71c2fa0ded4ceba3740743d7",
+   "timestamp_s": 6.098264931598265,
+   "width": 1920,
+   "window_start": 181
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 362,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000362.jpg",
+   "sha256": "a4577fd39f7ab1527b5d39c3f5f61ba81bdae735a2babc0d946aaf74674aac9d",
+   "timestamp_s": 12.070904237570904,
+   "width": 1920,
+   "window_start": 362
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 363,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000363.jpg",
+   "sha256": "44d6181794baf7396a90e493d11811e8e2af63fb698059560fd7194da923b160",
+   "timestamp_s": 12.104270937604271,
+   "width": 1920,
+   "window_start": 362
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 364,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000364.jpg",
+   "sha256": "f12c8dda3c2c94f93a4b071192b4231d38ef318dc529717bb852dc53b467dabf",
+   "timestamp_s": 12.137637637637638,
+   "width": 1920,
+   "window_start": 362
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 543,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000543.jpg",
+   "sha256": "50fc55f9d31234505e68a4521272a0a56bb7632b4441f6408311e4e03e6f902e",
+   "timestamp_s": 18.110276943610277,
+   "width": 1920,
+   "window_start": 543
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 544,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000544.jpg",
+   "sha256": "c5e630a60adfb12560454decdb5847495546dcb78625e0468016526a9a7eb65b",
+   "timestamp_s": 18.143643643643642,
+   "width": 1920,
+   "window_start": 543
+  },
+  {
+   "asset_id": "furvus-eyebrow-01",
+   "frame_index": 545,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-eyebrow-01/000545.jpg",
+   "sha256": "9864c2e158c7d6ea45eddd7e5fec1a7d8aa6712fcd8abed0eb0a9668ddd9aa61",
+   "timestamp_s": 18.17701034367701,
+   "width": 1920,
+   "window_start": 543
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 0,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000000.jpg",
+   "sha256": "b643e5d45a417df1ef6684eea6371802cb4281460396bd72a78e3f22d68e6db9",
+   "timestamp_s": 0.0,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 1,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000001.jpg",
+   "sha256": "39052f3439061d7ff85821409f181f77428b2d7ecece14cd77c0b7bc61e1e372",
+   "timestamp_s": 0.0333667000333667,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 2,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000002.jpg",
+   "sha256": "28bd812eaf3a39c560059e79862be6b2043d9a774f720b22a1fd874af820dd91",
+   "timestamp_s": 0.0667334000667334,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 286,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000286.jpg",
+   "sha256": "68823e1cefff86815b41b78eb562a4e35601fea8cef50c783b494a2e40550ebc",
+   "timestamp_s": 9.542876209542877,
+   "width": 1920,
+   "window_start": 286
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 287,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000287.jpg",
+   "sha256": "763748b017341e7ab96ef0c0ec2d9ec4c8e00ee4c6f7617ee03db846b2c9cb40",
+   "timestamp_s": 9.576242909576242,
+   "width": 1920,
+   "window_start": 286
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 288,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000288.jpg",
+   "sha256": "55c19253572b30491b84b263eacd4a891a3118d10ca0e6ac8a5713a1fe1e1a2e",
+   "timestamp_s": 9.60960960960961,
+   "width": 1920,
+   "window_start": 286
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 572,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000572.jpg",
+   "sha256": "ddce7ce1a1836fc416941e6a7976eb16edd0d98671bf971eee30fc3d8e50a465",
+   "timestamp_s": 19.085752419085754,
+   "width": 1920,
+   "window_start": 572
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 573,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000573.jpg",
+   "sha256": "fd953139b7bd523622b3b7382a66baf783fd2e427d17853265e127320b123084",
+   "timestamp_s": 19.11911911911912,
+   "width": 1920,
+   "window_start": 572
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 574,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000574.jpg",
+   "sha256": "83ad0ebe61756734c42e62ca49100ff1ad2ccea6e85d0962ce71f1d04e9ec8ad",
+   "timestamp_s": 19.152485819152485,
+   "width": 1920,
+   "window_start": 572
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 858,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000858.jpg",
+   "sha256": "236df001fc1edea6c893d1d95f8957a53ea14c0bfec5fbc96e711749557bd026",
+   "timestamp_s": 28.62862862862863,
+   "width": 1920,
+   "window_start": 858
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 859,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000859.jpg",
+   "sha256": "e00ab50823d9f856a3831f3fda49ff841e4232f5908d1ccd79cc555f2830b9c9",
+   "timestamp_s": 28.661995328661995,
+   "width": 1920,
+   "window_start": 858
+  },
+  {
+   "asset_id": "furvus-trumpetfish-06",
+   "frame_index": 860,
+   "height": 1080,
+   "path": "data/pilot/frames/furvus-trumpetfish-06/000860.jpg",
+   "sha256": "9b3a69498f454e61de57eab92b7d71978fafcb13526719b0d0b24aa71c3bc8d0",
+   "timestamp_s": 28.695362028695364,
+   "width": 1920,
+   "window_start": 858
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 0,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/000000.jpg",
+   "sha256": "4b7e7eca185486a4769ac273da13a382fcb964b4f279914814db011ee659d756",
+   "timestamp_s": 0.007,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/000001.jpg",
+   "sha256": "60109d6ad508148eff10b0b2332f912d895a472f2a0b210a48e40d518f146db3",
+   "timestamp_s": 0.04,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 2,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/000002.jpg",
+   "sha256": "cdddce3cb8a1a11d9e53fdc390251cc6efd679ce377eca117d9183957e317609",
+   "timestamp_s": 0.074,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 611,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/000611.jpg",
+   "sha256": "baeb5140407530b61dfff30eb93f6b84a3601b5161cb617c1eba9585f67beeca",
+   "timestamp_s": 20.394,
+   "width": 1920,
+   "window_start": 611
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 612,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/000612.jpg",
+   "sha256": "cda51638ce29f725e4d939514d9727bc1718f9d25a40869e54168d13230e8fef",
+   "timestamp_s": 20.427,
+   "width": 1920,
+   "window_start": 611
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 613,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/000613.jpg",
+   "sha256": "9c8a7e93e0a29d4fd2b0ce66d846f98c1a81cc0c82674ed5c52c69ffb0747587",
+   "timestamp_s": 20.461,
+   "width": 1920,
+   "window_start": 611
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1222,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/001222.jpg",
+   "sha256": "83af16b9b98173c5bd35a1df0eb851936dfb2291c0910c0bff817e6d9a85ffb0",
+   "timestamp_s": 40.781,
+   "width": 1920,
+   "window_start": 1222
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1223,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/001223.jpg",
+   "sha256": "01bec04329d96605e7265680c05df23376c3d464828661ee748324bfdf395f4c",
+   "timestamp_s": 40.814,
+   "width": 1920,
+   "window_start": 1222
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1224,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/001224.jpg",
+   "sha256": "c4949b081104443a16513aeadf64b7d8183028c90e57e7ab944e248b3f997e7b",
+   "timestamp_s": 40.848,
+   "width": 1920,
+   "window_start": 1222
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1833,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/001833.jpg",
+   "sha256": "c646f28d2d0b232105a8b324cf1523972671006fc7378f5eaba7087e0e37766a",
+   "timestamp_s": 61.168,
+   "width": 1920,
+   "window_start": 1833
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1834,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/001834.jpg",
+   "sha256": "2ebbdf1eca842ab9a607589c61be3daa648fdd5ba95456080401b2c14bffc0b7",
+   "timestamp_s": 61.201,
+   "width": 1920,
+   "window_start": 1833
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+   "frame_index": 1835,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1592/001835.jpg",
+   "sha256": "fc4346961bdced0ad1312bac796f8b2011e45b9f50f17050147c4f9b490bb147",
+   "timestamp_s": 61.235,
+   "width": 1920,
+   "window_start": 1833
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 0,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/000000.jpg",
+   "sha256": "2a05292255642ee130640bfcedec407c46164d1cada472fb5c61de58b0ab1285",
+   "timestamp_s": 0.007,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 1,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/000001.jpg",
+   "sha256": "51ae6357230088bbd7eb0890734528e9a51d487ab0115f17a23463f2ccd0d4f7",
+   "timestamp_s": 0.04,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 2,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/000002.jpg",
+   "sha256": "8068e68b9a04c6df9c9265c49022724bb7a251c5266db981afd2fa2eac68aca6",
+   "timestamp_s": 0.074,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 971,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/000971.jpg",
+   "sha256": "7956b68a833f20b41cf59b6ed29964bda61c2d1b019021234f9d054ba15b0e70",
+   "timestamp_s": 32.406,
+   "width": 1920,
+   "window_start": 971
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 972,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/000972.jpg",
+   "sha256": "041196a4566364faf1bfd4991bf23076abfe4240bf14435ff5b3e3a10fb9e0dc",
+   "timestamp_s": 32.439,
+   "width": 1920,
+   "window_start": 971
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 973,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/000973.jpg",
+   "sha256": "9d9730d8aaae3351fc3ba1ebe175ae99e18a39cd476a37049efbea4bcfbd339c",
+   "timestamp_s": 32.473,
+   "width": 1920,
+   "window_start": 971
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 1942,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/001942.jpg",
+   "sha256": "3e6bc4304f928a404de1c7a0ae0c995e4b1ad035222dbeb1652b8ed70703d8c5",
+   "timestamp_s": 64.805,
+   "width": 1920,
+   "window_start": 1942
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 1943,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/001943.jpg",
+   "sha256": "0b953cddad6a150b2bac0bd39ae8b725cfb3590850f894ff82d291ef0cc0bf94",
+   "timestamp_s": 64.838,
+   "width": 1920,
+   "window_start": 1942
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 1944,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/001944.jpg",
+   "sha256": "9f7e03a4a52453a5d7bf61a5cbb2006a33e6f638f8af02d3d04f82eca99e5c68",
+   "timestamp_s": 64.872,
+   "width": 1920,
+   "window_start": 1942
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 2913,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/002913.jpg",
+   "sha256": "b1783a867af2ce99db3eea77bb460ee4f09f07b8afdb3524cd3f01973686779f",
+   "timestamp_s": 97.204,
+   "width": 1920,
+   "window_start": 2913
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 2914,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/002914.jpg",
+   "sha256": "d19c99e44c2cdb41b9cedc2bb9bdbdd4816d264c9a25ed6d649c2fdd211e9b3b",
+   "timestamp_s": 97.237,
+   "width": 1920,
+   "window_start": 2913
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+   "frame_index": 2915,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1708/002915.jpg",
+   "sha256": "ed9b49713c7b1002599cacb7000517a78f943f7ab7bcc102b008eea4de3983e6",
+   "timestamp_s": 97.271,
+   "width": 1920,
+   "window_start": 2913
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 0,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000000.jpg",
+   "sha256": "25755a250b3fb68a15e32590cfc19d61e7a1b9e862e79156e628857a711b2306",
+   "timestamp_s": 0.007,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 1,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000001.jpg",
+   "sha256": "bffd53b2bf69b5261a73dfea6a07887988a7bd98eee5bc6b17bccb6642f67ff2",
+   "timestamp_s": 0.04,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 2,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000002.jpg",
+   "sha256": "0041ae77441c396672d17f4e27bc7a2727072441673b150470f9ac510a8ad014",
+   "timestamp_s": 0.074,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 337,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000337.jpg",
+   "sha256": "b34dc125787dd304d3c25ea51f996e80cf8f490a2c0f502cc3a1ab0c729a9a37",
+   "timestamp_s": 11.252,
+   "width": 1920,
+   "window_start": 337
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 338,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000338.jpg",
+   "sha256": "ea762e31222271682078ce8da61734aeb63a51579c02cc3af7b6ee4a871e3860",
+   "timestamp_s": 11.285,
+   "width": 1920,
+   "window_start": 337
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 339,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000339.jpg",
+   "sha256": "537953fbbac7a886e373585ec1d3092f2520312aa9b0f95d377064f72bf41196",
+   "timestamp_s": 11.318,
+   "width": 1920,
+   "window_start": 337
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 674,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000674.jpg",
+   "sha256": "51e97ca50f23ee37c743d6087675f3a6299779c0caeec6f4c5ee7fd07df31be0",
+   "timestamp_s": 22.496,
+   "width": 1920,
+   "window_start": 674
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 675,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000675.jpg",
+   "sha256": "e391c1e31e2c2e0ffa55e30fe0e0fa4344d58d6c5bc1b1775af1e1b2eae7174a",
+   "timestamp_s": 22.53,
+   "width": 1920,
+   "window_start": 674
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 676,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/000676.jpg",
+   "sha256": "cca030dd16d6afe35a371cb8c70365f7ff5e9d1aa45d815842ce5c625502e11f",
+   "timestamp_s": 22.563,
+   "width": 1920,
+   "window_start": 674
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 1011,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/001011.jpg",
+   "sha256": "646f2603b4490b917c5886c226687260e39b829af344233924da3608f9245058",
+   "timestamp_s": 33.741,
+   "width": 1920,
+   "window_start": 1011
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 1012,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/001012.jpg",
+   "sha256": "c8117eeb107cf6621100c98bd1bb9be33f7da17098ca9178b4f6feb1f6dbb425",
+   "timestamp_s": 33.774,
+   "width": 1920,
+   "window_start": 1011
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+   "frame_index": 1013,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1712/001013.jpg",
+   "sha256": "0d1f5a6d505a14fac8a30c231e390deddcf26296717dd6a9c5785ca867225201",
+   "timestamp_s": 33.807,
+   "width": 1920,
+   "window_start": 1011
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 0,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/000000.jpg",
+   "sha256": "a7bbab3320b7eedea7faea6a6db3351aac353e1e546d575dc3af9156c45c0a3b",
+   "timestamp_s": 0.007,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/000001.jpg",
+   "sha256": "40e54f1033e5bfc1e6fa821f0d8147b5ced4052433db9bf7fcfb7f95fbe4de45",
+   "timestamp_s": 0.04,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 2,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/000002.jpg",
+   "sha256": "4dbeaac41b1b838ae69dc29ad5c3c4a4b46eb7173e544fd21b690e8db81c669f",
+   "timestamp_s": 0.074,
+   "width": 1920,
+   "window_start": 0
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 577,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/000577.jpg",
+   "sha256": "e750e35a7c36947249dcd21c847e5c503d26f815216f27eb7e8179ad178b5972",
+   "timestamp_s": 19.26,
+   "width": 1920,
+   "window_start": 577
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 578,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/000578.jpg",
+   "sha256": "29bd2e13614abd954b6ec08ecfaafdbf57f05adf8f2a521020465b91981032b9",
+   "timestamp_s": 19.293,
+   "width": 1920,
+   "window_start": 577
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 579,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/000579.jpg",
+   "sha256": "7dbd0eb249551a44f879b9c8848565283fc4663fe3ecd88d9fd3fede6cb94f5b",
+   "timestamp_s": 19.326,
+   "width": 1920,
+   "window_start": 577
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1154,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/001154.jpg",
+   "sha256": "438fc53503fd2f90dbab91af3d052d98cd831a9693f6a20c094f017cf939e242",
+   "timestamp_s": 38.512,
+   "width": 1920,
+   "window_start": 1154
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1155,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/001155.jpg",
+   "sha256": "f4e14c6e9f25d0fbd63b5b8c4c27f0e5da16b4d40d92e54487087c44ad9c5273",
+   "timestamp_s": 38.546,
+   "width": 1920,
+   "window_start": 1154
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1156,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/001156.jpg",
+   "sha256": "cca19432b9a7c34739186e56b97b9672bad6438ebe37372d342fa55efb8ca6dd",
+   "timestamp_s": 38.579,
+   "width": 1920,
+   "window_start": 1154
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1731,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/001731.jpg",
+   "sha256": "8703a2614be372f536b01616bda39f5fda203557caf5967a6dc04b7c51249e2c",
+   "timestamp_s": 57.765,
+   "width": 1920,
+   "window_start": 1731
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1732,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/001732.jpg",
+   "sha256": "e616cb439cc5451037b247effa1142bf7b90ca9b623f2c603ec9a30b7781ce44",
+   "timestamp_s": 57.798,
+   "width": 1920,
+   "window_start": 1731
+  },
+  {
+   "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+   "frame_index": 1733,
+   "height": 1080,
+   "path": "data/pilot/frames/krake-octopus-vulgaris-im-roten-en-dscf1713/001733.jpg",
+   "sha256": "bc8c89f0685ede970ebf3b5b8d96f72eff92dd6876a923f5a7c8af80d4579022",
+   "timestamp_s": 57.831,
+   "width": 1920,
+   "window_start": 1731
+  }
+ ],
+ "missing": [],
+ "schema_version": 1,
+ "window_frames": 3,
+ "windows": 4
+}
