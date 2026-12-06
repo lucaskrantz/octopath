@@ -5,7 +5,7 @@ Octopath has a tested CPU implementation. Real model performance, calibration an
 | Milestone | Status | Evidence |
 | --- | --- | --- |
 | M0 · Bootstrap | Complete on macOS arm64 | Fresh locked Python 3.12.9 environment, passing lint and type checks, and an FFprobe-validated H.264 doctor probe. `uv.lock` also resolves Linux CPU and CUDA variants. |
-| M1 · Data | Acquisition complete for the pilot, training dataset blocked | Three CC BY 4.0 clips totaling 93.76 seconds from one conservative recording group. Pre-split validation reported zero fatal errors. The review queue contains three unannotated assets. |
+| M1 · Data | Acquisition expanded, training dataset blocked | 63 videos totalling 2.15 GB and 39.3 minutes from 24 verified sources across 46 recording groups, plus the three-clip pilot. Pre-split validation reports zero errors. The review queue holds 63 unannotated assets; reviewed annotations remain the blocker. |
 | M2 · Detector | Backend verified, real training blocked | The 80-class Apache-licensed YOLOX-Nano checkpoint loads. An offline synthetic test exercised one training epoch, saved both checkpoints, reloaded the best one, and called the one-class inference adapter. |
 | M3 · Tracking | Implementation verified on synthetic fixtures, field comparison blocked | Tests cover low-score recovery, independent state, scene resets and TrackEval inputs. Validation-only comparison is wired into the forecast training command. |
 | M4 · Forecast | Implementation verified on synthetic fixtures, selection and calibration blocked | Causal history, baselines, GRU checkpoint round trip, masking and calibration applicability tests pass. No field estimator has been selected. |
@@ -13,7 +13,7 @@ Octopath has a tested CPU implementation. Real model performance, calibration an
 | M6 · Evaluation | Code available, field gates unverified | Test-set mAP, IDF1, HOTA, forecast errors, empirical coverage and CUDA throughput require a trained detector and reviewed held-out clips. Local diagnostics measured 30.0 FPS for decode plus upstream COCO inference only, over 140 measured frames at 1280×720 on an Apple M3 CPU. |
 | M7 · Release | Pending | The training and test cohorts, field model artifacts, licensed real-inference demo and performance decision are pending. |
 
-The pilot assets are in `data/raw/furvus-zenodo/`. Source provenance, checksums, the current validation report and the acquisition-time review queue are in `data/manifests/`. Both preparation and detector training exited with status 1. Preparation requires reviewed labels, and detector training requires a frozen split. The initial split needs at least three reviewed independent recording groups, and detector training needs reviewed positives in train and validation. Forecast selection and evaluation require eligible time windows in reviewed sequences. Uncertainty needs enough eligible origins across the reserved calibration groups. [Annotation workflow](annotation.md) · [Data requirements](dataset.md)
+The pilot assets are in `data/raw/furvus-zenodo/`. Source provenance, checksums, the current validation report and the acquisition-time review queue are in `data/manifests/`. Bulk harvests are staged in `data/staging/` by `tools/harvest/stage.py` before `emit.py` registers them, and [data requirements](dataset.md) describes the remaining rate-limited downloads. Both preparation and detector training still exit with status 1. Preparation requires reviewed labels, and detector training requires a frozen split. The initial split needs at least three reviewed independent recording groups, and detector training needs reviewed positives in train and validation. Forecast selection and evaluation require eligible time windows in reviewed sequences. Uncertainty needs enough eligible origins across the reserved calibration groups. [Annotation workflow](annotation.md) · [Data requirements](dataset.md)
 
 ## Verification commands and artifacts
 
@@ -39,6 +39,7 @@ The full CPU suite passed 15 tests and skipped the opt-in real-video test. The c
 | Full CPU suite fixtures and outputs | `artifacts/verification/synthetic-tests-final/` |
 | Core-only suite fixtures and outputs | `artifacts/verification/docs-core-tests/` |
 | CPU decode and upstream COCO inference timing | `artifacts/verification/upstream-cpu-probe.json` |
+| Gathered field corpus, zero validation errors over 63 assets | `data/manifests/quality.json` and `data/manifests/media.json` |
 
 These artifacts are local and excluded from Git. The Apple M3 host detected MPS and has no CUDA device. YOLOX uses the CPU or CUDA path. PyAV and OpenCV's macOS wheels emitted duplicate AVFoundation class warnings at import. File decoding and encoding passed verification.
 

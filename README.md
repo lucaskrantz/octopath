@@ -2,7 +2,7 @@
 
 Octopath detects octopuses in underwater video, keeps track IDs across frames, and forecasts up to two seconds of bounding-box-centre motion in a stable image reference. It exports H.264 playback, frame records and Parquet trajectories.
 
-The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local pilot contains three CC BY 4.0 clips from one recording group. Real training and evaluation need reviewed annotations and additional independent recording groups. [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
+The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local dataset holds 63 videos from 24 verified sources across 46 recording groups, 2.15 GB of footage spanning 39 minutes, plus three CC BY 4.0 pilot clips. Real training and evaluation need reviewed annotations on that footage. [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
 
 ## Quick start
 

@@ -10,6 +10,36 @@ Three supplementary clips from the `Callistoctopus furvus` ethogram comprise the
 
 Their download URLs, publisher MD5 values and locally verified SHA-256 values live in [configs/sources.yaml](../configs/sources.yaml). Acquisition records actual file sizes and SHA-256 in `data/manifests/media.json`. Keep the pilot clips in one recording group until their recording and specimen relationships establish otherwise. The Dryad tables and listed third-party media are separate from the acquired footage. [Dryad record](https://doi.org/10.5061/dryad.83bk3jb2x)
 
+## Gathered field corpus
+
+Acquisition now covers 63 videos from 24 verified sources in 46 recording groups: 2.15 GB and 39.3 minutes of footage, alongside the three pilot clips. `octopus data acquire --sources configs/sources.yaml --output data` copied every file into `data/raw/` and recorded sizes and SHA-256 in `data/manifests/media.json`. `octopus data validate --dataset data --pre-split` reports zero errors.
+
+| Source group | Assets | Licence | Content |
+| --- | ---: | --- | --- |
+| `furvus-zenodo` | 3 | CC BY 4.0 | Ethogram pilot, one recording group |
+| `figshare-*` (18 articles) | 24 | CC BY 4.0; one article states no licence | Peer-reviewed supplementary movies: *Octopus vulgaris*, *O. bimaculoides*, *O. berrima* hatchlings, *O. sinensis*, *Hapalochlaena lunulata*, *Abdopus* mating, *Amphioctopus mototi* baited remote video |
+| `commons-plos-striped-octopus`, `commons-plos-octopus-maya`, `commons-octopus-arm-kinematics` | 12 | CC BY 2.5 to 4.0 | PLOS and Frontiers movies: body patterns, chemical tools during crab predation, puzzle solving, arm kinematics |
+| `commons-noaa-deep-sea` | 6 | Public domain | NOAA Ocean Exploration ROV dives, one group per dive |
+| `commons-misc-octopus-clips` | 18 | Mixed CC0, CC BY and CC BY-SA, credited per clip | Field and aquarium clips from individual Commons authors, one group per clip |
+
+Use of any licence was approved for this corpus, so the manifest accepts all of it while `permitted_uses` still marks `demo` only for licences that allow it. Three Commons clips failed decode validation (one with non-monotonic presentation timestamps, two that raise `avcodec_send_packet` errors) and were removed rather than transcoded. Non-octopus Commons matches, food-preparation clips, animation and synthetic footage were filtered out before staging.
+
+## Staging and resuming a harvest
+
+Publisher archives do not always expose a filename-suffixed download URL or a checksum the acquirer can verify, so bulk harvests are staged first and registered as `access: local` entries that point at `data/staging/<source_id>/`. The tooling is in `tools/harvest/`:
+
+```bash
+uv run --no-sync python tools/harvest/plan.py    # rebuild plan.json from the cached searches
+uv run --no-sync python tools/harvest/stage.py commons figshare inat
+uv run --no-sync python tools/harvest/emit.py    # append staged assets to configs/sources.yaml
+uv run --no-sync octopus data acquire --sources configs/sources.yaml --output data
+uv run --no-sync octopus data validate --dataset data --pre-split
+```
+
+`stage.py` verifies publisher MD5 and SHA-1 where they exist, records SHA-256, decodes each video once, and skips files that are already staged. Wikimedia rate-limits bulk downloads, so its clips are fetched one at a time with backoff; eight clips were still outstanding when this snapshot was written (four Kora27 Red Sea clips and two PLOS pairs).
+
+The 1,600-photo iNaturalist Octopoda plan in `tools/harvest/plan.json` is not yet staged. Those photos are mostly CC BY-NC, need a generated `data/manifests/attribution.json` for per-observer credits, and are grouped by observer, date and place so repeat sightings of one animal cannot straddle a split.
+
 The Roboflow candidates contain octopus or related labels, but original media rights, independent groups and exhaustive whole-octopus labels remain unverified. UVOT400 describes reviewed single-object boxes. Rights need review per source clip and other octopuses may be unlabelled. FathomNet's challenge is positive-unlabeled and requires permission checks per image and annotation. The Davidson Seamount release supplies CC BY 4.0 multi-view expedition recordings and point tracks, which require visible-extent boxes and recording-group review before use. [Roboflow Octopus workspace](https://universe.roboflow.com/octopus-dataset) · [UVOT400](https://github.com/BasitAlawode/UVOT400) · [FathomNetCLEF](https://www.imageclef.org/FathomNetCLEF2026) · [Davidson Seamount release](https://zenodo.org/records/10795493)
 
 ## Add local recordings

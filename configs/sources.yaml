@@ -77,3 +77,700 @@ sources:
     access: manual
     status: verified
     notes: Source is published as large multi-view archives from one expedition. Landmark tracking exists but exhaustive visible boxes and independent sequence splits are unavailable.
+  - source_id: commons-misc-octopus-clips
+    reference: "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses"
+    creator: Wikimedia Commons contributors (authors listed per clip below)
+    version: retrieved 2026-12-05
+    license: "Mixed Creative Commons and public domain, stated per clip below"
+    attribution: "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes."
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Per-clip credit: an-octopus-is-visiting-the-emso-00384-49520 = Frauke Klingelhoefer / Louis Géli (CC BY 4.0); atlantic-white-spotted-octopus-vember-2026 = TropicLens (CC BY-SA 4.0); caribbean-dwarf-octopus-260622 = TropicLens (CC BY 4.0); eggs-of-giant-pacific-octopus = Laura James (CC BY 3.0); giant-pacific-octopus-in-washington = John (CC BY 3.0); hairy-octopus = Roser Gari Perez (CC BY 4.0); live-octopus-ready-for-consumption = [1] (CC BY 2.0); mimic-octopus-video = Steve Childs (CC BY 2.0); moving-octopus-vulgaris-2005-01-14 = MilesTeg (CC BY-SA 3.0); octa1000 = Jon Houseman (CC BY-SA 4.0); octopus = prilfish (Silke Baron) (CC BY 2.0); octopusfeedingcss = Shuoli1999 (CC0); octopus-vulgaris-poulpe-commun = Ericsfr (CC BY-SA 4.0); octopus-in-aquarium = Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder) (CC BY-SA 3.0 nl); octopus-vulgaris-5919 = Amada44 (CC BY-SA 3.0); saltwater-state-park-octopus = dalangalma (CC BY 3.0); sealife-munich-octopus-2 = MartinThoma (CC0); sealife-munich-octopus = MartinThoma (CC0)."
+    assets:
+      - asset_id: an-octopus-is-visiting-the-emso-00384-49520
+        recording_group_id: commons-an-octopus-is-visiting-00384-49520
+        reference: ../data/staging/commons-misc-octopus-clips/an-octopus-is-visiting-the-emso-00384-49520.webm
+        sha256: 00a034f0b68f32f867b391d667e14f4c567831e1a9c7db96215fe2b20f809e00
+        size_bytes: 8899099
+        media_type: video
+        camera_mode: unknown
+      - asset_id: atlantic-white-spotted-octopus-vember-2026
+        recording_group_id: commons-atlantic-white-spotted-vember-2026
+        reference: ../data/staging/commons-misc-octopus-clips/atlantic-white-spotted-octopus-vember-2026.webm
+        sha256: a78d1bc98cd3949f5a82c8f4a4f28dafeebec73155c4371c8095972555999dd7
+        size_bytes: 101506832
+        media_type: video
+        camera_mode: unknown
+      - asset_id: caribbean-dwarf-octopus-260622
+        recording_group_id: commons-caribbean-dwarf-octopus-260622
+        reference: ../data/staging/commons-misc-octopus-clips/caribbean-dwarf-octopus-260622.mpg
+        sha256: 2bfc75f38bd9b86c993740e5d2bc59dce40fe6e90f8bc0ac8eb1265a5ace851c
+        size_bytes: 38930249
+        media_type: video
+        camera_mode: unknown
+      - asset_id: eggs-of-giant-pacific-octopus
+        recording_group_id: commons-eggs-of-giant-pacific-octopus
+        reference: ../data/staging/commons-misc-octopus-clips/eggs-of-giant-pacific-octopus.webm
+        sha256: f8ca213dae6bed23de37d9ed2b6b97a64d96265d0cc86df758505b6561621ccd
+        size_bytes: 33212915
+        media_type: video
+        camera_mode: unknown
+      - asset_id: giant-pacific-octopus-in-washington
+        recording_group_id: commons-giant-pacific-octopus-in-washington
+        reference: ../data/staging/commons-misc-octopus-clips/giant-pacific-octopus-in-washington.webm
+        sha256: 9ec4002883ab5648a14b346dea2226994501c2a6cf45c5e84de3732625dd4d3b
+        size_bytes: 44075958
+        media_type: video
+        camera_mode: unknown
+      - asset_id: hairy-octopus
+        recording_group_id: commons-hairy-octopus
+        reference: ../data/staging/commons-misc-octopus-clips/hairy-octopus.webm
+        sha256: 3b99860fbd7406f9693533dd6fdc059335664cb84d55322e7ae85929e203d053
+        size_bytes: 8513718
+        media_type: video
+        camera_mode: unknown
+      - asset_id: live-octopus-ready-for-consumption
+        recording_group_id: commons-live-octopus-ready-for-consumption
+        reference: ../data/staging/commons-misc-octopus-clips/live-octopus-ready-for-consumption.webm
+        sha256: d262fd8e5c48f596939b61f8e75bd44accdbf94be23b20bc02eac5402fcca387
+        size_bytes: 18836080
+        media_type: video
+        camera_mode: unknown
+      - asset_id: mimic-octopus-video
+        recording_group_id: commons-mimic-octopus-video
+        reference: ../data/staging/commons-misc-octopus-clips/mimic-octopus-video.webm
+        sha256: 779fbd82e2c47ea8252aa6b56b2fe55153b156ed3dad3f0ea99eee1ea483ed58
+        size_bytes: 6121475
+        media_type: video
+        camera_mode: unknown
+      - asset_id: moving-octopus-vulgaris-2005-01-14
+        recording_group_id: commons-moving-octopus-vulgaris-2005-01-14
+        reference: ../data/staging/commons-misc-octopus-clips/moving-octopus-vulgaris-2005-01-14.ogv
+        sha256: c7d5a282d647348fc0d95c9377b0b5dd743cc5c31ccfce0e035b0bae91979e5e
+        size_bytes: 3322755
+        media_type: video
+        camera_mode: unknown
+      - asset_id: octa1000
+        recording_group_id: commons-octa1000
+        reference: ../data/staging/commons-misc-octopus-clips/octa1000.webm
+        sha256: 3528b1030927024dba3fa4c98f558c95496c0a36dd7540bdce7b5d4f5fd5daa4
+        size_bytes: 4729076
+        media_type: video
+        camera_mode: unknown
+      - asset_id: octopus
+        recording_group_id: commons-octopus
+        reference: ../data/staging/commons-misc-octopus-clips/octopus.ogv
+        sha256: 92ff3b916666b911f521fbb54f78fa58780fbdbb33dcc9f941214048c2b63f44
+        size_bytes: 24069030
+        media_type: video
+        camera_mode: unknown
+      - asset_id: octopusfeedingcss
+        recording_group_id: commons-octopusfeedingcss
+        reference: ../data/staging/commons-misc-octopus-clips/octopusfeedingcss.mpg
+        sha256: e420b3e18d0d02cec8ed38f32ce23f245cb5c2a1b0b380dca2328f1ac4fb6905
+        size_bytes: 18509824
+        media_type: video
+        camera_mode: unknown
+      - asset_id: octopus-vulgaris-poulpe-commun
+        recording_group_id: commons-octopus-vulgaris-poulpe-commun
+        reference: ../data/staging/commons-misc-octopus-clips/octopus-vulgaris-poulpe-commun.webm
+        sha256: 99ea46b47a594f000a4adeae82d696ef1c349a842aa6f1beb0d001317788d605
+        size_bytes: 34759099
+        media_type: video
+        camera_mode: unknown
+      - asset_id: octopus-in-aquarium
+        recording_group_id: commons-octopus-in-aquarium
+        reference: ../data/staging/commons-misc-octopus-clips/octopus-in-aquarium.webm
+        sha256: f3b1b2d93e47e6f2d761154bfa72ffc59102b46f446f8c19f704e3b37c3c0de3
+        size_bytes: 5943261
+        media_type: video
+        camera_mode: unknown
+      - asset_id: octopus-vulgaris-5919
+        recording_group_id: commons-octopus-vulgaris-5919
+        reference: ../data/staging/commons-misc-octopus-clips/octopus-vulgaris-5919.ogg
+        sha256: 795f390aff41a8a1b1477047b012d2b01a44eaa51e949579ba456b1601457a88
+        size_bytes: 19477571
+        media_type: video
+        camera_mode: unknown
+      - asset_id: saltwater-state-park-octopus
+        recording_group_id: commons-saltwater-state-park-octopus
+        reference: ../data/staging/commons-misc-octopus-clips/saltwater-state-park-octopus.webm
+        sha256: 1ed83ec27e1d7dab419d62575771c56ecdb04c55fb445ebff896ba7e57a716fc
+        size_bytes: 80590033
+        media_type: video
+        camera_mode: unknown
+      - asset_id: sealife-munich-octopus-2
+        recording_group_id: commons-sealife-munich-octopus-2
+        reference: ../data/staging/commons-misc-octopus-clips/sealife-munich-octopus-2.ogv
+        sha256: ae36644f9892b83ad9f7ed1a3f7f2c22febb8e364010e99160a894df55264a9e
+        size_bytes: 50150436
+        media_type: video
+        camera_mode: unknown
+      - asset_id: sealife-munich-octopus
+        recording_group_id: commons-sealife-munich-octopus
+        reference: ../data/staging/commons-misc-octopus-clips/sealife-munich-octopus.ogv
+        sha256: 02d230d048b609825defff85ea12bea2740e38874353b032fc9ad65d4f5fa90c
+        size_bytes: 10260981
+        media_type: video
+        camera_mode: unknown
+  - source_id: commons-plos-striped-octopus
+    reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Behavior-and-Body-Patterns-of-the-Larger-Pacific-Striped-Octopus"
+    creator: "R. L. Caldwell, R. Ross, A. Rodaniche and C. L. Huffard"
+    version: retrieved 2026-12-05
+    license: CC BY 4.0
+    attribution: "Caldwell RL, Ross R, Rodaniche A, Huffard CL (2015). Behavior and Body Patterns of the Larger Pacific Striped Octopus. PLOS ONE 10(8): e0134152, supplemental movies, via Wikimedia Commons. https://doi.org/10.1371/journal.pone.0134152"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: Peer-reviewed supplementary movies mirrored on Wikimedia Commons.
+    assets:
+      - asset_id: behavior-and-body-patterns-of-t-134152-s002
+        recording_group_id: commons-plos-0134152-striped-octopus
+        reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s002.ogv
+        sha256: be919ef5f9ccb78aab402fc834945c048634d4b4c7a2e476089d453f0556d0dc
+        size_bytes: 9781753
+        media_type: video
+        camera_mode: unknown
+      - asset_id: behavior-and-body-patterns-of-t-134152-s003
+        recording_group_id: commons-plos-0134152-striped-octopus
+        reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s003.ogv
+        sha256: c3c36544c869231319c488b5792709a0f9a85abcaa27c08cd122f30f25adab41
+        size_bytes: 1073967
+        media_type: video
+        camera_mode: unknown
+      - asset_id: behavior-and-body-patterns-of-t-134152-s004
+        recording_group_id: commons-plos-0134152-striped-octopus
+        reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s004.ogv
+        sha256: a821b9d1e02be0ccc2682043e247235f82d9a43157fca56768c8420e70a8bc07
+        size_bytes: 8444269
+        media_type: video
+        camera_mode: unknown
+      - asset_id: behavior-and-body-patterns-of-t-134152-s005
+        recording_group_id: commons-plos-0134152-striped-octopus
+        reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s005.ogv
+        sha256: 1afd97474299178d6c08503f891ebe3f7735670332e7352cc5428ef5152de06d
+        size_bytes: 2455415
+        media_type: video
+        camera_mode: unknown
+      - asset_id: behavior-and-body-patterns-of-t-134152-s006
+        recording_group_id: commons-plos-0134152-striped-octopus
+        reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s006.ogv
+        sha256: 0b35ac9dd0ce8f4e2302d908f4637452c5c5e3d8fcb83ef687b5604ec840682e
+        size_bytes: 17574476
+        media_type: video
+        camera_mode: unknown
+  - source_id: commons-plos-octopus-maya
+    reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Chemical-Tools-of-Octopus-maya-during-Crab-Predation"
+    creator: "D. Pech-Puch, H. Cruz-Lopez, C. Canche-Ek and collaborators"
+    version: retrieved 2026-12-05
+    license: CC BY 4.0
+    attribution: "Pech-Puch D, Cruz-Lopez H, Canche-Ek C et al. (2020). Chemical tools of Octopus maya during crab predation are also active on conspecifics. PLOS ONE, supplemental movies, via Wikimedia Commons. https://doi.org/10.1371/journal.pone.0227965"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: Peer-reviewed supplementary movies mirrored on Wikimedia Commons.
+    assets:
+      - asset_id: chemical-tools-of-octopus-maya-148922-s008
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s008.ogv
+        sha256: fadf78ddfe3b8657eada4830325ae0968483a9b0f3e3beae33036cd91606c1ed
+        size_bytes: 3486480
+        media_type: video
+        camera_mode: unknown
+      - asset_id: chemical-tools-of-octopus-maya-148922-s010
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s010.ogv
+        sha256: 28e0b4f644c2e680e8387f9da2a69afb8cf8e129632573051d3b794cf0c1d8f8
+        size_bytes: 4527456
+        media_type: video
+        camera_mode: unknown
+      - asset_id: chemical-tools-of-octopus-maya-148922-s011
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s011.ogv
+        sha256: 317ac07dfd35bcf941529fef5c3861899b8c1438e50607b14548374b239d97d7
+        size_bytes: 3362823
+        media_type: video
+        camera_mode: unknown
+      - asset_id: chemical-tools-of-octopus-maya-148922-s013
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s013.ogv
+        sha256: 51f2301cec2fabbce57f009cc9b3caf679828549926c55e86f5cde12450ddc3a
+        size_bytes: 5751187
+        media_type: video
+        camera_mode: unknown
+      - asset_id: chemical-tools-of-octopus-maya-148922-s014
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s014.ogv
+        sha256: efbb240b174dc1edb58250eef3464faac046fefbcf11227a6cc04ad83fe37f9d
+        size_bytes: 3147007
+        media_type: video
+        camera_mode: unknown
+  - source_id: commons-noaa-deep-sea
+    reference: "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses"
+    creator: NOAA Office of Ocean Exploration and Research
+    version: retrieved 2026-12-05
+    license: Public domain (US federal government work)
+    attribution: "NOAA Office of Ocean Exploration and Research expedition footage, public domain, via Wikimedia Commons. Each file page names the cruise and dive."
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: Deep-sea ROV dive footage from five separate dives.
+    assets:
+      - asset_id: flapjack-octopus-seafloor
+        recording_group_id: commons-noaa-flapjack-octopus-seafloor
+        reference: ../data/staging/commons-noaa-deep-sea/flapjack-octopus-seafloor.webm
+        sha256: ab8a5b8a473dfdd79b729f35936a37d559ff287791fecf09752487c6f961d875
+        size_bytes: 21811980
+        media_type: video
+        camera_mode: unknown
+      - asset_id: graneledone-boreopacifica-flees
+        recording_group_id: commons-noaa-graneledone-boreo-ifica-flees
+        reference: ../data/staging/commons-noaa-deep-sea/graneledone-boreopacifica-flees.webm
+        sha256: 35ef3a2c3a5548136c064231aae790b3b724aaef45f22aa38861a7a54f86ae17
+        size_bytes: 10304254
+        media_type: video
+        camera_mode: unknown
+      - asset_id: graneledone-boreopacifica-seafloor
+        recording_group_id: commons-noaa-graneledone-boreo-ca-seafloor
+        reference: ../data/staging/commons-noaa-deep-sea/graneledone-boreopacifica-seafloor.webm
+        sha256: 73b31576da3b9348a1c9ad885979e5758870059b076b1d6fa22b0d78cc970652
+        size_bytes: 15007815
+        media_type: video
+        camera_mode: unknown
+      - asset_id: new-octopus-species-2016-hohonu-deep-waters
+        recording_group_id: commons-noaa-new-octopus-speci-deep-waters
+        reference: ../data/staging/commons-noaa-deep-sea/new-octopus-species-2016-hohonu-deep-waters.webm
+        sha256: 4591f5df8b97916a3b527423b5ca8a7666f05da14375b27b7ad2e6e6aba7bbf6
+        size_bytes: 6903083
+        media_type: video
+        camera_mode: unknown
+      - asset_id: very-deep-ghostlike-incirrate-o--moana-2016
+        recording_group_id: commons-noaa-very-deep-ghostli--moana-2016
+        reference: ../data/staging/commons-noaa-deep-sea/very-deep-ghostlike-incirrate-o--moana-2016.webm
+        sha256: c5e230d80cb63e0e73e1bb5918a26e1c0d0e369804bb602e9ef69ce36131f859
+        size_bytes: 252020028
+        media_type: video
+        camera_mode: unknown
+      - asset_id: wk215-deep-sea-octopuses
+        recording_group_id: commons-noaa-wk215-deep-sea-octopuses
+        reference: ../data/staging/commons-noaa-deep-sea/wk215-deep-sea-octopuses.webm
+        sha256: 0bd0eab901319e7e26532a2d98cee6191b7d10c52ff1af7b0003752da425b841
+        size_bytes: 9507971
+        media_type: video
+        camera_mode: unknown
+  - source_id: commons-octopus-arm-kinematics
+    reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Kinematic-decomposition-and-classification-of-octopus-arm-movements"
+    creator: "I. Zelman, M. Titon, Y. Yekutieli and collaborators"
+    version: retrieved 2026-12-05
+    license: CC BY 3.0
+    attribution: "Zelman I, Titon M, Yekutieli Y, Hanassy S, Ben-Jacob E, Hochner B (2013). Kinematic decomposition and classification of octopus arm movements. Frontiers in Computational Neuroscience, movies via Wikimedia Commons. https://doi.org/10.3389/fncom.2013.00060"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: Peer-reviewed supplementary movies mirrored on Wikimedia Commons.
+    assets:
+      - asset_id: kinematic-decomposition-and-cla-ents-movie3
+        recording_group_id: commons-arm-kinematics
+        reference: ../data/staging/commons-octopus-arm-kinematics/kinematic-decomposition-and-cla-ents-movie3.ogv
+        sha256: 8efba4c765fcef80238b32fecfa1b0092bc3d481de51326dd23f123ddd33fe42
+        size_bytes: 1029166
+        media_type: video
+        camera_mode: unknown
+      - asset_id: kinematic-decomposition-and-cla-ents-movie4
+        recording_group_id: commons-arm-kinematics
+        reference: ../data/staging/commons-octopus-arm-kinematics/kinematic-decomposition-and-cla-ents-movie4.ogv
+        sha256: 51cf81f7671669b5674e32a29dc57bb922140ef40002cc07851ff4bf832d2782
+        size_bytes: 183826
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-1558261
+    reference: "https://figshare.com/articles/1558261"
+    creator: Jasper Montana; Julian K. Finn; Mark D. Norman
+    version: figshare article published 2015-09-28
+    license: CC BY 4.0
+    attribution: "Jasper Montana; Julian K. Finn; Mark D. Norman (2015). Liquid sand burrowing and mucus utilisation as novel adaptations to a structurally-simple environment in Octopus kaurna. figshare. https://doi.org/10.6084/m9.figshare.1558261.v1"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: BEH 3313 Supplementary Video 1.mov, BEH 3313 Supplementary Video 2.mov"
+    assets:
+      - asset_id: figshare-1558261-beh-3313-supp-ary-video-1
+        recording_group_id: figshare-1558261
+        reference: ../data/staging/figshare-1558261/figshare-1558261-beh-3313-supp-ary-video-1.mov
+        sha256: 2a1ce896263d75b109ff907658150ac32ecc27d015bc6166047cff57e5bc3a85
+        md5: def212fc8b2c4944bedcedcc5c61139c
+        size_bytes: 5998845
+        media_type: video
+        camera_mode: unknown
+      - asset_id: figshare-1558261-beh-3313-supp-ary-video-2
+        recording_group_id: figshare-1558261
+        reference: ../data/staging/figshare-1558261/figshare-1558261-beh-3313-supp-ary-video-2.mov
+        sha256: 306c795fad80ac541ba8454229b88aa23a0d45fc6005c5f166a76edd10013eed
+        md5: 1cbf639fd8b2bc2ac86baf8a1fdf7339
+        size_bytes: 7320833
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-4239260
+    reference: "https://figshare.com/articles/4239260"
+    creator: Toshifumi Wada
+    version: figshare article published 2016-11-18
+    license: CC BY 4.0
+    attribution: "Toshifumi Wada (2016). Size-assortative mating and arm loss in the wild shallow-water octopus <i>Abdopus</i> sp. (Cephalopoda: Octopodidae). figshare. https://doi.org/10.6084/m9.figshare.4239260.v1"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: tnah_a_1252069_sm8610.mpg"
+    assets:
+      - asset_id: figshare-4239260-tnah-a-1252069-sm8610
+        recording_group_id: figshare-4239260
+        reference: ../data/staging/figshare-4239260/figshare-4239260-tnah-a-1252069-sm8610.mpg
+        sha256: 0fd99f1e4915417da06aae23775660a2ffdb278adafef4584988b2f7ed5ef4f5
+        md5: 6e232c1dd171717702fb26f0d11e9776
+        size_bytes: 112730112
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-5951587
+    reference: "https://figshare.com/articles/5951587"
+    creator: Noam Josef
+    version: figshare article published 2018-03-06
+    license: CC BY 4.0
+    attribution: "Noam Josef (2018). Video1.MP4. figshare. https://doi.org/10.3389/fmars.2018.00073.s001"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video1.MP4"
+    assets:
+      - asset_id: figshare-5951587-
+        recording_group_id: figshare-5951587
+        reference: ../data/staging/figshare-5951587/figshare-5951587-.mp4
+        sha256: 7d3fb0806b6b03ebe62d53d9540a155c48d7f8b94af6b79ed052b4190e9173ff
+        md5: 550e6ace69f9b5d4a042990c1ec3eec1
+        size_bytes: 15087796
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-5951590
+    reference: "https://figshare.com/articles/5951590"
+    creator: Noam Josef
+    version: figshare article published 2018-03-06
+    license: CC BY 4.0
+    attribution: "Noam Josef (2018). Video2.MP4. figshare. https://doi.org/10.3389/fmars.2018.00073.s002"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video2.MP4"
+    assets:
+      - asset_id: figshare-5951590-
+        recording_group_id: figshare-5951590
+        reference: ../data/staging/figshare-5951590/figshare-5951590-.mp4
+        sha256: 3f5e4203d7f647d4bc2e969a2bfce147e5d4b1e0c79ef053ea89e89247dca00c
+        md5: c8feb065019df72c875d4bb884a39398
+        size_bytes: 2277350
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-5951593
+    reference: "https://figshare.com/articles/5951593"
+    creator: Noam Josef
+    version: figshare article published 2018-03-06
+    license: CC BY 4.0
+    attribution: "Noam Josef (2018). Video3.MP4. figshare. https://doi.org/10.3389/fmars.2018.00073.s003"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video3.MP4"
+    assets:
+      - asset_id: figshare-5951593-
+        recording_group_id: figshare-5951593
+        reference: ../data/staging/figshare-5951593/figshare-5951593-.mp4
+        sha256: 394325bb5b4bdae6c4fe63d29e62d1cece46d26deca908e5394e4b4438c40b79
+        md5: 6f3e50f6e407c16a57c7eb795e803b01
+        size_bytes: 2650548
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-5951596
+    reference: "https://figshare.com/articles/5951596"
+    creator: Noam Josef
+    version: figshare article published 2018-03-06
+    license: CC BY 4.0
+    attribution: "Noam Josef (2018). Video4.MP4. figshare. https://doi.org/10.3389/fmars.2018.00073.s004"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video4.MP4"
+    assets:
+      - asset_id: figshare-5951596-
+        recording_group_id: figshare-5951596
+        reference: ../data/staging/figshare-5951596/figshare-5951596-.mp4
+        sha256: e5cc8add4728c33eda468e41ffe9e155fd13d063171b933c0bc16b47958b0d3a
+        md5: d8f79320535512afd1c68e7246e05ccf
+        size_bytes: 4446508
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-5951599
+    reference: "https://figshare.com/articles/5951599"
+    creator: Noam Josef
+    version: figshare article published 2018-03-06
+    license: CC BY 4.0
+    attribution: "Noam Josef (2018). Video5.MP4. figshare. https://doi.org/10.3389/fmars.2018.00073.s005"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video5.MP4"
+    assets:
+      - asset_id: figshare-5951599-
+        recording_group_id: figshare-5951599
+        reference: ../data/staging/figshare-5951599/figshare-5951599-.mp4
+        sha256: 41dcc04a8b827ed84740ede9eb5393feb5a2aaba1e01f60d57bf24052b1c693c
+        md5: 75085664e1db550aac70886ee85df92e
+        size_bytes: 2189347
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-8052482
+    reference: "https://figshare.com/articles/8052482"
+    creator: Luis Nahmad-Rohen; Misha Vorobyev
+    version: figshare article published 2019-04-29
+    license: CC BY 4.0
+    attribution: "Luis Nahmad-Rohen; Misha Vorobyev (2019). Video of octopus fixation response from Contrast sensitivity and behavioural evidence for lateral inhibition in octopus. figshare. https://doi.org/10.6084/m9.figshare.8052482.v1"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: rsbl20190134_si_002.mkv"
+    assets:
+      - asset_id: figshare-8052482-rsbl20190134-si-002
+        recording_group_id: figshare-8052482
+        reference: ../data/staging/figshare-8052482/figshare-8052482-rsbl20190134-si-002.mkv
+        sha256: a5607293b1ab7cb4883da68829554e9c20f3b1db5d5be01b84c7496dc82de33a
+        md5: ea57bcbb896a8d2f62da7df77e1d7f45
+        size_bytes: 22117084
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-9209522
+    reference: "https://figshare.com/articles/9209522"
+    creator: Sumire Kawashima; Akira Amida; Yuzuru Ikeda
+    version: figshare article published 2019-08-01
+    license: CC BY 4.0
+    attribution: "Sumire Kawashima; Akira Amida; Yuzuru Ikeda (2019). Preliminary report of specific behaviours of juvenile greater blue-ringed octopus <i>Hapalochlaena lunulata</i> (Quoy and Gaimard, 1832). figshare. https://doi.org/10.6084/m9.figshare.9209522.v1"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: tmos_a_1645633_sm0260.mp4"
+    assets:
+      - asset_id: figshare-9209522-tmos-a-1645633-sm0260
+        recording_group_id: figshare-9209522
+        reference: ../data/staging/figshare-9209522/figshare-9209522-tmos-a-1645633-sm0260.mp4
+        sha256: 5437b83898bef5e9fabf6474fe3559fb3169a38d6f59b8bf8bb1f62fd224dc3f
+        md5: 653b07390dccf5bd1461285739e1235d
+        size_bytes: 796444
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-13622684
+    reference: "https://figshare.com/articles/13622684"
+    creator: Manuella Dultra Jesus; João Bráullio de Luna Sales; Rodrigo Silvestre Martins; Jonathan Stuart Ready; Tarcisio Augusto S. Costa; Jonathan D. Ablett; Alexandre Schiavetti
+    version: figshare article published 2021-01-21
+    license: CC BY 4.0
+    attribution: "Manuella Dultra Jesus; João Bráullio de Luna Sales; Rodrigo Silvestre Martins; Jonathan Stuart Ready; Tarcisio Augusto S. Costa; Jonathan D. Ablett; Alexandre Schiavetti (2021). Video_1_Traditional Knowledge Aids Description When Resolving the Taxonomic Status of Unsettled Species Using Classical and Molecular Taxonomy: The Case of the Shallow-Water Octopus Callistoctopus furvus (Gould, 1852) From the Western Atlantic Ocean.MP4. figshare. https://doi.org/10.3389/fmars.2020.595244.s004"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video_1_Traditional Knowledge Aids Description When Resolving the Taxonomic Status of Unsettled Species Using Classical and Molecular Taxonomy: The Ca.MP4"
+    assets:
+      - asset_id: figshare-13622684-traditional-k-nomy-the-ca
+        recording_group_id: figshare-13622684
+        reference: ../data/staging/figshare-13622684/figshare-13622684-traditional-k-nomy-the-ca.mp4
+        sha256: 88602be67a401da84d8dd4f600a00656eab47aa9cdfddb0358101bbeaa1fdcf1
+        md5: 6f222788d57ef2134f541188f5253844
+        size_bytes: 11412766
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-20341842
+    reference: "https://figshare.com/articles/20341842"
+    creator: Li Bian; Fenghui Li; Qing Chang; Changlin Liu; Jie Tan; Shengnong Zhang; Xuemei Li; Meishuai Li; Yikang Sun; Rongjing Xu; Siqing Chen
+    version: figshare article published 2022-07-20
+    license: CC BY 4.0
+    attribution: "Li Bian; Fenghui Li; Qing Chang; Changlin Liu; Jie Tan; Shengnong Zhang; Xuemei Li; Meishuai Li; Yikang Sun; Rongjing Xu; Siqing Chen (2022). Video_1_Comparison of Behavior, Histology and ImpL2 Gene Expression of Octopus sinensis Under Starvation and Senescence Conditions.mp4. figshare. https://doi.org/10.3389/fmars.2022.874777.s002"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video_1_Comparison of Behavior, Histology and ImpL2 Gene Expression of Octopus sinensis Under Starvation and Senescence Conditions.mp4"
+    assets:
+      - asset_id: figshare-20341842-comparison-of--conditions
+        recording_group_id: figshare-20341842
+        reference: ../data/staging/figshare-20341842/figshare-20341842-comparison-of--conditions.mp4
+        sha256: 621b3a299333b11d25146a73d91b8e5dc0c4e812e1674e75e855f17cf7bab1d4
+        md5: c20ef3e5c20ab36f73b5e4157d0b6c43
+        size_bytes: 30405594
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-20725027
+    reference: "https://figshare.com/articles/20725027"
+    creator: Piero Amodio; Graziano Fiorito
+    version: figshare article published 2022-08-30
+    license: CC BY 4.0
+    attribution: "Piero Amodio; Graziano Fiorito (2022). Video1_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4. figshare. https://doi.org/10.3389/fphys.2022.951808.s002"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video1_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4"
+    assets:
+      - asset_id: figshare-20725027-a-preliminary-us-vulgaris
+        recording_group_id: figshare-20725027
+        reference: ../data/staging/figshare-20725027/figshare-20725027-a-preliminary-us-vulgaris.mp4
+        sha256: df6fcc870e77b06f995e418ed3add2bb9cb54fd55da3a5018e6f7bb42562ce3a
+        md5: 605412c79a9dcabce0aa4df19f0e5ea1
+        size_bytes: 1111438
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-20725036
+    reference: "https://figshare.com/articles/20725036"
+    creator: Piero Amodio; Graziano Fiorito
+    version: figshare article published 2022-08-30
+    license: CC BY 4.0
+    attribution: "Piero Amodio; Graziano Fiorito (2022). Video2_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4. figshare. https://doi.org/10.3389/fphys.2022.951808.s003"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video2_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4"
+    assets:
+      - asset_id: figshare-20725036-a-preliminary-us-vulgaris
+        recording_group_id: figshare-20725036
+        reference: ../data/staging/figshare-20725036/figshare-20725036-a-preliminary-us-vulgaris.mp4
+        sha256: a1c39e283a82b09eea3e80cd34e9efc3ec690c2af653aff0830f56ef26042fc4
+        md5: 58771e45775281e4fe1a887885552c91
+        size_bytes: 5362547
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-20725039
+    reference: "https://figshare.com/articles/20725039"
+    creator: Piero Amodio; Graziano Fiorito
+    version: figshare article published 2022-08-30
+    license: CC BY 4.0
+    attribution: "Piero Amodio; Graziano Fiorito (2022). Video3_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4. figshare. https://doi.org/10.3389/fphys.2022.951808.s004"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video3_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4"
+    assets:
+      - asset_id: figshare-20725039-a-preliminary-us-vulgaris
+        recording_group_id: figshare-20725039
+        reference: ../data/staging/figshare-20725039/figshare-20725039-a-preliminary-us-vulgaris.mp4
+        sha256: 3102982208fc6dd099e58c0447309c9d3716479b32b7d74eff52ba27991c1a6e
+        md5: 28ae485a850c7e047fc21d853e012a5b
+        size_bytes: 4558943
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-20725042
+    reference: "https://figshare.com/articles/20725042"
+    creator: Piero Amodio; Graziano Fiorito
+    version: figshare article published 2022-08-30
+    license: CC BY 4.0
+    attribution: "Piero Amodio; Graziano Fiorito (2022). Video4_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4. figshare. https://doi.org/10.3389/fphys.2022.951808.s005"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Video4_A preliminary attempt to investigate mirror self-recognition in Octopus vulgaris.MP4"
+    assets:
+      - asset_id: figshare-20725042-a-preliminary-us-vulgaris
+        recording_group_id: figshare-20725042
+        reference: ../data/staging/figshare-20725042/figshare-20725042-a-preliminary-us-vulgaris.mp4
+        sha256: c22a69e46b1e98032c25944357db4e0b64475d2aa083ec1445ffb4c6d43001ea
+        md5: 119dd26feab3c3d35e52ca9aad13eba6
+        size_bytes: 1961784
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-23574264
+    reference: "https://figshare.com/articles/23574264"
+    creator: Qian Hui Qiaz Hua; Manuel Nande; Zoe Doubleday; Bronwyn Gillanders
+    version: figshare article published 2023-07-30
+    license: CC BY 4.0
+    attribution: "Qian Hui Qiaz Hua; Manuel Nande; Zoe Doubleday; Bronwyn Gillanders (2023). Innate response to first feeding in Octopus berrima hatchlings despite embryonic food imprinting - Behavioural Videos. figshare. https://doi.org/10.25909/23574264.v1"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: Isopod Consumption by AMP11.mp4, Isopod Consumption by MUS02.mp4, Isopod Consumption by ISP06.mp4, Amphipod Consumption by MUS05.mp4, First Prey Contact.mp4, Unsuccessful Attempts on Amphipods.mp4"
+    assets:
+      - asset_id: figshare-23574264-isopod-consum-on-by-amp11
+        recording_group_id: figshare-23574264
+        reference: ../data/staging/figshare-23574264/figshare-23574264-isopod-consum-on-by-amp11.mp4
+        sha256: 017f36657b139089f136a20bcbc7bc170e41f200a1799dae3d1927a65fd625a4
+        md5: fc3f99f67cb625e46b635a15b1fef14b
+        size_bytes: 40179811
+        media_type: video
+        camera_mode: unknown
+      - asset_id: figshare-23574264-isopod-consum-on-by-mus02
+        recording_group_id: figshare-23574264
+        reference: ../data/staging/figshare-23574264/figshare-23574264-isopod-consum-on-by-mus02.mp4
+        sha256: 4e978bbfa8e47e3e2a0bcc6875c539abe893f0b38c81de410ff8222cd580164f
+        md5: 36da97f7c6e7be8ffcd642651a9ad0e6
+        size_bytes: 51761246
+        media_type: video
+        camera_mode: unknown
+      - asset_id: figshare-23574264-isopod-consum-on-by-isp06
+        recording_group_id: figshare-23574264
+        reference: ../data/staging/figshare-23574264/figshare-23574264-isopod-consum-on-by-isp06.mp4
+        sha256: 37ad1a775f539c95e65bca2aad43c37e5ae60918f2fc7d970372987060c9eb4b
+        md5: b58fea57114f8b5ebf463be3816b2fa8
+        size_bytes: 27580632
+        media_type: video
+        camera_mode: unknown
+      - asset_id: figshare-23574264-amphipod-cons-on-by-mus05
+        recording_group_id: figshare-23574264
+        reference: ../data/staging/figshare-23574264/figshare-23574264-amphipod-cons-on-by-mus05.mp4
+        sha256: 257ac1fbc6cd52174d80427ef6ecdfaf81f3ea229790c664003af286e43c88c4
+        md5: a76a9933e4f979162d2182823ee579d0
+        size_bytes: 107295869
+        media_type: video
+        camera_mode: unknown
+      - asset_id: figshare-23574264-first-prey-contact
+        recording_group_id: figshare-23574264
+        reference: ../data/staging/figshare-23574264/figshare-23574264-first-prey-contact.mp4
+        sha256: 009d06345e094846ee5409b1a635628e65c09df8103b51a969e0ed414cb1b5a5
+        md5: 155fb84473d0bc04f706c082e53d201d
+        size_bytes: 98175739
+        media_type: video
+        camera_mode: unknown
+      - asset_id: figshare-23574264-unsuccessful-n-amphipods
+        recording_group_id: figshare-23574264
+        reference: ../data/staging/figshare-23574264/figshare-23574264-unsuccessful-n-amphipods.mp4
+        sha256: b75941ed96f6d6bb8a39f3b468abd88cfd8c7001f95b2468f7408c877c349e92
+        md5: 5a3f900b695766914afd59d900cb8286
+        size_bytes: 75369365
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-29494452
+    reference: "https://figshare.com/articles/29494452"
+    creator: Katarina Jarmoluk; Galit Pelled
+    version: figshare article published 2025-07-07
+    license: CC BY 4.0
+    attribution: "Katarina Jarmoluk; Galit Pelled (2025). An adult <i>O. bimaculoides</i> (Octopus H) playing with test tube cap.. figshare. https://doi.org/10.1371/journal.pone.0326379.s001"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: pone.0326379.s001.mp4"
+    assets:
+      - asset_id: figshare-29494452-pone-0326379-s001
+        recording_group_id: figshare-29494452
+        reference: ../data/staging/figshare-29494452/figshare-29494452-pone-0326379-s001.mp4
+        sha256: 3f6d0ec520d3720c39bd11bf837566fadc2d9cc0c0c52424461b8bdd345bfedb
+        md5: 924ae91b7179629e37b51101bd043d2d
+        size_bytes: 7432352
+        media_type: video
+        camera_mode: unknown
+  - source_id: figshare-34021392
+    reference: "https://figshare.com/articles/34021392"
+    creator: Isabella Mullins; Jordan S. Goetze; Michael D. Amor; John K. Keesing; Lisa Kirkendale; Inês Leal
+    version: figshare article published 2026-09-29
+    license: "Not stated by the publisher; used under the operator's any-licence approval"
+    attribution: "Isabella Mullins; Jordan S. Goetze; Michael D. Amor; John K. Keesing; Lisa Kirkendale; Inês Leal (2026). Supplementary Video S1. Amphioctopus mototi as seen on Baited Remote Underwater Video (BRUV) from Ningaloo. figshare. https://doi.org/10.6084/m9.figshare.34021392.v1"
+    permitted_uses: [annotation, training, evaluation, demo]
+    access: local
+    status: verified
+    notes: "Research supplementary video for the cited study; one laboratory and specimen pool. Files: A. mototi Supp Material.mp4"
+    assets:
+      - asset_id: figshare-34021392-a-mototi-supp-material
+        recording_group_id: figshare-34021392
+        reference: ../data/staging/figshare-34021392/figshare-34021392-a-mototi-supp-material.mp4
+        sha256: 30b6167dfd739c3ccfb18291531599ea917d4e622041f6c2b30251f833281cd8
+        md5: 02e1edd1a54b477f56682137d746952e
+        size_bytes: 435108965
+        media_type: video
+        camera_mode: unknown
