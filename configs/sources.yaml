@@ -306,6 +306,20 @@ sources:
         size_bytes: 3147007
         media_type: video
         camera_mode: unknown
+      - asset_id: chemical-tools-of-octopus-maya-148922-s009
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s009.ogv
+        sha256: 1fa3ee466fabfedf9e5f141f33b44378790d6a2646514d001e544102806a32b0
+        size_bytes: 3947859
+        media_type: video
+        camera_mode: unknown
+      - asset_id: chemical-tools-of-octopus-maya-148922-s012
+        recording_group_id: commons-plos-0148922-octopus-maya
+        reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s012.ogv
+        sha256: 6639893e5a8b5b9de4bf07ebab092cc1f4fcc52960b4fb8525ab9ba8cac64d16
+        size_bytes: 6025595
+        media_type: video
+        camera_mode: unknown
   - source_id: commons-noaa-deep-sea
     reference: "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses"
     creator: NOAA Office of Ocean Exploration and Research

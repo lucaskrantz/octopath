@@ -28,12 +28,13 @@ fetched one at a time with `Retry-After` backoff.
 
 ## Continue here
 
-The corpus holds 71 videos from 27 sources and 1,600 iNaturalist photographs from 5 sources, in 1,392
-recording groups (4.60 GB of video, 41.0 minutes, plus 0.81 GB of stills) and
+The corpus holds 73 videos from 27 sources and 1,600 iNaturalist photographs from 5 sources, in 1,392
+recording groups (4.61 GB of video, 44.1 minutes, plus 0.81 GB of stills) and
 `octopus data validate --dataset data --pre-split` exits 0. The harvest and emission steps below are done;
 nothing is staged but unemitted.
 
-1. **Wikimedia is complete.** All 47 planned clips are staged (3.34 GB), including the four
+1. **Wikimedia is complete.** All 47 planned clips are staged (3.34 GB), 46 of them acquired: the
+   striped-octopus s001 clip has non-monotonic presentation timestamps and stays out. Includes the four
    `commons-kora27-red-sea` clips and the two pairs in `commons-plos-puzzle-octopus` and
    `commons-plos-sucker-morphology`. On a fresh machine rerun `stage.py commons`, then `emit.py`, then
    `data acquire`; several `429` retries and truncated-packet retries are normal and the backoff is

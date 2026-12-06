@@ -12,7 +12,7 @@ Their download URLs, publisher MD5 values and locally verified SHA-256 values li
 
 ## Gathered field corpus
 
-Acquisition now covers 63 videos from 24 verified sources in 46 recording groups: 2.15 GB and 39.3 minutes of footage, alongside the three pilot clips. `octopus data acquire --sources configs/sources.yaml --output data` copied every file into `data/raw/` and recorded sizes and SHA-256 in `data/manifests/media.json`. `octopus data validate --dataset data --pre-split` reports zero errors.
+Acquisition now covers 73 videos from 27 verified sources (4.61 GB, 44.1 minutes, 49 recording groups) and 1,600 iNaturalist photographs from 5 sources (0.81 GB, 1,343 groups), 5.42 GB in total. `octopus data acquire --sources configs/sources.yaml --output data` copied every file into `data/raw/` and recorded sizes and SHA-256 in `data/manifests/media.json`. `octopus data validate --dataset data --pre-split` reports zero errors over 1,673 assets.
 
 | Source group | Assets | Licence | Content |
 | --- | ---: | --- | --- |
@@ -21,8 +21,11 @@ Acquisition now covers 63 videos from 24 verified sources in 46 recording groups
 | `commons-plos-striped-octopus`, `commons-plos-octopus-maya`, `commons-octopus-arm-kinematics` | 12 | CC BY 2.5 to 4.0 | PLOS and Frontiers movies: body patterns, chemical tools during crab predation, puzzle solving, arm kinematics |
 | `commons-noaa-deep-sea` | 6 | Public domain | NOAA Ocean Exploration ROV dives, one group per dive |
 | `commons-misc-octopus-clips` | 18 | Mixed CC0, CC BY and CC BY-SA, credited per clip | Field and aquarium clips from individual Commons authors, one group per clip |
+| `commons-kora27-red-sea` | 4 | CC BY-SA 4.0 | Kora27 diver footage, *Octopus vulgaris* at one Red Sea reef, 45 to 130 seconds per clip |
+| `commons-plos-puzzle-octopus`, `commons-plos-sucker-morphology` | 4 | CC BY 2.5 to 4.0 | PLOS puzzle-solving and sucker-adhesion movies |
+| `inat-octopoda-<licence>` (5 sources) | 1,600 | CC0, CC BY, CC BY-SA and CC BY-NC | Research-grade iNaturalist Octopoda photographs across 67 taxa, one still per observation, credited per photographer in `data/manifests/attribution.json` |
 
-Use of any licence was approved for this corpus, so the manifest accepts all of it while `permitted_uses` still marks `demo` only for licences that allow it. Three Commons clips failed decode validation (one with non-monotonic presentation timestamps, two that raise `avcodec_send_packet` errors) and were removed rather than transcoded. Non-octopus Commons matches, food-preparation clips, animation and synthetic footage were filtered out before staging.
+Use of any licence was approved for this corpus, so the manifest accepts all of it while `permitted_uses` still marks `demo` only for licences that allow it. Three Commons clips had been removed for decode failures. Two of them (PLOS *O. maya* s009 and s012) failed on empty Theora packets, which the decoder now skips, so they are acquired; the third (striped-octopus s001) has genuinely non-monotonic presentation timestamps and stays out. Non-octopus Commons matches, food-preparation clips, animation and synthetic footage were filtered out before staging.
 
 ## Staging and resuming a harvest
 
@@ -36,9 +39,9 @@ uv run --no-sync octopus data acquire --sources configs/sources.yaml --output da
 uv run --no-sync octopus data validate --dataset data --pre-split
 ```
 
-`stage.py` verifies publisher MD5 and SHA-1 where they exist, records SHA-256, decodes each video once, and skips files that are already staged. Wikimedia rate-limits bulk downloads, so its clips are fetched one at a time with backoff; eight clips were still outstanding when this snapshot was written (four Kora27 Red Sea clips and two PLOS pairs).
+`stage.py` verifies publisher MD5 and SHA-1 where they exist, records SHA-256, decodes each video once, and skips files that are already staged. Wikimedia rate-limits bulk downloads, so its clips are fetched one at a time with backoff; the retries are deliberate and a rerun resumes at the first missing file. All 47 planned Commons clips are staged, including the four Kora27 Red Sea clips and both PLOS pairs that rate limiting had left outstanding.
 
-The 1,600-photo iNaturalist Octopoda plan in `tools/harvest/plan.json` is not yet staged. Those photos are mostly CC BY-NC, need a generated `data/manifests/attribution.json` for per-observer credits, and are grouped by observer, date and place so repeat sightings of one animal cannot straddle a split.
+All 1,600 iNaturalist Octopoda photographs are staged and acquired. Those photos are mostly CC BY-NC, so their sources are not permitted for `demo`; per-photographer credit is generated into `data/manifests/attribution.json` by `tools/harvest/attribution.py`, and the assets are grouped by observer, date and place so repeat sightings of one animal cannot straddle a split.
 
 The Roboflow candidates contain octopus or related labels, but original media rights, independent groups and exhaustive whole-octopus labels remain unverified. UVOT400 describes reviewed single-object boxes. Rights need review per source clip and other octopuses may be unlabelled. FathomNet's challenge is positive-unlabeled and requires permission checks per image and annotation. The Davidson Seamount release supplies CC BY 4.0 multi-view expedition recordings and point tracks, which require visible-extent boxes and recording-group review before use. [Roboflow Octopus workspace](https://universe.roboflow.com/octopus-dataset) · [UVOT400](https://github.com/BasitAlawode/UVOT400) · [FathomNetCLEF](https://www.imageclef.org/FathomNetCLEF2026) · [Davidson Seamount release](https://zenodo.org/records/10795493)
 
