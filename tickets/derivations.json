@@ -4,6 +4,34 @@
     "T-001": {
       "authority": "docs/status.md",
       "sha256": "529f8b75ae7c71c9701ba7dd3e02fc849be2d4fe79bb045e006e2bb704d53ba4"
+    },
+    "T-002": {
+      "authority": "docs/annotation-automation.md",
+      "sha256": "24e6cb7cd4bb6386a30e8b12ca5bdc353b3ee1cf59d04303781de09590b922a3"
+    },
+    "T-003": {
+      "authority": "docs/annotation-automation.md",
+      "sha256": "24e6cb7cd4bb6386a30e8b12ca5bdc353b3ee1cf59d04303781de09590b922a3"
+    },
+    "T-004": {
+      "authority": "docs/annotation-automation.md",
+      "sha256": "24e6cb7cd4bb6386a30e8b12ca5bdc353b3ee1cf59d04303781de09590b922a3"
+    },
+    "T-005": {
+      "authority": "docs/annotation-automation.md",
+      "sha256": "24e6cb7cd4bb6386a30e8b12ca5bdc353b3ee1cf59d04303781de09590b922a3"
+    },
+    "T-006": {
+      "authority": "docs/dataset.md",
+      "sha256": "a0a5a68ef4206815b4522be81894ac68eb2636b743ed1ae0aada182f0c97bf8c"
+    },
+    "T-007": {
+      "authority": "docs/dataset.md",
+      "sha256": "a0a5a68ef4206815b4522be81894ac68eb2636b743ed1ae0aada182f0c97bf8c"
+    },
+    "T-008": {
+      "authority": "docs/status.md",
+      "sha256": "a9fae20a954f13c586421fb1d400cc634f6efa5a022de3150cf0212fcf4fc8c9"
     }
   }
 }

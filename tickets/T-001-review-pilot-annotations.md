@@ -1,6 +1,7 @@
 # T-001 — Review and import annotations for the three pilot clips
 
-**Status:** open
+**Status:** superseded
+**Superseded by:** T-005
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
