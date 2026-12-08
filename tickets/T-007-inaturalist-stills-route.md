@@ -1,7 +1,9 @@
 # T-007 — Decide how the 1,600 iNaturalist stills enter training
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-08
+**Completed:** 2026-12-08
+**Evidence:** The [stills review report](../tools/annotate/evidence/inat-stills-report.json) records 48 photos from 48 recording groups, 39 boxed photos (81.3% coverage), 50.6% median box area, seven abstentions (14.6%), and 34 underwater training candidates. Asset hashes, selection order, box bounds and metrics were verified against the acquired dataset. The [dataset decision](../docs/dataset.md#inaturalist-stills-in-detector-training) reserves eligible stills for supplemental boxed positives in a later training dataset. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 with zero errors over all 1,673 assets. `make check` passed 26 tests with one opt-in test deselected.
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
@@ -23,3 +25,8 @@ animal is fully in frame and unambiguously an octopus would import a large, quie
 them by default would throw away the only breadth the corpus has. Measure direct visual review on
 the stills, with an explicit abstention when the subject or its bounds are uncertain. A still's
 `reviewed_ranges` covers its single frame.
+
+## Affected ticket review
+
+Reviewed 2026-12-08 — confirm T-005. The first detector split needs three independent,
+exhaustively reviewed video groups. Stills are supplemental positives for a later dataset version.
