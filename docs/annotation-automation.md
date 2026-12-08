@@ -1,11 +1,11 @@
 # Automated annotation: policy and measured pilot
 
-**Status:** current — operator decisions of 2026-12-06 and hybrid pilot results of 2026-12-08. No
-dataset labels have been produced and `data prepare` is still blocked.
+**Status:** current — operator decisions of 2026-12-06, hybrid pilot results, and seven sparse drafts
+from 2026-12-08.
 
-Every asset in `data/manifests/media.json` is `unannotated`, so preparation, splitting and detector
-training cannot run. The annotation protocol in [annotation.md](annotation.md) assumes a person at a
-CVAT instance. The pilot measures how much of that work the candidate routes can cover.
+Seven videos in the local media manifest have sparse draft labels from direct visual review. Dataset
+preparation, splitting and detector training still require exhaustive review. The pilot below
+measured the candidate routes before those drafts were created. [Pilot drafts](annotation.md#seven-pilot-drafts)
 
 ## Decisions
 
@@ -28,7 +28,7 @@ CVAT instance. The pilot measures how much of that work the candidate routes can
 
 No measured route met the bar for automated draft labels across the clips. The hybrid agreed
 with visual references two frames after a reset, but its predictions drifted before the next
-anchor. T-004 uses direct visual review for draft video labels, and T-007 measures direct visual
+anchor. T-004 used direct visual review for draft video labels, and T-007 measures direct visual
 review on the iNaturalist stills before deciding how they enter training.
 
 ## Pilot method

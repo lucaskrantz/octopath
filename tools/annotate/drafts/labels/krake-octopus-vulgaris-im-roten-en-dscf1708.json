@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+  "reviewed_by": "agent:codex@e838eb5f42926956",
+  "exhaustive": false,
+  "reviewed_ranges": [
+    [
+      971,
+      973
+    ],
+    [
+      1942,
+      1944
+    ],
+    [
+      2913,
+      2915
+    ]
+  ],
+  "motion": null,
+  "challenges": [
+    "camouflage",
+    "occlusion",
+    "truncation"
+  ],
+  "annotations": [
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 971,
+      "timestamp_s": 32.406,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        855.3,
+        372.6,
+        1149.1,
+        972.3
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 972,
+      "timestamp_s": 32.439,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        834.8,
+        362.8,
+        1114.4,
+        992.4
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 973,
+      "timestamp_s": 32.473,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        814.5,
+        366.8,
+        1085.1,
+        989.8
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 1942,
+      "timestamp_s": 64.805,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        837.8,
+        355.1,
+        1073.5,
+        585.1
+      ],
+      "visibility": 0.65,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 1943,
+      "timestamp_s": 64.838,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        839.0,
+        350.3,
+        1072.7,
+        592.1
+      ],
+      "visibility": 0.65,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 1944,
+      "timestamp_s": 64.872,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        843.6,
+        346.4,
+        1076.4,
+        593.9
+      ],
+      "visibility": 0.65,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 2913,
+      "timestamp_s": 97.204,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        564.4,
+        471.6,
+        1239.3,
+        1080.0
+      ],
+      "visibility": 0.8,
+      "occluded": false,
+      "truncated": true,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 2914,
+      "timestamp_s": 97.237,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        571.8,
+        467.0,
+        1239.7,
+        1080.0
+      ],
+      "visibility": 0.8,
+      "occluded": false,
+      "truncated": true,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame_index": 2915,
+      "timestamp_s": 97.271,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        552.7,
+        474.5,
+        1242.2,
+        1080.0
+      ],
+      "visibility": 0.8,
+      "occluded": false,
+      "truncated": true,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    }
+  ]
+}

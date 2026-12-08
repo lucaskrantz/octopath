@@ -1,6 +1,9 @@
 # T-004 — Write draft labels for the seven pilot clips
 
-**Status:** open
+**Status:** done
+**Claimed:** 2026-12-08
+**Completed:** 2026-12-08
+**Evidence:** The [seven canonical drafts](../tools/annotate/drafts/labels) contain 78 positive frames and three explicit negatives. Three uncertain frames remain outside the ranges. The [agent evidence](../tools/annotate/drafts/evidence) matches the source videos and frozen frames. Import returned seven labels, the manifest check printed `7 {'draft'}`, and pre-split validation reported seven `unassigned:video:draft` assets and zero errors over all 1,673 assets. `make check` passed 26 tests.
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
@@ -23,3 +26,8 @@ required to promote a label.
 The 490-second `figshare-20341842` clip and the long NOAA dives are deliberately out of this cohort;
 they should follow once the route has held up on seven clips, including the one clip
 (`krake-...-dscf1592`) whose sampled frame 1833 is a genuine negative the detector boxed anyway.
+
+## Related ticket review
+
+- T-005 **Reviewed:** 2026-12-08 — amended to use the sparse drafts as starting points for exhaustive review.
+- T-007 **Reviewed:** 2026-12-08 — confirm. Its still-image sample covers a separate cohort.
