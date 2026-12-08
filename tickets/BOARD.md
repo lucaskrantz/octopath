@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-8 tickets: 3 open, 0 doing, 0 owner, 0 blocked, 4 done, 0 obsolete, 1 superseded.
+8 tickets: 2 open, 0 doing, 0 owner, 0 blocked, 5 done, 0 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -23,7 +23,6 @@ _Empty._
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
 | [`T-005`](T-005-agent-signed-reviewed-labels.md) Agent-sign reviewed labels for three independent recording groups | high | M1 | at least three independent recording groups carry `reviewed` labels signed by an agent with recorded evidence, each label being exhaustive over the whole decoded clip with `reviewed_ranges` covering every frame and explicit negatives where the animal is absent; `octopus data prepare --dataset data --seed 42` exits 0 and freezes `data/manifests/split.json` with at least three reviewed independent groups; and `data/manifests/quality.json` reports zero errors. |
-| [`T-007`](T-007-inaturalist-stills-route.md) Decide how the 1,600 iNaturalist stills enter training | normal | M1 | a decision is recorded stating whether the 1,600 photographs enter detection training as boxed positives, as image-only evaluation or negative material, or not at all; the decision is backed by a measured sample (at least 40 stills through the chosen route, with box coverage, box area and the abstention rate reported); the licence constraint is restated in the decision - 1,399 of the 1,600 are CC BY-NC and their sources are not permitted for `demo`; and `docs/dataset.md` carries the outcome. |
 
 ## In progress
 
@@ -47,6 +46,7 @@ _None._
 | [`T-003`](T-003-agent-review-evidence-gate.md) Fail validation when an agent-signed label has no evidence | 2026-12-08 | `make check` passed with 25 tests, including 10 evidence cases. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 on all 1,673 assets. The worktree's `data/manifests/quality.json` reports zero errors and matches the pre-existing report byte for byte. |
 | [`T-004`](T-004-draft-labels-seven-pilot-clips.md) Write draft labels for the seven pilot clips | 2026-12-08 | The [seven canonical drafts](../tools/annotate/drafts/labels) contain 78 positive frames and three explicit negatives. Three uncertain frames remain outside the ranges. The [agent evidence](../tools/annotate/drafts/evidence) matches the source videos and frozen frames. Import returned seven labels, the manifest check printed `7 {'draft'}`, and pre-split validation reported seven `unassigned:video:draft` assets and zero errors over all 1,673 assets. `make check` passed 26 tests. |
 | [`T-006`](T-006-assign-camera-modes.md) Assign a camera mode to every acquired video | 2026-12-08 | The [per-clip review](../docs/camera-modes.md) records 30 static and 43 moving videos. Acquisition backfilled the existing media manifest without downloading any files. The ticket's manifest check printed `73 []`. Pre-split validation exited 0 with zero errors over all 1,673 assets in `data/manifests/quality.json`. `make check` passed 26 tests. |
+| [`T-007`](T-007-inaturalist-stills-route.md) Decide how the 1,600 iNaturalist stills enter training | 2026-12-08 | The [stills review report](../tools/annotate/evidence/inat-stills-report.json) records 48 photos from 48 recording groups, 39 boxed photos (81.3% coverage), 50.6% median box area, seven abstentions (14.6%), and 34 underwater training candidates. Asset hashes, selection order, box bounds and metrics were verified against the acquired dataset. The [dataset decision](../docs/dataset.md#inaturalist-stills-in-detector-training) reserves eligible stills for supplemental boxed positives in a later training dataset. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 with zero errors over all 1,673 assets. `make check` passed 26 tests with one opt-in test deselected. |
 
 ## Closed without building
 
