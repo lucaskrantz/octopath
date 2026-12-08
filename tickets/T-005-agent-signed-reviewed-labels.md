@@ -1,7 +1,8 @@
 # T-005 — Agent-sign reviewed labels for three independent recording groups
 
-**Status:** doing — claimed in a ticket worktree.
-**Claimed:** 2026-12-08
+**Status:** done
+**Completed:** 2026-12-08
+**Evidence:** Visually reviewed all 1,091 decoded frames across three independent groups and agent-signed 1,069 positive frames and 22 explicit negatives. Both `data validate --dataset data --pre-split` and `data prepare --dataset data --seed 42` exited 0 in the ticket worktree. The [pre-split output](../tools/annotate/reviewed/verification/pre-split.json), [frozen split](../tools/annotate/reviewed/verification/split.json), and [final quality report](../tools/annotate/reviewed/verification/quality.json) record one group per split and zero validation errors. The frame ranges and hashes cover every decoded frame. `make check` passed 26 tests with one opt-in test deselected.
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
@@ -24,3 +25,11 @@ The four Kora27 clips share one recording group. Three independent groups could 
 The reviewer field must read `agent:<model-or-agent-id>@<prompt-sha256-prefix>` and the evidence must
 survive T-003's check. If a group cannot be judged confidently at this coverage, leave it out and say
 so in the evidence; three honest groups are the requirement, not three groups.
+
+## Outcome
+
+The first prepared dataset uses the Furvus eyebrow clip, the Commons reef clip `octopus-vulgaris-5919`,
+and the Commons arm-kinematics clip `kinematic-decomposition-and-cla-ents-movie4`. The Kora27
+pilot footage includes camouflaged and uncertain frames. The two independent Commons clips gave
+confident full-frame coverage and the reef clip gave an explicit negative interval. The cohort has
+one group per split, with warnings for the small group counts. [Cohort and reproduction steps](../docs/annotation.md#first-reviewed-cohort)
