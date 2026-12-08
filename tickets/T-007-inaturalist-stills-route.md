@@ -1,6 +1,7 @@
 # T-007 — Decide how the 1,600 iNaturalist stills enter training
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-08
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
