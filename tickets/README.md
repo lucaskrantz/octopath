@@ -4,17 +4,19 @@ Read **Ready to build** in [BOARD.md](BOARD.md). Ticket files are the records. T
 
 ## Install the CLI
 
-Use a dedicated Python environment so `uv sync` for Octopath keeps the ticket CLI available. From the repository root, install the pinned release from the local wheel's `dist` directory and add the environment to your shell's `PATH` before switching worktrees.
+Use Git 2.41 or later for fresh clones of the SHA-256 GitHub repository.
+
+From the repository root, install the bundled wheel in a dedicated environment so `uv sync` for Octopath keeps the ticket CLI available. Add the environment to your shell's `PATH` before switching worktrees.
 
 ```sh
 uv venv .venv-tickets
-uv pip install --python .venv-tickets/bin/python --no-index \
-  --find-links /path/to/git-ticket-queue/dist -r requirements-tickets.txt
+uv pip install --python .venv-tickets/bin/python --no-index --require-hashes \
+  -r requirements-tickets.txt
 export PATH="$PWD/.venv-tickets/bin:$PATH"
 tickets --version
 ```
 
-Once the release is available through a package index, omit `--no-index` and `--find-links`. GitHub Actions uses the same [dependency pin](../requirements-tickets.txt). Hosted ticket checks are pending until runners can install that release from a package index.
+GitHub Actions installs the same wheel and verifies its SHA-256 using [requirements-tickets.txt](../requirements-tickets.txt). The bundled Git Ticket Queue 0.1.0 wheel was built from source commit `35fe9bb11b395d8a2af6d96a5edf8a74c3099d39` (`v0.1.0`).
 
 ## Claim and land tickets
 

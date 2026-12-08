@@ -1,1 +1,1 @@
-git-ticket-queue==0.1.0
+./vendor/git_ticket_queue-0.1.0-py3-none-any.whl --hash=sha256:6d9cd993f67a5eb6b0df93d507d9b098705887b304b7a5b374003f265e640e49

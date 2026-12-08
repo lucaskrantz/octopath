@@ -4,7 +4,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
       - uses: astral-sh/setup-uv@v7
         with:
           version: "0.13.4"
@@ -27,7 +27,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
         with:
           fetch-depth: 3
           persist-credentials: false
@@ -54,7 +54,7 @@ jobs:
       - name: Install pinned ticket queue
         run: |
           uv venv
-          uv pip install --python .venv/bin/python -r requirements-tickets.txt
+          uv pip install --python .venv/bin/python --no-index --require-hashes -r requirements-tickets.txt
       - name: Check ticket queue
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
