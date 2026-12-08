@@ -32,6 +32,30 @@
     "T-008": {
       "authority": "docs/status.md",
       "sha256": "86c7a0855b3c989edfd1c28c20be29ecac4795b4a33f1c88461c3e8eecc993db"
+    },
+    "T-010": {
+      "authority": "docs/evaluation.md",
+      "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
+    },
+    "T-011": {
+      "authority": "docs/annotation-automation.md",
+      "sha256": "718c94fda873a713df5a0fd1ad1c24d0380df190bf6cd40d24e898122e324d35"
+    },
+    "T-012": {
+      "authority": "docs/evaluation.md",
+      "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
+    },
+    "T-013": {
+      "authority": "docs/architecture.md",
+      "sha256": "2de046639058daaecdcad4d76bc73b8270095246b17c970943afcd6e2aa730dd"
+    },
+    "T-014": {
+      "authority": "docs/dataset.md",
+      "sha256": "c8fe5bc08f53cde01295f88dfef03fe1864ece3fd821639278205267c47e1806"
+    },
+    "T-015": {
+      "authority": "docs/evaluation.md",
+      "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
     }
   }
 }
