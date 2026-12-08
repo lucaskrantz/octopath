@@ -119,3 +119,10 @@ assignments. The 1.5 Hz export contains 37 positive train frames, 14 positive an
 validation frame, and six positive test frames. [Pre-split output](../tools/annotate/reviewed/verification/pre-split.json) ·
 [Frozen split](../tools/annotate/reviewed/verification/split.json) ·
 [Final quality report](../tools/annotate/reviewed/verification/quality.json)
+
+## Independent field benchmark
+
+Field benchmark v1 uses a separate dataset root with fixed development and final-test recording
+groups, two visual review passes, and recorded adjudication. It supplies reference boxes and
+identities for checking detection, tracking and two-second forecasts on field footage.
+[Benchmark contents and reproduction](../tools/annotate/field-v1/README.md)

@@ -1,0 +1,13 @@
+{
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {"id": 0, "occluded": [[540,572]], "segments": [[[540,118,483,344,955],[556,120,479,346,955],[572,126,477,354,955]]]},
+    {"id": 1, "occluded": [[540,572]], "segments": [[[540,397,385,755,795],[556,398,379,763,790],[572,404,379,769,797]]]},
+    {"id": 2, "segments": [[[540,0,722,107,955],[556,0,722,110,955],[572,0,731,115,955]]]},
+    {"id": 3, "segments": [[[540,336,747,608,955],[556,340,744,615,955],[572,344,750,616,955]]]},
+    {"id": 4, "occluded": [[540,572]], "segments": [[[540,780,775,1000,955],[556,782,773,1000,955],[572,795,773,1000,955]]]}
+  ],
+  "challenges": {"multi_animal": [[540,572]], "moving_camera": [[540,572]], "occlusion": [[540,572]]},
+  "primary_note": "Two clear brooding animals near the centre, three more clipped at the bottom. The upper-left edge has a faint blue fragment which is too indistinct for me to assign to an additional animal in my first pass. The bottom black strip is the inherited border of the recorded clip."
+}

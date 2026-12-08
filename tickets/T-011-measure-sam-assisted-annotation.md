@@ -8,7 +8,7 @@
 **Done when:** A reproducible offline pilot compares timed direct review, SAM 2.1 with reviewed anchors, and SAM 2.1 with specialist detector re-prompting. It scores the original frozen 84-frame pilot and checks the result on independently reviewed continuous development excerpts. The report records whether either assisted route meets the existing interior and boundary IoU rule and whether it reduces review time at comparable quality.
 **Verify:** Record the dataset fingerprints, model and checkpoint revisions, prompt timestamps, hardware, and per-route counts for boundary and interior IoU, false boxes on negatives, abstentions, recovery after occlusion, review time and total wall time. Check that copied anchors are excluded from scored propagation targets.
 **Depends on:** T-002, T-008, T-010
-**Reviewed:** 2026-12-08 — confirm the measured MIL boundary failure establishes the comparison and supplies the existing acceptance rule.
+**Reviewed:** 2026-12-08 — confirm the MIL baseline and use independently reviewed field-v1 development intervals for the continuous comparison.
 
 ## Context
 

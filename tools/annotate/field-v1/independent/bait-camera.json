@@ -1,0 +1,35 @@
+{
+  "clip_id": "figshare-34021392-a-mototi-supp-material",
+  "reviewer": "independent blind review",
+  "coordinate_system": "original decoded pixels, [left, top, right, bottom) on 1920 × 1080",
+  "reviewed_inclusive": [1134, 1272],
+  "inspection": "Inspected every full-frame thumbnail 1134–1272 in source order. Checked 10 foreground crops from original frames for key extents and reviewed foreground crops of each frame 1170–1202 for the lower-edge transition.",
+  "frame_status_intervals": {"positive": [[1134, 1272]], "negative": [], "uncertain": []},
+  "tracks": [
+    {
+      "id": "mototi-L",
+      "description": "The higher/left octopus with a smooth, elevated pointing mantle and initially visible dark ocellus in the web. It advances diagonally right and up, then raises its mantle and spreads arms. Its main body is always distinct from the striped track.",
+      "visible_intervals": [[1134, 1272]], "visibility_gaps": [],
+      "truncated_intervals": [[1134, 1171]], "truncation_uncertain_intervals": [[1172, 1175]],
+      "partially_occluded_intervals": [],
+      "keyframes": {"1134": [456, 889, 685, 1080], "1150": [474, 898, 694, 1080], "1166": [496, 852, 736, 1080], "1182": [523, 795, 836, 947], "1198": [635, 748, 921, 899], "1214": [655, 707, 976, 814], "1230": [752, 703, 969, 848], "1244": [756, 664, 939, 852], "1254": [755, 664, 941, 855], "1272": [753, 655, 927, 861]}
+    },
+    {
+      "id": "mototi-R",
+      "description": "The lower/right octopus with a fan of pale arms edged in conspicuous dark bands. It follows diagonally up and right, remaining distinct throughout. The distal trailing arms initially extend through the bottom crop.",
+      "visible_intervals": [[1134, 1272]], "visibility_gaps": [],
+      "truncated_intervals": [[1134, 1188]], "truncation_uncertain_intervals": [[1189, 1190]],
+      "partially_occluded_intervals": [],
+      "keyframes": {"1134": [746, 1002, 880, 1080], "1150": [744, 986, 918, 1080], "1166": [746, 966, 945, 1080], "1182": [731, 915, 956, 1080], "1198": [691, 862, 1008, 970], "1214": [800, 809, 1157, 925], "1230": [875, 778, 1192, 899], "1244": [931, 748, 1159, 916], "1254": [921, 746, 1155, 930], "1272": [960, 730, 1175, 940]}
+    }
+  ],
+  "uncertain_regions": [
+    {
+      "id": "mototi-connecting-arm",
+      "frames": [1134, 1272],
+      "description": "Thin biological appendage links or nearly links the animals, changing position as they move. The source arrow identifies a hectocotylus from around frame 1244. I can distinguish both mantles and their other arms throughout. The thin span's owner is uncertain from visual continuity at the connection, so keyframe extents here exclude the disputed free span. If owner is adjudicated, include the span in that owner's visible extent.",
+      "keyframes": {"1134": [658, 963, 762, 1047], "1150": [667, 983, 762, 1040], "1166": [686, 912, 763, 1019], "1182": [786, 841, 811, 952], "1198": [852, 792, 883, 895], "1214": [919, 753, 998, 849], "1230": [891, 752, 1050, 831], "1244": [924, 727, 1026, 806], "1254": [906, 731, 1010, 793], "1272": [905, 695, 1031, 773]}
+    }
+  ],
+  "scene_notes": "The broad pale leaflike structures around x=1260–1450 and y=382–550 remain fixed relative to rocks and have no octopus anatomy or motion. Fish and projected text or arrow are outside the instance extent. No visibility gap or identity switch is supported."
+}

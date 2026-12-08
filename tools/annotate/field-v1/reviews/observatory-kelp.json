@@ -1,0 +1,156 @@
+{
+  "negative": [
+    [
+      82,
+      87
+    ],
+    [
+      106,
+      108
+    ]
+  ],
+  "presence_uncertain": [
+    [
+      88,
+      89
+    ],
+    [
+      105,
+      105
+    ]
+  ],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            90,
+            274.219,
+            313.889,
+            398.438,
+            486.111
+          ],
+          [
+            91,
+            308.594,
+            351.389,
+            490.625,
+            525.0
+          ],
+          [
+            92,
+            328.125,
+            368.056,
+            532.031,
+            730.556
+          ],
+          [
+            94,
+            217.969,
+            427.778,
+            563.281,
+            954.167
+          ],
+          [
+            96,
+            264.062,
+            500.0,
+            576.562,
+            970.833
+          ],
+          [
+            98,
+            347.656,
+            554.167,
+            592.188,
+            1000.0
+          ],
+          [
+            100,
+            335.156,
+            561.111,
+            635.156,
+            958.333
+          ],
+          [
+            101,
+            365.625,
+            575.0,
+            760.938,
+            1000.0
+          ],
+          [
+            102,
+            469.531,
+            698.611,
+            1000.0,
+            1000.0
+          ],
+          [
+            103,
+            624.219,
+            706.944,
+            1000.0,
+            1000.0
+          ],
+          [
+            104,
+            699.219,
+            761.111,
+            1000.0,
+            1000.0
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          90,
+          104
+        ]
+      ],
+      "truncated": [
+        [
+          98,
+          98
+        ],
+        [
+          101,
+          104
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "empty_background": [
+      [
+        82,
+        87
+      ],
+      [
+        106,
+        108
+      ]
+    ],
+    "occlusion": [
+      [
+        90,
+        104
+      ]
+    ],
+    "reappearance": [
+      [
+        92,
+        94
+      ]
+    ],
+    "static_camera": [
+      [
+        82,
+        108
+      ]
+    ]
+  },
+  "primary_note": "The octopus emerges from behind the housing and crosses a kelp frond. The visible mantle and arms clear the frond in frames 92–94. In 104–105 the animal and kelp at the bottom edge cannot be separated confidently.",
+  "adjudication": "Used the full-resolution reviewer bounds. Frame 88 is inconclusive behind the housing. In frame 104 the lower-right body is still traceable. Frame 105 is inconclusive before the clean exit. The same animal is partly hidden by the observatory and kelp at 90–91, with previously hidden tissue visible again as it comes out at 92–94. This is a partial occlusion and emergence, with no established full disappearance of an already-visible track."
+}

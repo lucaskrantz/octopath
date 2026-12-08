@@ -1,0 +1,87 @@
+{
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            2073,
+            444.271,
+            698.148,
+            613.542,
+            992.593
+          ],
+          [
+            2078,
+            459.896,
+            692.593,
+            635.417,
+            994.444
+          ],
+          [
+            2084,
+            490.625,
+            688.889,
+            646.354,
+            999.074
+          ],
+          [
+            2091,
+            484.375,
+            666.667,
+            634.375,
+            984.259
+          ],
+          [
+            2097,
+            488.021,
+            639.815,
+            645.833,
+            943.519
+          ],
+          [
+            2104,
+            463.542,
+            655.556,
+            604.167,
+            948.148
+          ],
+          [
+            2107,
+            447.917,
+            660.185,
+            595.312,
+            967.593
+          ],
+          [
+            2110,
+            468.75,
+            645.37,
+            606.771,
+            962.037
+          ]
+        ]
+      ],
+      "occluded": [],
+      "truncated": []
+    }
+  ],
+  "challenges": {
+    "camouflage": [
+      [
+        2073,
+        2094
+      ]
+    ],
+    "moving_camera": [
+      [
+        2073,
+        2110
+      ]
+    ]
+  },
+  "primary_note": "A mottled body and arms just below/right of the pink coral become reddish against the pale substrate. The dark fish crossing on the right is a separate animal.",
+  "adjudication": "Adopted the full-resolution extent on the ventral and lower-left arms. Recorded the lower edge and coral overlap as uncertain contour rather than definite occlusion or clipping."
+}
