@@ -1,6 +1,7 @@
 # T-004 — Write draft labels for the seven pilot clips
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-08
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
