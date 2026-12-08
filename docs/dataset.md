@@ -61,9 +61,35 @@ uv run --no-sync octopus data validate --dataset data --pre-split
 
 `stage.py` verifies publisher MD5 and SHA-1 where they exist, records SHA-256, decodes each video once, and skips files that are already staged. Wikimedia rate-limits bulk downloads, so its clips are fetched one at a time with backoff; the retries are deliberate and a rerun resumes at the first missing file. All 47 planned Commons clips are staged, including the four Kora27 Red Sea clips and both PLOS pairs that rate limiting had left outstanding.
 
-All 1,600 iNaturalist Octopoda photographs are staged and acquired. Those photos are mostly CC BY-NC, so their sources are not permitted for `demo`; per-photographer credit is generated into `data/manifests/attribution.json` by `tools/harvest/attribution.py`, and the assets are grouped by observer, date and place so repeat sightings of one animal cannot straddle a split.
+All 1,600 iNaturalist Octopoda photographs are staged and acquired. Per-photographer credit is generated into `data/manifests/attribution.json` by `tools/harvest/attribution.py`. The assets are grouped by observer, date and place so repeat sightings of one animal cannot straddle a split. See [iNaturalist stills in detector training](#inaturalist-stills-in-detector-training) for their role and licence restrictions.
 
 The Roboflow candidates contain octopus or related labels, but original media rights, independent groups and exhaustive whole-octopus labels remain unverified. UVOT400 describes reviewed single-object boxes. Rights need review per source clip and other octopuses may be unlabelled. FathomNet's challenge is positive-unlabeled and requires permission checks per image and annotation. The Davidson Seamount release supplies CC BY 4.0 multi-view expedition recordings and point tracks, which require visible-extent boxes and recording-group review before use. [Roboflow Octopus workspace](https://universe.roboflow.com/octopus-dataset) · [UVOT400](https://github.com/BasitAlawode/UVOT400) · [FathomNetCLEF](https://www.imageclef.org/FathomNetCLEF2026) · [Davidson Seamount release](https://zenodo.org/records/10795493)
+
+## iNaturalist stills in detector training
+
+Use individually reviewed underwater stills as supplemental boxed positives in a later detector
+training dataset. Keep the first detector split video-only so it establishes a baseline on the
+deployment medium. Preserve the reviewed video groups for validation and test when adding stills.
+The current automatic split assigns reviewed recording groups across train, validation and test,
+so this later dataset version needs an explicit training-only assignment that preserves recording
+groups and duplicate checks. Admit a still after exhaustive review of its single frame, with a
+box around the visible extent of each octopus. Leave shell-only photos, abstentions, and photos
+outside the underwater camera setting out of this training cohort.
+[Annotation protocol](annotation.md) · [Automatic splitting](../src/octopus/datasets/split.py)
+
+Direct visual review covered 48 photographs from 48 recording groups spanning 17 taxa listed in
+the attribution manifest. The sample was selected by a reproducible hash ordering with one image
+per recording group. Review yielded 40 boxes across 39 photos (81.3% box coverage), two clear
+negatives and seven abstentions (14.6%). The median box occupied 50.6% of the image area, with a
+range of 9.6% to 100%. Thirty-four photos (70.8% of the sample) had boxes and matched the underwater
+camera setting. These are annotation-yield measurements from one reviewer.
+The large median box area makes a held-out video comparison important before drawing conclusions
+about smaller animals in footage. The report records the selection rule, asset hashes, boxes and
+judgments. [Stills review report](../tools/annotate/evidence/inat-stills-report.json)
+
+Of the 1,600 photos, 1,399 are CC BY-NC and another 44 are CC BY-NC-SA. Their source records exclude
+`demo` from `permitted_uses`. Apply each source's recorded permissions and keep per-photo
+attribution when admitting stills. [Source configuration](../configs/sources.yaml)
 
 ## Add local recordings
 
