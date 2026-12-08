@@ -29,6 +29,31 @@ uv run --no-sync octopus data import --input data/annotations/incoming --dataset
 uv run --no-sync octopus data validate --dataset data --pre-split
 ```
 
+## Seven pilot drafts
+
+The pilot drafts cover four three-frame windows per clip. Direct visual review at the original frame
+coordinates produced 78 positive frames, three explicit negatives, and three abstentions across
+the 84 sampled frames. Track ID `0` identifies the same observed octopus within each clip. IDs
+are local to a clip. The drafts include estimated visibility for occluded or truncated boxes.
+[Frozen frame manifest](../tools/annotate/evidence/frames.json)
+
+Each label has `exhaustive: false`. In a draft, an inspected frame inside `reviewed_ranges` with
+no box records an explicit negative. The three reef frames numbered 1833–1835 in DSCF1592 use
+this representation. Frames 0–2 in DSCF1708 were too ambiguous to box and remain outside the
+ranges, along with the gaps between windows. [Draft labels](../tools/annotate/drafts/labels) ·
+[Agent evidence](../tools/annotate/drafts/evidence)
+
+On an acquired dataset where the seven pilot clips are unannotated, install the evidence and import
+the tracked labels. The evidence records the frame judgments and SHA-256 digests of the decoded
+frames under the locked decoder.
+
+```bash
+mkdir -p data/annotations/evidence
+cp -n tools/annotate/drafts/evidence/*.json data/annotations/evidence/
+uv run --no-sync octopus data import --input tools/annotate/drafts/labels --dataset data
+uv run --no-sync octopus data validate --dataset data --pre-split
+```
+
 ## Agent review evidence
 
 Set `reviewed_by` to `agent:<model-or-agent-id>@<prompt-sha256-prefix>` for an automated review.

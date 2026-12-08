@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "asset_id": "furvus-bipedal-04",
+  "reviewed_by": "agent:codex@e838eb5f42926956",
+  "exhaustive": false,
+  "reviewed_ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      235,
+      237
+    ],
+    [
+      470,
+      472
+    ],
+    [
+      705,
+      707
+    ]
+  ],
+  "motion": null,
+  "challenges": [
+    "low_light",
+    "camouflage"
+  ],
+  "annotations": [
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        537.2,
+        229.0,
+        771.9,
+        427.0
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 1,
+      "timestamp_s": 0.03333333333333333,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        534.3,
+        228.0,
+        770.8,
+        425.3
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 2,
+      "timestamp_s": 0.06666666666666667,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        533.3,
+        227.1,
+        769.9,
+        423.1
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 235,
+      "timestamp_s": 7.833266666666667,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        634.2,
+        295.0,
+        888.2,
+        481.3
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 236,
+      "timestamp_s": 7.8666,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        631.7,
+        294.7,
+        884.9,
+        480.9
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 237,
+      "timestamp_s": 7.899933333333333,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        632.2,
+        295.0,
+        894.1,
+        475.5
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 470,
+      "timestamp_s": 15.666533333333334,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        620.6,
+        302.7,
+        946.4,
+        533.7
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 471,
+      "timestamp_s": 15.699866666666667,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        617.7,
+        303.0,
+        954.4,
+        533.7
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 472,
+      "timestamp_s": 15.7332,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        614.8,
+        295.0,
+        954.2,
+        527.9
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 705,
+      "timestamp_s": 23.499766666666666,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        556.6,
+        395.9,
+        892.1,
+        617.1
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 706,
+      "timestamp_s": 23.5331,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        567.7,
+        394.7,
+        896.0,
+        617.1
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-bipedal-04",
+      "frame_index": 707,
+      "timestamp_s": 23.566433333333332,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        572.1,
+        394.0,
+        892.1,
+        613.3
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    }
+  ]
+}
