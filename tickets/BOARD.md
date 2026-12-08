@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-8 tickets: 1 open, 0 doing, 0 owner, 0 blocked, 6 done, 0 obsolete, 1 superseded.
+15 tickets: 7 open, 0 doing, 0 owner, 0 blocked, 7 done, 0 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -23,6 +23,7 @@ _Empty._
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
 | [`T-008`](T-008-first-detector-training-run.md) Train the first octopus detector on agent-signed labels | high | M2 | `octopus train detector` runs to completion on the prepared dataset and writes a checkpoint plus metrics; the run records which assets were trained on and that their labels were agent-signed rather than human-signed; validation metrics are reported as measured, including recall and precision on the held-out groups, with the split fingerprint they were measured against; and the report states plainly what the numbers do and do not establish given that no human-reviewed ground truth exists. |
+| [`T-010`](T-010-independent-field-benchmark.md) Freeze an independently reviewed underwater field benchmark | high | M1 | A versioned benchmark manifest freezes at least two eligible development and two final-test recording groups, sourced from at least two field recording sources, with frame-complete boxes, identities, explicit negatives and ambiguity recorded. Independent second review and adjudication are documented. The cohort covers camouflage, empty background, occlusion and reappearance, static and moving viewpoints, and at least one multi-animal sequence. Both partitions provide continuous, reliably referenced motion intervals long enough for Octopath's two-second history and two-second target. |
 
 ## In progress
 
@@ -34,7 +35,13 @@ _None._
 
 ## Open but waiting on another ticket
 
-_None._
+| Ticket | Depends on | Safe to build |
+| --- | --- | --- |
+| [`T-013`](T-013-field-tracking-camera-reference.md) Measure field tracking and camera-reference error | T-008, T-010 | yes |
+| [`T-015`](T-015-benchmark-field-forecasts.md) Benchmark causal two-second forecasts on field footage | T-010, T-013 | yes |
+| [`T-011`](T-011-measure-sam-assisted-annotation.md) Measure whether SAM 2.1 reduces video review effort | T-002, T-008, T-010 | yes |
+| [`T-012`](T-012-compare-field-detectors.md) Compare YOLOX-Nano and RF-DETR Nano on field footage | T-008, T-010 | yes |
+| [`T-014`](T-014-measure-underwater-stills-ablation.md) Measure whether reviewed underwater stills improve video detection | T-007, T-008, T-010 | yes |
 
 ## Done
 
@@ -46,6 +53,7 @@ _None._
 | [`T-005`](T-005-agent-signed-reviewed-labels.md) Agent-sign reviewed labels for three independent recording groups | 2026-12-08 | Visually reviewed all 1,091 decoded frames across three independent groups and agent-signed 1,069 positive frames and 22 explicit negatives. Both `data validate --dataset data --pre-split` and `data prepare --dataset data --seed 42` exited 0 in the ticket worktree. The [pre-split output](../tools/annotate/reviewed/verification/pre-split.json), [frozen split](../tools/annotate/reviewed/verification/split.json), and [final quality report](../tools/annotate/reviewed/verification/quality.json) record one group per split and zero validation errors. The frame ranges and hashes cover every decoded frame. `make check` passed 26 tests with one opt-in test deselected. |
 | [`T-006`](T-006-assign-camera-modes.md) Assign a camera mode to every acquired video | 2026-12-08 | The [per-clip review](../docs/camera-modes.md) records 30 static and 43 moving videos. Acquisition backfilled the existing media manifest without downloading any files. The ticket's manifest check printed `73 []`. Pre-split validation exited 0 with zero errors over all 1,673 assets in `data/manifests/quality.json`. `make check` passed 26 tests. |
 | [`T-007`](T-007-inaturalist-stills-route.md) Decide how the 1,600 iNaturalist stills enter training | 2026-12-08 | The [stills review report](../tools/annotate/evidence/inat-stills-report.json) records 48 photos from 48 recording groups, 39 boxed photos (81.3% coverage), 50.6% median box area, seven abstentions (14.6%), and 34 underwater training candidates. Asset hashes, selection order, box bounds and metrics were verified against the acquired dataset. The [dataset decision](../docs/dataset.md#inaturalist-stills-in-detector-training) reserves eligible stills for supplemental boxed positives in a later training dataset. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 with zero errors over all 1,673 assets. `make check` passed 26 tests with one opt-in test deselected. |
+| [`T-009`](T-009-queue-research-followups.md) Queue the underwater vision research follow-ups | 2026-12-08 | The six linked ticket records specify acceptance criteria, verification, sources, and dependencies. Topic validation passed for all 15 records, and the board preview showed T-010 ready alongside T-008 and the other five additions waiting on their stated dependencies. |
 
 ## Closed without building
 
