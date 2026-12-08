@@ -10,12 +10,24 @@
   "krake-octopus-vulgaris-im-roten-en-dscf1713"
  ],
  "cross_route": {
+  "agent vs hybrid": {
+   "frames": 52,
+   "median_iou": 0.992
+  },
   "agent vs owlv2": {
-   "frames": 7,
-   "median_iou": 0.13
+   "frames": 49,
+   "median_iou": 0.731
   },
   "agent vs track-mil": {
-   "frames": 6,
+   "frames": 44,
+   "median_iou": 0.127
+  },
+  "hybrid vs owlv2": {
+   "frames": 73,
+   "median_iou": 0.747
+  },
+  "hybrid vs track-mil": {
+   "frames": 66,
    "median_iou": 0.129
   },
   "owlv2 vs track-mil": {
@@ -26,16 +38,57 @@
  "pilot_frames": 84,
  "routes": {
   "agent": {
-   "boxes": 7,
-   "boxes_per_frame": 0.88,
-   "coverage": 0.875,
-   "frames": 8,
+   "boxes": 52,
+   "boxes_per_frame": 0.93,
+   "coverage": 0.929,
+   "frames": 56,
    "inside_image": 1.0,
-   "median_area_fraction": 0.057,
-   "median_aspect": 0.94,
-   "seconds": 0.0,
-   "seconds_per_frame": 0.0,
-   "temporal_iou": null
+   "median_area_fraction": 0.087,
+   "median_aspect": 0.77,
+   "seconds": null,
+   "seconds_per_frame": null,
+   "temporal_iou": 0.944
+  },
+  "hybrid": {
+   "boxes": 78,
+   "boxes_per_frame": 0.93,
+   "coverage": 0.929,
+   "diagnostics": {
+    "agent_evidence_sha256": "10b630c3080f02311e327ec2a673bdb4da555477eb5c65ef968650144a4b68ae",
+    "before_reset": {
+     "median_iou": 0.178,
+     "meets_min_agreement": false,
+     "negative_references": 1,
+     "negative_references_with_box": 1,
+     "positive_agreement": 0.4,
+     "positive_references": 20,
+     "positive_references_at_min_iou": 8,
+     "uncertain_references": 0
+    },
+    "interiors": {
+     "median_iou": 0.923,
+     "meets_min_agreement": true,
+     "negative_references": 1,
+     "negative_references_with_box": 0,
+     "positive_agreement": 1.0,
+     "positive_references": 26,
+     "positive_references_at_min_iou": 26,
+     "uncertain_references": 1
+    },
+    "manifest_sha256": "aebc66429b944c7cda2d726f11610b254aaf802b014cf43679894c48d0882b0a",
+    "min_iou": 0.5,
+    "min_positive_agreement": 0.8,
+    "window_starts_reviewed": 28,
+    "window_starts_seeded": 26
+   },
+   "frames": 84,
+   "inside_image": 1.0,
+   "median_area_fraction": 0.086,
+   "median_aspect": 0.77,
+   "notes": "Agent window-start review and OpenCV 4.14.0 MIL on every intervening decoded frame (maximum width 640px, one OpenCV thread). Wall time includes evidence checks, decode and tracking. Agent review time is unavailable.",
+   "seconds": 196.1,
+   "seconds_per_frame": 2.33,
+   "temporal_iou": 0.95
   },
   "owlv2": {
    "boxes": 297,
