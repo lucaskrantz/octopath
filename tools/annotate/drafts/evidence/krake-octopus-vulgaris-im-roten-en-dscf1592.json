@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+  "asset_sha256": "193ff20e4d5e44be417a012652bdcdb5c774338edbc2342d620e3545df0989c3",
+  "prompt": "Review the 84 frozen pilot frames for T-004, including the middle frame of every window. Treat the earlier pilot boxes as suggestions and verify each against the frame. For each frame record a tight box around the visible part of each octopus, an explicit negative if none is visible, or an abstention if identification or extent is uncertain. Use clip context to retain track IDs where the same animal can be followed across windows. Record visible occlusion and truncation. Leave abstentions and the gaps between windows outside the draft's reviewed ranges. Do not propagate boxes. Keep every file non-exhaustive.",
+  "prompt_sha256": "e838eb5f42926956d1afbddf65d293d1616ea3c85fafaead9b41aa16a59ae9fa",
+  "schema_sha256": "c25bff9af4e1d9341f2d1d72b6e534e870e8907e3fbbe403e53935c803d780cf",
+  "labels_sha256": "70acc1ad8ca9d55f5219e8c46772f3fce4e3665b13057b2d1b63134728522937",
+  "response": "{\"asset_id\":\"krake-octopus-vulgaris-im-roten-en-dscf1592\",\"frames\":[{\"frame_index\":0,\"jpeg_sha256\":\"4b7e7eca185486a4769ac273da13a382fcb964b4f279914814db011ee659d756\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[910.5,486.1,1227.6,742.3],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":1,\"jpeg_sha256\":\"60109d6ad508148eff10b0b2332f912d895a472f2a0b210a48e40d518f146db3\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[909.9,496.2,1223.0,754.7],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":2,\"jpeg_sha256\":\"cdddce3cb8a1a11d9e53fdc390251cc6efd679ce377eca117d9183957e317609\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[910.5,506.5,1218.9,759.8],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":611,\"jpeg_sha256\":\"baeb5140407530b61dfff30eb93f6b84a3601b5161cb617c1eba9585f67beeca\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[779.6,500.7,1117.1,820.9],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":612,\"jpeg_sha256\":\"cda51638ce29f725e4d939514d9727bc1718f9d25a40869e54168d13230e8fef\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[780.5,504.6,1127.0,821.5],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":613,\"jpeg_sha256\":\"9c8a7e93e0a29d4fd2b0ce66d846f98c1a81cc0c82674ed5c52c69ffb0747587\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[802.9,500.7,1140.4,823.8],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":1222,\"jpeg_sha256\":\"83af16b9b98173c5bd35a1df0eb851936dfb2291c0910c0bff817e6d9a85ffb0\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[898.9,541.5,1099.6,1024.7],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":1223,\"jpeg_sha256\":\"01bec04329d96605e7265680c05df23376c3d464828661ee748324bfdf395f4c\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[897.4,542.1,1089.4,1025.8],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":1224,\"jpeg_sha256\":\"c4949b081104443a16513aeadf64b7d8183028c90e57e7ab944e248b3f997e7b\",\"decision\":\"visible\",\"box\":{\"track_id\":0,\"bbox_xyxy\":[878.5,538.5,1088.0,1010.1],\"visibility\":1.0,\"occluded\":false,\"truncated\":false}},{\"frame_index\":1833,\"jpeg_sha256\":\"c646f28d2d0b232105a8b324cf1523972671006fc7378f5eaba7087e0e37766a\",\"decision\":\"no_visible_octopus\"},{\"frame_index\":1834,\"jpeg_sha256\":\"2ebbdf1eca842ab9a607589c61be3daa648fdd5ba95456080401b2c14bffc0b7\",\"decision\":\"no_visible_octopus\"},{\"frame_index\":1835,\"jpeg_sha256\":\"fc4346961bdced0ad1312bac796f8b2011e45b9f50f17050147c4f9b490bb147\",\"decision\":\"no_visible_octopus\"}]}",
+  "frames": [
+    {
+      "frame_index": 0,
+      "sha256": "2bd75c61a6419b88f3581e34665655711de1994fb36f0200eec7827b5de9aa5f"
+    },
+    {
+      "frame_index": 1,
+      "sha256": "64e5b262389f144512785182e921680ba460ed9f89b48c48f9fe9c0f0e98fd66"
+    },
+    {
+      "frame_index": 2,
+      "sha256": "19f05dd259b4f17547bb365852208d154ac3504e47e40d0e82e31d0af2ad8965"
+    },
+    {
+      "frame_index": 611,
+      "sha256": "3cc3cda194c067d10904982013a039f10a79eef502aa08a8a1cb7e1b3add9e28"
+    },
+    {
+      "frame_index": 612,
+      "sha256": "f785dc99241fa2132296f492eb87b0cdf9cc19d9faae178f86d788423612419e"
+    },
+    {
+      "frame_index": 613,
+      "sha256": "3283c57860407435cf3aa35a4747b29ed5f2f6ca89bcbcde46013a758c5e004f"
+    },
+    {
+      "frame_index": 1222,
+      "sha256": "c8a711a26f98476bc24288096ea3e218b305b1097460c6f5dc7f6d764709fb6f"
+    },
+    {
+      "frame_index": 1223,
+      "sha256": "adfa74e8891036ac678fc7c242acb1e8e3c38d6cbb8a3be3bd72fc3860061ac5"
+    },
+    {
+      "frame_index": 1224,
+      "sha256": "ad0f5710a5ea19986e280707c61dd49e70078239fc61496680ed9c8d0f32aa15"
+    },
+    {
+      "frame_index": 1833,
+      "sha256": "583e7d2bc5669ecbbbd6b8f9991d2f041cb9addd7026aa658b966bb97448b478"
+    },
+    {
+      "frame_index": 1834,
+      "sha256": "1100800db42b080b8dac0c74983203668e5f85f0c033da1020c09166009b11eb"
+    },
+    {
+      "frame_index": 1835,
+      "sha256": "87cfc3917c7a20b5270922005a00fd4b44f724fb00b6f62023102ade420d7800"
+    }
+  ]
+}

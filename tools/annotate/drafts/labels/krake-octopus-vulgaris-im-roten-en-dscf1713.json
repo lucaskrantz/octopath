@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "asset_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+  "reviewed_by": "agent:codex@e838eb5f42926956",
+  "exhaustive": false,
+  "reviewed_ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      577,
+      579
+    ],
+    [
+      1154,
+      1156
+    ],
+    [
+      1731,
+      1733
+    ]
+  ],
+  "motion": null,
+  "challenges": [
+    "camouflage",
+    "occlusion",
+    "motion_blur"
+  ],
+  "annotations": [
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 0,
+      "timestamp_s": 0.007,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        864.0,
+        599.7,
+        1300.4,
+        797.6
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1,
+      "timestamp_s": 0.04,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        859.8,
+        600.5,
+        1314.8,
+        800.6
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 2,
+      "timestamp_s": 0.074,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        866.9,
+        599.7,
+        1306.2,
+        797.6
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 577,
+      "timestamp_s": 19.26,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        578.9,
+        366.8,
+        1026.9,
+        660.8
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 578,
+      "timestamp_s": 19.293,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        588.5,
+        366.9,
+        1031.0,
+        667.2
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 579,
+      "timestamp_s": 19.326,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        599.3,
+        366.8,
+        1038.5,
+        666.6
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1154,
+      "timestamp_s": 38.512,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        904.7,
+        547.3,
+        1053.1,
+        829.6
+      ],
+      "visibility": 0.6,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1155,
+      "timestamp_s": 38.546,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        901.6,
+        542.1,
+        1056.0,
+        829.8
+      ],
+      "visibility": 0.6,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1156,
+      "timestamp_s": 38.579,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        893.1,
+        544.4,
+        1044.4,
+        826.7
+      ],
+      "visibility": 0.6,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1731,
+      "timestamp_s": 57.765,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        750.5,
+        328.9,
+        1224.7,
+        879.1
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1732,
+      "timestamp_s": 57.798,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        759.7,
+        316.9,
+        1223.0,
+        888.2
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame_index": 1733,
+      "timestamp_s": 57.831,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        770.9,
+        308.6,
+        1210.2,
+        887.9
+      ],
+      "visibility": 1.0,
+      "occluded": false,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "asset_id": "furvus-eyebrow-01",
+  "reviewed_by": "agent:codex@e838eb5f42926956",
+  "exhaustive": false,
+  "reviewed_ranges": [
+    [
+      0,
+      2
+    ],
+    [
+      181,
+      183
+    ],
+    [
+      362,
+      364
+    ],
+    [
+      543,
+      545
+    ]
+  ],
+  "motion": null,
+  "challenges": [
+    "occlusion",
+    "camouflage"
+  ],
+  "annotations": [
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        424.7,
+        390.1,
+        1114.2,
+        724.9
+      ],
+      "visibility": 0.8,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 1,
+      "timestamp_s": 0.025525525525525526,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        413.2,
+        383.6,
+        1118.6,
+        725.6
+      ],
+      "visibility": 0.8,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 2,
+      "timestamp_s": 0.058892225558892224,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        439.3,
+        390.1,
+        1111.3,
+        721.9
+      ],
+      "visibility": 0.8,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 181,
+      "timestamp_s": 6.031531531531532,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        520.7,
+        625.9,
+        1242.2,
+        969.4
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 182,
+      "timestamp_s": 6.064898231564898,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        517.6,
+        621.3,
+        1239.7,
+        971.6
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 183,
+      "timestamp_s": 6.098264931598265,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        494.5,
+        625.9,
+        1242.2,
+        969.4
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 362,
+      "timestamp_s": 12.070904237570904,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        290.9,
+        451.2,
+        1218.9,
+        972.3
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 363,
+      "timestamp_s": 12.104270937604271,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        288.0,
+        446.2,
+        1210.4,
+        975.8
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 364,
+      "timestamp_s": 12.137637637637638,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        320.0,
+        457.0,
+        1216.0,
+        975.2
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 543,
+      "timestamp_s": 18.110276943610277,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        381.1,
+        477.4,
+        1288.7,
+        1004.3
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 544,
+      "timestamp_s": 18.143643643643642,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        388.2,
+        475.4,
+        1285.6,
+        1004.9
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    },
+    {
+      "video_id": "furvus-eyebrow-01",
+      "frame_index": 545,
+      "timestamp_s": 18.17701034367701,
+      "track_id": 0,
+      "class_name": "octopus",
+      "bbox_xyxy": [
+        381.1,
+        477.4,
+        1280.0,
+        1007.2
+      ],
+      "visibility": 0.85,
+      "occluded": true,
+      "truncated": false,
+      "mantle_xy": null,
+      "identity_ambiguous": false
+    }
+  ]
+}
