@@ -1,6 +1,9 @@
 # T-003 — Fail validation when an agent-signed label has no evidence
 
-**Status:** open
+**Status:** done
+**Claimed:** 2026-12-08
+**Completed:** 2026-12-08
+**Evidence:** `make check` passed with 25 tests, including 10 evidence cases. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 on all 1,673 assets. The worktree's `data/manifests/quality.json` reports zero errors and matches the pre-existing report byte for byte.
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
@@ -21,3 +24,12 @@ This is the guardrail that makes the policy honest rather than aspirational. It 
 independent of the route choice, so it can land before any label exists. Keep the failure message
 specific enough to say which of the two is missing - the evidence file, or the hash that ties it to the
 label.
+
+## Closure reviews
+
+| Ticket | Reviewed | Verdict |
+| --- | --- | --- |
+| T-002 | 2026-12-08 | Confirmed. The route pilot measures candidate methods before canonical label validation. |
+| T-004 | 2026-12-08 | Confirmed. The new evidence contract applies to any draft with an agent reviewer. |
+| T-006 | 2026-12-08 | Confirmed. Camera-mode updates continue through the existing dataset validation path. |
+| T-007 | 2026-12-08 | Confirmed. Any agent-signed still label uses frame zero and the acquired image digest. |
