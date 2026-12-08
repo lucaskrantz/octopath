@@ -1,6 +1,7 @@
 # T-002 — Measure a hybrid annotation route against the frozen pilot set
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-08
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
