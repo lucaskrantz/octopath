@@ -8,6 +8,7 @@
 **Done when:** a label whose `reviewed_by` starts with `agent:` fails validation unless a matching evidence file exists and its recorded prompt/schema hash and frame hashes agree with the label and the asset's SHA-256; a matching evidence file passes; both cases are covered by tests that run under `make check`; and `docs/annotation.md` names the evidence path and contents. The current dataset, which holds no agent-signed labels, still validates with zero errors.
 **Verify:** `uv run --no-sync pytest -m 'not real'` covers the new pass and fail cases, and `uv run --no-sync octopus data validate --dataset data --pre-split` still exits 0.
 **Depends on:** none
+**Reviewed:** 2026-12-08 — confirm. The evidence gate applies to any route that produces an agent signature.
 
 ## Context
 

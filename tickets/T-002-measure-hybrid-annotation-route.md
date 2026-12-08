@@ -1,7 +1,9 @@
 # T-002 — Measure a hybrid annotation route against the frozen pilot set
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-08
+**Completed:** 2026-12-08
+**Evidence:** `run-hybrid` and `score` completed on all 84 frozen frames, with 28 window starts reviewed. The [pilot report](../tools/annotate/evidence/pilot-report.json) records 92.9% box coverage, 196.1 s wall time, and IoU ≥ 0.50 on 26/26 interior and 8/20 pre-reset boundary references. The [route decision](../docs/annotation-automation.md) records the failed boundary requirement. `make check` passed (15 tests, 1 opt-in test deselected). No dataset labels were written.
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes

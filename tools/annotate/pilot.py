@@ -7,12 +7,13 @@ kept separate from labels, and no claim of accuracy where no ground truth exists
 
     uv run --no-sync python tools/annotate/pilot.py sample
     uv run --no-sync --with 'transformers>=4.57,<5' python tools/annotate/pilot.py run-owlv2
-    uv run --no-sync python tools/annotate/pilot.py run-track --seed data/pilot/routes/owlv2/boxes.json
-    uv run --no-sync python tools/annotate/pilot.py import-agent --input data/pilot/agent-boxes.json
+    uv run --no-sync python tools/annotate/pilot.py run-track --seed owlv2
+    uv run --no-sync python tools/annotate/pilot.py import-agent --input tools/annotate/evidence/agent-boxes.json
+    uv run --no-sync python tools/annotate/pilot.py run-hybrid
     uv run --no-sync python tools/annotate/pilot.py score
 
-The agent route is produced by an annotating agent reading the sampled frames and writing
-`agent-boxes.json`; `import-agent` binds it to the frame manifest before it can be scored.
+The agent evidence supplies hybrid seeds at window starts and separate comparisons on window
+interiors. Both routes use the SHA-256 of each sampled image to identify the reviewed input.
 """
 
 import argparse
@@ -32,6 +33,10 @@ FRAMES = PILOT / "frames"
 ROUTES = PILOT / "routes"
 MANIFEST = PILOT / "frames.json"
 DEFAULT_TEXT = "an octopus"
+AGENT_EVIDENCE = ROOT / "tools" / "annotate" / "evidence" / "agent-boxes.json"
+HYBRID_MAX_WIDTH = 640
+AGREEMENT_IOU = 0.5
+MIN_AGREEMENT = 0.8
 
 # Pilot cohort: the three ethogram clips plus the four Kora27 Red Sea clips. The Kora clips are
 # the only multi-species.field footage with both a static-ish camera and a moving subject.
@@ -145,7 +150,15 @@ def boxed(frames: list, width: float, height: float, score: float, label: str) -
     }
 
 
-def save_route(name: str, text: str, per_frame: dict, seconds: float, notes: str) -> None:
+def save_route(
+    name: str,
+    text: str,
+    per_frame: dict,
+    seconds: float | None,
+    notes: str,
+    *,
+    diagnostics: dict | None = None,
+) -> None:
     run = ROUTES / name
     write(
         run / "boxes.json",
@@ -155,12 +168,14 @@ def save_route(name: str, text: str, per_frame: dict, seconds: float, notes: str
             "query": text,
             "notes": notes,
             "frames_scored": len(per_frame),
-            "seconds": round(seconds, 1),
+            "seconds": round(seconds, 1) if seconds is not None else None,
             "frames": per_frame,
+            **({"diagnostics": diagnostics} if diagnostics is not None else {}),
         },
     )
     print(
-        f"{name}: {len(per_frame)} frames in {seconds:.1f}s -> {(run / 'boxes.json').relative_to(ROOT)}"
+        f"{name}: {len(per_frame)} frames -> {(run / 'boxes.json').relative_to(ROOT)}"
+        + (f" ({seconds:.1f}s)" if seconds is not None else "")
     )
 
 
@@ -264,30 +279,174 @@ def run_track(seed_name: str, tracker_name: str) -> None:
     )
 
 
-def import_agent(input_path: Path) -> None:
-    """Bind an agent-written box file to the frozen frame manifest."""
-    manifest = read(MANIFEST)
-    keys = {f"{record['asset_id']}:{record['frame_index']}" for record in manifest["frames"]}
-    hashes = {f"{r['asset_id']}:{r['frame_index']}": r["sha256"] for r in manifest["frames"]}
+def frame_key(record: dict) -> str:
+    return f"{record['asset_id']}:{record['frame_index']}"
+
+
+def load_agent(input_path: Path, manifest: dict) -> tuple[dict, dict]:
+    records = {frame_key(record): record for record in manifest["frames"]}
     payload = read(input_path)
     if payload.get("schema_version") != 1:
         raise SystemExit("agent box file must declare schema_version 1")
     frames = {}
     for entry in payload["frames"]:
-        key = f"{entry['asset_id']}:{entry['frame_index']}"
-        if key not in keys:
+        key = frame_key(entry)
+        if key not in records:
             raise SystemExit(f"agent box file cites a frame outside the frozen manifest: {key}")
-        if entry.get("sha256") != hashes[key]:
+        if key in frames:
+            raise SystemExit(f"agent box file repeats a reference: {key}")
+        record = records[key]
+        if entry.get("sha256") != record["sha256"]:
             raise SystemExit(f"agent box file was produced from a different image: {key}")
-        frames[key] = entry["boxes"]
-    started = payload.get("seconds", 0.0)
+        boxes = entry["boxes"]
+        review = entry.get("review", "visible" if boxes else "no_visible_octopus")
+        if review not in {"visible", "no_visible_octopus", "uncertain"} or (
+            (review == "visible") != bool(boxes)
+        ):
+            raise SystemExit(f"agent review status and boxes disagree: {key}")
+        for box in boxes:
+            x1, y1, x2, y2 = box["bbox_xyxy"]
+            if not (0 <= x1 < x2 <= record["width"] and 0 <= y1 < y2 <= record["height"]):
+                raise SystemExit(f"agent box is outside the frozen frame: {key}")
+        frames[key] = {**entry, "review": review}
+    return payload, frames
+
+
+def import_agent(input_path: Path) -> None:
+    """Bind an agent-written box file to the frozen frame manifest."""
+    manifest = read(MANIFEST)
+    payload, frames = load_agent(input_path, manifest)
     save_route(
         "agent",
         payload.get("query", DEFAULT_TEXT),
-        frames,
-        float(started),
+        {key: entry["boxes"] for key, entry in frames.items()},
+        payload.get("seconds") or None,
         f"annotating agent, {payload.get('annotator', 'unnamed')}, "
-        f"{len(frames)} of {len(keys)} frames",
+        f"{len(frames)} of {len(manifest['frames'])} frames",
+    )
+
+
+def review_agreement(predictions: dict, references: dict) -> dict:
+    overlaps = []
+    negatives = false_boxes = uncertain = 0
+    for key in predictions.keys() & references.keys():
+        prediction = predictions[key]
+        reference = references[key]
+        if reference["review"] == "uncertain":
+            uncertain += 1
+        elif reference["boxes"]:
+            overlaps.append(
+                iou(prediction[0]["bbox_xyxy"], reference["boxes"][0]["bbox_xyxy"])
+                if prediction
+                else 0.0
+            )
+        else:
+            negatives += 1
+            false_boxes += bool(prediction)
+    passing = sum(overlap >= AGREEMENT_IOU for overlap in overlaps)
+    return {
+        "positive_references": len(overlaps),
+        "median_iou": round(statistics.median(overlaps), 3) if overlaps else None,
+        "positive_references_at_min_iou": passing,
+        "positive_agreement": round(passing / len(overlaps), 3) if overlaps else None,
+        "meets_min_agreement": bool(overlaps) and passing / len(overlaps) >= MIN_AGREEMENT,
+        "negative_references": negatives,
+        "negative_references_with_box": false_boxes,
+        "uncertain_references": uncertain,
+    }
+
+
+def run_hybrid(agent_path: Path) -> None:
+    """Track every decoded frame until the next reviewed window start, then re-anchor."""
+    started = time.perf_counter()
+    manifest = read(MANIFEST)
+    payload, references = load_agent(agent_path, manifest)
+    paths = paths_by_asset()
+    sampled: dict[str, dict[int, dict]] = {}
+    anchors = {}
+    for record in manifest["frames"]:
+        key = frame_key(record)
+        sampled.setdefault(record["asset_id"], {})[record["frame_index"]] = record
+        if record["frame_index"] == record["window_start"]:
+            if key not in references:
+                raise SystemExit(f"hybrid needs agent review at every window start: {key}")
+            boxes = references[key]["boxes"]
+            if len(boxes) > 1:
+                raise SystemExit(f"hybrid needs at most one anchor box per frame: {key}")
+            anchors[key] = boxes
+        if key in references and sha256(ROOT / record["path"]) != record["sha256"]:
+            raise SystemExit(f"sampled image does not match the frozen manifest: {key}")
+    cv2.setNumThreads(1)
+    per_frame, interiors, before_reset = {}, {}, {}
+    for asset_id, records in sampled.items():
+        tracker = seed = None
+        first_index, final_index = min(records), max(records)
+        print(f"  hybrid tracking {asset_id}", flush=True)
+        for frame in Decoder(paths[asset_id]):
+            record = records.get(frame.index)
+            if tracker is None and record is None:
+                continue
+            height, width = frame.image.shape[:2]
+            scale = min(1.0, HYBRID_MAX_WIDTH / width)
+            tracker_width, tracker_height = round(width * scale), round(height * scale)
+            image = cv2.resize(
+                frame.image, (tracker_width, tracker_height), interpolation=cv2.INTER_AREA
+            )
+            scale_x, scale_y = tracker_width / width, tracker_height / height
+            prediction = []
+            if tracker is not None and seed is not None:
+                ok, (x, y, w, h) = tracker.update(image)
+                if ok and record is not None:
+                    box = boxed(
+                        [x / scale_x, y / scale_y, (x + w) / scale_x, (y + h) / scale_y],
+                        width,
+                        height,
+                        seed["score"],
+                        seed["label"],
+                    )
+                    x1, y1, x2, y2 = box["bbox_xyxy"]
+                    if x1 < x2 and y1 < y2:
+                        prediction = [box]
+            if record is None:
+                continue
+            key = frame_key(record)
+            if key in anchors:
+                if frame.index != first_index:
+                    before_reset[key] = prediction
+                tracker = seed = None
+                if anchors[key]:
+                    seed = anchors[key][0]
+                    x1, y1, x2, y2 = seed["bbox_xyxy"]
+                    left, top = int(x1 * scale_x), int(y1 * scale_y)
+                    right, bottom = round(x2 * scale_x), round(y2 * scale_y)
+                    tracker = cv2.TrackerMIL_create()
+                    tracker.init(image, (left, top, max(1, right - left), max(1, bottom - top)))
+                per_frame[key] = anchors[key]
+            else:
+                interiors[key] = per_frame[key] = prediction
+            if frame.index == final_index:
+                break
+        else:
+            raise SystemExit(f"video ended before frozen frame {asset_id}:{final_index}")
+
+    save_route(
+        "hybrid",
+        payload.get("query", DEFAULT_TEXT),
+        per_frame,
+        time.perf_counter() - started,
+        f"Agent window-start review and OpenCV {cv2.__version__} MIL on every intervening "
+        f"decoded frame (maximum width {HYBRID_MAX_WIDTH}px, one OpenCV thread). "
+        "Wall time includes evidence checks, decode and tracking. Agent review time is unavailable.",
+        diagnostics={
+            "manifest_sha256": sha256(MANIFEST),
+            "agent_evidence_sha256": sha256(agent_path),
+            "window_starts_reviewed": len(anchors),
+            "window_starts_seeded": sum(bool(boxes) for boxes in anchors.values()),
+            "min_iou": AGREEMENT_IOU,
+            "min_positive_agreement": MIN_AGREEMENT,
+            "interiors": review_agreement(interiors, references),
+            "before_reset": review_agreement(before_reset, references),
+        },
     )
 
 
@@ -316,10 +475,15 @@ def score() -> None:
     )
     if not routes:
         raise SystemExit("no routes to score; run a route first")
+    documents = {folder.name: read(folder / "boxes.json") for folder in routes}
     scored = {}
-    for folder in routes:
-        document = read(folder / "boxes.json")
+    for name, document in documents.items():
         frames = document["frames"]
+        if name == "hybrid" and (
+            set(frames) != set(sizes)
+            or document["diagnostics"]["manifest_sha256"] != sha256(MANIFEST)
+        ):
+            raise SystemExit("hybrid output does not match the frozen frame cohort")
         with_box = [k for k, boxes in frames.items() if boxes]
         areas, aspects, inside = [], [], 0
         boxes_total = 0
@@ -347,7 +511,7 @@ def score() -> None:
                 after = frames.get(f"{asset_id}:{current}") or []
                 if before and after:
                     stability.append(iou(before[0]["bbox_xyxy"], after[0]["bbox_xyxy"]))
-        scored[folder.name] = {
+        scored[name] = {
             "frames": len(frames),
             "coverage": round(len(with_box) / len(frames), 3),
             "boxes": boxes_total,
@@ -357,15 +521,22 @@ def score() -> None:
             "median_aspect": round(statistics.median(aspects), 2) if aspects else None,
             "temporal_iou": round(statistics.median(stability), 3) if stability else None,
             "seconds": document.get("seconds"),
-            "seconds_per_frame": round((document.get("seconds") or 0) / len(frames), 2),
+            "seconds_per_frame": (
+                round(document["seconds"] / len(frames), 2)
+                if document.get("seconds") is not None
+                else None
+            ),
         }
+        if name == "hybrid":
+            scored[name]["diagnostics"] = document["diagnostics"]
+            scored[name]["notes"] = document["notes"]
     agreements = {}
     names = sorted(scored)
     for i, first in enumerate(names):
         for second in names[i + 1 :]:
             pairs = []
-            a = read(ROUTES / first / "boxes.json")["frames"]
-            b = read(ROUTES / second / "boxes.json")["frames"]
+            a = documents[first]["frames"]
+            b = documents[second]["frames"]
             for key in set(a) & set(b):
                 if a[key] and b[key]:
                     pairs.append(iou(a[key][0]["bbox_xyxy"], b[key][0]["bbox_xyxy"]))
@@ -388,10 +559,11 @@ def score() -> None:
     header = f"{'route':<14}{'cover':>7}{'box/fr':>8}{'area':>7}{'aspect':>8}{'temporal':>10}{'s/frame':>9}{'in-image':>10}"
     print(header)
     for name, row in scored.items():
+        timing = row["seconds_per_frame"] if row["seconds_per_frame"] is not None else "—"
         print(
             f"{name:<14}{row['coverage']:>7}{row['boxes_per_frame']:>8}"
             f"{row['median_area_fraction'] or 0:>7}{row['median_aspect'] or 0:>8}"
-            f"{row['temporal_iou'] or 0:>10}{row['seconds_per_frame']:>9}{row['inside_image'] or 0:>10}"
+            f"{row['temporal_iou'] or 0:>10}{timing:>9}{row['inside_image'] or 0:>10}"
         )
     for pair, row in agreements.items():
         print(f"  {pair}: median IoU {row['median_iou']} over {row['frames']} frames")
@@ -412,6 +584,8 @@ def main() -> None:
     track.add_argument("--tracker", default="mil")
     agent = commands.add_parser("import-agent")
     agent.add_argument("--input", type=Path, required=True)
+    hybrid = commands.add_parser("run-hybrid")
+    hybrid.add_argument("--agent", type=Path, default=AGENT_EVIDENCE)
     commands.add_parser("score")
     args = parser.parse_args()
     if args.command == "sample":
@@ -422,6 +596,8 @@ def main() -> None:
         run_track(args.seed, args.tracker)
     elif args.command == "import-agent":
         import_agent(args.input)
+    elif args.command == "run-hybrid":
+        run_hybrid(args.agent)
     elif args.command == "score":
         score()
 

@@ -1,12 +1,11 @@
 # Automated annotation: policy and measured pilot
 
-**Status:** current — operator decisions of 2026-12-06, plus the first measured route comparison. No
-labels have been produced yet and `data prepare` is still blocked.
+**Status:** current — operator decisions of 2026-12-06 and hybrid pilot results of 2026-12-08. No
+dataset labels have been produced and `data prepare` is still blocked.
 
 Every asset in `data/manifests/media.json` is `unannotated`, so preparation, splitting and detector
 training cannot run. The annotation protocol in [annotation.md](annotation.md) assumes a person at a
-CVAT instance. This document records the decision to automate that work and what the first
-measurement actually supports.
+CVAT instance. The pilot measures how much of that work the candidate routes can cover.
 
 ## Decisions
 
@@ -25,74 +24,89 @@ measurement actually supports.
    truth. An agent-signed `reviewed` interval is therefore acceptable for training and validation
    once its route is measured, and the test split still needs the most careful pass we have.
 
-## What the pilot measured
+## Result
 
-Run date 2026-12-06 on this machine (Apple M3, CPU). Cohort: the three `furvus` ethogram clips and
-the four Kora27 Red Sea clips — 84 frames sampled as four windows of three consecutive frames per
-clip, frozen by SHA-256 in [evidence/frames.json](../tools/annotate/evidence/frames.json).
-Reproduce with [tools/annotate/pilot.py](../tools/annotate/pilot.py):
+No measured route met the bar for automated draft labels across the clips. The hybrid agreed
+with visual references two frames after a reset, but its predictions drifted before the next
+anchor. T-004 uses direct visual review for draft video labels, and T-007 measures direct visual
+review on the iNaturalist stills before deciding how they enter training.
+
+## Pilot method
+
+The December 6 baseline and December 8 hybrid run used an Apple M3 CPU. The cohort has three
+`furvus` ethogram clips and four Kora27 Red Sea clips. Each clip contributes four windows of three
+consecutive frames, for 84 frames frozen by SHA-256.
+[Frame manifest](../tools/annotate/evidence/frames.json)
+
+Codex visually reviewed each window's first frame and, separately, its third frame. The first
+frames supply 28 anchor judgments, including one reef view with no visible octopus and one
+uncertain reef view. MIL starts from each of the 26 positive anchors, updates on every decoded
+frame through the next anchor, then resets from the new judgment. Negative and uncertain anchors
+clear the tracker. Updates run with one OpenCV thread and frames at most 640 pixels wide. Output
+boxes use the original pixel coordinates. The final window ends at the last sampled frame.
+
+The acceptance rule requires IoU of at least 0.50 on 80% of positive reference frames in each of
+two sets. The interior set uses the third frame of every window, whose box the tracker never sees.
+The boundary set compares the prediction from the previous window immediately before replacing it
+with the next anchor. Missing predictions count as zero IoU on visible octopuses. Predictions on
+negative references and uncertain references are counted separately. The interior check measures
+short-lag agreement two frames after a reset. The boundary check covers the longer, unsampled gaps.
+Both sets use visual estimates from the same annotator. The pilot has no independent ground truth.
+
+With the licensed pilot clips acquired into `data`, run the following using the pilot script.
+[Pilot script](../tools/annotate/pilot.py)
 
 ```bash
 uv run --no-sync python tools/annotate/pilot.py sample
+cmp data/pilot/frames.json tools/annotate/evidence/frames.json
 uv run --no-sync --with 'transformers>=4.57,<5' python tools/annotate/pilot.py run-owlv2
 uv run --no-sync python tools/annotate/pilot.py run-track --seed owlv2 --tracker mil
-uv run --no-sync python tools/annotate/pilot.py import-agent --input data/pilot/agent-boxes.json
+uv run --no-sync python tools/annotate/pilot.py import-agent --input tools/annotate/evidence/agent-boxes.json
+uv run --no-sync python tools/annotate/pilot.py run-hybrid
 uv run --no-sync python tools/annotate/pilot.py score
 ```
 
-| Route | Frames | Coverage | Boxes/frame | Median box area | Median aspect | Temporal IoU | Wall time/frame |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `agent` (boxes judged by eye in an agent session) | 8 | 0.875 | 0.88 | 0.057 | 0.94 | — | not measured |
-| `owlv2` (text-prompted zero-shot, per frame) | 84 | 0.94 | 3.54 | 0.255 | 0.71 | 0.904 | 0.21 s |
-| `track-mil` (owlv2 seed, propagated over the whole clip) | 84 | 0.857 | 0.86 | 0.311 | 0.68 | 0.989 | 7.29 s |
+## Measurements
 
-Cross-route agreement, best box per frame, median IoU:
+Coverage is the fraction of processed frames with a box. Median area is a fraction of the
+image. Temporal IoU compares successive scored frames within each sampled window. Hybrid wall
+time covers evidence checks, video decoding and tracking. Visual review time was unavailable.
+
+| Route | Frames | Coverage | Boxes/frame | Median box area | Median aspect | Temporal IoU | Wall time | Wall time/frame |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `agent` (visual review) | 56 | 0.929 | 0.93 | 0.087 | 0.77 | 0.944 | — | — |
+| `hybrid` (agent anchors and MIL) | 84 | 0.929 | 0.93 | 0.086 | 0.77 | 0.950 | 196.1 s | 2.33 s |
+| `owlv2` (text-prompted detection) | 84 | 0.940 | 3.54 | 0.255 | 0.71 | 0.904 | 17.5 s | 0.21 s |
+| `track-mil` (single detector seed per clip) | 84 | 0.857 | 0.86 | 0.311 | 0.68 | 0.989 | 612.7 s | 7.29 s |
+
+| Hybrid comparison | Positive references at IoU ≥ 0.50 | Median IoU | Negative references with a box | Uncertain references |
+| --- | ---: | ---: | ---: | ---: |
+| Held-out interiors | 26/26 (100%) | 0.923 | 0/1 | 1 |
+| Next boundary, before reset | 8/20 (40%) | 0.178 | 1/1 | 0 |
+
+Cross-route agreement uses the highest-ranked box on frames where both routes returned a box.
+The `agent` versus `hybrid` row includes the 26 positive anchors copied into the hybrid output.
 
 | Pair | Frames | Median IoU |
 | --- | ---: | ---: |
-| `agent` vs `owlv2` | 7 | 0.13 |
-| `agent` vs `track-mil` | 6 | 0.129 |
+| `agent` vs `hybrid` | 52 | 0.992 |
+| `agent` vs `owlv2` | 49 | 0.731 |
+| `agent` vs `track-mil` | 44 | 0.127 |
+| `hybrid` vs `owlv2` | 73 | 0.747 |
+| `hybrid` vs `track-mil` | 66 | 0.129 |
 | `owlv2` vs `track-mil` | 69 | 0.392 |
 
-Read as:
-
-- **The local detector floods.** `google/owlvit-base-patch32` at threshold 0.01 returns 3.54 boxes
-  per frame with a median area of a quarter of the image, and it fires on bare reef. It is a triage
-  tool, not a label source. The `owlv2-base-patch16-ensemble` checkpoint will not load under
-  transformers 4.57 ("state dictionary … corrupted"), so the ensemble was not tested.
-- **Propagation drifts, and slowly.** MIL tracking holds local consistency (temporal IoU 0.989
-  between neighbouring samples) while disagreeing with per-frame detection (0.392), which is exactly
-  the failure mode of a long single-seed track. It also costs 7.3 s per sampled frame because it
-  decodes and updates every frame of a 1080p clip.
-- **The agent route makes the tightest boxes and can abstain.** One box per positive frame plus one
-  explicit negative on a reef frame where the detector placed boxes; median box area 5.7% of the
-  frame versus 25.5%.
-- **Nobody has ground truth here.** These are agreement and self-consistency numbers, never accuracy.
-  The agent route covers 8 frames from one annotator, and its boxes are visual estimates.
-
-## What follows from it
-
-The measurement does not support any single route as a label source. It supports a hybrid whose
-parts are individually verified:
-
-1. An agent proposes and verifies boxes on a sampled frame set (its strength: tight boxes,
-   abstention, hard negatives).
-2. A local tracker propagates between verified frames within a window (its strength: cheap dense
-   coverage), with a re-anchor at every window boundary so drift cannot accumulate across a clip.
-3. Re-run this pilot on the hybrid and compare against the same frozen 84 frames before writing any
-   label. The acceptance bar is agreement with the agent boxes on window interiors, not with itself.
-
-Open questions the pilot could not answer: how many sampled frames per clip are enough to be
-`exhaustive`; whether agent boxes are tight enough for a one-class detector to learn scale from; how
-the 1,600 iNaturalist stills should be posed (whole-animal photos, no temporal context); and whether
-moving-camera clips (all 1,671 assets currently record `camera_mode: unknown`) need a different route.
+The route named `owlv2` uses `google/owlvit-base-patch32` at threshold 0.01. It returns 3.54 boxes
+per frame and fires on bare reef. The `owlv2-base-patch16-ensemble` checkpoint failed to load under
+Transformers 4.57. The single-seed MIL baseline has the highest temporal IoU and a median IoU of
+0.127 against visual references. Direct visual review yields one box when the octopus is visible
+and can record an explicit negative or abstain when the outline is uncertain. Its agreement with
+independently reviewed ground truth remains unmeasured.
 
 ## Evidence
 
-- [report.json](../tools/annotate/evidence/pilot-report.json) — the scored route comparison.
-- [agent-boxes.json](../tools/annotate/evidence/agent-boxes.json) — the agent route's boxes and its
-  explicit negative.
-- [frames.json](../tools/annotate/evidence/frames.json) — the frozen cohort with per-frame SHA-256.
-
-These are copies of `data/pilot/`, which is not tracked because `data/` is ignored; regenerate the
-whole set with the commands above.
+- Scoring writes `data/pilot/report.json`. The repository keeps a copy of the measured results.
+  [Pilot report](../tools/annotate/evidence/pilot-report.json)
+- The 56 frame judgments include visual boxes, explicit negatives and abstentions. Running the
+  agent import and hybrid commands uses the same judgments.
+  [Agent evidence](../tools/annotate/evidence/agent-boxes.json)
