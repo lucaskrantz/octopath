@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "errors": [],
+  "warnings": [
+    "train has 0 independent groups",
+    "val has 0 independent groups",
+    "test has 0 independent groups"
+  ],
+  "counts": {
+    "unassigned:video:reviewed": 3,
+    "source:furvus-zenodo": 1,
+    "source:commons-octopus-arm-kinematics": 1,
+    "source:commons-misc-octopus-clips": 1
+  },
+  "coverage": {
+    "instances": 1069,
+    "occluded": 899,
+    "reviewed_positive_frames": 1069,
+    "reviewed_negative_frames": 22,
+    "unoccluded": 170,
+    "motion:reaching": 1,
+    "motion:swimming": 1
+  },
+  "near_duplicate_pairs": [],
+  "independent_groups": 3
+}

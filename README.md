@@ -2,7 +2,7 @@
 
 Octopath detects octopuses in underwater video, keeps track IDs across frames, and forecasts up to two seconds of bounding-box-centre motion in a stable image reference. It exports H.264 playback, frame records and Parquet trajectories.
 
-The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local dataset holds 73 videos from 27 verified sources across 49 recording groups (4.61 GB, 44 minutes) plus 1,600 iNaturalist photographs, 5.42 GB and 1,673 assets in total. Real training and evaluation need annotations on that footage; the measured route comparison is in [annotation automation](docs/annotation-automation.md). [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
+The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local dataset holds 73 videos from 27 verified sources across 49 recording groups (4.61 GB, 44 minutes) plus 1,600 iNaturalist photographs, 5.42 GB and 1,673 assets in total. The first reviewed video cohort is ready for detector training. [Reviewed cohort](docs/annotation.md#first-reviewed-cohort) · [Annotation route comparison](docs/annotation-automation.md) · [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
 
 ## Quick start
 
@@ -16,14 +16,18 @@ uv run --no-sync octopus data acquire --sources configs/sources.yaml --output da
 uv run --no-sync octopus data validate --dataset data --pre-split
 ```
 
-Register additional recordings and stills with verified rights, then review and export annotations into `data/annotations/incoming`. The commands below require at least three reviewed recording groups to create the split, reviewed positives in train and validation for detector training, and eligible training and validation sequences for forecast selection. [Dataset setup](docs/dataset.md) · [Annotation protocol](docs/annotation.md)
+Prepare the first reviewed cohort and use it for the initial detector run. [Cohort and verification](docs/annotation.md#first-reviewed-cohort)
 
 ```bash
-uv run --no-sync octopus data import --input data/annotations/incoming --dataset data
-uv run --no-sync octopus data prepare --dataset data --seed 42
-uv run --no-sync octopus data validate --dataset data --require-splits
+uv run --no-sync python tools/annotate/reviewed/install.py --source data --output data/reviewed-pilot
+uv run --no-sync octopus data prepare --dataset data/reviewed-pilot --seed 42
 uv run --no-sync octopus train detector --config configs/detector.yaml \
-  --dataset data --output artifacts/detector
+  --dataset data/reviewed-pilot --output artifacts/detector
+```
+
+For a custom dataset, register recordings with verified rights and import annotations before preparing the dataset. Forecasting and calibration require eligible training, validation and calibration groups. In the commands below, set `--dataset` to the root of that prepared dataset. [Dataset setup](docs/dataset.md) · [Annotation protocol](docs/annotation.md)
+
+```bash
 uv run --no-sync octopus train forecaster --config configs/forecast.yaml \
   --pipeline-config configs/pipeline.yaml --dataset data \
   --detector artifacts/detector/best.pt --output artifacts/forecaster

@@ -79,3 +79,43 @@ pixel bytes in row-major order with `hashlib.sha256(frame.image.tobytes()).hexdi
 `octopus.video.decode.Decoder` on the acquired asset. For stills, use frame index `0` and the SHA-256
 of the acquired image file. The validator checks these hashes against the media and reports missing
 or mismatched evidence in `data/manifests/quality.json`.
+
+## First reviewed cohort
+
+Codex visually checked every decoded frame in three clips. The Furvus draft supplied 12 starting
+boxes. Additional box keyframes and the two new clips were annotated from indexed frame sheets.
+Every interpolated box was checked against its frame, with additional keyframes added where camera
+motion, arm position or clipping changed the box. Larger crops resolved the reef clip's exit.
+The labels use a single track per clip and include estimated visibility. Each empty frame inside
+an exhaustive range is an explicit negative. [Canonical labels](../tools/annotate/reviewed/labels) ·
+[Prompts, judgments and decoded frame hashes](../tools/annotate/reviewed/evidence)
+
+| Clip | Recording group | Seed 42 split | Positive frames | Negative ranges | Decoded frames |
+| --- | --- | --- | ---: | --- | ---: |
+| `furvus-eyebrow-01` | `furvus-tci-ethogram-pilot` | Train | 725 | None observed | 725 |
+| `octopus-vulgaris-5919` | `commons-octopus-vulgaris-5919` | Validation | 224 | 224–245 | 246 |
+| `kinematic-decomposition-and-cla-ents-movie4` | `commons-arm-kinematics` | Test | 120 | None observed | 120 |
+
+The initial cohort uses one clip per independent recording group. The Kora27 pilot clips have
+camouflaged reef footage, including an ambiguous opening in DSCF1708. This pass used the
+separate reef and arm-kinematics recordings to obtain three clips with confident full coverage.
+The boxes and presence decisions come from one automated reviewer. One group per split is enough
+to exercise the pipeline and gives limited evidence about performance on other recordings.
+
+From the repository root, point the installer at the acquired corpus and choose a new dataset
+root. It copies the three original media files with their provenance and installs the canonical
+labels and matching evidence. The example uses a subdirectory of the acquisition root.
+
+```bash
+uv run --no-sync python tools/annotate/reviewed/install.py --source data --output data/reviewed-pilot
+uv run --no-sync octopus data validate --dataset data/reviewed-pilot --pre-split
+uv run --no-sync octopus data prepare --dataset data/reviewed-pilot --seed 42
+cmp data/reviewed-pilot/manifests/split.json tools/annotate/reviewed/verification/split.json
+uv run --no-sync octopus data validate --dataset data/reviewed-pilot --require-splits
+```
+
+Pre-split and split validation reported zero errors for the cohort. Seed 42 froze the three
+assignments. The 1.5 Hz export contains 37 positive train frames, 14 positive and one negative
+validation frame, and six positive test frames. [Pre-split output](../tools/annotate/reviewed/verification/pre-split.json) ·
+[Frozen split](../tools/annotate/reviewed/verification/split.json) ·
+[Final quality report](../tools/annotate/reviewed/verification/quality.json)

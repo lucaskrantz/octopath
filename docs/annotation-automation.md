@@ -1,11 +1,10 @@
 # Automated annotation: policy and measured pilot
 
-**Status:** current — operator decisions of 2026-12-06, hybrid pilot results, and seven sparse drafts
-from 2026-12-08.
+**Status:** current — operator decisions of 2026-12-06 and hybrid pilot results of 2026-12-08.
 
-Seven videos in the local media manifest have sparse draft labels from direct visual review. Dataset
-preparation, splitting and detector training still require exhaustive review. The pilot below
-measured the candidate routes before those drafts were created. [Pilot drafts](annotation.md#seven-pilot-drafts)
+The annotation protocol in [annotation.md](annotation.md) describes the review workflow. This
+pilot measured how much of that workflow candidate routes could cover. The first dataset able
+to run `data prepare` used direct visual review. [Reviewed cohort](annotation.md#first-reviewed-cohort)
 
 ## Decisions
 
