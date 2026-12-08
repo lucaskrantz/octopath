@@ -14,6 +14,7 @@ sources:
       - asset_id: furvus-bipedal-04
         recording_group_id: furvus-tci-ethogram-pilot
         media_type: video
+        camera_mode: moving
         reference: https://zenodo.org/api/records/15863053/files/Supplementary_video__4_bipedal_locomotion.mp4/content
         size_bytes: 31811821
         sha256: fa0944b55fc8c439dba0f88b40b7ef8219608df0ee3c58fd0aa73b845a5306a2
@@ -21,6 +22,7 @@ sources:
       - asset_id: furvus-eyebrow-01
         recording_group_id: furvus-tci-ethogram-pilot
         media_type: video
+        camera_mode: moving
         reference: https://zenodo.org/api/records/15863053/files/Supplementary_video__1_Eyebrow_pulse_1.MP4/content
         size_bytes: 62585366
         sha256: 83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4
@@ -28,6 +30,7 @@ sources:
       - asset_id: furvus-trumpetfish-06
         recording_group_id: furvus-tci-ethogram-pilot
         media_type: video
+        camera_mode: moving
         reference: https://zenodo.org/api/records/15863053/files/Supplementary_video__6_potential_trumpetfish_mimicry.MP4/content
         size_bytes: 98464470
         sha256: 4171550e28c79f470f5163cf87447f9b3fcc6e065886dcc8076ca58df0973c91
@@ -94,126 +97,126 @@ sources:
         sha256: 00a034f0b68f32f867b391d667e14f4c567831e1a9c7db96215fe2b20f809e00
         size_bytes: 8899099
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: atlantic-white-spotted-octopus-vember-2026
         recording_group_id: commons-atlantic-white-spotted-vember-2026
         reference: ../data/staging/commons-misc-octopus-clips/atlantic-white-spotted-octopus-vember-2026.webm
         sha256: a78d1bc98cd3949f5a82c8f4a4f28dafeebec73155c4371c8095972555999dd7
         size_bytes: 101506832
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: caribbean-dwarf-octopus-260622
         recording_group_id: commons-caribbean-dwarf-octopus-260622
         reference: ../data/staging/commons-misc-octopus-clips/caribbean-dwarf-octopus-260622.mpg
         sha256: 2bfc75f38bd9b86c993740e5d2bc59dce40fe6e90f8bc0ac8eb1265a5ace851c
         size_bytes: 38930249
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: eggs-of-giant-pacific-octopus
         recording_group_id: commons-eggs-of-giant-pacific-octopus
         reference: ../data/staging/commons-misc-octopus-clips/eggs-of-giant-pacific-octopus.webm
         sha256: f8ca213dae6bed23de37d9ed2b6b97a64d96265d0cc86df758505b6561621ccd
         size_bytes: 33212915
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: giant-pacific-octopus-in-washington
         recording_group_id: commons-giant-pacific-octopus-in-washington
         reference: ../data/staging/commons-misc-octopus-clips/giant-pacific-octopus-in-washington.webm
         sha256: 9ec4002883ab5648a14b346dea2226994501c2a6cf45c5e84de3732625dd4d3b
         size_bytes: 44075958
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: hairy-octopus
         recording_group_id: commons-hairy-octopus
         reference: ../data/staging/commons-misc-octopus-clips/hairy-octopus.webm
         sha256: 3b99860fbd7406f9693533dd6fdc059335664cb84d55322e7ae85929e203d053
         size_bytes: 8513718
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: live-octopus-ready-for-consumption
         recording_group_id: commons-live-octopus-ready-for-consumption
         reference: ../data/staging/commons-misc-octopus-clips/live-octopus-ready-for-consumption.webm
         sha256: d262fd8e5c48f596939b61f8e75bd44accdbf94be23b20bc02eac5402fcca387
         size_bytes: 18836080
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: mimic-octopus-video
         recording_group_id: commons-mimic-octopus-video
         reference: ../data/staging/commons-misc-octopus-clips/mimic-octopus-video.webm
         sha256: 779fbd82e2c47ea8252aa6b56b2fe55153b156ed3dad3f0ea99eee1ea483ed58
         size_bytes: 6121475
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: moving-octopus-vulgaris-2005-01-14
         recording_group_id: commons-moving-octopus-vulgaris-2005-01-14
         reference: ../data/staging/commons-misc-octopus-clips/moving-octopus-vulgaris-2005-01-14.ogv
         sha256: c7d5a282d647348fc0d95c9377b0b5dd743cc5c31ccfce0e035b0bae91979e5e
         size_bytes: 3322755
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: octa1000
         recording_group_id: commons-octa1000
         reference: ../data/staging/commons-misc-octopus-clips/octa1000.webm
         sha256: 3528b1030927024dba3fa4c98f558c95496c0a36dd7540bdce7b5d4f5fd5daa4
         size_bytes: 4729076
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: octopus
         recording_group_id: commons-octopus
         reference: ../data/staging/commons-misc-octopus-clips/octopus.ogv
         sha256: 92ff3b916666b911f521fbb54f78fa58780fbdbb33dcc9f941214048c2b63f44
         size_bytes: 24069030
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: octopusfeedingcss
         recording_group_id: commons-octopusfeedingcss
         reference: ../data/staging/commons-misc-octopus-clips/octopusfeedingcss.mpg
         sha256: e420b3e18d0d02cec8ed38f32ce23f245cb5c2a1b0b380dca2328f1ac4fb6905
         size_bytes: 18509824
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: octopus-vulgaris-poulpe-commun
         recording_group_id: commons-octopus-vulgaris-poulpe-commun
         reference: ../data/staging/commons-misc-octopus-clips/octopus-vulgaris-poulpe-commun.webm
         sha256: 99ea46b47a594f000a4adeae82d696ef1c349a842aa6f1beb0d001317788d605
         size_bytes: 34759099
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: octopus-in-aquarium
         recording_group_id: commons-octopus-in-aquarium
         reference: ../data/staging/commons-misc-octopus-clips/octopus-in-aquarium.webm
         sha256: f3b1b2d93e47e6f2d761154bfa72ffc59102b46f446f8c19f704e3b37c3c0de3
         size_bytes: 5943261
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: octopus-vulgaris-5919
         recording_group_id: commons-octopus-vulgaris-5919
         reference: ../data/staging/commons-misc-octopus-clips/octopus-vulgaris-5919.ogg
         sha256: 795f390aff41a8a1b1477047b012d2b01a44eaa51e949579ba456b1601457a88
         size_bytes: 19477571
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: saltwater-state-park-octopus
         recording_group_id: commons-saltwater-state-park-octopus
         reference: ../data/staging/commons-misc-octopus-clips/saltwater-state-park-octopus.webm
         sha256: 1ed83ec27e1d7dab419d62575771c56ecdb04c55fb445ebff896ba7e57a716fc
         size_bytes: 80590033
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: sealife-munich-octopus-2
         recording_group_id: commons-sealife-munich-octopus-2
         reference: ../data/staging/commons-misc-octopus-clips/sealife-munich-octopus-2.ogv
         sha256: ae36644f9892b83ad9f7ed1a3f7f2c22febb8e364010e99160a894df55264a9e
         size_bytes: 50150436
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: sealife-munich-octopus
         recording_group_id: commons-sealife-munich-octopus
         reference: ../data/staging/commons-misc-octopus-clips/sealife-munich-octopus.ogv
         sha256: 02d230d048b609825defff85ea12bea2740e38874353b032fc9ad65d4f5fa90c
         size_bytes: 10260981
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: commons-plos-striped-octopus
     reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Behavior-and-Body-Patterns-of-the-Larger-Pacific-Striped-Octopus"
     creator: "R. L. Caldwell, R. Ross, A. Rodaniche and C. L. Huffard"
@@ -231,35 +234,35 @@ sources:
         sha256: be919ef5f9ccb78aab402fc834945c048634d4b4c7a2e476089d453f0556d0dc
         size_bytes: 9781753
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: behavior-and-body-patterns-of-t-134152-s003
         recording_group_id: commons-plos-0134152-striped-octopus
         reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s003.ogv
         sha256: c3c36544c869231319c488b5792709a0f9a85abcaa27c08cd122f30f25adab41
         size_bytes: 1073967
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: behavior-and-body-patterns-of-t-134152-s004
         recording_group_id: commons-plos-0134152-striped-octopus
         reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s004.ogv
         sha256: a821b9d1e02be0ccc2682043e247235f82d9a43157fca56768c8420e70a8bc07
         size_bytes: 8444269
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: behavior-and-body-patterns-of-t-134152-s005
         recording_group_id: commons-plos-0134152-striped-octopus
         reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s005.ogv
         sha256: 1afd97474299178d6c08503f891ebe3f7735670332e7352cc5428ef5152de06d
         size_bytes: 2455415
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: behavior-and-body-patterns-of-t-134152-s006
         recording_group_id: commons-plos-0134152-striped-octopus
         reference: ../data/staging/commons-plos-striped-octopus/behavior-and-body-patterns-of-t-134152-s006.ogv
         sha256: 0b35ac9dd0ce8f4e2302d908f4637452c5c5e3d8fcb83ef687b5604ec840682e
         size_bytes: 17574476
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: commons-plos-octopus-maya
     reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Chemical-Tools-of-Octopus-maya-during-Crab-Predation"
     creator: "D. Pech-Puch, H. Cruz-Lopez, C. Canche-Ek and collaborators"
@@ -277,49 +280,49 @@ sources:
         sha256: fadf78ddfe3b8657eada4830325ae0968483a9b0f3e3beae33036cd91606c1ed
         size_bytes: 3486480
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: chemical-tools-of-octopus-maya-148922-s010
         recording_group_id: commons-plos-0148922-octopus-maya
         reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s010.ogv
         sha256: 28e0b4f644c2e680e8387f9da2a69afb8cf8e129632573051d3b794cf0c1d8f8
         size_bytes: 4527456
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: chemical-tools-of-octopus-maya-148922-s011
         recording_group_id: commons-plos-0148922-octopus-maya
         reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s011.ogv
         sha256: 317ac07dfd35bcf941529fef5c3861899b8c1438e50607b14548374b239d97d7
         size_bytes: 3362823
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: chemical-tools-of-octopus-maya-148922-s013
         recording_group_id: commons-plos-0148922-octopus-maya
         reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s013.ogv
         sha256: 51f2301cec2fabbce57f009cc9b3caf679828549926c55e86f5cde12450ddc3a
         size_bytes: 5751187
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: chemical-tools-of-octopus-maya-148922-s014
         recording_group_id: commons-plos-0148922-octopus-maya
         reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s014.ogv
         sha256: efbb240b174dc1edb58250eef3464faac046fefbcf11227a6cc04ad83fe37f9d
         size_bytes: 3147007
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: chemical-tools-of-octopus-maya-148922-s009
         recording_group_id: commons-plos-0148922-octopus-maya
         reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s009.ogv
         sha256: 1fa3ee466fabfedf9e5f141f33b44378790d6a2646514d001e544102806a32b0
         size_bytes: 3947859
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: chemical-tools-of-octopus-maya-148922-s012
         recording_group_id: commons-plos-0148922-octopus-maya
         reference: ../data/staging/commons-plos-octopus-maya/chemical-tools-of-octopus-maya-148922-s012.ogv
         sha256: 6639893e5a8b5b9de4bf07ebab092cc1f4fcc52960b4fb8525ab9ba8cac64d16
         size_bytes: 6025595
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: commons-noaa-deep-sea
     reference: "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses"
     creator: NOAA Office of Ocean Exploration and Research
@@ -337,42 +340,42 @@ sources:
         sha256: ab8a5b8a473dfdd79b729f35936a37d559ff287791fecf09752487c6f961d875
         size_bytes: 21811980
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: graneledone-boreopacifica-flees
         recording_group_id: commons-noaa-graneledone-boreo-ifica-flees
         reference: ../data/staging/commons-noaa-deep-sea/graneledone-boreopacifica-flees.webm
         sha256: 35ef3a2c3a5548136c064231aae790b3b724aaef45f22aa38861a7a54f86ae17
         size_bytes: 10304254
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: graneledone-boreopacifica-seafloor
         recording_group_id: commons-noaa-graneledone-boreo-ca-seafloor
         reference: ../data/staging/commons-noaa-deep-sea/graneledone-boreopacifica-seafloor.webm
         sha256: 73b31576da3b9348a1c9ad885979e5758870059b076b1d6fa22b0d78cc970652
         size_bytes: 15007815
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: new-octopus-species-2016-hohonu-deep-waters
         recording_group_id: commons-noaa-new-octopus-speci-deep-waters
         reference: ../data/staging/commons-noaa-deep-sea/new-octopus-species-2016-hohonu-deep-waters.webm
         sha256: 4591f5df8b97916a3b527423b5ca8a7666f05da14375b27b7ad2e6e6aba7bbf6
         size_bytes: 6903083
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: very-deep-ghostlike-incirrate-o--moana-2016
         recording_group_id: commons-noaa-very-deep-ghostli--moana-2016
         reference: ../data/staging/commons-noaa-deep-sea/very-deep-ghostlike-incirrate-o--moana-2016.webm
         sha256: c5e230d80cb63e0e73e1bb5918a26e1c0d0e369804bb602e9ef69ce36131f859
         size_bytes: 252020028
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: wk215-deep-sea-octopuses
         recording_group_id: commons-noaa-wk215-deep-sea-octopuses
         reference: ../data/staging/commons-noaa-deep-sea/wk215-deep-sea-octopuses.webm
         sha256: 0bd0eab901319e7e26532a2d98cee6191b7d10c52ff1af7b0003752da425b841
         size_bytes: 9507971
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: commons-octopus-arm-kinematics
     reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Kinematic-decomposition-and-classification-of-octopus-arm-movements"
     creator: "I. Zelman, M. Titon, Y. Yekutieli and collaborators"
@@ -390,14 +393,14 @@ sources:
         sha256: 8efba4c765fcef80238b32fecfa1b0092bc3d481de51326dd23f123ddd33fe42
         size_bytes: 1029166
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: kinematic-decomposition-and-cla-ents-movie4
         recording_group_id: commons-arm-kinematics
         reference: ../data/staging/commons-octopus-arm-kinematics/kinematic-decomposition-and-cla-ents-movie4.ogv
         sha256: 51cf81f7671669b5674e32a29dc57bb922140ef40002cc07851ff4bf832d2782
         size_bytes: 183826
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-1558261
     reference: "https://figshare.com/articles/1558261"
     creator: Jasper Montana; Julian K. Finn; Mark D. Norman
@@ -416,7 +419,7 @@ sources:
         md5: def212fc8b2c4944bedcedcc5c61139c
         size_bytes: 5998845
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: figshare-1558261-beh-3313-supp-ary-video-2
         recording_group_id: figshare-1558261
         reference: ../data/staging/figshare-1558261/figshare-1558261-beh-3313-supp-ary-video-2.mov
@@ -424,7 +427,7 @@ sources:
         md5: 1cbf639fd8b2bc2ac86baf8a1fdf7339
         size_bytes: 7320833
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: figshare-4239260
     reference: "https://figshare.com/articles/4239260"
     creator: Toshifumi Wada
@@ -443,7 +446,7 @@ sources:
         md5: 6e232c1dd171717702fb26f0d11e9776
         size_bytes: 112730112
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: figshare-5951587
     reference: "https://figshare.com/articles/5951587"
     creator: Noam Josef
@@ -462,7 +465,7 @@ sources:
         md5: 550e6ace69f9b5d4a042990c1ec3eec1
         size_bytes: 15087796
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-5951590
     reference: "https://figshare.com/articles/5951590"
     creator: Noam Josef
@@ -481,7 +484,7 @@ sources:
         md5: c8feb065019df72c875d4bb884a39398
         size_bytes: 2277350
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-5951593
     reference: "https://figshare.com/articles/5951593"
     creator: Noam Josef
@@ -500,7 +503,7 @@ sources:
         md5: 6f3e50f6e407c16a57c7eb795e803b01
         size_bytes: 2650548
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-5951596
     reference: "https://figshare.com/articles/5951596"
     creator: Noam Josef
@@ -519,7 +522,7 @@ sources:
         md5: d8f79320535512afd1c68e7246e05ccf
         size_bytes: 4446508
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-5951599
     reference: "https://figshare.com/articles/5951599"
     creator: Noam Josef
@@ -538,7 +541,7 @@ sources:
         md5: 75085664e1db550aac70886ee85df92e
         size_bytes: 2189347
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-8052482
     reference: "https://figshare.com/articles/8052482"
     creator: Luis Nahmad-Rohen; Misha Vorobyev
@@ -557,7 +560,7 @@ sources:
         md5: ea57bcbb896a8d2f62da7df77e1d7f45
         size_bytes: 22117084
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-9209522
     reference: "https://figshare.com/articles/9209522"
     creator: Sumire Kawashima; Akira Amida; Yuzuru Ikeda
@@ -576,7 +579,7 @@ sources:
         md5: 653b07390dccf5bd1461285739e1235d
         size_bytes: 796444
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: figshare-13622684
     reference: "https://figshare.com/articles/13622684"
     creator: Manuella Dultra Jesus; João Bráullio de Luna Sales; Rodrigo Silvestre Martins; Jonathan Stuart Ready; Tarcisio Augusto S. Costa; Jonathan D. Ablett; Alexandre Schiavetti
@@ -595,7 +598,7 @@ sources:
         md5: 6f222788d57ef2134f541188f5253844
         size_bytes: 11412766
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: figshare-20341842
     reference: "https://figshare.com/articles/20341842"
     creator: Li Bian; Fenghui Li; Qing Chang; Changlin Liu; Jie Tan; Shengnong Zhang; Xuemei Li; Meishuai Li; Yikang Sun; Rongjing Xu; Siqing Chen
@@ -614,7 +617,7 @@ sources:
         md5: c20ef3e5c20ab36f73b5e4157d0b6c43
         size_bytes: 30405594
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: figshare-20725027
     reference: "https://figshare.com/articles/20725027"
     creator: Piero Amodio; Graziano Fiorito
@@ -633,7 +636,7 @@ sources:
         md5: 605412c79a9dcabce0aa4df19f0e5ea1
         size_bytes: 1111438
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-20725036
     reference: "https://figshare.com/articles/20725036"
     creator: Piero Amodio; Graziano Fiorito
@@ -652,7 +655,7 @@ sources:
         md5: 58771e45775281e4fe1a887885552c91
         size_bytes: 5362547
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-20725039
     reference: "https://figshare.com/articles/20725039"
     creator: Piero Amodio; Graziano Fiorito
@@ -671,7 +674,7 @@ sources:
         md5: 28ae485a850c7e047fc21d853e012a5b
         size_bytes: 4558943
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-20725042
     reference: "https://figshare.com/articles/20725042"
     creator: Piero Amodio; Graziano Fiorito
@@ -690,7 +693,7 @@ sources:
         md5: 119dd26feab3c3d35e52ca9aad13eba6
         size_bytes: 1961784
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-23574264
     reference: "https://figshare.com/articles/23574264"
     creator: Qian Hui Qiaz Hua; Manuel Nande; Zoe Doubleday; Bronwyn Gillanders
@@ -709,7 +712,7 @@ sources:
         md5: fc3f99f67cb625e46b635a15b1fef14b
         size_bytes: 40179811
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: figshare-23574264-isopod-consum-on-by-mus02
         recording_group_id: figshare-23574264
         reference: ../data/staging/figshare-23574264/figshare-23574264-isopod-consum-on-by-mus02.mp4
@@ -717,7 +720,7 @@ sources:
         md5: 36da97f7c6e7be8ffcd642651a9ad0e6
         size_bytes: 51761246
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: figshare-23574264-isopod-consum-on-by-isp06
         recording_group_id: figshare-23574264
         reference: ../data/staging/figshare-23574264/figshare-23574264-isopod-consum-on-by-isp06.mp4
@@ -725,7 +728,7 @@ sources:
         md5: b58fea57114f8b5ebf463be3816b2fa8
         size_bytes: 27580632
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: figshare-23574264-amphipod-cons-on-by-mus05
         recording_group_id: figshare-23574264
         reference: ../data/staging/figshare-23574264/figshare-23574264-amphipod-cons-on-by-mus05.mp4
@@ -733,7 +736,7 @@ sources:
         md5: a76a9933e4f979162d2182823ee579d0
         size_bytes: 107295869
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: figshare-23574264-first-prey-contact
         recording_group_id: figshare-23574264
         reference: ../data/staging/figshare-23574264/figshare-23574264-first-prey-contact.mp4
@@ -741,7 +744,7 @@ sources:
         md5: 155fb84473d0bc04f706c082e53d201d
         size_bytes: 98175739
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: figshare-23574264-unsuccessful-n-amphipods
         recording_group_id: figshare-23574264
         reference: ../data/staging/figshare-23574264/figshare-23574264-unsuccessful-n-amphipods.mp4
@@ -749,7 +752,7 @@ sources:
         md5: 5a3f900b695766914afd59d900cb8286
         size_bytes: 75369365
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-29494452
     reference: "https://figshare.com/articles/29494452"
     creator: Katarina Jarmoluk; Galit Pelled
@@ -768,7 +771,7 @@ sources:
         md5: 924ae91b7179629e37b51101bd043d2d
         size_bytes: 7432352
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: figshare-34021392
     reference: "https://figshare.com/articles/34021392"
     creator: Isabella Mullins; Jordan S. Goetze; Michael D. Amor; John K. Keesing; Lisa Kirkendale; Inês Leal
@@ -787,7 +790,7 @@ sources:
         md5: 02e1edd1a54b477f56682137d746952e
         size_bytes: 435108965
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: commons-kora27-red-sea
     reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Krake+Octopus"
     creator: Kora27
@@ -805,28 +808,28 @@ sources:
         sha256: 193ff20e4d5e44be417a012652bdcdb5c774338edbc2342d620e3545df0989c3
         size_bytes: 486494539
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: krake-octopus-vulgaris-im-roten-en-dscf1708
         recording_group_id: commons-kora27-red-sea
         reference: ../data/staging/commons-kora27-red-sea/krake-octopus-vulgaris-im-roten-en-dscf1708.webm
         sha256: 2886eb0f333963517237a7cae792fb2f91a1171a0f14a5d68403570ce439030e
         size_bytes: 1072104351
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: krake-octopus-vulgaris-im-roten-en-dscf1712
         recording_group_id: commons-kora27-red-sea
         reference: ../data/staging/commons-kora27-red-sea/krake-octopus-vulgaris-im-roten-en-dscf1712.webm
         sha256: c102b332efadab6f701a0cc6518d3fa3265c1294b43e5a42088e885f7f028d13
         size_bytes: 299059195
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: krake-octopus-vulgaris-im-roten-en-dscf1713
         recording_group_id: commons-kora27-red-sea
         reference: ../data/staging/commons-kora27-red-sea/krake-octopus-vulgaris-im-roten-en-dscf1713.webm
         sha256: 435213899ba44f393c8e84a120e3cfbd6f82292a7e80a0a815480fe16c3f3959
         size_bytes: 576485914
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
   - source_id: commons-plos-puzzle-octopus
     reference: "https://commons.wikimedia.org/wiki/Special:Search?search=Pull-or-Push-Octopuses-Solve-a-Puzzle-Problem"
     creator: "J. N. Richter, B. Hochner and M. J. Kuba"
@@ -844,14 +847,14 @@ sources:
         sha256: 9b575a59050ac280f4196fafbe508013d976ef4c4cee275b0a035e9f5e4338f8
         size_bytes: 1360700
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
       - asset_id: pull-or-push-octopuses-solve-a-152048-s005
         recording_group_id: commons-plos-0152048-puzzle
         reference: ../data/staging/commons-plos-puzzle-octopus/pull-or-push-octopuses-solve-a-152048-s005.ogv
         sha256: 3d0ac6e4b052c898e7e7631d47d1d9ca2091c8d9e048b2ef6a9ee2edf390b307
         size_bytes: 768849
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: commons-plos-sucker-morphology
     reference: "https://commons.wikimedia.org/wiki/Special:Search?search=The-Morphology-and-Adhesion-Mechanism-of-Octopus-vulgaris-Suckers"
     creator: "F. Tramacere, L. Beccai and M. Kuba"
@@ -869,14 +872,14 @@ sources:
         sha256: 118aee1bdd45c19b6cbb5c8bdb65a558e23042f7b6811321b5a22af21cdbeb51
         size_bytes: 4591783
         media_type: video
-        camera_mode: unknown
+        camera_mode: moving
       - asset_id: the-morphology-and-adhesion-mec-065074-s002
         recording_group_id: commons-plos-0065074-suckers
         reference: ../data/staging/commons-plos-sucker-morphology/the-morphology-and-adhesion-mec-065074-s002.ogv
         sha256: a9877100148bff71b4e443172c42e28a4555a9863055c134fa8757ae9e3c286b
         size_bytes: 1432147
         media_type: video
-        camera_mode: unknown
+        camera_mode: static
   - source_id: inat-octopoda-cc-by-nc
     reference: "https://www.inaturalist.org/taxa/47458-Octopoda"
     creator: iNaturalist observers (per-photo credits in manifests/attribution.json)
