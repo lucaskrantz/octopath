@@ -1,10 +1,12 @@
 from collections import Counter, defaultdict
+from hashlib import sha256
 from pathlib import Path
 
 from av.error import FFmpegError
 
 from octopus.datasets.acquire import media_info
 from octopus.datasets.manifest import load_manifest, read_labels, reviewed
+from octopus.datasets.review_evidence import agent_frame_hashes
 from octopus.io import checksum, dataset_path, fingerprint, read_json, write_json
 from octopus.types import clip_box
 from octopus.video.decode import Decoder
@@ -97,6 +99,7 @@ def validate(root: Path, require_splits: bool = False) -> dict:
             for i, (start, end) in enumerate(labels.reviewed_ranges):
                 if start < 0 or end < start or (i and labels.reviewed_ranges[i - 1][1] >= start):
                     raise ValueError("invalid or overlapping review ranges")
+            evidence_hashes = agent_frame_hashes(root, a, labels)
             needed = {label.frame_index for label in labels.annotations}
             timestamps = {}
             last = 0
@@ -107,8 +110,18 @@ def validate(root: Path, require_splits: bool = False) -> dict:
                         raise ValueError("changing video dimensions")
                     if last in needed:
                         timestamps[last] = frame.timestamp
+                    expected_hash = evidence_hashes.get(last)
+                    if (
+                        expected_hash is not None
+                        and sha256(frame.image.tobytes()).hexdigest() != expected_hash
+                    ):
+                        raise ValueError(f"agent review evidence SHA-256 mismatch for frame {last}")
             else:
                 timestamps = {0: 0.0}
+                if 0 in evidence_hashes and evidence_hashes[0] != a.sha256:
+                    raise ValueError("agent review evidence SHA-256 mismatch for frame 0")
+            if evidence_hashes and max(evidence_hashes) > last:
+                raise ValueError("agent review evidence frame index extends beyond decoded media")
             if any(end > last for _, end in labels.reviewed_ranges):
                 raise ValueError("review ranges extend beyond decoded media")
             identities = set()

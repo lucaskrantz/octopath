@@ -12,12 +12,6 @@ Record a verified camera mode in the source asset before acquisition. For an alr
 
 The sidecar below shows the format. Replace the illustrative range with the actual inclusive, zero-based decoded frame ranges. A video XML import without a sidecar remains a draft.
 
-An automated reviewer may hold `reviewed_by` when its identity and inputs are recorded: write
-`agent:<model-or-agent-id>@<prompt-sha256-prefix>`, keep the prompt, response and frame hashes as
-evidence, and never use a person's name. Machine output that covers only part of a clip, or that
-omits explicit negatives, stays `draft`. See [annotation automation](annotation-automation.md) for the
-operator decision and the measured comparison of candidate routes.
-
 ```json
 {
   "reviewed_by": "Reviewer name",
@@ -34,3 +28,29 @@ The canonical JSON uses `schema_version`, `asset_id`, the same review fields, an
 uv run --no-sync octopus data import --input data/annotations/incoming --dataset data
 uv run --no-sync octopus data validate --dataset data --pre-split
 ```
+
+## Agent review evidence
+
+Set `reviewed_by` to `agent:<model-or-agent-id>@<prompt-sha256-prefix>` for an automated review.
+Keep machine output as `draft` when it covers only part of a clip or omits explicit negatives.
+See [annotation automation](annotation-automation.md) for the review policy and measured comparison
+of candidate routes.
+
+Before validation, save `data/annotations/evidence/<asset-id>.json` for each agent-signed draft or
+reviewed label. The evidence JSON contains these fields.
+
+| Field | Value |
+| --- | --- |
+| `schema_version` | `1`, the version of the evidence format |
+| `asset_id`, `asset_sha256` | The asset ID and SHA-256 of the acquired media file from `data/manifests/media.json` |
+| `prompt`, `response` | The exact prompt and raw agent response as strings |
+| `prompt_sha256` | SHA-256 of the UTF-8 prompt. The lowercase hex suffix in `reviewed_by` must be a prefix of this digest. |
+| `schema_sha256` | `fingerprint(Labels.model_json_schema())` |
+| `labels_sha256` | `fingerprint(labels.model_dump(mode="json"))` for the imported canonical `Labels` instance, including its reviewer and frame ranges |
+| `frames` | Array of `{ "frame_index": 0, "sha256": "<64 lowercase hex characters>" }` records, one per frame index. Include every annotated frame and every frame within the inclusive `reviewed_ranges`, including negatives. |
+
+Use `octopus.io.fingerprint` for the JSON hashes. For video frame records, hash the decoded BGR
+pixel bytes in row-major order with `hashlib.sha256(frame.image.tobytes()).hexdigest()`, using
+`octopus.video.decode.Decoder` on the acquired asset. For stills, use frame index `0` and the SHA-256
+of the acquired image file. The validator checks these hashes against the media and reports missing
+or mismatched evidence in `data/manifests/quality.json`.

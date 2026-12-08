@@ -8,6 +8,7 @@
 **Done when:** at least three independent recording groups carry `reviewed` labels signed by an agent with recorded evidence, each label being exhaustive over the whole decoded clip with `reviewed_ranges` covering every frame and explicit negatives where the animal is absent; `octopus data prepare --dataset data --seed 42` exits 0 and freezes `data/manifests/split.json` with at least three reviewed independent groups; and `data/manifests/quality.json` reports zero errors.
 **Verify:** `uv run --no-sync octopus data validate --dataset data --pre-split` exits 0, `uv run --no-sync octopus data prepare --dataset data --seed 42` exits 0, and `data/manifests/split.json` names the reviewed groups with a fingerprint. Record both command outputs as ticket evidence.
 **Depends on:** T-003, T-004
+**Reviewed:** 2026-12-08 — Confirmed after T-003. Save evidence for every annotated and reviewed frame, including negatives.
 
 ## Context
 
