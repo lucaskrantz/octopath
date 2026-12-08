@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "sampling_hz": 1.5,
+  "assets": {
+    "furvus-eyebrow-01": [
+      "furvus-tci-ethogram-pilot",
+      "train",
+      "83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4"
+    ],
+    "kinematic-decomposition-and-cla-ents-movie4": [
+      "commons-arm-kinematics",
+      "test",
+      "51cf81f7671669b5674e32a29dc57bb922140ef40002cc07851ff4bf832d2782"
+    ],
+    "octopus-vulgaris-5919": [
+      "commons-octopus-vulgaris-5919",
+      "val",
+      "795f390aff41a8a1b1477047b012d2b01a44eaa51e949579ba456b1601457a88"
+    ]
+  },
+  "fingerprint": "9ba6477fee95e1d1698c50a6db923f89423d1ad2c302b840cffa14325043efb6"
+}
