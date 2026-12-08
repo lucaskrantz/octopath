@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "errors": [],
+  "warnings": [
+    "train has 1 independent groups",
+    "test has 2 independent groups"
+  ],
+  "counts": {
+    "train:video:reviewed": 1,
+    "source:furvus-zenodo": 1,
+    "val:video:reviewed": 4,
+    "source:commons-misc-octopus-clips": 3,
+    "source:commons-kora27-red-sea": 1,
+    "test:video:reviewed": 2,
+    "source:commons-noaa-deep-sea": 1,
+    "source:figshare-34021392": 1
+  },
+  "coverage": {
+    "instances": 1409,
+    "occluded": 952,
+    "reviewed_positive_frames": 1105,
+    "reviewed_negative_frames": 44,
+    "unoccluded": 457
+  },
+  "near_duplicate_pairs": [],
+  "independent_groups": 7
+}

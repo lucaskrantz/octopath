@@ -1,0 +1,21 @@
+{
+  "clip_id": "octopus-vulgaris-5919",
+  "reviewer": "independent blind review",
+  "coordinate_system": "original decoded pixels, [left, top, right, bottom) on 1920 × 1080",
+  "reviewed_inclusive": [96, 245],
+  "inspection": "Inspected every full-frame thumbnail 96–245 in source order. Checked full-frame coordinate grids around keyframes, the native frame 96, and close-up sequences on the top and bottom borders and for final exit at 217–232.",
+  "frame_status_intervals": {"positive": [[96, 223]], "negative": [[224, 245]], "uncertain": []},
+  "tracks": [
+    {
+      "id": "ov5919-A",
+      "description": "A single pinkish octopus uses its arms among green algae, lifts its mantle and leaves diagonally through the upper-right field. The disconnected small curl at lower left in the early frames shares appearance and movement with the other arms and is attributable to this individual. The final pink arm tip is still visibly present at the right boundary in frame 223, gone at 224. No reappearance within the excerpt.",
+      "visible_intervals": [[96, 223]], "visibility_gaps": [],
+      "truncated_intervals": [[129, 163], [176, 223]], "truncation_uncertain_intervals": [[123, 128], [164, 175]],
+      "partially_occluded_intervals": [[96, 191]],
+      "keyframes": {"96": [339, 211, 1328, 997], "108": [337, 211, 1374, 1018], "124": [336, 211, 1431, 1073], "132": [331, 210, 1408, 1080], "144": [347, 201, 1473, 1080], "157": [375, 189, 1622, 1080], "168": [433, 105, 1615, 1018], "173": [482, 41, 1671, 1003], "176": [549, 0, 1767, 1080], "178": [617, 0, 1832, 1080], "180": [595, 0, 1920, 1080], "185": [787, 0, 1920, 963], "192": [830, 0, 1819, 682], "200": [1101, 0, 1920, 368], "208": [1360, 0, 1920, 387], "216": [1594, 0, 1920, 280], "220": [1790, 0, 1920, 184], "222": [1843, 81, 1920, 126], "223": [1893, 72, 1920, 94]}
+    }
+  ],
+  "uncertain_regions": [
+    {"id": "ov5919-lower-arm-edge", "frames": [123, 175], "description": "Lower arm bends through the bottom border for part of this stretch and intermittently passes under dense green algae. I mark the definite portion of border contact separately. The uncovered neck and mantle stay clearly visible."}
+  ]
+}

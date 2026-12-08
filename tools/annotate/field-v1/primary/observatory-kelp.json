@@ -1,0 +1,15 @@
+{
+  "negative": [[82,88],[106,108]],
+  "presence_uncertain": [[89,89],[104,105]],
+  "tracks": [
+    {"id": 0, "occluded": [[90,92],[98,103]], "segments": [[
+      [90,218,302,400,689], [91,301,318,506,673], [92,327,362,496,734],
+      [93,310,341,540,908], [94,227,422,554,1000], [95,241,506,556,1000],
+      [96,260,512,570,1000], [97,320,545,591,1000], [98,350,567,596,1000],
+      [99,339,590,616,1000], [100,333,603,610,1000], [101,367,609,717,1000],
+      [102,553,694,990,1000], [103,617,713,1000,1000]
+    ]]}
+  ],
+  "challenges": {"empty_background": [[82,88],[106,108]], "occlusion": [[90,92],[98,103]], "reappearance": [[92,94]], "static_camera": [[82,108]]},
+  "primary_note": "The octopus emerges from behind the housing and crosses a kelp frond. The visible mantle and arms clear the frond in frames 92–94. In 104–105 the animal and kelp at the bottom edge cannot be separated confidently."
+}

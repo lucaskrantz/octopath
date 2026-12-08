@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "field-v1",
+  "first_detector_split_fingerprint": "9ba6477fee95e1d1698c50a6db923f89423d1ad2c302b840cffa14325043efb6",
+  "split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+  "forecast_configuration": {
+    "detector": {
+      "model": "yolox-nano",
+      "num_classes": 1,
+      "class_names": [
+        "octopus"
+      ],
+      "input_size": 416,
+      "max_epochs": 100,
+      "patience": 20,
+      "batch_size": "auto",
+      "seed": 42,
+      "pretrained": true,
+      "device": "auto",
+      "confidence": 0.1,
+      "nms_iou": 0.45,
+      "optimizer": "SGD",
+      "learning_rate": 0.01
+    },
+    "tracker": {
+      "backend": "bytetrack",
+      "high_confidence": 0.5,
+      "low_confidence": 0.1,
+      "high_match_iou": 0.25,
+      "low_match_iou": 0.3,
+      "minimum_confirmed_observations": 3,
+      "lost_seconds": 0.8,
+      "appearance_weight": 0.35
+    },
+    "forecast": {
+      "sample_rate_hz": 5,
+      "observation_seconds": 2.0,
+      "prediction_seconds": 2.0,
+      "min_valid_history_fraction": 0.8,
+      "max_observation_gap_seconds": 0.4,
+      "minimum_confirmed_observations": 3,
+      "velocity_window_s": 0.8,
+      "process_noise": 20.0,
+      "measurement_noise": 4.0,
+      "max_target_gap_s": 0.25,
+      "moving_threshold_diagonal": 0.012,
+      "noninferiority_fraction": 0.05,
+      "hidden_size": 64,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 15,
+      "gradient_clip": 1.0,
+      "seed": 42,
+      "device": "cpu",
+      "nominal_coverage": 0.9,
+      "minimum_calibration_groups": 5,
+      "minimum_calibration_samples": 30
+    },
+    "camera": {
+      "mode": "auto",
+      "min_matches": 20,
+      "min_inlier_ratio": 0.65,
+      "max_residual_px": 2.0,
+      "static_motion_px": 1.0,
+      "max_step_fraction": 0.12,
+      "max_drift_fraction": 0.3,
+      "cut_histogram_distance": 0.7,
+      "max_frame_gap_s": 1.0,
+      "recovery_frames": 3
+    },
+    "render": {
+      "preset": "compact",
+      "visible_confidence": 0.5,
+      "trail_seconds": 3.0,
+      "uncertainty": true,
+      "audio": false,
+      "box_color": [
+        230,
+        82,
+        30
+      ],
+      "forecast_color": [
+        30,
+        240,
+        250
+      ]
+    }
+  },
+  "clips": [
+    {
+      "id": "reef-exit",
+      "source_asset": "octopus-vulgaris-5919",
+      "split": "val",
+      "source_frames": [
+        96,
+        245
+      ],
+      "source_sha256": "795f390aff41a8a1b1477047b012d2b01a44eaa51e949579ba456b1601457a88",
+      "asset_id": "field-v1-reef-exit",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-octopus-vulgaris-5919",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/octopus-vulgaris-5919.ogg",
+      "media_sha256": "27666ce20dff3e821049278763a83fc6d5beabe75e77f226615858aff82c250e",
+      "labels_sha256": "fc10c60a27e9801f30df71da04986da51f2ef49e12e20cc685c5ef86b3ded37f",
+      "first_review_sha256": "06989917ec70c0cd644fac35138209c205b7300cd0bb098b2dfff601419635e3",
+      "adjudication_sha256": "6c742f7c85a5e5b66b7ce98a409fea03a495e11c4e9e0d0234cb312fa3401c05",
+      "review_disagreement_source_ranges": [
+        [
+          223,
+          223
+        ]
+      ],
+      "independent_review_sha256": "9e425b5acdb2881a01b4d099152e084c57f643f7010c041565ec39636486c32f",
+      "camera_mode": "static",
+      "counts": {
+        "frames": 150,
+        "positive_frames": 128,
+        "negative_frames": 22,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 6,
+        "moving_forecast_windows": 6,
+        "review_disagreement_frames": 1,
+        "challenge_frames:empty_background": 22,
+        "challenge_frames:occlusion": 80,
+        "challenge_frames:static_camera": 150
+      }
+    },
+    {
+      "id": "observatory-kelp",
+      "source_asset": "an-octopus-is-visiting-the-emso-00384-49520",
+      "split": "val",
+      "source_frames": [
+        82,
+        108
+      ],
+      "source_sha256": "00a034f0b68f32f867b391d667e14f4c567831e1a9c7db96215fe2b20f809e00",
+      "asset_id": "field-v1-observatory-kelp",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-an-octopus-is-visiting-00384-49520",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/an-octopus-is-visiting-the-emso-00384-49520.webm",
+      "media_sha256": "360273f6e3dd11380da6052a7e2a2f69757d54fc02c0a7c07ede543c47a5f55d",
+      "labels_sha256": "88aba74664611a5868da8e7340b6ae65658d02e14c5a35819543ce125662319a",
+      "first_review_sha256": "fe3ef4d149bd75c7c720d9268c571f6ccdb244aee38c715f104f6f6fcac25208",
+      "adjudication_sha256": "081e1cc0283e18b05012ff98c28963584ab0184563687f3330f5622a1d750459",
+      "review_disagreement_source_ranges": [
+        [
+          88,
+          88
+        ],
+        [
+          90,
+          91
+        ],
+        [
+          104,
+          104
+        ]
+      ],
+      "independent_review_sha256": "043d15bb57e00ec8827fc8ed5e78dd996d55eba9064778789d1a809b20022a62",
+      "camera_mode": "static",
+      "counts": {
+        "frames": 27,
+        "positive_frames": 15,
+        "negative_frames": 9,
+        "presence_uncertain_frames": 3,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "review_disagreement_frames": 4,
+        "challenge_frames:empty_background": 9,
+        "challenge_frames:occlusion": 15,
+        "challenge_frames:reappearance": 3,
+        "challenge_frames:static_camera": 27
+      }
+    },
+    {
+      "id": "red-sea-camouflage",
+      "source_asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "split": "val",
+      "source_frames": [
+        2073,
+        2110
+      ],
+      "source_sha256": "193ff20e4d5e44be417a012652bdcdb5c774338edbc2342d620e3545df0989c3",
+      "asset_id": "field-v1-red-sea-camouflage",
+      "source_id": "commons-kora27-red-sea",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Special:Search?search=Krake+Octopus",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "CC BY-SA 4.0",
+      "source_attribution": "Kora27, Octopus vulgaris in the Red Sea, Egypt, Wikimedia Commons, CC BY-SA 4.0. Derived clips must stay under the same licence.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "recording_group_id": "commons-kora27-red-sea",
+      "source_reference": "../data/staging/commons-kora27-red-sea/krake-octopus-vulgaris-im-roten-en-dscf1592.webm",
+      "media_sha256": "566939df9a7ee587fa74864e80d8af2b927e74d757349ba71f4ba3f663b844ce",
+      "labels_sha256": "901464c03b8c95a8db12ab3f06c301687d3e9fa12a8ee10c93e875becf460b75",
+      "first_review_sha256": "e61eb3d912823433435891f308a6e24a8b557656183d1e10a2b97e88da84fe64",
+      "adjudication_sha256": "b965a7b83048b31341d2a02378c1d2cdbf5473f0c8028a0ccd940a0f21749491",
+      "review_disagreement_source_ranges": [],
+      "independent_review_sha256": "a5fff1be27ae7334f0da058c7c2a3a5b836184d70dae349a7b3e24cf81d0558c",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 38,
+        "positive_frames": 38,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "review_disagreement_frames": 0,
+        "challenge_frames:camouflage": 22,
+        "challenge_frames:moving_camera": 38
+      }
+    },
+    {
+      "id": "mimic-reappearance",
+      "source_asset": "mimic-octopus-video",
+      "split": "val",
+      "source_frames": [
+        342,
+        383
+      ],
+      "source_sha256": "779fbd82e2c47ea8252aa6b56b2fe55153b156ed3dad3f0ea99eee1ea483ed58",
+      "asset_id": "field-v1-mimic-reappearance",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-mimic-octopus-video",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/mimic-octopus-video.webm",
+      "media_sha256": "dff943b947cc9b3feb3bba2d42c0a525432f6170fa03bb0e781dc1765558c409",
+      "labels_sha256": "4f1ee9d604b74a8342d76875ede03643eb60d52ec14e58ad2097d9adefd2dc47",
+      "first_review_sha256": "49a48c0447a99ceb7058110174a5774031762c6fca1842fdb3872cb249ff9726",
+      "adjudication_sha256": "82ffd807a004bdeb35ce665eac15fc9ed56636f5c04933318a4df4e64318b082",
+      "review_disagreement_source_ranges": [
+        [
+          350,
+          350
+        ],
+        [
+          364,
+          366
+        ],
+        [
+          380,
+          380
+        ],
+        [
+          382,
+          383
+        ]
+      ],
+      "independent_review_sha256": "8ec8258a61a7299df4f31ef3305d475ffbbe129ecb731ae07cb1af94a02f479b",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 42,
+        "positive_frames": 27,
+        "negative_frames": 13,
+        "presence_uncertain_frames": 2,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "review_disagreement_frames": 7,
+        "challenge_frames:empty_background": 13,
+        "challenge_frames:out_of_view": 13,
+        "challenge_frames:reappearance": 18,
+        "challenge_frames:moving_camera": 42
+      }
+    },
+    {
+      "id": "brooding-aggregation",
+      "source_asset": "wk215-deep-sea-octopuses",
+      "split": "test",
+      "source_frames": [
+        540,
+        572
+      ],
+      "source_sha256": "0bd0eab901319e7e26532a2d98cee6191b7d10c52ff1af7b0003752da425b841",
+      "asset_id": "field-v1-brooding-aggregation",
+      "source_id": "commons-noaa-deep-sea",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Public domain (US federal government work)",
+      "source_attribution": "NOAA Office of Ocean Exploration and Research expedition footage, public domain, via Wikimedia Commons. Each file page names the cruise and dive.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-noaa-wk215-deep-sea-octopuses",
+      "source_reference": "../data/staging/commons-noaa-deep-sea/wk215-deep-sea-octopuses.webm",
+      "media_sha256": "73d187307fe9fed8ad41a3a3d2976460b4e813dd6fd74d4d2e3d405d9bff8993",
+      "labels_sha256": "b28edf557eca7498b5ee65fe547e08d740592d12a89882107c0b1f7385971815",
+      "first_review_sha256": "4e3a121315182ae62b6af032fa2ca7ddf59e7dad1aa4099efe49f0db8386f570",
+      "adjudication_sha256": "18cddda902c8067115549fa454d5f891585e9faf359fdffa4b6d0ed8d7065b4d",
+      "review_disagreement_source_ranges": [],
+      "independent_review_sha256": "cb8f3611a4fcd18d087bdb8f945144862f2c7468487bb7f8c5f92c9ba3a8ecfb",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 33,
+        "positive_frames": 33,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "review_disagreement_frames": 0,
+        "challenge_frames:multi_animal": 33,
+        "challenge_frames:moving_camera": 33,
+        "challenge_frames:occlusion": 33
+      }
+    },
+    {
+      "id": "bait-camera",
+      "source_asset": "figshare-34021392-a-mototi-supp-material",
+      "split": "test",
+      "source_frames": [
+        1134,
+        1272
+      ],
+      "source_sha256": "30b6167dfd739c3ccfb18291531599ea917d4e622041f6c2b30251f833281cd8",
+      "asset_id": "field-v1-bait-camera",
+      "source_id": "figshare-34021392",
+      "source_catalog_reference": "https://figshare.com/articles/34021392",
+      "source_version": "figshare article published 2026-09-29",
+      "source_license": "Not stated by the publisher; used under the operator's any-licence approval",
+      "source_attribution": "Isabella Mullins; Jordan S. Goetze; Michael D. Amor; John K. Keesing; Lisa Kirkendale; In\u00eas Leal (2026). Supplementary Video S1. Amphioctopus mototi as seen on Baited Remote Underwater Video (BRUV) from Ningaloo. figshare. https://doi.org/10.6084/m9.figshare.34021392.v1",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "figshare-34021392",
+      "source_reference": "../data/staging/figshare-34021392/figshare-34021392-a-mototi-supp-material.mp4",
+      "media_sha256": "f7c0a3604f39fe609e0de08e31f4f7710065bb6cae5763268735e06a75304467",
+      "labels_sha256": "1cbc8d54499d0e73a83ac38e744422ea136bbdb72be9f635fdf7d5537903d033",
+      "first_review_sha256": "a72d6aca65840732c1f2f8281a9ad0afc6c0770cc96cdbfb7596db224e319ab8",
+      "adjudication_sha256": "f766c5e6a04221618fe1b0c5b3789885b684a38d7a913f34394358630230d1b4",
+      "review_disagreement_source_ranges": [
+        [
+          1134,
+          1272
+        ]
+      ],
+      "independent_review_sha256": "f4e60e05e24533404c057933b3f5b7a72dbf79e1741a8ed3a689a6fc091783f8",
+      "camera_mode": "static",
+      "counts": {
+        "frames": 139,
+        "positive_frames": 139,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 8,
+        "moving_forecast_windows": 8,
+        "review_disagreement_frames": 139,
+        "challenge_frames:camouflage": 139,
+        "challenge_frames:multi_animal": 139,
+        "challenge_frames:static_camera": 139
+      }
+    }
+  ],
+  "partitions": {
+    "val": {
+      "recording_groups": [
+        "commons-an-octopus-is-visiting-00384-49520",
+        "commons-kora27-red-sea",
+        "commons-mimic-octopus-video",
+        "commons-octopus-vulgaris-5919"
+      ],
+      "counts": {
+        "frames": 257,
+        "positive_frames": 208,
+        "negative_frames": 44,
+        "presence_uncertain_frames": 5,
+        "complete_forecast_windows": 6,
+        "moving_forecast_windows": 6,
+        "review_disagreement_frames": 12,
+        "challenge_frames:empty_background": 44,
+        "challenge_frames:occlusion": 95,
+        "challenge_frames:static_camera": 177,
+        "challenge_frames:reappearance": 21,
+        "challenge_frames:camouflage": 22,
+        "challenge_frames:moving_camera": 80,
+        "challenge_frames:out_of_view": 13
+      }
+    },
+    "test": {
+      "recording_groups": [
+        "commons-noaa-wk215-deep-sea-octopuses",
+        "figshare-34021392"
+      ],
+      "counts": {
+        "frames": 172,
+        "positive_frames": 172,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 8,
+        "moving_forecast_windows": 8,
+        "review_disagreement_frames": 139,
+        "challenge_frames:multi_animal": 172,
+        "challenge_frames:moving_camera": 33,
+        "challenge_frames:occlusion": 33,
+        "challenge_frames:camouflage": 139,
+        "challenge_frames:static_camera": 139
+      }
+    }
+  },
+  "agreement_rule": "source-frame presence state, corresponding track count or box IoU below 0.50",
+  "duplicate_check": {
+    "method": "all decoded BGR frames",
+    "cross_split_matches": 0
+  },
+  "fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20"
+}

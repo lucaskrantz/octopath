@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "assignment": "field-v1",
+  "sampling_hz": 1.5,
+  "assets": {
+    "furvus-eyebrow-01": [
+      "furvus-tci-ethogram-pilot",
+      "train",
+      "83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4"
+    ],
+    "field-v1-reef-exit": [
+      "commons-octopus-vulgaris-5919",
+      "val",
+      "27666ce20dff3e821049278763a83fc6d5beabe75e77f226615858aff82c250e"
+    ],
+    "field-v1-observatory-kelp": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "val",
+      "360273f6e3dd11380da6052a7e2a2f69757d54fc02c0a7c07ede543c47a5f55d"
+    ],
+    "field-v1-red-sea-camouflage": [
+      "commons-kora27-red-sea",
+      "val",
+      "566939df9a7ee587fa74864e80d8af2b927e74d757349ba71f4ba3f663b844ce"
+    ],
+    "field-v1-mimic-reappearance": [
+      "commons-mimic-octopus-video",
+      "val",
+      "dff943b947cc9b3feb3bba2d42c0a525432f6170fa03bb0e781dc1765558c409"
+    ],
+    "field-v1-brooding-aggregation": [
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "test",
+      "73d187307fe9fed8ad41a3a3d2976460b4e813dd6fd74d4d2e3d405d9bff8993"
+    ],
+    "field-v1-bait-camera": [
+      "figshare-34021392",
+      "test",
+      "f7c0a3604f39fe609e0de08e31f4f7710065bb6cae5763268735e06a75304467"
+    ]
+  },
+  "fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53"
+}

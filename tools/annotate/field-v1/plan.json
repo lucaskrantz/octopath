@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "field-v1",
+  "clips": [
+    {
+      "id": "reef-exit",
+      "source_asset": "octopus-vulgaris-5919",
+      "split": "val",
+      "source_frames": [
+        96,
+        245
+      ],
+      "source_sha256": "795f390aff41a8a1b1477047b012d2b01a44eaa51e949579ba456b1601457a88"
+    },
+    {
+      "id": "observatory-kelp",
+      "source_asset": "an-octopus-is-visiting-the-emso-00384-49520",
+      "split": "val",
+      "source_frames": [
+        82,
+        108
+      ],
+      "source_sha256": "00a034f0b68f32f867b391d667e14f4c567831e1a9c7db96215fe2b20f809e00"
+    },
+    {
+      "id": "red-sea-camouflage",
+      "source_asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "split": "val",
+      "source_frames": [
+        2073,
+        2110
+      ],
+      "source_sha256": "193ff20e4d5e44be417a012652bdcdb5c774338edbc2342d620e3545df0989c3"
+    },
+    {
+      "id": "mimic-reappearance",
+      "source_asset": "mimic-octopus-video",
+      "split": "val",
+      "source_frames": [
+        342,
+        383
+      ],
+      "source_sha256": "779fbd82e2c47ea8252aa6b56b2fe55153b156ed3dad3f0ea99eee1ea483ed58"
+    },
+    {
+      "id": "brooding-aggregation",
+      "source_asset": "wk215-deep-sea-octopuses",
+      "split": "test",
+      "source_frames": [
+        540,
+        572
+      ],
+      "source_sha256": "0bd0eab901319e7e26532a2d98cee6191b7d10c52ff1af7b0003752da425b841"
+    },
+    {
+      "id": "bait-camera",
+      "source_asset": "figshare-34021392-a-mototi-supp-material",
+      "split": "test",
+      "source_frames": [
+        1134,
+        1272
+      ],
+      "source_sha256": "30b6167dfd739c3ccfb18291531599ea917d4e622041f6c2b30251f833281cd8"
+    }
+  ]
+}

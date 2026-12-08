@@ -1,0 +1,13 @@
+{
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {"id": 0, "occluded": [[2073,2084]], "segments": [[
+      [2073,470,684,615,927], [2079,497,691,647,920], [2085,507,699,655,911],
+      [2091,499,680,645,902], [2097,520,675,654,928], [2103,501,684,611,928],
+      [2110,508,662,607,973]
+    ]]}
+  ],
+  "challenges": {"camouflage": [[2073,2094]], "moving_camera": [[2073,2110]], "occlusion": [[2073,2084]]},
+  "primary_note": "A mottled body and arms just below/right of the pink coral become reddish against the pale substrate. The dark fish crossing on the right is a separate animal."
+}
