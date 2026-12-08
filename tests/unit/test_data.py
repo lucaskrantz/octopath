@@ -1,4 +1,4 @@
-"""Dataset and evaluation contracts with synthetic images only."""
+"""Dataset and evaluation contracts with synthetic media."""
 
 import cv2
 import numpy as np
@@ -121,6 +121,51 @@ def test_cvat_pts_and_review(tmp_path, synthetic_video):
     assert len(labels.annotations) == 1
     assert labels.annotations[0].timestamp_s == list(Decoder(synthetic_video))[2].timestamp
     assert labels.annotations[0].occluded
+
+
+def test_acquire_fills_unknown_camera_mode_on_existing_video(tmp_path, synthetic_video):
+    root = tmp_path / "data"
+    config = tmp_path / "sources.yaml"
+    entry = {
+        "asset_id": "video",
+        "recording_group_id": "group",
+        "reference": synthetic_video.name,
+        "media_type": "video",
+    }
+    spec = {
+        "schema_version": 1,
+        "sources": [
+            {
+                "source_id": "test",
+                "reference": "synthetic fixtures",
+                "creator": "test",
+                "version": "test-1",
+                "license": "synthetic test fixture",
+                "attribution": "generated",
+                "permitted_uses": ["training"],
+                "access": "local",
+                "status": "verified",
+                "notes": "temporary",
+                "assets": [entry],
+            },
+        ],
+    }
+    config.write_text(yaml.safe_dump(spec))
+    assert acquire(config, root)["acquired"] == ["video"]
+    before = load_manifest(root)[1][0].model_dump()
+    assert before["camera_mode"] == "unknown"
+    synthetic_video.unlink()
+
+    entry["camera_mode"] = "static"
+    config.write_text(yaml.safe_dump(spec))
+    assert acquire(config, root)["acquired"] == []
+    after = {**before, "camera_mode": "static"}
+    assert load_manifest(root)[1][0].model_dump() == after
+
+    entry["camera_mode"] = "moving"
+    config.write_text(yaml.safe_dump(spec))
+    assert acquire(config, root)["acquired"] == []
+    assert load_manifest(root)[1][0].model_dump() == after
 
 
 def test_detection_and_mot_metrics():

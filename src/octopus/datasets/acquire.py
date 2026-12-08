@@ -65,6 +65,7 @@ def acquire(specification: Path, root: Path) -> dict:
         sources[source.source_id] = source
     save_rows(root, "sources", list(sources.values()))
     quarantine, acquired = [], []
+    camera_modes_changed = False
     for source in entries:
         if source.status != "verified" or source.access == "manual":
             quarantine.append({"source_id": source.source_id, "reason": source.notes})
@@ -95,6 +96,13 @@ def acquire(specification: Path, root: Path) -> dict:
                     or (entry.size_bytes is not None and entry.size_bytes != existing.size_bytes)
                 ):
                     raise ValueError(f"existing acquired asset changed or is missing: {path}")
+                if (
+                    existing.media_type == entry.media_type == "video"
+                    and existing.camera_mode == "unknown"
+                    and entry.camera_mode != "unknown"
+                ):
+                    existing.camera_mode = entry.camera_mode
+                    camera_modes_changed = True
                 continue
             parsed = urlparse(entry.reference)
             if source.access == "https" and (
@@ -163,6 +171,8 @@ def acquire(specification: Path, root: Path) -> dict:
             acquired.append(asset.asset_id)
             save_rows(root, "sources", list(sources.values()))
             save_rows(root, "media", list(assets.values()))
+    if camera_modes_changed:
+        save_rows(root, "media", list(assets.values()))
     queue = [
         {
             "asset_id": a.asset_id,
