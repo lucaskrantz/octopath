@@ -8,7 +8,7 @@
 **Done when:** A detector ablation compares video-only training with the same video training data plus individually reviewed underwater stills, using the same model family and development videos. The report records changes in video precision and recall, including small and camouflaged positives and false positives on empty background, and recommends whether to include stills in a later training dataset.
 **Verify:** Validate the versioned training manifest, per-asset usage rights, train-only assignment of added stills, unchanged video development and test membership, and duplicate isolation. Record the still count, training schedules, dataset and checkpoint fingerprints, and paired metrics for both runs.
 **Depends on:** T-007, T-008, T-010
-**Reviewed:** 2026-12-08 — confirm T-007 reserves individually reviewed underwater stills as supplemental training positives.
+**Reviewed:** 2026-12-08 — confirm T-007 reserves reviewed stills for training and field-v1 fixes the shared video evaluation partitions.
 
 ## Context
 

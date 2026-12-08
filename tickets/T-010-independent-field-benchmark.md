@@ -1,7 +1,9 @@
 # T-010 — Freeze an independently reviewed underwater field benchmark
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-08
+**Completed:** 2026-12-08
+**Evidence:** The [field-v1 manifest](../tools/annotate/field-v1/verification/benchmark.json) freezes 429 visually reviewed frames across four development recording groups and two final-test groups. The [review package](../tools/annotate/field-v1/README.md) records independent judgments, adjudication, 44 explicit negatives, five unresolved presence frames, challenge counts, 12 development and 139 test disagreement frames, and six development and eight test complete moving forecast windows. `octopus data validate --require-splits` reported [zero errors](../tools/annotate/field-v1/verification/quality.json) and the installer found no decoded duplicates crossing splits. The fingerprint is `0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20`. `make check` passed 26 tests with one opt-in test deselected.
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
