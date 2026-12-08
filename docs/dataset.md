@@ -27,6 +27,26 @@ Acquisition now covers 73 videos from 27 verified sources (4.61 GB, 44.1 minutes
 
 Use of any licence was approved for this corpus, so the manifest accepts all of it while `permitted_uses` still marks `demo` only for licences that allow it. Three Commons clips had been removed for decode failures. Two of them (PLOS *O. maya* s009 and s012) failed on empty Theora packets, which the decoder now skips, so they are acquired; the third (striped-octopus s001) has genuinely non-monotonic presentation timestamps and stays out. Non-octopus Commons matches, food-preparation clips, animation and synthetic footage were filtered out before staging.
 
+## Camera modes
+
+The 73 videos include 30 `static` and 43 `moving` clips. Frame samples across each clip were
+compared using fixed landmarks such as reef contours, tank seams, and equipment. A view was
+classified as `static` when these landmarks held position within shots. Panning, changes in scale
+or perspective, and ROV footage were classified as `moving`. Shot cuts, lighting changes, and
+animal motion were considered separately. The `stabilised` value is reserved for footage with
+evidence of stabilisation. One featureless recording uses `moving` provisionally to retain camera
+motion estimation. [Per-clip evidence and timestamps](camera-modes.md)
+
+The reviewed values live in the source configuration. Running acquisition on the existing corpus
+verifies each file and fills unknown video modes from the configuration. Existing assignments
+take precedence. All 73 files are already acquired locally.
+[Source configuration](../configs/sources.yaml)
+
+```bash
+uv run --no-sync octopus data acquire --sources configs/sources.yaml --output data
+uv run --no-sync octopus data validate --dataset data --pre-split
+```
+
 ## Staging and resuming a harvest
 
 Publisher archives do not always expose a filename-suffixed download URL or a checksum the acquirer can verify, so bulk harvests are staged first and registered as `access: local` entries that point at `data/staging/<source_id>/`. The tooling is in `tools/harvest/`:

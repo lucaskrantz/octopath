@@ -1,6 +1,9 @@
 # T-006 — Assign a camera mode to every acquired video
 
-**Status:** open
+**Status:** done
+**Claimed:** 2026-12-08
+**Completed:** 2026-12-08
+**Evidence:** The [per-clip review](../docs/camera-modes.md) records 30 static and 43 moving videos. Acquisition backfilled the existing media manifest without downloading any files. The ticket's manifest check printed `73 []`. Pre-split validation exited 0 with zero errors over all 1,673 assets in `data/manifests/quality.json`. `make check` passed 26 tests.
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
@@ -11,12 +14,25 @@
 
 ## Context
 
-All 1,673 acquired assets record `camera_mode: unknown`, and the tracking milestone's camera policy
-needs a real value. This is metadata work on footage that is already acquired: no download, no model,
-no annotation. It is cheap, it is independent of the annotation route, and it is currently the only
-corpus gap that nothing else is waiting on.
+At claim time all 1,673 acquired assets recorded `camera_mode: unknown`. The tracking milestone's
+camera policy needs a mode for each video. The footage is already acquired, and this work is
+independent of the annotation route.
 
 The calls are not all obvious - diver footage that pans with the animal is `moving`, a tripod shot of a
 den is `static`, and the NOAA ROV footage is `moving` even when it hovers. Where the evidence does not
 settle it, record the reasoning for the choice rather than leaving `unknown`, and note the clip in the
 ticket if a later reviewer should revisit it.
+
+## Follow-up review
+
+- Revisit `figshare-9209522-tmos-a-1645633-sm0260` if setup records identify the camera mount.
+  The featureless field gives too few landmarks to confirm a static view.
+- Revisit `eggs-of-giant-pacific-octopus` if subtle camera drift matters. The visible egg
+  clusters hold their position, but the arm repeatedly obscures the background.
+
+## Related tickets
+
+- T-002 **Reviewed:** 2026-12-08 — confirm. Its pilot comparison is independent of the camera-mode metadata.
+- T-004 **Reviewed:** 2026-12-08 — confirm. The seven pilot clips have modes and still need draft labels.
+- T-005 **Reviewed:** 2026-12-08 — confirm. Exhaustive label review still gates the split.
+- T-007 **Reviewed:** 2026-12-08 — confirm. The camera-mode assignments apply to videos. The stills decision remains open.
