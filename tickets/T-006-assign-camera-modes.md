@@ -8,6 +8,7 @@
 **Done when:** every video asset in `data/manifests/media.json` records `static`, `moving` or `stabilised` instead of `unknown`, the decision for each clip is recorded with the evidence used (sampled frames, or the source's own description), `docs/dataset.md` says how the call was made, and `data/manifests/quality.json` reports zero errors.
 **Verify:** `uv run --no-sync octopus data validate --dataset data --pre-split` exits 0 and `uv run --no-sync python -c "import json; rows=[a for a in json.load(open('data/manifests/media.json'))['media'] if a['media_type']=='video']; print(len(rows), [a['asset_id'] for a in rows if a['camera_mode']=='unknown'])"` prints 73 videos and an empty list.
 **Depends on:** none
+**Reviewed:** 2026-12-08 — confirm. The pilot measures box propagation on seven clips and leaves camera-mode assignment outstanding.
 
 ## Context
 

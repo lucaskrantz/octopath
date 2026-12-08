@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-8 tickets: 6 open, 0 doing, 0 owner, 0 blocked, 1 done, 0 obsolete, 1 superseded.
+8 tickets: 5 open, 0 doing, 0 owner, 0 blocked, 2 done, 0 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -22,8 +22,9 @@ _Empty._
 
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
-| [`T-002`](T-002-measure-hybrid-annotation-route.md) Measure a hybrid annotation route against the frozen pilot set | high | M1 | `tools/annotate/pilot.py` can run a `hybrid` route that seeds each window from agent-verified anchor boxes and propagates with a local tracker to the next anchor, re-anchoring at every window boundary; the agent anchor set covers every window boundary of the frozen cohort, not the eight frames scored so far; and `data/pilot/report.json` states the hybrid's coverage, box area, temporal IoU, wall time and cross-route IoU against the same frozen frames the other three routes used. `docs/annotation-automation.md` then records the measured numbers and names the route the later tickets use, or states that no route met the bar. |
+| [`T-004`](T-004-draft-labels-seven-pilot-clips.md) Write draft labels for the seven pilot clips | high | M1 | the three `furvus` ethogram clips and the four `commons-kora27-red-sea` clips have canonical label files in `data/annotations/canonical/`, `data/manifests/media.json` records them as `annotation_status: draft`, each label carries track IDs through the clip plus explicit negative frames where no octopus is visible, and every frame the route did not actually look at is left outside the label rather than guessed. Nothing in the dataset is marked `reviewed`, and `data/manifests/quality.json` reports zero errors. |
 | [`T-006`](T-006-assign-camera-modes.md) Assign a camera mode to every acquired video | normal | M1 | every video asset in `data/manifests/media.json` records `static`, `moving` or `stabilised` instead of `unknown`, the decision for each clip is recorded with the evidence used (sampled frames, or the source's own description), `docs/dataset.md` says how the call was made, and `data/manifests/quality.json` reports zero errors. |
+| [`T-007`](T-007-inaturalist-stills-route.md) Decide how the 1,600 iNaturalist stills enter training | normal | M1 | a decision is recorded stating whether the 1,600 photographs enter detection training as boxed positives, as image-only evaluation or negative material, or not at all; the decision is backed by a measured sample (at least 40 stills through the chosen route, with box coverage, box area and the abstention rate reported); the licence constraint is restated in the decision - 1,399 of the 1,600 are CC BY-NC and their sources are not permitted for `demo`; and `docs/dataset.md` carries the outcome. |
 
 ## In progress
 
@@ -37,15 +38,14 @@ _None._
 
 | Ticket | Depends on | Safe to build |
 | --- | --- | --- |
-| [`T-004`](T-004-draft-labels-seven-pilot-clips.md) Write draft labels for the seven pilot clips | T-002 | yes |
 | [`T-005`](T-005-agent-signed-reviewed-labels.md) Agent-sign reviewed labels for three independent recording groups | T-003, T-004 | yes |
 | [`T-008`](T-008-first-detector-training-run.md) Train the first octopus detector on agent-signed labels | T-005 | yes |
-| [`T-007`](T-007-inaturalist-stills-route.md) Decide how the 1,600 iNaturalist stills enter training | T-002 | yes |
 
 ## Done
 
 | Ticket | Completed | Evidence |
 | --- | --- | --- |
+| [`T-002`](T-002-measure-hybrid-annotation-route.md) Measure a hybrid annotation route against the frozen pilot set | 2026-12-08 | `run-hybrid` and `score` completed on all 84 frozen frames, with 28 window starts reviewed. The [pilot report](../tools/annotate/evidence/pilot-report.json) records 92.9% box coverage, 196.1 s wall time, and IoU ≥ 0.50 on 26/26 interior and 8/20 pre-reset boundary references. The [route decision](../docs/annotation-automation.md) records the failed boundary requirement. `make check` passed (15 tests, 1 opt-in test deselected). No dataset labels were written. |
 | [`T-003`](T-003-agent-review-evidence-gate.md) Fail validation when an agent-signed label has no evidence | 2026-12-08 | `make check` passed with 25 tests, including 10 evidence cases. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 on all 1,673 assets. The worktree's `data/manifests/quality.json` reports zero errors and matches the pre-existing report byte for byte. |
 
 ## Closed without building
