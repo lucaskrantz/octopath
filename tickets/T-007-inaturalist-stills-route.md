@@ -8,7 +8,7 @@
 **Done when:** a decision is recorded stating whether the 1,600 photographs enter detection training as boxed positives, as image-only evaluation or negative material, or not at all; the decision is backed by a measured sample (at least 40 stills through the chosen route, with box coverage, box area and the abstention rate reported); the licence constraint is restated in the decision - 1,399 of the 1,600 are CC BY-NC and their sources are not permitted for `demo`; and `docs/dataset.md` carries the outcome.
 **Verify:** the sample measurement artifact is cited from the doc, `data/pilot/` or its tracked evidence copy contains it, and `uv run --no-sync octopus data validate --dataset data --pre-split` still exits 0 whatever the decision.
 **Depends on:** T-002
-**Reviewed:** 2026-12-08 — amended. Measure direct visual review as the still-image route.
+**Reviewed:** 2026-12-08 — confirm after T-005. The reviewed video cohort is ready. The iNaturalist stills still need their own direct visual review measurement and inclusion decision.
 
 ## Context
 

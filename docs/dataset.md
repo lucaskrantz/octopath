@@ -77,6 +77,10 @@ Replace `configs/local-sources.yaml` with the path to your manifest. Acquisition
 
 Automatic splitting requires reviewed labels and rights for both training and evaluation on each train, validation or test candidate. `data prepare` freezes recording-group assignment in `data/manifests/split.json` and records versioned exports in `data/manifests/prepared.json`. It samples reviewed detection frames at 1.5 Hz by default, generates YOLO labels and MOT ground truth, and fingerprints canonical labels. Empty YOLO files represent explicitly reviewed negatives. Use a separate dataset root for a new split version.
 
+The first prepared dataset uses three exhaustively reviewed video clips and seed 42. Rebuild it
+from the acquired corpus in a separate dataset root such as `data/reviewed-pilot`.
+[Reviewed cohort and setup](annotation.md#first-reviewed-cohort)
+
 ## Detector checkpoint
 
 YOLOX-Nano uses the original Megvii COCO transfer checkpoint from release `0.1.1rc0` under the upstream Apache 2.0 distribution. The LibreYOLO adapter is MIT-licensed. YOLO11n was replaced because deployment licensing requirements were unspecified and Ultralytics states its trained models fall under AGPL by default. Keep the upstream notices with redistributed derivatives and verify footage and training-data terms independently before distributing a fine-tuned model. [Megvii license](https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE) · [Megvii checkpoint release](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0) · [LibreYOLO YOLOX license table](https://www.libreyolo.com/docs/v1.6.0/models/yolox) · [Ultralytics terms](https://www.ultralytics.com/license)

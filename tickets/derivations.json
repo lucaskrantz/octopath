@@ -19,7 +19,7 @@
     },
     "T-005": {
       "authority": "docs/annotation-automation.md",
-      "sha256": "d43a7a579974c0facdb945d1f86388d5abf8d6701b35b83b5d242c4124764f8c"
+      "sha256": "718c94fda873a713df5a0fd1ad1c24d0380df190bf6cd40d24e898122e324d35"
     },
     "T-006": {
       "authority": "docs/dataset.md",
@@ -27,11 +27,11 @@
     },
     "T-007": {
       "authority": "docs/dataset.md",
-      "sha256": "aa0d76ab0fc6546ca8abd91b5079496e02ee466c7256fa6bdf5fab51fb049fea"
+      "sha256": "fadd1546ba852c1604b75b13abbfdf71b5c29e9d1eddd449923895d9a772c3be"
     },
     "T-008": {
       "authority": "docs/status.md",
-      "sha256": "c49b0127f09fb1c396dfa4abd67f351387544eeb3a0f85eca4bcdbaf3a6c48dd"
+      "sha256": "86c7a0855b3c989edfd1c28c20be29ecac4795b4a33f1c88461c3e8eecc993db"
     }
   }
 }
