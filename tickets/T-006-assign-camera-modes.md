@@ -1,6 +1,7 @@
 # T-006 — Assign a camera mode to every acquired video
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-08
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
