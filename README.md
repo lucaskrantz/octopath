@@ -2,7 +2,7 @@
 
 Octopath detects octopuses in underwater video, keeps track IDs across frames, and forecasts up to two seconds of bounding-box-centre motion in a stable image reference. It exports H.264 playback, frame records and Parquet trajectories.
 
-The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local dataset holds 73 videos from 27 verified sources across 49 recording groups (4.61 GB, 44 minutes) plus 1,600 iNaturalist photographs, 5.42 GB and 1,673 assets in total. The first reviewed video cohort is ready for detector training. [Reviewed cohort](docs/annotation.md#first-reviewed-cohort) · [Annotation route comparison](docs/annotation-automation.md) · [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
+The CPU pipeline, detector training and independent replay have been verified with synthetic data. The local dataset holds 73 videos from 27 verified sources across 49 recording groups (4.61 GB, 44 minutes) plus 1,600 iNaturalist photographs, 5.42 GB and 1,673 assets in total. The first YOLOX-Nano detector run used the agent-reviewed video cohort. [Detector results](docs/detector-pilot.md) · [Reviewed cohort](docs/annotation.md#first-reviewed-cohort) · [Annotation route comparison](docs/annotation-automation.md) · [Milestone status](docs/status.md) · [Implementation spec](octopus-agent-spec.md)
 
 ## Quick start
 

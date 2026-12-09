@@ -1,6 +1,9 @@
 # T-008 — Train the first octopus detector on agent-signed labels
 
-**Status:** open
+**Status:** done
+**Claimed:** 2026-12-09
+**Completed:** 2026-12-09
+**Evidence:** The Verify command exited 0 after 40 CPU epochs and wrote `best.pt`, `last.pt` and `selection.json`. The [pilot report](../docs/detector-pilot.md) and [run evidence](../docs/detector-pilot.json) identify the sole training asset, agent signer, frozen split and checkpoint hashes. At confidence 0.50 and IoU 0.50, validation precision was 14.8% and recall was 28.6%. Both were 0.0% on the six-frame pilot test. `make check` passed 26 tests with one opt-in test deselected.
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes

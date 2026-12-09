@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "run_id": "detector-75ca85f91f04228f",
+  "source_commit": "bdbf01054599c0f81235d937c27248914cb71bed96055a6847eeec86c9445040",
+  "split_fingerprint": "9ba6477fee95e1d1698c50a6db923f89423d1ad2c302b840cffa14325043efb6",
+  "training_data_fingerprint": "358be059a78b58d0f435604499d00666960b275119773a7baae45a8e7b91a37b",
+  "prepared_export_fingerprint": "bec3e6f633a0d19ad72d37bbb0e6274c1617bf7da21995f009f6258786e3bd2f",
+  "initial_checkpoint_sha256": "cd28f55fbbc1829f99d9ac9b38a16d259a22889739c8728ea877610201feff7b",
+  "checkpoints": {
+    "best.pt": "085f0614e7c64f6d1b1115a21efc81492b01497fc09c61362ba6f349dc3c48b5",
+    "last.pt": "f4f9b7dc399a9ac5eb790c861d4300cdb52a721accb9e85f3259633bf23ec7a7"
+  },
+  "checkpoint_scored": "best.pt",
+  "dependency_versions": {
+    "libreyolo": "1.6.0",
+    "torch": "2.8.0",
+    "opencv-python": "4.14.0.94"
+  },
+  "resolved_training_config": {
+    "model": "yolox-nano",
+    "num_classes": 1,
+    "class_names": [
+      "octopus"
+    ],
+    "input_size": 416,
+    "max_epochs": 100,
+    "patience": 20,
+    "batch_size": 4,
+    "seed": 42,
+    "pretrained": true,
+    "device": "cpu",
+    "confidence": 0.1,
+    "nms_iou": 0.45,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "augmentations": {
+      "mosaic_prob": 0.0,
+      "mixup_prob": 0.0,
+      "hsv_prob": 0.65,
+      "flip_prob": 0.5,
+      "workers": 0
+    }
+  },
+  "trainer_summary": {
+    "completed_epochs": 40,
+    "elapsed_seconds": 99.806,
+    "best_epoch": 20,
+    "selection_metric": "validation COCO AP50-95",
+    "best_mAP50": 0.05317094209420941,
+    "best_mAP50_95": 0.005553593304381755,
+    "final_loss": 3.0810589260525174
+  },
+  "label_provenance": "agent-signed",
+  "roles": {
+    "train": {
+      "asset_id": "furvus-eyebrow-01",
+      "recording_group_id": "furvus-tci-ethogram-pilot",
+      "sha256": "83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4",
+      "reviewed_by": "agent:codex@b3254d6adef6",
+      "frames": 37,
+      "positive_frames": 37,
+      "negative_frames": 0
+    },
+    "val": {
+      "asset_id": "octopus-vulgaris-5919",
+      "recording_group_id": "commons-octopus-vulgaris-5919",
+      "sha256": "795f390aff41a8a1b1477047b012d2b01a44eaa51e949579ba456b1601457a88",
+      "reviewed_by": "agent:codex@b3254d6adef6",
+      "frames": 15,
+      "positive_frames": 14,
+      "negative_frames": 1
+    },
+    "test": {
+      "asset_id": "kinematic-decomposition-and-cla-ents-movie4",
+      "recording_group_id": "commons-arm-kinematics",
+      "sha256": "51cf81f7671669b5674e32a29dc57bb922140ef40002cc07851ff4bf832d2782",
+      "reviewed_by": "agent:codex@b3254d6adef6",
+      "frames": 6,
+      "positive_frames": 6,
+      "negative_frames": 0
+    }
+  },
+  "evaluation": {
+    "inference_confidence_floor": 0.1,
+    "nms_iou": 0.45,
+    "partitions": {
+      "val": {
+        "reference_boxes": 14,
+        "ap50": 0.06019801980198021,
+        "ap50_95": 0.006415841584158417,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 0.14814814814814814,
+            "recall": 0.2857142857142857,
+            "true_positives": 4,
+            "false_positives": 23,
+            "false_negatives": 10
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.03067484662576687,
+            "recall": 0.35714285714285715,
+            "true_positives": 5,
+            "false_positives": 158,
+            "false_negatives": 9
+          }
+        ]
+      },
+      "test": {
+        "reference_boxes": 6,
+        "ap50": 0.0,
+        "ap50_95": 0.0,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "true_positives": 0,
+            "false_positives": 6,
+            "false_negatives": 6
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "true_positives": 0,
+            "false_positives": 49,
+            "false_negatives": 6
+          }
+        ]
+      }
+    }
+  }
+}
