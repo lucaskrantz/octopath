@@ -2,9 +2,9 @@ from pathlib import Path
 
 import numpy as np
 
-from octopus.config import PipelineConfig
+from octopus.config import ForecastConfig, PipelineConfig
 from octopus.datasets.manifest import load_manifest
-from octopus.datasets.trajectories import collect
+from octopus.datasets.trajectories import Window, collect
 from octopus.datasets.validate import require_ready
 from octopus.detection.yolo import YoloDetector, resolve_device
 from octopus.evaluation.forecasting import errors
@@ -97,27 +97,7 @@ def calibrate(
     detector = YoloDetector(checkpoint, config.detector)
     cohort = collect(root, reserved, config, detector)
     cfg = config.forecast
-    residuals = errors(model, cohort.windows, cfg)
-    radii, steps = [], []
-    for i in range(cfg.future_steps):
-        valid = np.isfinite(residuals[:, i])
-        grouped = {row.group for row, keep in zip(cohort.windows, valid, strict=True) if keep}
-        n = int(valid.sum())
-        r = None
-        if n >= cfg.minimum_calibration_samples and len(grouped) >= cfg.minimum_calibration_groups:
-            radius = np.quantile(residuals[valid, i], cfg.nominal_coverage, method="higher")
-            r = float(radius)
-        radii.append(r)
-        steps.append(
-            {
-                "dt_s": (i + 1) / cfg.sample_rate_hz,
-                "sample_count": n,
-                "independent_groups": len(grouped),
-                "validation_coverage": float((residuals[valid, i] <= r).mean())
-                if r is not None
-                else None,
-            }
-        )
+    radii, steps = calibration_steps(cohort.windows, errors(model, cohort.windows, cfg), cfg)
     selection_fingerprint = fingerprint(manifest)
     payload = {
         "schema_version": 1,
@@ -137,3 +117,32 @@ def calibrate(
     }
     write_json(output / "calibration.json", payload)
     return payload
+
+
+def calibration_steps(
+    rows: list[Window], residuals: np.ndarray, cfg: ForecastConfig
+) -> tuple[list[float | None], list[dict]]:
+    radii, steps = [], []
+    for i in range(cfg.future_steps):
+        valid = np.isfinite(residuals[:, i])
+        grouped = {row.group for row, keep in zip(rows, valid, strict=True) if keep}
+        n = int(valid.sum())
+        r = None
+        if n >= cfg.minimum_calibration_samples and len(grouped) >= cfg.minimum_calibration_groups:
+            radius = np.quantile(residuals[valid, i], cfg.nominal_coverage, method="higher")
+            r = float(radius)
+        radii.append(r)
+        steps.append(
+            {
+                "dt_s": (i + 1) / cfg.sample_rate_hz,
+                "sample_count": n,
+                "independent_groups": len(grouped),
+                "groups_with_residuals": sorted(grouped),
+                "sample_shortfall": max(0, cfg.minimum_calibration_samples - n),
+                "group_shortfall": max(0, cfg.minimum_calibration_groups - len(grouped)),
+                "validation_coverage": float((residuals[valid, i] <= r).mean())
+                if r is not None
+                else None,
+            }
+        )
+    return radii, steps

@@ -1,15 +1,18 @@
 from collections import deque
+from fractions import Fraction
 
 import numpy as np
 import pytest
 
-from octopus.config import ForecastConfig, PipelineConfig
+from octopus.config import CameraConfig, ForecastConfig, PipelineConfig
+from octopus.datasets import trajectories
+from octopus.datasets.manifest import Annotation, Asset, Labels
 from octopus.forecasting.baselines import Baseline, features
-from octopus.forecasting.calibration import load_calibration, load_selection
+from octopus.forecasting.calibration import calibration_steps, load_calibration, load_selection
 from octopus.forecasting.train import contract
 from octopus.io import fingerprint, write_json
 from octopus.tracking.history import Observation, sample
-from octopus.types import Forecast, ForecastStep, Uncertainty
+from octopus.types import Detection, Forecast, ForecastStep, Uncertainty, VideoFrame
 
 
 def test_calibration_exact_selection_and_contract(tmp_path):
@@ -83,3 +86,78 @@ def test_gru_round_trip_and_masked_loss(tmp_path):
     torch.save({"architecture": architecture(cfg), "state_dict": model.state_dict()}, checkpoint)
     result = Learned(checkpoint, cfg, "cpu").predict(history, 100)
     np.testing.assert_allclose(result, output.detach().numpy()[0])
+
+
+def test_paired_histories_are_causal_and_rewarm_after_a_detection_gap(monkeypatch, tmp_path):
+    asset = Asset(
+        asset_id="field-clip",
+        source_id="source",
+        recording_group_id="recording",
+        relative_path="clip.mp4",
+        sha256="0" * 64,
+        size_bytes=1,
+        media_type="video",
+        width=160,
+        height=96,
+        annotation_status="reviewed",
+        license_status="verified",
+    )
+    image = np.zeros((96, 160, 3), dtype=np.uint8)
+    frames = [VideoFrame(i, i, Fraction(1, 5), None, image) for i in range(45)]
+    labels = Labels(
+        asset_id=asset.asset_id,
+        reviewed_ranges=[(0, 44)],
+        annotations=[
+            Annotation(
+                frame_index=f.index,
+                timestamp_s=f.timestamp,
+                track_id=1,
+                bbox_xyxy=(12 + f.index, 16, 42 + f.index, 36),
+            )
+            for f in frames
+        ],
+    )
+
+    class Detector:
+        def detect(self, frame):
+            i = frame.index
+            if i in {24, 25}:
+                return []
+            return [Detection(detection_id=0, confidence=0.9, bbox_xyxy=(15 + i, 16, 45 + i, 36))]
+
+    cfg = PipelineConfig(camera=CameraConfig(mode="static"))
+    monkeypatch.setattr(trajectories, "read_labels", lambda *_: labels)
+    monkeypatch.setattr(trajectories, "Decoder", lambda _: iter(frames[:13]))
+    _, prefix, _ = trajectories.collect_pair(tmp_path, asset, cfg, Detector())
+
+    monkeypatch.setattr(trajectories, "Decoder", lambda _: iter(frames))
+    oracle, deployed, requests = trajectories.collect_pair(tmp_path, asset, cfg, Detector())
+    assert len(prefix.windows) == 1
+    before = prefix.windows[0]
+    after = deployed.windows[0]
+    reviewed = next(row for row in oracle.windows if row.sample_id == after.sample_id)
+    assert before.sample_id == after.sample_id == reviewed.sample_id
+    assert before.history.observations == after.history.observations
+    assert after.history.observations[-1].timestamp == after.origin_timestamp == 2.4
+    assert not before.mask.any()
+    assert after.mask.all()
+    np.testing.assert_array_equal(after.mask, reviewed.mask)
+    np.testing.assert_allclose(
+        after.target + after.history.positions[-1] / after.diagonal,
+        reviewed.target + reviewed.history.positions[-1] / reviewed.diagonal,
+    )
+    status = {origin.frame_index: origin.deployed_status for origin in requests}
+    assert status[24] == status[25] == "missing_detection"
+    assert status[26] == "identity_warmup"
+    assert status[36] == "available"
+
+
+def test_calibration_keeps_radii_null_with_repeated_samples_from_one_group():
+    from types import SimpleNamespace
+
+    config = ForecastConfig()
+    rows = [SimpleNamespace(group="one_recording")] * 40
+    radii, steps = calibration_steps(rows, np.zeros((len(rows), config.future_steps)), config)
+    assert radii == [None] * config.future_steps
+    assert all(step["sample_count"] == 40 and step["independent_groups"] == 1 for step in steps)
+    assert all(step["sample_shortfall"] == 0 and step["group_shortfall"] == 4 for step in steps)

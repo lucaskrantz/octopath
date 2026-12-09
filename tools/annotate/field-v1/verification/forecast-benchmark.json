@@ -1,0 +1,2659 @@
+{
+  "schema_version": 1,
+  "benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+  "split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+  "checkpoints": {
+    "pilot": "085f0614e7c64f6d1b1115a21efc81492b01497fc09c61362ba6f349dc3c48b5",
+    "rf_detr": "34217fe2fc0b17a9f3ff90c79bc884463795beaac44034eefdc3c63819ed881e",
+    "gru": "9a7c576607b455c6878b9cb1d89deefe032d65c0c985e4bd9378a0ec576d3c10"
+  },
+  "configuration_files_sha256": {
+    "pipeline.yaml": "2ac7c6b28e508299e65e9e5ef6510d422fb1c98eb94f4c9f779008c30a61010f",
+    "forecast.yaml": "ab215bc082fc1196880e67626ca8a82a3a37d93077a9571ba99a0a16b9599811"
+  },
+  "resolved_configuration": {
+    "detector": {
+      "model": "yolox-nano",
+      "num_classes": 1,
+      "class_names": [
+        "octopus"
+      ],
+      "input_size": 416,
+      "max_epochs": 100,
+      "patience": 20,
+      "batch_size": "auto",
+      "seed": 42,
+      "pretrained": true,
+      "device": "cpu",
+      "confidence": 0.1,
+      "nms_iou": 0.45,
+      "optimizer": "SGD",
+      "learning_rate": 0.01
+    },
+    "tracker": {
+      "backend": "bytetrack",
+      "high_confidence": 0.5,
+      "low_confidence": 0.1,
+      "high_match_iou": 0.25,
+      "low_match_iou": 0.3,
+      "minimum_confirmed_observations": 3,
+      "lost_seconds": 0.8,
+      "appearance_weight": 0.35
+    },
+    "forecast": {
+      "sample_rate_hz": 5,
+      "observation_seconds": 2.0,
+      "prediction_seconds": 2.0,
+      "min_valid_history_fraction": 0.8,
+      "max_observation_gap_seconds": 0.4,
+      "minimum_confirmed_observations": 3,
+      "velocity_window_s": 0.8,
+      "process_noise": 20.0,
+      "measurement_noise": 4.0,
+      "max_target_gap_s": 0.25,
+      "moving_threshold_diagonal": 0.012,
+      "noninferiority_fraction": 0.05,
+      "hidden_size": 64,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 15,
+      "gradient_clip": 1.0,
+      "seed": 42,
+      "device": "cpu",
+      "nominal_coverage": 0.9,
+      "minimum_calibration_groups": 5,
+      "minimum_calibration_samples": 30
+    },
+    "camera": {
+      "mode": "auto",
+      "min_matches": 20,
+      "min_inlier_ratio": 0.65,
+      "max_residual_px": 2.0,
+      "static_motion_px": 1.0,
+      "max_step_fraction": 0.12,
+      "max_drift_fraction": 0.3,
+      "cut_histogram_distance": 0.7,
+      "max_frame_gap_s": 1.0,
+      "recovery_frames": 3
+    },
+    "render": {
+      "preset": "compact",
+      "visible_confidence": 0.5,
+      "trail_seconds": 3.0,
+      "uncertainty": true,
+      "audio": false,
+      "box_color": [
+        230,
+        82,
+        30
+      ],
+      "forecast_color": [
+        30,
+        240,
+        250
+      ]
+    }
+  },
+  "rf_detr_inference": {
+    "input_size": 384,
+    "score_floor": 0.1,
+    "transformers": "5.4.0"
+  },
+  "cpu_threads": 4,
+  "opencv_threads": 1,
+  "camera_modes": {
+    "furvus-eyebrow-01": "stabilized",
+    "field-v1-reef-exit": "stabilized",
+    "field-v1-observatory-kelp": "static",
+    "field-v1-red-sea-camouflage": "stabilized",
+    "field-v1-mimic-reappearance": "stabilized",
+    "field-v1-brooding-aggregation": "stabilized",
+    "field-v1-bait-camera": "static"
+  },
+  "recording_groups": {
+    "train": [
+      "furvus-tci-ethogram-pilot"
+    ],
+    "test": [
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "figshare-34021392"
+    ],
+    "selection": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-octopus-vulgaris-5919"
+    ],
+    "calibration": [
+      "commons-mimic-octopus-video"
+    ]
+  },
+  "detector_checkpoint_selection_groups": [
+    "commons-an-octopus-is-visiting-00384-49520",
+    "commons-kora27-red-sea",
+    "commons-mimic-octopus-video",
+    "commons-octopus-vulgaris-5919"
+  ],
+  "requested_origins_sha256": "f04bd872d7faa863b9f1028bcb770d04ff03fa7eede44e5d9b1b5467c899a95d",
+  "causal_histories_checked": 86,
+  "training": {
+    "camera_unreliable": 9,
+    "insufficient_oracle_history": 53,
+    "eligible": 59,
+    "target_1": 56,
+    "target_2": 53,
+    "target_3": 50,
+    "target_4": 47,
+    "target_5": 44,
+    "target_6": 41,
+    "target_7": 38,
+    "target_8": 35,
+    "target_9": 32,
+    "target_10": 29,
+    "no_future_target": 3,
+    "scored_origins": 56,
+    "checkpoint_validation_scored_origins": 20,
+    "epochs": 56,
+    "best_epoch": {
+      "epoch": 41,
+      "train_loss": 0.008689202813672945,
+      "val_loss": 0.069681403822358
+    }
+  },
+  "availability": {
+    "selection": {
+      "requested": 48,
+      "oracle_ready": 22,
+      "deployed_ready": 14,
+      "deployed_fraction_of_requested": 0.2916666666666667,
+      "deployed_fraction_of_oracle_ready": 0.6363636363636364,
+      "deployed_unavailability": {
+        "camera_unreliable": 3,
+        "insufficient_oracle_history": 23,
+        "missing_detection": 3,
+        "no_confirmed_match": 5
+      },
+      "camera_unreliable_reasons": {
+        "initial_frame": 2,
+        "insufficient_background_match": 1
+      },
+      "oracle_ready_without_targets": 2,
+      "deployed_ready_without_targets": 0,
+      "by_horizon": {
+        "0.2": {
+          "oracle_targets": 20,
+          "deployed_targets": 14
+        },
+        "0.4": {
+          "oracle_targets": 18,
+          "deployed_targets": 13
+        },
+        "0.6": {
+          "oracle_targets": 16,
+          "deployed_targets": 12
+        },
+        "0.8": {
+          "oracle_targets": 14,
+          "deployed_targets": 11
+        },
+        "1": {
+          "oracle_targets": 13,
+          "deployed_targets": 10
+        },
+        "1.2": {
+          "oracle_targets": 11,
+          "deployed_targets": 9
+        },
+        "1.4": {
+          "oracle_targets": 9,
+          "deployed_targets": 8
+        },
+        "1.6": {
+          "oracle_targets": 7,
+          "deployed_targets": 7
+        },
+        "1.8": {
+          "oracle_targets": 6,
+          "deployed_targets": 6
+        },
+        "2": {
+          "oracle_targets": 5,
+          "deployed_targets": 5
+        }
+      },
+      "by_group": {
+        "commons-octopus-vulgaris-5919": {
+          "requested": 26,
+          "oracle_ready": 15,
+          "deployed_ready": 14,
+          "deployed_fraction_of_requested": 0.5384615384615384,
+          "deployed_fraction_of_oracle_ready": 0.9333333333333333,
+          "deployed_unavailability": {
+            "camera_unreliable": 1,
+            "insufficient_oracle_history": 10,
+            "missing_detection": 1
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 1
+          },
+          "oracle_ready_without_targets": 1,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 14,
+              "deployed_targets": 14
+            },
+            "0.4": {
+              "oracle_targets": 13,
+              "deployed_targets": 13
+            },
+            "0.6": {
+              "oracle_targets": 12,
+              "deployed_targets": 12
+            },
+            "0.8": {
+              "oracle_targets": 11,
+              "deployed_targets": 11
+            },
+            "1": {
+              "oracle_targets": 10,
+              "deployed_targets": 10
+            },
+            "1.2": {
+              "oracle_targets": 9,
+              "deployed_targets": 9
+            },
+            "1.4": {
+              "oracle_targets": 8,
+              "deployed_targets": 8
+            },
+            "1.6": {
+              "oracle_targets": 7,
+              "deployed_targets": 7
+            },
+            "1.8": {
+              "oracle_targets": 6,
+              "deployed_targets": 6
+            },
+            "2": {
+              "oracle_targets": 5,
+              "deployed_targets": 5
+            }
+          }
+        },
+        "commons-an-octopus-is-visiting-00384-49520": {
+          "requested": 15,
+          "oracle_ready": 7,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": 0.0,
+          "deployed_unavailability": {
+            "insufficient_oracle_history": 8,
+            "no_confirmed_match": 5,
+            "missing_detection": 2
+          },
+          "camera_unreliable_reasons": {},
+          "oracle_ready_without_targets": 1,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 6,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 5,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 4,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 3,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 3,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 2,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 1,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        },
+        "commons-kora27-red-sea": {
+          "requested": 7,
+          "oracle_ready": 0,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": null,
+          "deployed_unavailability": {
+            "camera_unreliable": 2,
+            "insufficient_oracle_history": 5
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 1,
+            "insufficient_background_match": 1
+          },
+          "oracle_ready_without_targets": 0,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        }
+      }
+    },
+    "calibration": {
+      "requested": 9,
+      "oracle_ready": 0,
+      "deployed_ready": 0,
+      "deployed_fraction_of_requested": 0.0,
+      "deployed_fraction_of_oracle_ready": null,
+      "deployed_unavailability": {
+        "camera_unreliable": 9
+      },
+      "camera_unreliable_reasons": {
+        "initial_frame": 1,
+        "insufficient_background_match": 6,
+        "reference_warmup": 2
+      },
+      "oracle_ready_without_targets": 0,
+      "deployed_ready_without_targets": 0,
+      "by_horizon": {
+        "0.2": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "0.4": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "0.6": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "0.8": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "1": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "1.2": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "1.4": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "1.6": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "1.8": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        },
+        "2": {
+          "oracle_targets": 0,
+          "deployed_targets": 0
+        }
+      },
+      "by_group": {
+        "commons-mimic-octopus-video": {
+          "requested": 9,
+          "oracle_ready": 0,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": null,
+          "deployed_unavailability": {
+            "camera_unreliable": 9
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 1,
+            "insufficient_background_match": 6,
+            "reference_warmup": 2
+          },
+          "oracle_ready_without_targets": 0,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "requested": 83,
+      "oracle_ready": 28,
+      "deployed_ready": 0,
+      "deployed_fraction_of_requested": 0.0,
+      "deployed_fraction_of_oracle_ready": 0.0,
+      "deployed_unavailability": {
+        "camera_unreliable": 5,
+        "insufficient_oracle_history": 50,
+        "no_confirmed_match": 2,
+        "missing_detection": 26
+      },
+      "camera_unreliable_reasons": {
+        "initial_frame": 5
+      },
+      "oracle_ready_without_targets": 2,
+      "deployed_ready_without_targets": 0,
+      "by_horizon": {
+        "0.2": {
+          "oracle_targets": 26,
+          "deployed_targets": 0
+        },
+        "0.4": {
+          "oracle_targets": 24,
+          "deployed_targets": 0
+        },
+        "0.6": {
+          "oracle_targets": 22,
+          "deployed_targets": 0
+        },
+        "0.8": {
+          "oracle_targets": 20,
+          "deployed_targets": 0
+        },
+        "1": {
+          "oracle_targets": 18,
+          "deployed_targets": 0
+        },
+        "1.2": {
+          "oracle_targets": 16,
+          "deployed_targets": 0
+        },
+        "1.4": {
+          "oracle_targets": 14,
+          "deployed_targets": 0
+        },
+        "1.6": {
+          "oracle_targets": 12,
+          "deployed_targets": 0
+        },
+        "1.8": {
+          "oracle_targets": 10,
+          "deployed_targets": 0
+        },
+        "2": {
+          "oracle_targets": 8,
+          "deployed_targets": 0
+        }
+      },
+      "by_group": {
+        "commons-noaa-wk215-deep-sea-octopuses": {
+          "requested": 35,
+          "oracle_ready": 0,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": null,
+          "deployed_unavailability": {
+            "camera_unreliable": 5,
+            "insufficient_oracle_history": 30
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 5
+          },
+          "oracle_ready_without_targets": 0,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        },
+        "figshare-34021392": {
+          "requested": 48,
+          "oracle_ready": 28,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": 0.0,
+          "deployed_unavailability": {
+            "insufficient_oracle_history": 20,
+            "no_confirmed_match": 2,
+            "missing_detection": 26
+          },
+          "camera_unreliable_reasons": {},
+          "oracle_ready_without_targets": 2,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 26,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 24,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 22,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 20,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 18,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 16,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 14,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 12,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 10,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 8,
+              "deployed_targets": 0
+            }
+          }
+        }
+      }
+    },
+    "pilot_development": {
+      "requested": 57,
+      "oracle_ready": 22,
+      "deployed_ready": 0,
+      "deployed_fraction_of_requested": 0.0,
+      "deployed_fraction_of_oracle_ready": 0.0,
+      "deployed_unavailability": {
+        "camera_unreliable": 11,
+        "insufficient_oracle_history": 24,
+        "missing_detection": 18,
+        "no_confirmed_match": 4
+      },
+      "camera_unreliable_reasons": {
+        "initial_frame": 3,
+        "insufficient_background_match": 7,
+        "reference_warmup": 1
+      },
+      "oracle_ready_without_targets": 2,
+      "deployed_ready_without_targets": 0,
+      "by_horizon": {
+        "0.2": {
+          "oracle_targets": 20,
+          "deployed_targets": 0
+        },
+        "0.4": {
+          "oracle_targets": 18,
+          "deployed_targets": 0
+        },
+        "0.6": {
+          "oracle_targets": 16,
+          "deployed_targets": 0
+        },
+        "0.8": {
+          "oracle_targets": 14,
+          "deployed_targets": 0
+        },
+        "1": {
+          "oracle_targets": 13,
+          "deployed_targets": 0
+        },
+        "1.2": {
+          "oracle_targets": 11,
+          "deployed_targets": 0
+        },
+        "1.4": {
+          "oracle_targets": 9,
+          "deployed_targets": 0
+        },
+        "1.6": {
+          "oracle_targets": 7,
+          "deployed_targets": 0
+        },
+        "1.8": {
+          "oracle_targets": 6,
+          "deployed_targets": 0
+        },
+        "2": {
+          "oracle_targets": 5,
+          "deployed_targets": 0
+        }
+      },
+      "by_group": {
+        "commons-octopus-vulgaris-5919": {
+          "requested": 26,
+          "oracle_ready": 15,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": 0.0,
+          "deployed_unavailability": {
+            "camera_unreliable": 1,
+            "insufficient_oracle_history": 10,
+            "missing_detection": 15
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 1
+          },
+          "oracle_ready_without_targets": 1,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 14,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 13,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 12,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 11,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 10,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 9,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 8,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 7,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 6,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 5,
+              "deployed_targets": 0
+            }
+          }
+        },
+        "commons-an-octopus-is-visiting-00384-49520": {
+          "requested": 15,
+          "oracle_ready": 7,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": 0.0,
+          "deployed_unavailability": {
+            "insufficient_oracle_history": 8,
+            "missing_detection": 3,
+            "no_confirmed_match": 4
+          },
+          "camera_unreliable_reasons": {},
+          "oracle_ready_without_targets": 1,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 6,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 5,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 4,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 3,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 3,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 2,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 1,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        },
+        "commons-kora27-red-sea": {
+          "requested": 7,
+          "oracle_ready": 0,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": null,
+          "deployed_unavailability": {
+            "camera_unreliable": 1,
+            "insufficient_oracle_history": 6
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 1
+          },
+          "oracle_ready_without_targets": 0,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        },
+        "commons-mimic-octopus-video": {
+          "requested": 9,
+          "oracle_ready": 0,
+          "deployed_ready": 0,
+          "deployed_fraction_of_requested": 0.0,
+          "deployed_fraction_of_oracle_ready": null,
+          "deployed_unavailability": {
+            "camera_unreliable": 9
+          },
+          "camera_unreliable_reasons": {
+            "initial_frame": 1,
+            "insufficient_background_match": 7,
+            "reference_warmup": 1
+          },
+          "oracle_ready_without_targets": 0,
+          "deployed_ready_without_targets": 0,
+          "by_horizon": {
+            "0.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "0.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.4": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.6": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "1.8": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            },
+            "2": {
+              "oracle_targets": 0,
+              "deployed_targets": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "selection": {
+    "model": "constant_velocity",
+    "best_baseline": "constant_velocity",
+    "gru_promoted": false,
+    "paired_moving_origins": 5,
+    "paired_moving_improvement": 0.012846979061979678,
+    "minimum_moving_improvement": 0.1,
+    "noninferiority_tolerance": 0.05,
+    "gru_ade_normalized": 0.11788056550571518,
+    "best_baseline_ade_normalized": 0.12460585466959874,
+    "gru_stationary_ade_normalized": null,
+    "best_baseline_stationary_ade_normalized": null,
+    "constant_velocity_window_ade_normalized": {
+      "0.4": 0.14092099393874033,
+      "0.8": 0.12460585466959874,
+      "1.2": 0.12618853216325895
+    },
+    "scores": {
+      "stationary": {
+        "deployed": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.1720682670336515,
+            "ade_pixels": 379.0504191920664,
+            "fde_normalized": 0.36471339029275773,
+            "fde_pixels": 803.4297425009396
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.18568112267185022,
+            "ade_pixels": 409.03827648274967,
+            "fde_normalized": 0.36471339029275773,
+            "fde_pixels": 803.4297425009396
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.15694287188009728,
+            "ade_pixels": 345.7305777579738,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.1720682670336515,
+              "ade_pixels": 379.0504191920664,
+              "fde_normalized": 0.36471339029275773,
+              "fde_pixels": 803.4297425009396
+            }
+          }
+        },
+        "paired_oracle": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.16867928831868984,
+            "ade_pixels": 371.584813681621,
+            "fde_normalized": 0.3589602737702203,
+            "fde_pixels": 790.7561608631229
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.1799508193703794,
+            "ade_pixels": 396.41495025319324,
+            "fde_normalized": 0.3589602737702203,
+            "fde_pixels": 790.7561608631229
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.15615536492792365,
+            "ade_pixels": 343.9957730465409,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.16867928831868984,
+              "ade_pixels": 371.584813681621,
+              "fde_normalized": 0.3589602737702203,
+              "fde_pixels": 790.7561608631229
+            }
+          }
+        },
+        "deployed_minus_paired_oracle": {
+          "ade_normalized": 0.00338897871496166,
+          "ade_pixels": 7.465605510445414,
+          "fde_normalized": 0.00575311652253746,
+          "fde_pixels": 12.67358163781671
+        },
+        "all_oracle": {
+          "all": {
+            "ready_origins": 22,
+            "scored_origins": 20,
+            "target_pairs": 119,
+            "final_targets": 5,
+            "ade_normalized": 0.16711349398440173,
+            "ade_pixels": 344.3047889616274,
+            "fde_normalized": 0.3589602737702203,
+            "fde_pixels": 790.7561608631229
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.1799508193703794,
+            "ade_pixels": 396.41495025319324,
+            "fde_normalized": 0.3589602737702203,
+            "fde_pixels": 790.7561608631229
+          },
+          "unknown_motion": {
+            "ready_origins": 17,
+            "scored_origins": 15,
+            "target_pairs": 69,
+            "final_targets": 0,
+            "ade_normalized": 0.157811084284418,
+            "ade_pixels": 306.5438025184639,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 7,
+              "scored_origins": 6,
+              "target_pairs": 24,
+              "final_targets": 0,
+              "ade_normalized": 0.16091555807784488,
+              "ade_pixels": 236.32135777831937,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 15,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.16867928831868984,
+              "ade_pixels": 371.584813681621,
+              "fde_normalized": 0.3589602737702203,
+              "fde_pixels": 790.7561608631229
+            }
+          }
+        }
+      },
+      "constant_velocity": {
+        "deployed": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.12460585466959874,
+            "ade_pixels": 274.4951306858918,
+            "fde_normalized": 0.32176136828081503,
+            "fde_pixels": 708.8104252412984
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.1624286258868182,
+            "ade_pixels": 357.815184592687,
+            "fde_normalized": 0.32176136828081503,
+            "fde_pixels": 708.8104252412984
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.08258055331713264,
+            "ade_pixels": 181.917293011675,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.12460585466959874,
+              "ade_pixels": 274.4951306858918,
+              "fde_normalized": 0.32176136828081503,
+              "fde_pixels": 708.8104252412984
+            }
+          }
+        },
+        "paired_oracle": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.11398576724077099,
+            "ade_pixels": 251.10006394202628,
+            "fde_normalized": 0.27626044594760446,
+            "fde_pixels": 608.5761171881111
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.13688453037984555,
+            "ade_pixels": 301.54391344710996,
+            "fde_normalized": 0.27626044594760446,
+            "fde_pixels": 608.5761171881111
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.08854269708624365,
+            "ade_pixels": 195.0513422697111,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.11398576724077099,
+              "ade_pixels": 251.10006394202628,
+              "fde_normalized": 0.27626044594760446,
+              "fde_pixels": 608.5761171881111
+            }
+          }
+        },
+        "deployed_minus_paired_oracle": {
+          "ade_normalized": 0.010620087428827751,
+          "ade_pixels": 23.395066743865527,
+          "fde_normalized": 0.04550092233321057,
+          "fde_pixels": 100.2343080531873
+        },
+        "all_oracle": {
+          "all": {
+            "ready_origins": 22,
+            "scored_origins": 20,
+            "target_pairs": 119,
+            "final_targets": 5,
+            "ade_normalized": 0.11570309533460607,
+            "ade_pixels": 236.7414636220239,
+            "fde_normalized": 0.27626044594760446,
+            "fde_pixels": 608.5761171881111
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.13688453037984555,
+            "ade_pixels": 301.54391344710996,
+            "fde_normalized": 0.27626044594760446,
+            "fde_pixels": 608.5761171881111
+          },
+          "unknown_motion": {
+            "ready_origins": 17,
+            "scored_origins": 15,
+            "target_pairs": 69,
+            "final_targets": 0,
+            "ade_normalized": 0.10035422935979482,
+            "ade_pixels": 189.78316664732378,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 7,
+              "scored_origins": 6,
+              "target_pairs": 24,
+              "final_targets": 0,
+              "ade_normalized": 0.1225008523727033,
+              "ade_pixels": 179.90533735534748,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 15,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.11398576724077099,
+              "ade_pixels": 251.10006394202628,
+              "fde_normalized": 0.27626044594760446,
+              "fde_pixels": 608.5761171881111
+            }
+          }
+        }
+      },
+      "kalman": {
+        "deployed": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.15795353490061914,
+            "ade_pixels": 347.95697457241835,
+            "fde_normalized": 0.34539790632291584,
+            "fde_pixels": 760.8795243701653
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.17759269873945066,
+            "ade_pixels": 391.2202294074014,
+            "fde_normalized": 0.34539790632291584,
+            "fde_pixels": 760.8795243701653
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.1361322417463619,
+            "ade_pixels": 299.8866914224375,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.15795353490061914,
+              "ade_pixels": 347.95697457241835,
+              "fde_normalized": 0.34539790632291584,
+              "fde_pixels": 760.8795243701653
+            }
+          }
+        },
+        "paired_oracle": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.14994384103426142,
+            "ade_pixels": 330.31236252405483,
+            "fde_normalized": 0.32421458613042464,
+            "fde_pixels": 714.2146364319773
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.16600483784215495,
+            "ade_pixels": 365.6932475508324,
+            "fde_normalized": 0.32421458613042464,
+            "fde_pixels": 714.2146364319773
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.13209828902549092,
+            "ade_pixels": 291.00026804985777,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.14994384103426142,
+              "ade_pixels": 330.31236252405483,
+              "fde_normalized": 0.32421458613042464,
+              "fde_pixels": 714.2146364319773
+            }
+          }
+        },
+        "deployed_minus_paired_oracle": {
+          "ade_normalized": 0.00800969386635772,
+          "ade_pixels": 17.644612048363513,
+          "fde_normalized": 0.021183320192491195,
+          "fde_pixels": 46.66488793818803
+        },
+        "all_oracle": {
+          "all": {
+            "ready_origins": 22,
+            "scored_origins": 20,
+            "target_pairs": 119,
+            "final_targets": 5,
+            "ade_normalized": 0.15184141408148086,
+            "ade_pixels": 310.8932742608439,
+            "fde_normalized": 0.32421458613042464,
+            "fde_pixels": 714.2146364319773
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.16600483784215495,
+            "ade_pixels": 365.6932475508324,
+            "fde_normalized": 0.32421458613042464,
+            "fde_pixels": 714.2146364319773
+          },
+          "unknown_motion": {
+            "ready_origins": 17,
+            "scored_origins": 15,
+            "target_pairs": 69,
+            "final_targets": 0,
+            "ade_normalized": 0.1415780635302678,
+            "ade_pixels": 271.18314868838826,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 7,
+              "scored_origins": 6,
+              "target_pairs": 24,
+              "final_targets": 0,
+              "ade_normalized": 0.15935264072672445,
+              "ade_pixels": 234.02604988563317,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 15,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.14994384103426142,
+              "ade_pixels": 330.31236252405483,
+              "fde_normalized": 0.32421458613042464,
+              "fde_pixels": 714.2146364319773
+            }
+          }
+        }
+      },
+      "gru": {
+        "deployed": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.11788056550571518,
+            "ade_pixels": 259.67994296589603,
+            "fde_normalized": 0.3179798047557897,
+            "fde_pixels": 700.4799918378984
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.1603419087309841,
+            "ade_pixels": 353.21834040816634,
+            "fde_normalized": 0.3179798047557897,
+            "fde_pixels": 700.4799918378984
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.0707012952554164,
+            "ade_pixels": 155.74839025226234,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.11788056550571518,
+              "ade_pixels": 259.67994296589603,
+              "fde_normalized": 0.3179798047557897,
+              "fde_pixels": 700.4799918378984
+            }
+          }
+        },
+        "paired_oracle": {
+          "all": {
+            "ready_origins": 14,
+            "scored_origins": 14,
+            "target_pairs": 95,
+            "final_targets": 5,
+            "ade_normalized": 0.11142937946339253,
+            "ade_pixels": 245.4685789777286,
+            "fde_normalized": 0.27717162021146313,
+            "fde_pixels": 610.5833495071597
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.13633733551577365,
+            "ade_pixels": 300.33849395761376,
+            "fde_normalized": 0.27717162021146313,
+            "fde_pixels": 610.5833495071597
+          },
+          "unknown_motion": {
+            "ready_origins": 9,
+            "scored_origins": 9,
+            "target_pairs": 45,
+            "final_targets": 0,
+            "ade_normalized": 0.08375387273852458,
+            "ade_pixels": 184.50200677785614,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 14,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.11142937946339253,
+              "ade_pixels": 245.4685789777286,
+              "fde_normalized": 0.27717162021146313,
+              "fde_pixels": 610.5833495071597
+            }
+          }
+        },
+        "deployed_minus_paired_oracle": {
+          "ade_normalized": 0.006451186042322657,
+          "ade_pixels": 14.21136398816742,
+          "fde_normalized": 0.04080818454432655,
+          "fde_pixels": 89.8966423307387
+        },
+        "all_oracle": {
+          "all": {
+            "ready_origins": 22,
+            "scored_origins": 20,
+            "target_pairs": 119,
+            "final_targets": 5,
+            "ade_normalized": 0.1148325033919063,
+            "ade_pixels": 233.96433370322245,
+            "fde_normalized": 0.27717162021146313,
+            "fde_pixels": 610.5833495071597
+          },
+          "stationary": {
+            "ready_origins": 0,
+            "scored_origins": 0,
+            "target_pairs": 0,
+            "final_targets": 0,
+            "ade_normalized": null,
+            "ade_pixels": null,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "moving": {
+            "ready_origins": 5,
+            "scored_origins": 5,
+            "target_pairs": 50,
+            "final_targets": 5,
+            "ade_normalized": 0.13633733551577365,
+            "ade_pixels": 300.33849395761376,
+            "fde_normalized": 0.27717162021146313,
+            "fde_pixels": 610.5833495071597
+          },
+          "unknown_motion": {
+            "ready_origins": 17,
+            "scored_origins": 15,
+            "target_pairs": 69,
+            "final_targets": 0,
+            "ade_normalized": 0.09924929170794447,
+            "ade_pixels": 185.86711612757657,
+            "fde_normalized": null,
+            "fde_pixels": null
+          },
+          "by_group": {
+            "commons-an-octopus-is-visiting-00384-49520": {
+              "ready_origins": 7,
+              "scored_origins": 6,
+              "target_pairs": 24,
+              "final_targets": 0,
+              "ade_normalized": 0.12830320227560668,
+              "ade_pixels": 188.4266961583023,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-kora27-red-sea": {
+              "ready_origins": 0,
+              "scored_origins": 0,
+              "target_pairs": 0,
+              "final_targets": 0,
+              "ade_normalized": null,
+              "ade_pixels": null,
+              "fde_normalized": null,
+              "fde_pixels": null
+            },
+            "commons-octopus-vulgaris-5919": {
+              "ready_origins": 15,
+              "scored_origins": 14,
+              "target_pairs": 95,
+              "final_targets": 5,
+              "ade_normalized": 0.11142937946339253,
+              "ade_pixels": 245.4685789777286,
+              "fde_normalized": 0.27717162021146313,
+              "fde_pixels": 610.5833495071597
+            }
+          }
+        }
+      }
+    }
+  },
+  "calibration": {
+    "status": "unavailable",
+    "nominal_marginal_coverage": 0.9,
+    "minimum_independent_groups": 5,
+    "minimum_samples_per_horizon": 30,
+    "shared_upstream_detector_selection_groups": [
+      "commons-mimic-octopus-video"
+    ],
+    "group_pool_shortfall": 4,
+    "horizons": [
+      {
+        "dt_s": 0.2,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 0.4,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 0.6,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 0.8,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 1.0,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 1.2,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 1.4,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 1.6,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 1.8,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      },
+      {
+        "dt_s": 2.0,
+        "sample_count": 0,
+        "independent_groups": 0,
+        "groups_with_residuals": [],
+        "sample_shortfall": 30,
+        "group_shortfall": 5,
+        "validation_coverage": null,
+        "radius_normalized": null
+      }
+    ]
+  },
+  "test": {
+    "deployed": {
+      "all": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "stationary": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "moving": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "unknown_motion": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "by_group": {
+        "commons-noaa-wk215-deep-sea-octopuses": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null
+        },
+        "figshare-34021392": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null
+        }
+      },
+      "by_horizon": {
+        "0.2": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.4": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.6": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.8": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.2": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.4": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.6": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.8": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "2": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        }
+      }
+    },
+    "paired_oracle": {
+      "all": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "stationary": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "moving": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "unknown_motion": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "by_group": {
+        "commons-noaa-wk215-deep-sea-octopuses": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null
+        },
+        "figshare-34021392": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null
+        }
+      },
+      "by_horizon": {
+        "0.2": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.4": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.6": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.8": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.2": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.4": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.6": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.8": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "2": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        }
+      }
+    },
+    "deployed_minus_paired_oracle": {
+      "ade_normalized": null,
+      "ade_pixels": null,
+      "fde_normalized": null,
+      "fde_pixels": null
+    },
+    "all_oracle": {
+      "all": {
+        "ready_origins": 28,
+        "scored_origins": 26,
+        "target_pairs": 170,
+        "final_targets": 8,
+        "ade_normalized": 0.049868298980562394,
+        "ade_pixels": 109.85523338408863,
+        "fde_normalized": 0.12547767948143673,
+        "fde_pixels": 276.41567981494546
+      },
+      "stationary": {
+        "ready_origins": 0,
+        "scored_origins": 0,
+        "target_pairs": 0,
+        "final_targets": 0,
+        "ade_normalized": null,
+        "ade_pixels": null,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "moving": {
+        "ready_origins": 8,
+        "scored_origins": 8,
+        "target_pairs": 80,
+        "final_targets": 8,
+        "ade_normalized": 0.06590786467623758,
+        "ade_pixels": 145.18890766009758,
+        "fde_normalized": 0.12547767948143673,
+        "fde_pixels": 276.41567981494546
+      },
+      "unknown_motion": {
+        "ready_origins": 20,
+        "scored_origins": 18,
+        "target_pairs": 90,
+        "final_targets": 0,
+        "ade_normalized": 0.03561090725107333,
+        "ade_pixels": 78.44752291652514,
+        "fde_normalized": null,
+        "fde_pixels": null
+      },
+      "by_group": {
+        "commons-noaa-wk215-deep-sea-octopuses": {
+          "ready_origins": 0,
+          "scored_origins": 0,
+          "target_pairs": 0,
+          "final_targets": 0,
+          "ade_normalized": null,
+          "ade_pixels": null,
+          "fde_normalized": null,
+          "fde_pixels": null
+        },
+        "figshare-34021392": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 170,
+          "final_targets": 8,
+          "ade_normalized": 0.049868298980562394,
+          "ade_pixels": 109.85523338408863,
+          "fde_normalized": 0.12547767948143673,
+          "fde_pixels": 276.41567981494546
+        }
+      },
+      "by_horizon": {
+        "0.2": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 26,
+          "final_targets": 26,
+          "ade_normalized": 0.007389431258631085,
+          "ade_pixels": 16.278231102468677,
+          "fde_normalized": 0.007389431258631085,
+          "fde_pixels": 16.278231102468677,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.4": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 50,
+          "final_targets": 24,
+          "ade_normalized": 0.011615450960611012,
+          "ade_pixels": 25.587760204869323,
+          "fde_normalized": 0.01619363897108927,
+          "fde_pixels": 35.67308339913669,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.6": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 72,
+          "final_targets": 22,
+          "ade_normalized": 0.01603271216739884,
+          "ade_pixels": 35.31857658942861,
+          "fde_normalized": 0.02607194218282571,
+          "fde_pixels": 57.434068372517906,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "0.8": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 92,
+          "final_targets": 20,
+          "ade_normalized": 0.020714926635655787,
+          "ade_pixels": 45.63306041341492,
+          "fde_normalized": 0.03757089872138079,
+          "fde_pixels": 82.7652021797656,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 110,
+          "final_targets": 18,
+          "ade_normalized": 0.025843139021042304,
+          "ade_pixels": 56.930036246887724,
+          "fde_normalized": 0.05205400232412897,
+          "fde_pixels": 114.67013495130433,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.2": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 126,
+          "final_targets": 16,
+          "ade_normalized": 0.03125486325291103,
+          "ade_pixels": 68.85156235977948,
+          "fde_normalized": 0.06846046734700859,
+          "fde_pixels": 150.81205438591027,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.4": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 140,
+          "final_targets": 14,
+          "ade_normalized": 0.036604570849288774,
+          "ade_pixels": 80.63647158168374,
+          "fde_normalized": 0.08475193921668837,
+          "fde_pixels": 186.70065457882194,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.6": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 152,
+          "final_targets": 12,
+          "ade_normalized": 0.04162737220856407,
+          "ade_pixels": 91.70123670993038,
+          "fde_normalized": 0.10022672140010917,
+          "fde_pixels": 220.79016320614144,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "1.8": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 162,
+          "final_targets": 10,
+          "ade_normalized": 0.04613450241261798,
+          "ade_pixels": 101.63002615293523,
+          "fde_normalized": 0.11464288151423734,
+          "fde_pixels": 252.54762568660877,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        },
+        "2": {
+          "ready_origins": 28,
+          "scored_origins": 26,
+          "target_pairs": 170,
+          "final_targets": 8,
+          "ade_normalized": 0.049868298980562394,
+          "ade_pixels": 109.85523338408863,
+          "fde_normalized": 0.12547767948143673,
+          "fde_pixels": 276.41567981494546,
+          "radius_normalized": null,
+          "mean_radius_px": null,
+          "empirical_marginal_coverage": null
+        }
+      }
+    }
+  },
+  "dependency_versions": {
+    "octopath": "0.1.0",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "libreyolo": "1.6.0",
+    "av": "17.1.0",
+    "opencv-python": "4.14.0.94",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pydantic": "2.14.4",
+    "pyarrow": "24.0.0",
+    "trackeval": "1.1.0"
+  }
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from octopus.config import PipelineConfig
+from octopus.config import ForecastConfig, PipelineConfig
 from octopus.datasets.manifest import Asset, load_manifest
 from octopus.datasets.trajectories import Window, collect
 from octopus.datasets.validate import require_ready
@@ -79,7 +79,7 @@ def _loader(rows: list[Window], config: PipelineConfig, shuffle: bool):
     )
 
 
-def _train_gru(
+def fit_gru(
     train: list[Window],
     val: list[Window],
     output: Path,
@@ -195,6 +195,52 @@ def save_windows(path: Path, rows: list[Window], config: PipelineConfig) -> None
     temp.replace(path)
 
 
+def select_forecast_model(
+    rows: list[Window], residuals: dict[str, np.ndarray], config: ForecastConfig
+) -> dict:
+    overall = {name: mean(values.ravel()) for name, values in residuals.items()}
+    ranked = [
+        (value, name) for name, value in overall.items() if name in BASELINES and value is not None
+    ]
+    if not ranked:
+        raise ValueError("no scored deployment origins for forecast model selection")
+    best_ade, baseline = min(ranked)
+    cv, gru = residuals["constant_velocity"], residuals["gru"]
+    paired = np.isfinite(cv) & np.isfinite(gru)
+    moving = np.array([r.moving is True for r in rows])[:, None]
+    stationary = np.array([r.moving is False for r in rows])[:, None]
+    cv_moving, gru_moving = mean(cv[paired & moving]), mean(gru[paired & moving])
+    stationary_gru = mean(gru[paired & stationary])
+    stationary_baseline = mean(residuals[baseline][stationary[:, 0]].ravel())
+    improvement = (
+        (cv_moving - gru_moving) / cv_moving if cv_moving and gru_moving is not None else None
+    )
+    all_gru = overall["gru"]
+    tolerance = config.noninferiority_fraction
+    passed = (
+        improvement is not None
+        and improvement >= 0.10
+        and all_gru is not None
+        and all_gru <= best_ade * (1 + tolerance)
+        and stationary_gru is not None
+        and stationary_baseline is not None
+        and stationary_gru <= stationary_baseline * (1 + tolerance)
+    )
+    return {
+        "model": "gru" if passed else baseline,
+        "best_baseline": baseline,
+        "gru_promoted": passed,
+        "paired_moving_origins": int((paired & moving).any(axis=1).sum()),
+        "paired_moving_improvement": improvement,
+        "minimum_moving_improvement": 0.10,
+        "noninferiority_tolerance": tolerance,
+        "gru_ade_normalized": all_gru,
+        "best_baseline_ade_normalized": best_ade,
+        "gru_stationary_ade_normalized": stationary_gru,
+        "best_baseline_stationary_ade_normalized": stationary_baseline,
+    }
+
+
 def train_forecaster(
     root: Path, checkpoint: Path, output: Path, cfg: PipelineConfig, resume: bool = False
 ) -> dict:
@@ -256,7 +302,7 @@ def train_forecaster(
             update={"velocity_window_s": min(choices, key=lambda win: choices[win])}
         )
         configured = configured.model_copy(update={"forecast": tuned})
-    path = _train_gru(train.windows, oracle.windows, experiment, configured, data_hash, resume)
+    path = fit_gru(train.windows, oracle.windows, experiment, configured, data_hash, resume)
     fc = configured.forecast
     models = {name: Baseline(name, fc) for name in BASELINES}
     learned = Learned(path, fc, resolve_device(fc.device))
@@ -268,41 +314,12 @@ def train_forecaster(
         }
         for name, model in candidates.items()
     }
-    ranked = [
-        (metric["deployed"]["all"]["ade_normalized"], name)
-        for name, metric in scores.items()
-        if name in BASELINES and metric["deployed"]["all"]["ade_normalized"] is not None
-    ]
-    selected = min(ranked)[1]
-    cv, gru = (
-        errors(candidates[name], deployed_cohort.windows, fc)
-        for name in ("constant_velocity", "gru")
+    selection = select_forecast_model(
+        deployed_cohort.windows,
+        {name: errors(model, deployed_cohort.windows, fc) for name, model in candidates.items()},
+        fc,
     )
-    paired = np.isfinite(cv) & np.isfinite(gru)
-    moving = np.array([r.moving is True for r in deployed_cohort.windows])[:, None]
-    stable = np.array([r.moving is False for r in deployed_cohort.windows])[:, None]
-    best_baseline = scores[selected]["deployed"]
-    cv_moving, gru_moving = mean(cv[paired & moving]), mean(gru[paired & moving])
-    all_gru = scores["gru"]["deployed"]["all"]["ade_normalized"]
-    all_baseline = best_baseline["all"]["ade_normalized"]
-    stable_gru = mean(gru[paired & stable])
-    stable_baseline = best_baseline["stationary"]["ade_normalized"]
-    improvement = (
-        (cv_moving - gru_moving) / cv_moving if cv_moving and gru_moving is not None else None
-    )
-    tolerance = fc.noninferiority_fraction
-    passed = (
-        improvement is not None
-        and improvement >= 0.10
-        and all_gru is not None
-        and all_baseline is not None
-        and all_gru <= all_baseline * (1 + tolerance)
-        and stable_gru is not None
-        and stable_baseline is not None
-        and stable_gru <= stable_baseline * (1 + tolerance)
-    )
-    if passed:
-        selected = "gru"
+    selected = selection["model"]
     manifest = {
         "schema_version": 1,
         "selection_id": experiment_id,
@@ -325,9 +342,9 @@ def train_forecaster(
         "scores": scores,
         "tracker_reports": tracker_reports,
         "validation_velocity_windows": choices,
-        "gru_promoted": passed,
-        "paired_moving_improvement": improvement,
-        "noninferiority_tolerance": tolerance,
+        "gru_promoted": selection["gru_promoted"],
+        "paired_moving_improvement": selection["paired_moving_improvement"],
+        "noninferiority_tolerance": selection["noninferiority_tolerance"],
         "tolerance_basis": "Preconfigured maximum 5% relative ADE deterioration by default; checked on deployment histories.",
         "resolved_configuration": configured.model_dump(mode="json"),
         **provenance(),
