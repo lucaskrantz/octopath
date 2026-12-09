@@ -186,6 +186,11 @@ def test_detection_and_mot_metrics():
     assert metrics["idf1"] == 1
     assert metrics["hota"] == 1
 
+    sequence.add(2, 0.4, {0: box}, {3: box}, [])
+    switched = mot_metrics({"test": sequence})
+    assert switched["deta"] == 1
+    assert 0 < switched["assa"] < switched["deta"]
+
 
 def test_cli_missing_input(tmp_path):
     import subprocess

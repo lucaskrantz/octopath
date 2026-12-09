@@ -1,7 +1,9 @@
 # T-013 — Measure field tracking and camera-reference error
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-09
+**Completed:** 2026-12-09
+**Evidence:** The [field audit](../docs/field-tracking.md) replayed one scored detection stream across four development recording groups. Both trackers measured HOTA 10.89% and IDF1 10.23%, with 31 of 208 reference instances matched and zero matched forecast-ready histories. The [audit record](../tools/annotate/field-v1/verification/tracking-audit.json) includes DetA, AssA, occlusion recovery, held-out landmark residuals, reference resets, and mantle-versus-box displacement. The report selects ByteTrack and an audited per-clip camera policy. `make check` passed 26 tests.
 **Milestone:** M3
 **Priority:** high
 **Safe to build:** yes

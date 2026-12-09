@@ -117,6 +117,8 @@ def mot_metrics(sequences: dict[str, MOTSequence]) -> dict:
     return {
         "available": True,
         "hota": float(np.mean(results["hota"]["HOTA"])),
+        "deta": float(np.mean(results["hota"]["DetA"])),
+        "assa": float(np.mean(results["hota"]["AssA"])),
         "idf1": float(results["identity"]["IDF1"]),
         "mota": float(results["clear"]["MOTA"]),
         "identity_switches": int(results["clear"]["IDSW"]),

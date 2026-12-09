@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "field-v1",
+  "coordinates": "Native image pixels and zero-based excerpt frame indices.",
+  "landmark_notes": {
+    "reef-exit": "Rigid corners and pits in the reef away from the animal and moving algae.",
+    "observatory-kelp": "Three points on the rigid observatory. They are concentrated on the left because sand and kelp lack persistent sharp features.",
+    "red-sea-camouflage": "Distinct coral heads and a cleft in the rock, selected at different positions in the handheld view.",
+    "mimic-reappearance": "Sweep and motion blur prevented identifying a persistent rigid landmark. No points were scored."
+  },
+  "landmarks": {
+    "reef-exit": {
+      "left-rock-dark-pit": {
+        "0": [
+          219,
+          616
+        ],
+        "29": [
+          219,
+          616
+        ],
+        "59": [
+          211,
+          624
+        ],
+        "89": [
+          195,
+          640
+        ],
+        "119": [
+          200,
+          645
+        ],
+        "149": [
+          203,
+          643
+        ]
+      },
+      "small-pale-rock": {
+        "0": [
+          744,
+          355
+        ],
+        "29": [
+          741,
+          355
+        ],
+        "59": [
+          736,
+          360
+        ],
+        "89": [
+          723,
+          376
+        ],
+        "119": [
+          728,
+          381
+        ],
+        "149": [
+          731,
+          379
+        ]
+      },
+      "upper-right-ledge": {
+        "0": [
+          1733,
+          304
+        ],
+        "29": [
+          1731,
+          301
+        ],
+        "59": [
+          1725,
+          304
+        ],
+        "89": [
+          1707,
+          323
+        ],
+        "119": [
+          1709,
+          325
+        ],
+        "149": [
+          1715,
+          323
+        ]
+      }
+    },
+    "observatory-kelp": {
+      "right-rail-tip": {
+        "0": [
+          357,
+          139
+        ],
+        "5": [
+          357,
+          139
+        ],
+        "10": [
+          357,
+          139
+        ],
+        "15": [
+          357,
+          139
+        ],
+        "20": [
+          357,
+          139
+        ],
+        "26": [
+          357,
+          139
+        ]
+      },
+      "left-leg-foot": {
+        "0": [
+          71,
+          476
+        ],
+        "5": [
+          71,
+          476
+        ],
+        "10": [
+          71,
+          476
+        ],
+        "15": [
+          71,
+          476
+        ],
+        "20": [
+          71,
+          476
+        ],
+        "26": [
+          71,
+          476
+        ]
+      },
+      "top-housing-rim": {
+        "0": [
+          208,
+          92
+        ],
+        "5": [
+          208,
+          92
+        ],
+        "10": [
+          208,
+          92
+        ],
+        "15": [
+          208,
+          92
+        ],
+        "20": [
+          208,
+          92
+        ],
+        "26": [
+          208,
+          92
+        ]
+      }
+    },
+    "red-sea-camouflage": {
+      "round-beige-coral": {
+        "0": [
+          1165,
+          397
+        ],
+        "3": [
+          1192,
+          392
+        ],
+        "7": [
+          1216,
+          379
+        ],
+        "10": [
+          1235,
+          379
+        ],
+        "14": [
+          1232,
+          355
+        ],
+        "18": [
+          1229,
+          349
+        ],
+        "22": [
+          1261,
+          320
+        ],
+        "26": [
+          1259,
+          296
+        ],
+        "29": [
+          1224,
+          299
+        ],
+        "33": [
+          1179,
+          312
+        ],
+        "37": [
+          1227,
+          296
+        ]
+      },
+      "small-bottom-beige-coral": {
+        "0": [
+          595,
+          1051
+        ],
+        "3": [
+          616,
+          1056
+        ],
+        "7": [
+          643,
+          1011
+        ],
+        "10": [
+          659,
+          1053
+        ],
+        "14": [
+          627,
+          971
+        ],
+        "18": [
+          619,
+          1011
+        ],
+        "22": [
+          619,
+          965
+        ],
+        "26": [
+          637,
+          955
+        ],
+        "29": [
+          576,
+          907
+        ],
+        "33": [
+          523,
+          960
+        ],
+        "37": [
+          549,
+          920
+        ]
+      },
+      "dark-cleft-left-of-pink-coral": {
+        "0": [
+          459,
+          664
+        ],
+        "3": [
+          477,
+          672
+        ],
+        "7": [
+          507,
+          667
+        ],
+        "10": [
+          517,
+          651
+        ],
+        "14": [
+          499,
+          613
+        ],
+        "18": [
+          485,
+          597
+        ],
+        "22": [
+          493,
+          555
+        ],
+        "26": [
+          499,
+          549
+        ],
+        "29": [
+          453,
+          541
+        ],
+        "33": [
+          403,
+          533
+        ],
+        "37": [
+          440,
+          501
+        ]
+      },
+      "small-purple-coral-top-right": {
+        "0": [
+          1357,
+          181
+        ],
+        "3": [
+          1376,
+          173
+        ],
+        "7": [
+          1416,
+          155
+        ],
+        "10": [
+          1443,
+          152
+        ],
+        "14": [
+          1445,
+          131
+        ],
+        "18": [
+          1451,
+          125
+        ],
+        "22": [
+          1480,
+          91
+        ],
+        "26": [
+          1475,
+          64
+        ],
+        "29": [
+          1440,
+          69
+        ],
+        "33": [
+          1405,
+          91
+        ],
+        "37": [
+          1459,
+          75
+        ]
+      }
+    }
+  },
+  "mantle_intervals": [
+    {
+      "clip": "reef-exit",
+      "track_id": 0,
+      "condition": "arm_motion_near_stationary_mantle",
+      "points": {
+        "10": [
+          1112,
+          384
+        ],
+        "20": [
+          1117,
+          395
+        ],
+        "29": [
+          1123,
+          379
+        ]
+      }
+    },
+    {
+      "clip": "reef-exit",
+      "track_id": 0,
+      "condition": "body_locomotion_swim_exit",
+      "points": {
+        "59": [
+          1197,
+          331
+        ],
+        "64": [
+          1267,
+          293
+        ],
+        "69": [
+          1304,
+          267
+        ],
+        "74": [
+          1395,
+          211
+        ],
+        "79": [
+          1520,
+          141
+        ]
+      }
+    }
+  ],
+  "occlusion_events": [
+    {
+      "clip": "observatory-kelp",
+      "track_id": 0,
+      "kind": "partial_physical_occlusion",
+      "before_frames": [
+        7,
+        9
+      ],
+      "after_frames": [
+        10,
+        12
+      ]
+    },
+    {
+      "clip": "mimic-reappearance",
+      "track_id": 0,
+      "kind": "out_of_view_reappearance",
+      "before_frames": [
+        0,
+        8
+      ],
+      "after_frames": [
+        24,
+        31
+      ]
+    }
+  ],
+  "landmark_method": "Codex identified physical anchors on unoverlaid frames, localized repeats by grayscale patch correlation, and visually checked the resulting marks. Masks reserve the bounds of each marked trajectory plus 24 native pixels on every side throughout the camera audit.",
+  "mantle_method": "Codex marked the approximate centre of the visible mantle in unoverlaid frames. Frame 0 is omitted from the stabilized motion comparison during reference warmup.",
+  "selected_camera_modes": {
+    "reef-exit": "stabilized",
+    "observatory-kelp": "static",
+    "red-sea-camouflage": "stabilized",
+    "mimic-reappearance": "stabilized"
+  }
+}
