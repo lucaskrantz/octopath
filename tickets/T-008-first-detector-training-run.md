@@ -1,6 +1,7 @@
 # T-008 — Train the first octopus detector on agent-signed labels
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-09
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
