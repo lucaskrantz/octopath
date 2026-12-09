@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import platform
+import random
 import resource
 import sys
 import time
@@ -64,11 +65,10 @@ def frozen_field(dataset: Path) -> tuple[dict, Path]:
     return benchmark, prepared
 
 
-def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
+def fit_rf(prepared: Path, checkpoint: Path, output: Path) -> dict:
     import torch
     from libreyolo import LibreRFDETR
 
-    benchmark, prepared = frozen_field(dataset)
     if checksum(checkpoint) != RF_PRETRAINED_SHA256:
         raise ValueError("expected the publisher's verified RF-DETR Nano checkpoint")
     torch.set_num_threads(CPU_THREADS)
@@ -80,7 +80,7 @@ def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
         data,
         yaml.safe_dump(
             {
-                "path": str(prepared),
+                "path": str(prepared.resolve()),
                 "train": "images/train",
                 "val": "images/val",
                 "nc": 1,
@@ -88,6 +88,11 @@ def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
             }
         ),
     )
+    # LibreYOLO 1.6 seeds workers and distributed ranks, but not this CPU process.
+    seed = int(RF_TRAINING["seed"])
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
     model = LibreRFDETR(str(checkpoint.resolve()), size="n", device="cpu")
     started = time.monotonic()
     run = output / "training"
@@ -97,26 +102,35 @@ def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
     status = read_json(run / "status.json")
     if status["state"] != "completed":
         raise ValueError("RF-DETR training did not reach completion")
+    return {
+        "schema_version": 1,
+        "model": "rf-detr-nano",
+        "initial_checkpoint_sha256": RF_PRETRAINED_SHA256,
+        "best_checkpoint_sha256": checksum(best),
+        "last_checkpoint_sha256": checksum(last),
+        "requested_training": RF_TRAINING,
+        "process_seed": seed,
+        "torch_threads": CPU_THREADS,
+        "elapsed_seconds": time.monotonic() - started,
+        "completed_epochs": status["completed_epochs"],
+        "best_epoch": result["best_epoch"],
+        "best_coco_ap50": result["best_mAP50"],
+        "best_coco_ap50_95": result["best_mAP50_95"],
+    }
+
+
+def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
+    benchmark, prepared = frozen_field(dataset)
+    result = fit_rf(prepared, checkpoint, output)
     _, assets = load_manifest(dataset)
     write_json(
         output / "selection.json",
         {
-            "schema_version": 1,
-            "model": "rf-detr-nano",
+            **result,
             "benchmark_fingerprint": benchmark["fingerprint"],
             "split_fingerprint": benchmark["split_fingerprint"],
             "prepared_fingerprint": prepared.name,
             "train_assets": [a.asset_id for a in assets if a.split == "train"],
-            "initial_checkpoint_sha256": RF_PRETRAINED_SHA256,
-            "best_checkpoint_sha256": checksum(best),
-            "last_checkpoint_sha256": checksum(last),
-            "requested_training": RF_TRAINING,
-            "torch_threads": CPU_THREADS,
-            "elapsed_seconds": time.monotonic() - started,
-            "completed_epochs": status["completed_epochs"],
-            "best_epoch": result["best_epoch"],
-            "best_coco_ap50": result["best_mAP50"],
-            "best_coco_ap50_95": result["best_mAP50_95"],
         },
     )
 
