@@ -12,7 +12,7 @@ from octopus.evaluation.tracking import MOTSequence
 from octopus.io import dataset_path
 from octopus.pipeline import Pipeline
 from octopus.tracking.history import History, Observation, prune, sample
-from octopus.types import CameraState, center, transform
+from octopus.types import CameraState, FrameRecord, center, iou, transform
 from octopus.video.camera import Camera
 from octopus.video.decode import Decoder
 
@@ -37,6 +37,46 @@ class Cohort:
     windows: list[Window]
     origins: Counter
     mot: dict[str, MOTSequence]
+
+
+@dataclass(frozen=True)
+class ForecastOrigin:
+    sample_id: str
+    frame_index: int
+    ground_truth_id: int
+    timestamp_s: float
+    reference_id: str
+    camera_reason: str | None
+    oracle_status: str
+    deployed_status: str
+    matched_track_id: int | None
+    association_started_s: float | None
+    targets: tuple[int, ...]
+    latest_oracle_observation_s: float | None
+    latest_deployed_observation_s: float | None
+
+
+@dataclass(frozen=True)
+class _Candidate:
+    key: tuple[str, int, int]
+    frame: int
+    stamp: float
+    camera_reason: str | None
+    oracle: History | None
+    deployed: History | None
+    oracle_status: str
+    deployed_status: str
+    track_id: int | None
+    association_started_s: float | None
+
+
+def collect_pair(
+    root: Path, asset: Asset, config: PipelineConfig, detector: Detector
+) -> tuple[Cohort, Cohort, list[ForecastOrigin]]:
+    """Compare histories and targets in the same causal, detector-masked camera reference."""
+    oracle, deployed, requests = Cohort([], Counter(), {}), Cohort([], Counter(), {}), []
+    _collect_one(root, asset, config, detector, deployed, oracle, requests)
+    return oracle, deployed, requests
 
 
 def targets(
@@ -104,8 +144,23 @@ def collect(
     return cohort
 
 
+def _missing_match(record: FrameRecord, label: Annotation, low_confidence: float) -> str:
+    if not any(
+        d.confidence >= low_confidence and iou(d.bbox_xyxy, label.bbox_xyxy) >= 0.5
+        for d in record.detections
+    ):
+        return "missing_detection"
+    return "no_confirmed_match"
+
+
 def _collect_one(
-    root: Path, asset: Asset, config: PipelineConfig, detector: Detector | None, cohort: Cohort
+    root: Path,
+    asset: Asset,
+    config: PipelineConfig,
+    detector: Detector | None,
+    cohort: Cohort,
+    oracle_companion: Cohort | None = None,
+    requests: list[ForecastOrigin] | None = None,
 ) -> None:
     labels = read_labels(root, asset)
     annotations: dict[int, list[Annotation]] = defaultdict(list)
@@ -125,10 +180,9 @@ def _collect_one(
     diagonal = math.hypot(asset.width, asset.height)
     canonical: dict[tuple[str, int, int], list[Observation]] = defaultdict(list)
     oracle: dict[tuple[str, int, int], deque[Observation]] = defaultdict(deque)
-    last_association: dict[int, int] = {}
-    association_start: dict[int, float] = {}
+    associations: dict[int, tuple[int, float, float]] = {}
     segments: Counter = Counter()
-    candidates = []
+    candidates: list[_Candidate] = []
     next_origin: dict[int, float] = {}
     previous_reference = None
     step_offsets = np.arange(1, cfg.future_steps + 1) / cfg.sample_rate_hz
@@ -142,120 +196,212 @@ def _collect_one(
             if record is not None
             else camera.update(frame, [a.bbox_xyxy for a in frame_annotations])
         )
-        if previous_reference != state.reference_id:
-            last_association.clear()
-            association_start.clear()
+        reliable = state.image_to_reference is not None
+        if previous_reference != state.reference_id or not reliable:
+            associations.clear()
             oracle.clear()
             previous_reference = state.reference_id
+        if not reviewed(labels, frame.index) or not reliable:
+            for gt_id in segments:
+                segments[gt_id] += 1
         if not reviewed(labels, frame.index):
             mot.discontinuity()
-            for gt_id in list(segments):
-                segments[gt_id] += 1
             oracle.clear()
-            last_association.clear()
+            associations.clear()
             continue
-        reliable = state.image_to_reference is not None
-        if not reliable:
-            for gt_id in list(segments):
-                segments[gt_id] += 1
-            oracle.clear()
         accepted = {a.track_id: a for a in frame_annotations if not a.identity_ambiguous}
+        matches, tracks = {}, {}
         if record is not None:
+            tracks = {
+                t.track_id: t for t in record.tracks if t.observed and t.status == "confirmed"
+            }
             matches = mot.add(
                 frame.index,
                 stamp,
                 {key: a.bbox_xyxy for key, a in accepted.items()},
-                {
-                    t.track_id: t.bbox_xyxy
-                    for t in record.tracks
-                    if t.observed and t.status == "confirmed"
-                },
+                {key: t.bbox_xyxy for key, t in tracks.items()},
                 [a.bbox_xyxy for a in frame_annotations if a.identity_ambiguous],
             )
+            matched_identities = {track_id: gt_id for gt_id, track_id in matches.items()}
+            for gt_id, (track_id, _, _) in list(associations.items()):
+                if matched_identities.get(track_id, gt_id) != gt_id:
+                    del associations[gt_id]
             for gt_id, track_id in matches.items():
-                if last_association.get(gt_id) != track_id:
-                    association_start[gt_id] = stamp
-                last_association[gt_id] = track_id
-        else:
-            matches = {}
+                previous, start, last_seen = associations.get(gt_id, (track_id, stamp, stamp))
+                if (
+                    previous != track_id
+                    or stamp - last_seen > cfg.max_observation_gap_seconds + 1e-8
+                ):
+                    start = stamp
+                if reliable:
+                    associations[gt_id] = track_id, start, stamp
         for label in frame_annotations:
             gt_id = label.track_id
-            if gt_id not in segments:
-                segments[gt_id] = 0
+            segments.setdefault(gt_id, 0)
             if label.identity_ambiguous:
                 segments[gt_id] += 1
-                continue
-            if not reliable:
-                if stamp >= next_origin.get(gt_id, -math.inf) - 1e-8:
-                    cohort.origins["camera_unreliable"] += 1
-                    next_origin[gt_id] = stamp + 1 / cfg.sample_rate_hz
+                associations.pop(gt_id, None)
                 continue
             key = state.reference_id, gt_id, segments[gt_id]
-            point = annotation_point(label, state)
-            canonical[key].append(point)
-            history_points = oracle[key]
-            history_points.append(point)
-            prune(history_points, stamp, cfg)
-            if stamp < next_origin.get(gt_id, -math.inf) - 1e-8:
+            requested = stamp >= next_origin.get(gt_id, -math.inf) - 1e-8
+            past = None
+            oracle_status = "camera_unreliable"
+            if reliable:
+                point = annotation_point(label, state)
+                canonical[key].append(point)
+                history_points = oracle[key]
+                history_points.append(point)
+                prune(history_points, stamp, cfg)
+                if requested:
+                    past = sample(history_points, stamp, cfg)
+                    if len(history_points) < cfg.minimum_confirmed_observations:
+                        past = None
+                oracle_status = "available" if past is not None else "insufficient_oracle_history"
+            if not requested:
                 continue
             next_origin[gt_id] = stamp + 1 / cfg.sample_rate_hz
-            past = sample(history_points, stamp, cfg)
-            if past is None or len(history_points) < cfg.minimum_confirmed_observations:
-                cohort.origins["insufficient_oracle_history"] += 1
-                continue
-            cohort.origins["eligible"] += 1
-            if pipeline is not None:
-                track_id = matches.get(gt_id)
+            track_id = matches.get(gt_id)
+            association = associations.get(gt_id) if track_id is not None else None
+            association_start = association[1] if association is not None else None
+            runtime = None
+            deployed_status = oracle_status
+            if record is not None and pipeline is not None and past is not None:
                 if track_id is None:
-                    cohort.origins["unmatched_deployed_origin"] += 1
-                    past = None
-                elif stamp - association_start[gt_id] < cfg.observation_seconds - 1e-8:
-                    cohort.origins["identity_warmup"] += 1
-                    past = None
+                    deployed_status = _missing_match(record, label, config.tracker.low_confidence)
+                elif (
+                    association_start is None
+                    or stamp - association_start < cfg.observation_seconds - 1e-8
+                ):
+                    deployed_status = "identity_warmup"
                 else:
-                    past = sample(pipeline.histories[track_id], stamp, cfg)
-                    if past is None:
-                        cohort.origins["insufficient_deployed_history"] += 1
-            candidates.append((key, stamp, past, point.position, frame.index))
+                    reasons = set(tracks[track_id].forecast_reasons) - {"model_unavailable"}
+                    if not reasons:
+                        runtime = sample(pipeline.histories[track_id], stamp, cfg)
+                    deployed_status = (
+                        "available" if runtime is not None else tracks[track_id].forecast_status
+                    )
+                    if deployed_status == "model_unavailable":
+                        deployed_status = "insufficient_deployed_history"
+            candidates.append(
+                _Candidate(
+                    key,
+                    frame.index,
+                    stamp,
+                    state.reason,
+                    past,
+                    runtime,
+                    oracle_status,
+                    deployed_status,
+                    track_id,
+                    association_start,
+                )
+            )
     stamp_index = {
         key: np.array([p.timestamp for p in points]) for key, points in canonical.items()
     }
-    for key, stamp, past, actual_origin, frame_index in candidates:
-        grid = stamp + step_offsets
-        actual_target, mask = targets(
-            canonical[key],
-            stamp_index[key],
-            stamp,
-            grid,
-            np.array(actual_origin),
-            diagonal,
-            cfg.max_target_gap_s,
-        )
-        for i, valid in enumerate(mask, 1):
-            cohort.origins[f"target_{i}"] += int(valid)
-        if not mask.any():
-            cohort.origins["no_future_target"] += 1
-        if past is None:
-            continue
-        moving = (
-            bool(np.linalg.norm(actual_target[-1]) >= cfg.moving_threshold_diagonal)
-            if mask[-1]
-            else None
-        )
-        displacement = actual_target + (np.array(actual_origin) - past.positions[-1]) / diagonal
-        displacement[~mask] = 0
-        cohort.windows.append(
-            Window(
-                f"{asset.asset_id}:{key[0]}:{key[1]}:{frame_index}",
-                video_id,
-                asset.recording_group_id,
-                asset.source_id,
-                key[1],
+    for candidate in candidates:
+        key, stamp = candidate.key, candidate.stamp
+        sample_id = f"{asset.asset_id}:{key[0]}:{key[1]}:{candidate.frame}"
+        target_steps: tuple[int, ...] = ()
+        if candidate.oracle is not None:
+            origin = candidate.oracle.positions[-1]
+            actual_target, mask = targets(
+                canonical[key],
+                stamp_index[key],
                 stamp,
-                past,
-                displacement,
-                mask,
+                stamp + step_offsets,
+                origin,
                 diagonal,
-                moving,
+                cfg.max_target_gap_s,
             )
+            target_steps = tuple(i for i, valid in enumerate(mask, 1) if valid)
+            moving = (
+                bool(np.linalg.norm(actual_target[-1]) >= cfg.moving_threshold_diagonal)
+                if mask[-1]
+                else None
+            )
+            for destination, past in (
+                (cohort, candidate.deployed if pipeline is not None else candidate.oracle),
+                (oracle_companion, candidate.oracle),
+            ):
+                if destination is None or past is None:
+                    continue
+                displacement = actual_target + (origin - past.positions[-1]) / diagonal
+                displacement[~mask] = 0
+                destination.windows.append(
+                    Window(
+                        sample_id,
+                        video_id,
+                        asset.recording_group_id,
+                        asset.source_id,
+                        key[1],
+                        stamp,
+                        past,
+                        displacement,
+                        mask,
+                        diagonal,
+                        moving,
+                    )
+                )
+        _count_origin(
+            cohort,
+            candidate.oracle_status,
+            candidate.deployed_status if pipeline is not None else candidate.oracle_status,
+            target_steps,
+            cfg.future_steps,
         )
+        if oracle_companion is not None:
+            _count_origin(
+                oracle_companion,
+                candidate.oracle_status,
+                candidate.oracle_status,
+                target_steps,
+                cfg.future_steps,
+            )
+        if requests is not None:
+            for history in (candidate.oracle, candidate.deployed):
+                if history is not None and (
+                    (history.timestamps > stamp + 1e-8).any()
+                    or any(p.timestamp > stamp + 1e-8 for p in history.observations)
+                ):
+                    raise ValueError(f"noncausal history at {sample_id}")
+            requests.append(
+                ForecastOrigin(
+                    sample_id,
+                    candidate.frame,
+                    key[1],
+                    stamp,
+                    key[0],
+                    candidate.camera_reason,
+                    candidate.oracle_status,
+                    candidate.deployed_status,
+                    candidate.track_id,
+                    candidate.association_started_s,
+                    target_steps,
+                    candidate.oracle.observations[-1].timestamp
+                    if candidate.oracle is not None
+                    else None,
+                    candidate.deployed.observations[-1].timestamp
+                    if candidate.deployed is not None
+                    else None,
+                )
+            )
+
+
+def _count_origin(
+    cohort: Cohort, oracle_status: str, forecast_status: str, steps: tuple[int, ...], count: int
+) -> None:
+    if oracle_status != "available":
+        cohort.origins[oracle_status] += 1
+        return
+    cohort.origins["eligible"] += 1
+    if forecast_status in {"missing_detection", "no_confirmed_match"}:
+        cohort.origins["unmatched_deployed_origin"] += 1
+    elif forecast_status == "identity_warmup":
+        cohort.origins[forecast_status] += 1
+    elif forecast_status != "available":
+        cohort.origins["insufficient_deployed_history"] += 1
+    for i in range(1, count + 1):
+        cohort.origins[f"target_{i}"] += int(i in steps)
+    if not steps:
+        cohort.origins["no_future_target"] += 1

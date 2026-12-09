@@ -122,16 +122,19 @@ def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
 
 
 class RFDETRDetector:
-    def __init__(self, checkpoint: Path):
+    def __init__(self, checkpoint: Path, confidence: float = SCORE_FLOOR):
         from libreyolo import LibreRFDETR
 
+        self.confidence = confidence
         self.model = LibreRFDETR(str(checkpoint.resolve(strict=True)), size="n", device="cpu")
         if self.model.nb_classes != 1 or self.model.names != {0: "octopus"}:
             raise ValueError("expected a one-class RF-DETR Nano checkpoint trained for octopus")
 
     def detect(self, frame: VideoFrame) -> list[Detection]:
         height, width = frame.image.shape[:2]
-        result = self.model(frame.image, conf=SCORE_FLOOR, imgsz=RF_INPUT_SIZE, color_format="bgr")
+        result = self.model(
+            frame.image, conf=self.confidence, imgsz=RF_INPUT_SIZE, color_format="bgr"
+        )
         detections = []
         for raw, confidence, class_id in zip(
             result.boxes.xyxy.tolist(),
