@@ -1,6 +1,7 @@
 # T-015 — Benchmark causal two-second forecasts on field footage
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-09
 **Milestone:** M4
 **Priority:** high
 **Safe to build:** yes
