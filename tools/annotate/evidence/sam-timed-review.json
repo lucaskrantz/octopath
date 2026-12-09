@@ -1,0 +1,748 @@
+{
+  "schema_version": 1,
+  "reviewer": "agent:codex@0769e7a930e7",
+  "prompt_sha256": "0769e7a930e7357522a7283a4d23533decab90a277ea2f2e9851a5bc0b9b9a2c",
+  "protocol": "Two fixed sheets of six frames; direct, reviewed anchors and specialist re-prompting in that order on each sheet.",
+  "routes": {
+    "direct": [
+      {
+        "started_at": "2026-12-09T13:44:24.107Z",
+        "ended_at": "2026-12-09T13:44:46.044Z",
+        "sheet_sha256": "d311865044e29ba76bffdbec692cd321eb7882afb90d2b241686be1475cd8187",
+        "responses": [
+          {
+            "action": "box",
+            "box": [
+              533,
+              221,
+              792,
+              448
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              536,
+              293,
+              896,
+              557
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              856,
+              356,
+              1172,
+              960
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              812,
+              344,
+              1120,
+              996
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              1592,
+              0,
+              1920,
+              276
+            ]
+          },
+          {
+            "action": "negative"
+          }
+        ],
+        "inputs": [
+          {
+            "clip": "furvus-bipedal-04",
+            "index": 2,
+            "image_sha256": "acbee87f53137a3062a4179bdcd685f5f8bb583683845dcb5ca0409448c71049",
+            "proposal": null
+          },
+          {
+            "clip": "furvus-bipedal-04",
+            "index": 235,
+            "image_sha256": "b5df139b5f804042fc7e56160159923dadcc9e046f33a169e0b3a92ff7606cc6",
+            "proposal": null
+          },
+          {
+            "clip": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+            "index": 971,
+            "image_sha256": "7956b68a833f20b41cf59b6ed29964bda61c2d1b019021234f9d054ba15b0e70",
+            "proposal": null
+          },
+          {
+            "clip": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+            "index": 973,
+            "image_sha256": "9d9730d8aaae3351fc3ba1ebe175ae99e18a39cd476a37049efbea4bcfbd339c",
+            "proposal": null
+          },
+          {
+            "clip": "reef-exit",
+            "index": 120,
+            "image_sha256": "d97cb75f5c3aa7b88b8790652704ed66c1f443be062ad5e20478d6ccf6a46e95",
+            "proposal": null
+          },
+          {
+            "clip": "reef-exit",
+            "index": 132,
+            "image_sha256": "d9bbef7ca1f2ba778351f3136351e2472f97818ab700d6860ad19865b93423f9",
+            "proposal": null
+          }
+        ]
+      },
+      {
+        "started_at": "2026-12-09T13:44:46.099Z",
+        "ended_at": "2026-12-09T13:44:58.790Z",
+        "sheet_sha256": "aa578a1f91c62278ba0254be172c6089607c127db6dc56ef4f120df7844f4b97",
+        "responses": [
+          {
+            "action": "box",
+            "box": [
+              355,
+              240,
+              701,
+              720
+            ]
+          },
+          {
+            "action": "negative"
+          },
+          {
+            "action": "box",
+            "box": [
+              772,
+              712,
+              1224,
+              1080
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              828,
+              668,
+              1252,
+              1016
+            ]
+          },
+          {
+            "action": "negative"
+          },
+          {
+            "action": "box",
+            "box": [
+              135,
+              0,
+              175,
+              44
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "clip": "observatory-kelp",
+            "index": 11,
+            "image_sha256": "f227d745d02aa15f493ce71b87b44b807d1cac3277113f0b90e0c9711d38b6a9",
+            "proposal": null
+          },
+          {
+            "clip": "observatory-kelp",
+            "index": 25,
+            "image_sha256": "f9b9189ff16906950824b1d84e8674c744583e30de04be2678f7a9d8c5920167",
+            "proposal": null
+          },
+          {
+            "clip": "red-sea-camouflage",
+            "index": 18,
+            "image_sha256": "d948bedc9eb86ac8c2eba183acad2e0a2fa936e36e5e837b3567ec8c3ef48fd9",
+            "proposal": null
+          },
+          {
+            "clip": "red-sea-camouflage",
+            "index": 24,
+            "image_sha256": "ad203d870ae0eae873fcaed488bd7f89fbf163a96331f62cd66a20013e94b2b0",
+            "proposal": null
+          },
+          {
+            "clip": "mimic-reappearance",
+            "index": 14,
+            "image_sha256": "4542e0faf3fc0188f65c69915fb2df1cc8614f2d28a437bff6574f49c2cfae98",
+            "proposal": null
+          },
+          {
+            "clip": "mimic-reappearance",
+            "index": 26,
+            "image_sha256": "a7b9bff8b539a2b1b856ed8479da932628c4df6276ca0fbbc666cc0ab3a562bd",
+            "proposal": null
+          }
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "started_at": "2026-12-09T14:04:20.889Z",
+        "ended_at": "2026-12-09T14:04:31.066Z",
+        "sheet_sha256": "9a2b680f92e7dbf42b324bb5c6592155b80aaee8c39393108154402a6590ce3e",
+        "responses": [
+          {
+            "action": "box",
+            "box": [
+              557,
+              224,
+              813,
+              451
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              536,
+              296,
+              899,
+              560
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              864,
+              356,
+              1164,
+              964
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              820,
+              340,
+              1100,
+              992
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              1596,
+              0,
+              1920,
+              276
+            ]
+          },
+          {
+            "action": "negative"
+          }
+        ],
+        "inputs": [
+          {
+            "clip": "furvus-bipedal-04",
+            "index": 2,
+            "image_sha256": "acbee87f53137a3062a4179bdcd685f5f8bb583683845dcb5ca0409448c71049",
+            "proposal": {
+              "box": [
+                564,
+                227,
+                771,
+                432
+              ],
+              "components": 1,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "furvus-bipedal-04",
+            "index": 235,
+            "image_sha256": "b5df139b5f804042fc7e56160159923dadcc9e046f33a169e0b3a92ff7606cc6",
+            "proposal": {
+              "box": [
+                640,
+                300,
+                884,
+                479
+              ],
+              "components": 1,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+            "index": 971,
+            "image_sha256": "7956b68a833f20b41cf59b6ed29964bda61c2d1b019021234f9d054ba15b0e70",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": null,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+            "index": 973,
+            "image_sha256": "9d9730d8aaae3351fc3ba1ebe175ae99e18a39cd476a37049efbea4bcfbd339c",
+            "proposal": {
+              "box": [
+                823,
+                401,
+                1076,
+                987
+              ],
+              "components": 1,
+              "segment_anchor": 971,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "reef-exit",
+            "index": 120,
+            "image_sha256": "d97cb75f5c3aa7b88b8790652704ed66c1f443be062ad5e20478d6ccf6a46e95",
+            "proposal": {
+              "box": [
+                759,
+                0,
+                1920,
+                839
+              ],
+              "components": 2,
+              "segment_anchor": 64,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "reef-exit",
+            "index": 132,
+            "image_sha256": "d9bbef7ca1f2ba778351f3136351e2472f97818ab700d6860ad19865b93423f9",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 120,
+              "detector_prompt_on_frame": false
+            }
+          }
+        ]
+      },
+      {
+        "started_at": "2026-12-09T15:58:44.405Z",
+        "ended_at": "2026-12-09T15:58:55.564Z",
+        "sheet_sha256": "1d2d8b02f41fa972d5f2f83a6f6cb6f34a0c1ca876b326a7e46b38b32e548e1a",
+        "responses": [
+          {
+            "action": "box",
+            "box": [
+              357,
+              243,
+              691,
+              667
+            ]
+          },
+          {
+            "action": "negative"
+          },
+          {
+            "action": "box",
+            "box": [
+              848,
+              692,
+              1228,
+              1036
+            ]
+          },
+          {
+            "action": "accept"
+          },
+          {
+            "action": "negative"
+          },
+          {
+            "action": "box",
+            "box": [
+              133,
+              0,
+              178,
+              43
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "clip": "observatory-kelp",
+            "index": 11,
+            "image_sha256": "f227d745d02aa15f493ce71b87b44b807d1cac3277113f0b90e0c9711d38b6a9",
+            "proposal": {
+              "box": [
+                316,
+                246,
+                683,
+                630
+              ],
+              "components": 1,
+              "segment_anchor": 8,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "observatory-kelp",
+            "index": 25,
+            "image_sha256": "f9b9189ff16906950824b1d84e8674c744583e30de04be2678f7a9d8c5920167",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 18,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "red-sea-camouflage",
+            "index": 18,
+            "image_sha256": "d948bedc9eb86ac8c2eba183acad2e0a2fa936e36e5e837b3567ec8c3ef48fd9",
+            "proposal": {
+              "box": [
+                965,
+                694,
+                1216,
+                980
+              ],
+              "components": 1,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "red-sea-camouflage",
+            "index": 24,
+            "image_sha256": "ad203d870ae0eae873fcaed488bd7f89fbf163a96331f62cd66a20013e94b2b0",
+            "proposal": {
+              "box": [
+                1006,
+                697,
+                1241,
+                947
+              ],
+              "components": 1,
+              "segment_anchor": 18,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "mimic-reappearance",
+            "index": 14,
+            "image_sha256": "4542e0faf3fc0188f65c69915fb2df1cc8614f2d28a437bff6574f49c2cfae98",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "mimic-reappearance",
+            "index": 26,
+            "image_sha256": "a7b9bff8b539a2b1b856ed8479da932628c4df6276ca0fbbc666cc0ab3a562bd",
+            "proposal": {
+              "box": [
+                122,
+                0,
+                182,
+                43
+              ],
+              "components": 1,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          }
+        ]
+      }
+    ],
+    "specialist": [
+      {
+        "started_at": "2026-12-09T14:04:31.158Z",
+        "ended_at": "2026-12-09T14:04:40.200Z",
+        "sheet_sha256": "dff42bca2c0fcf53b1e6d41f8789a7c9fae455d7e0dead2474d66b43ff842e94",
+        "responses": [
+          {
+            "action": "box",
+            "box": [
+              549,
+              229,
+              819,
+              445
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              533,
+              304,
+              893,
+              557
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              860,
+              364,
+              1164,
+              964
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              812,
+              336,
+              1108,
+              1000
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              1588,
+              0,
+              1920,
+              276
+            ]
+          },
+          {
+            "action": "negative"
+          }
+        ],
+        "inputs": [
+          {
+            "clip": "furvus-bipedal-04",
+            "index": 2,
+            "image_sha256": "acbee87f53137a3062a4179bdcd685f5f8bb583683845dcb5ca0409448c71049",
+            "proposal": {
+              "box": [
+                0,
+                213,
+                414,
+                558
+              ],
+              "components": 1,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": true
+            }
+          },
+          {
+            "clip": "furvus-bipedal-04",
+            "index": 235,
+            "image_sha256": "b5df139b5f804042fc7e56160159923dadcc9e046f33a169e0b3a92ff7606cc6",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+            "index": 971,
+            "image_sha256": "7956b68a833f20b41cf59b6ed29964bda61c2d1b019021234f9d054ba15b0e70",
+            "proposal": {
+              "box": [
+                175,
+                411,
+                1572,
+                1080
+              ],
+              "components": 5,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+            "index": 973,
+            "image_sha256": "9d9730d8aaae3351fc3ba1ebe175ae99e18a39cd476a37049efbea4bcfbd339c",
+            "proposal": {
+              "box": [
+                823,
+                401,
+                1076,
+                987
+              ],
+              "components": 1,
+              "segment_anchor": 971,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "reef-exit",
+            "index": 120,
+            "image_sha256": "d97cb75f5c3aa7b88b8790652704ed66c1f443be062ad5e20478d6ccf6a46e95",
+            "proposal": {
+              "box": [
+                532,
+                743,
+                1141,
+                1080
+              ],
+              "components": 1,
+              "segment_anchor": 64,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "reef-exit",
+            "index": 132,
+            "image_sha256": "d9bbef7ca1f2ba778351f3136351e2472f97818ab700d6860ad19865b93423f9",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 120,
+              "detector_prompt_on_frame": false
+            }
+          }
+        ]
+      },
+      {
+        "started_at": "2026-12-09T15:58:55.601Z",
+        "ended_at": "2026-12-09T15:59:09.917Z",
+        "sheet_sha256": "d5509d3a257ae8f1668f3ba03378328d9f78a17926a07f8158ee1ba54a9507d0",
+        "responses": [
+          {
+            "action": "box",
+            "box": [
+              357,
+              240,
+              699,
+              672
+            ]
+          },
+          {
+            "action": "negative"
+          },
+          {
+            "action": "box",
+            "box": [
+              876,
+              696,
+              1220,
+              1024
+            ]
+          },
+          {
+            "action": "box",
+            "box": [
+              952,
+              668,
+              1228,
+              980
+            ]
+          },
+          {
+            "action": "negative"
+          },
+          {
+            "action": "box",
+            "box": [
+              134,
+              0,
+              175,
+              41
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "clip": "observatory-kelp",
+            "index": 11,
+            "image_sha256": "f227d745d02aa15f493ce71b87b44b807d1cac3277113f0b90e0c9711d38b6a9",
+            "proposal": {
+              "box": [
+                316,
+                246,
+                683,
+                630
+              ],
+              "components": 1,
+              "segment_anchor": 8,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "observatory-kelp",
+            "index": 25,
+            "image_sha256": "f9b9189ff16906950824b1d84e8674c744583e30de04be2678f7a9d8c5920167",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 18,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "red-sea-camouflage",
+            "index": 18,
+            "image_sha256": "d948bedc9eb86ac8c2eba183acad2e0a2fa936e36e5e837b3567ec8c3ef48fd9",
+            "proposal": {
+              "box": [
+                325,
+                398,
+                1213,
+                970
+              ],
+              "components": 6,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "red-sea-camouflage",
+            "index": 24,
+            "image_sha256": "ad203d870ae0eae873fcaed488bd7f89fbf163a96331f62cd66a20013e94b2b0",
+            "proposal": {
+              "box": [
+                319,
+                338,
+                1242,
+                862
+              ],
+              "components": 5,
+              "segment_anchor": 18,
+              "detector_prompt_on_frame": true
+            }
+          },
+          {
+            "clip": "mimic-reappearance",
+            "index": 14,
+            "image_sha256": "4542e0faf3fc0188f65c69915fb2df1cc8614f2d28a437bff6574f49c2cfae98",
+            "proposal": {
+              "box": null,
+              "components": 0,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          },
+          {
+            "clip": "mimic-reappearance",
+            "index": 26,
+            "image_sha256": "a7b9bff8b539a2b1b856ed8479da932628c4df6276ca0fbbc666cc0ab3a562bd",
+            "proposal": {
+              "box": [
+                122,
+                0,
+                182,
+                43
+              ],
+              "components": 1,
+              "segment_anchor": 0,
+              "detector_prompt_on_frame": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
