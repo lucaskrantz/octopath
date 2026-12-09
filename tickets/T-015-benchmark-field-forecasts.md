@@ -1,7 +1,9 @@
 # T-015 — Benchmark causal two-second forecasts on field footage
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-09
+**Completed:** 2026-12-09
+**Evidence:** The [field forecast report](../docs/field-forecasts.md), [metrics](../tools/annotate/field-v1/verification/forecast-benchmark.json) and [origin ledger](../tools/annotate/field-v1/verification/forecast-origins.json) compare four models on 14 paired RF-DETR development origins. Constant velocity with 0.8 seconds of history won the configured selection rule. The paired moving GRU improvement was 1.28%. The frozen test split yielded zero deployed forecasts across 83 requests and eight reviewed two-second targets. Calibration yielded zero residuals and ten null radii. Two runs reproduced the checkpoint, training logs, selection, calibration and evaluation byte for byte. Verified disjoint forecaster groups, 86 causal histories and frozen manifests with zero dataset validation errors. `make check` passed 28 tests with one opt-in case deselected.
 **Milestone:** M4
 **Priority:** high
 **Safe to build:** yes
