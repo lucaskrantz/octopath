@@ -1,6 +1,7 @@
 # T-013 — Measure field tracking and camera-reference error
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-09
 **Milestone:** M3
 **Priority:** high
 **Safe to build:** yes
