@@ -8,7 +8,7 @@
 **Done when:** A detector ablation compares video-only training with the same video training data plus individually reviewed underwater stills, using the same model family and development videos. The report records changes in video precision and recall, including small and camouflaged positives and false positives on empty background, and recommends whether to include stills in a later training dataset.
 **Verify:** Validate the versioned training manifest, per-asset usage rights, train-only assignment of added stills, unchanged video development and test membership, and duplicate isolation. Record the still count, training schedules, dataset and checkpoint fingerprints, and paired metrics for both runs.
 **Depends on:** T-007, T-008, T-010
-**Reviewed:** 2026-12-09 — confirm that the first run was video-only. Use the same frozen video allocation in the paired stills ablation.
+**Reviewed:** 2026-12-09 — confirm the ablation still applies. Use RF-DETR Nano in both arms of the paired comparison and reproduce the video-only T-012 baseline.
 
 ## Context
 
