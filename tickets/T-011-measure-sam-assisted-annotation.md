@@ -1,6 +1,8 @@
 # T-011 — Measure whether SAM 2.1 reduces video review effort
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
+**Completed:** 2026-12-09
+**Evidence:** The [offline report](../tools/annotate/evidence/sam-pilot-report.json) covers 84 frozen pilot frames and 257 continuous development frames. Neither SAM route passed both IoU sets. The [12-frame timing](../tools/annotate/evidence/sam-timed-review.json) was inconclusive at comparable quality. The [write-up](../docs/sam-annotation-pilot.md) records the prompts, recovery, timing limits and reproduce commands. Rescoring reproduced the report byte for byte, and `make check` passed 27 tests with one opt-in test deselected, including the copied-anchor regression test.
 **Claimed:** 2026-12-09
 **Milestone:** M1
 **Priority:** normal
