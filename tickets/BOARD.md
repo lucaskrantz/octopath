@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-15 tickets: 2 open, 0 doing, 0 owner, 0 blocked, 12 done, 0 obsolete, 1 superseded.
+16 tickets: 2 open, 0 doing, 0 owner, 0 blocked, 13 done, 0 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -53,6 +53,7 @@ _None._
 | [`T-007`](T-007-inaturalist-stills-route.md) Decide how the 1,600 iNaturalist stills enter training | 2026-12-08 | The [stills review report](../tools/annotate/evidence/inat-stills-report.json) records 48 photos from 48 recording groups, 39 boxed photos (81.3% coverage), 50.6% median box area, seven abstentions (14.6%), and 34 underwater training candidates. Asset hashes, selection order, box bounds and metrics were verified against the acquired dataset. The [dataset decision](../docs/dataset.md#inaturalist-stills-in-detector-training) reserves eligible stills for supplemental boxed positives in a later training dataset. `uv run --no-sync octopus data validate --dataset data --pre-split` exited 0 with zero errors over all 1,673 assets. `make check` passed 26 tests with one opt-in test deselected. |
 | [`T-009`](T-009-queue-research-followups.md) Queue the underwater vision research follow-ups | 2026-12-08 | The six linked ticket records specify acceptance criteria, verification, sources, and dependencies. Topic validation passed for all 15 records, and the board preview showed T-010 ready alongside T-008 and the other five additions waiting on their stated dependencies. |
 | [`T-012`](T-012-compare-field-detectors.md) Compare YOLOX-Nano and RF-DETR Nano on field footage | 2026-12-09 | The [field comparison](../docs/field-detectors.md) and [run evidence](../tools/annotate/field-v1/verification/detector-comparison.json) record the frozen training and development cohorts, schedules, model licenses, checkpoint hashes, detection scores, and matched CPU benchmark. RF-DETR Nano reached 71.16% AP50 and 52.32% AP50–95 versus 20.66% and 6.15% for field-trained YOLOX-Nano. At confidence 0.50 it matched 113 of 208 boxes with one false positive on the explicit negatives. Its decode-plus-inference p50 was 81.8 ms versus 48.8 ms. The report selects RF-DETR for offline evaluation. `make check` passed 26 tests. |
+| [`T-016`](T-016-review-implementation-followups.md) Review implementation results for follow-up work | 2026-12-09 | [AGENTS.md](../AGENTS.md) now requires comparing verified results with the roadmap and open tickets, drafting evidence-backed follow-ups, and recording the closure decision. `git diff --check` and `tickets check --topic` passed. This documentation change adds no separate implementation work. |
 
 ## Closed without building
 
