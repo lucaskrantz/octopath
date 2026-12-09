@@ -8,7 +8,7 @@
 **Done when:** YOLOX-Nano and RF-DETR Nano are evaluated on the same frozen video-only training and development cohorts. The report records detection quality, representative runtime cost and checkpoint provenance, then names the model to carry into final field evaluation or identifies what evidence is still needed.
 **Verify:** Record both run configurations, training assets, split fingerprints and checkpoint hashes. Reproduce AP50, AP50–95, precision and recall at the selected operating thresholds, false positives on negative footage, and recall on small or camouflaged instances. Measure per-frame latency and peak memory under the same decoding, hardware and precision settings, and record input sizes and any hardware comparability limits.
 **Depends on:** T-008, T-010
-**Reviewed:** 2026-12-08 — confirm field-v1 preserves the first detector training asset and fixes the development and final-test groups.
+**Reviewed:** 2026-12-09 — confirm the pilot checkpoint and its provenance establish a YOLOX-Nano baseline to compare on field-v1 development footage.
 
 ## Context
 
