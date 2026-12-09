@@ -1,16 +1,16 @@
 # Implementation status
 
-Octopath has a tested CPU implementation. The first YOLOX-Nano detector run finished on December 9, 2026, using the agent-reviewed pilot cohort. Independent field evaluation, calibration and release gates remain pending.
+Octopath has a tested CPU implementation. The first YOLOX-Nano detector run finished on December 9, 2026, using the agent-reviewed pilot cohort. The first field development audit measured tracking and camera-reference error. Reserved field-test evaluation, calibration and release gates remain pending.
 
 | Milestone | Status | Evidence |
 | --- | --- | --- |
 | M0 · Bootstrap | Complete on macOS arm64 | Fresh locked Python 3.12.9 environment, passing lint and type checks, and an FFprobe-validated H.264 doctor probe. `uv.lock` also resolves Linux CPU and CUDA variants. |
 | M1 · Data | Initial reviewed cohort prepared | The acquired corpus contains 73 videos and 1,600 iNaturalist photographs. Seven pilot drafts precede the first reviewed cohort, which covers 1,091 decoded frames and freezes one independent group per split with zero validation errors. [Reviewed cohort](annotation.md#first-reviewed-cohort) |
 | M2 · Detector | First pilot run complete | YOLOX-Nano was fine-tuned on one agent-reviewed recording group and scored on separate pilot validation and test groups. The [pilot report](detector-pilot.md) records the model, cohort and measured precision and recall. |
-| M3 · Tracking | Implementation verified on synthetic fixtures, field comparison blocked | Tests cover low-score recovery, independent state, scene resets and TrackEval inputs. Validation-only comparison is wired into the forecast training command. |
+| M3 · Tracking | Field development audit complete | ByteTrack and BoT-SORT tied. The [audit](field-tracking.md) selects ByteTrack and per-clip camera modes. None of the matched pilot tracks had a forecast-ready history. |
 | M4 · Forecast | Implementation verified on synthetic fixtures, selection and calibration blocked | Causal history, baselines, GRU checkpoint round trip, masking and calibration applicability tests pass. No field estimator has been selected. |
 | M5 · End to end | Synthetic gate complete, real inference pending | A 45-frame VFR test produced JSONL, Parquet, and a 2.25-second H.264 MP4. Independent replay reproduced the presentation timestamps. |
-| M6 · Evaluation | Code available, field gates unverified | Field-benchmark mAP, IDF1, HOTA, forecast errors, empirical coverage and CUDA throughput remain to be measured. Local diagnostics measured 30.0 FPS for decode plus upstream COCO inference only, over 140 measured frames at 1280×720 on an Apple M3 CPU. |
+| M6 · Evaluation | Code available, field gates unverified | Final-test detection, tracking and forecast scores, empirical coverage, and CUDA throughput remain to be measured. Local diagnostics measured 30.0 FPS for decode plus upstream COCO inference only, over 140 measured frames at 1280×720 on an Apple M3 CPU. |
 | M7 · Release | Pending | The training and test cohorts, field model artifacts, licensed real-inference demo and performance decision are pending. |
 
 The full corpus and its acquisition manifests are under `data`. Bulk harvests are staged under `data/staging` before registration. The reviewed cohort can be installed from the acquired footage into `data/reviewed-pilot` and prepared with seed 42. Forecast selection and evaluation require eligible time windows in reviewed sequences. Uncertainty needs enough eligible origins across the reserved calibration groups. [Reviewed cohort](annotation.md#first-reviewed-cohort) · [Data requirements](dataset.md)
