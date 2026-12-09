@@ -1,6 +1,7 @@
 # T-011 — Measure whether SAM 2.1 reduces video review effort
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-09
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
