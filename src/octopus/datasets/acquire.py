@@ -35,13 +35,16 @@ def media_info(path: Path, media_type: str) -> dict:
     if image is None:
         raise ValueError(f"cannot decode image {path}")
     height, width = image.shape[:2]
+    return dict(width=width, height=height, perceptual_hash=f"{image_perceptual_hash(image):016x}")
+
+
+def image_perceptual_hash(image: np.ndarray) -> int:
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     small = cv2.resize(gray, (32, 32)).astype(np.float32)
     frequencies = cv2.dct(small)[:8, :8].ravel()
     bits = frequencies > np.median(frequencies[1:])
     bits[0] = False
-    phash = int.from_bytes(np.packbits(bits).tobytes(), "big")
-    return dict(width=width, height=height, perceptual_hash=f"{phash:016x}")
+    return int.from_bytes(np.packbits(bits).tobytes(), "big")
 
 
 def acquire(specification: Path, root: Path) -> dict:
