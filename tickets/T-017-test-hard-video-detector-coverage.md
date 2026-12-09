@@ -1,6 +1,7 @@
 # T-017 — Test whether hard video examples improve detector coverage
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-09
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
