@@ -1,0 +1,258 @@
+{
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            540,
+            117.188,
+            493.056,
+            357.812,
+            955.556
+          ],
+          [
+            556,
+            118.75,
+            483.333,
+            362.5,
+            955.556
+          ],
+          [
+            572,
+            125.0,
+            476.389,
+            365.625,
+            955.556
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          540,
+          572
+        ]
+      ],
+      "truncated": [
+        [
+          540,
+          572
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "segments": [
+        [
+          [
+            540,
+            392.969,
+            383.333,
+            760.156,
+            779.167
+          ],
+          [
+            556,
+            396.094,
+            377.778,
+            764.062,
+            768.056
+          ],
+          [
+            572,
+            400.781,
+            369.444,
+            770.312,
+            761.111
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          540,
+          572
+        ]
+      ],
+      "truncated": []
+    },
+    {
+      "id": 2,
+      "segments": [
+        [
+          [
+            540,
+            0.0,
+            723.611,
+            125.0,
+            955.556
+          ],
+          [
+            556,
+            0.0,
+            718.056,
+            127.344,
+            955.556
+          ],
+          [
+            572,
+            0.0,
+            713.889,
+            132.031,
+            955.556
+          ]
+        ]
+      ],
+      "occluded": [],
+      "truncated": [
+        [
+          540,
+          572
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "segments": [
+        [
+          [
+            540,
+            329.688,
+            752.778,
+            603.906,
+            955.556
+          ],
+          [
+            556,
+            333.594,
+            745.833,
+            607.031,
+            955.556
+          ],
+          [
+            572,
+            337.5,
+            737.5,
+            612.5,
+            955.556
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          540,
+          572
+        ]
+      ],
+      "truncated": [
+        [
+          540,
+          572
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "segments": [
+        [
+          [
+            540,
+            779.688,
+            768.056,
+            1000.0,
+            955.556
+          ],
+          [
+            556,
+            783.594,
+            761.111,
+            1000.0,
+            955.556
+          ],
+          [
+            572,
+            788.281,
+            754.167,
+            1000.0,
+            955.556
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          540,
+          572
+        ]
+      ],
+      "truncated": [
+        [
+          540,
+          572
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "segments": [
+        [
+          [
+            540,
+            0.0,
+            188.889,
+            51.562,
+            400.0
+          ],
+          [
+            556,
+            0.0,
+            175.0,
+            52.344,
+            388.889
+          ],
+          [
+            572,
+            0.0,
+            148.611,
+            57.031,
+            377.778
+          ]
+        ]
+      ],
+      "identity_ambiguous": [
+        [
+          540,
+          572
+        ]
+      ],
+      "truncated": [
+        [
+          540,
+          572
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "multi_animal": [
+      [
+        540,
+        572
+      ]
+    ],
+    "moving_camera": [
+      [
+        540,
+        572
+      ]
+    ],
+    "occlusion": [
+      [
+        540,
+        572
+      ]
+    ]
+  },
+  "primary_note": "Two clear brooding animals near the centre, three more clipped at the bottom. The upper-left edge has a faint blue fragment which is too indistinct for me to assign to an additional animal in my first pass. The bottom black strip is the inherited border of the recorded clip.",
+  "adjudication": "Adopted the full-resolution extents for the five stable IDs. The upper-left fragment has diagnostic sucker tissue on native-resolution reinspection, but an off-screen attachment prevents a certain individual ID. Preserve an identity-ambiguous box. The Earth Blue mark overlaps the bottom-right octopus and the live image ends above the encoded black lower border."
+}

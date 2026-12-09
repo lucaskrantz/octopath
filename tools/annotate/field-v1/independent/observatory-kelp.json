@@ -1,0 +1,22 @@
+{
+  "clip_id": "an-octopus-is-visiting-the-emso-00384-49520",
+  "reviewer": "independent blind review",
+  "coordinate_system": "original decoded pixels, [left, top, right, bottom) on 1280 × 720",
+  "reviewed_inclusive": [82, 108],
+  "inspection": "Inspected every full-frame thumbnail 82–108 in order. Checked native frames 88–92, 94, 96, 98, 100–106 and 108 for appearance, live extent, and exit.",
+  "frame_status_intervals": {"positive": [[90, 104]], "negative": [[82, 87], [106, 108]], "uncertain": [[88, 89], [105, 105]]},
+  "tracks": [
+    {
+      "id": "emso-A",
+      "description": "One round-mantled gray-blue octopus emerges from behind the right side of the observatory, moves toward the camera over kelp, and exits toward the lower right. Broad webbing, curled arms, and visible suckers distinguish it from the long unsupported kelp blades overhead. No additional octopus was identified.",
+      "visible_intervals": [[90, 104]], "visibility_gaps": [],
+      "truncated_intervals": [[98, 98], [101, 104]], "truncation_uncertain_intervals": [[97, 97], [99, 99]],
+      "partially_occluded_intervals": [[90, 104]],
+      "keyframes": {"90": [351, 226, 510, 350], "91": [395, 253, 628, 378], "92": [420, 265, 681, 526], "94": [279, 308, 721, 687], "96": [338, 360, 738, 699], "98": [445, 399, 758, 720], "100": [429, 404, 813, 690], "101": [468, 414, 974, 720], "102": [601, 503, 1280, 720], "103": [799, 509, 1280, 720], "104": [895, 548, 1280, 720]}
+    }
+  ],
+  "uncertain_regions": [
+    {"id": "emso-entry", "frames": [88, 89], "description": "Shadows and moving kelp obscure the base of the left structure where the animal emerges at 90. No diagnostic tissue can be resolved before 90. The thin distant curved object at around x=440–510, y=210–269 persists separately after emergence and should not extend the track.", "keyframes": {"88": [278, 262, 493, 436], "89": [279, 263, 493, 437]}},
+    {"id": "emso-exit", "frames": [105, 105], "description": "The mantle has exited. The final thin tissue, if still present, would be in the shadow of kelp beside the lower-right boundary. I did not find a defensible last arm contour.", "keyframes": {"105": [1063, 560, 1280, 720]}}
+  ]
+}

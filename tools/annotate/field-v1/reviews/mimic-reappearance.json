@@ -1,0 +1,176 @@
+{
+  "negative": [
+    [
+      351,
+      363
+    ]
+  ],
+  "presence_uncertain": [
+    [
+      364,
+      365
+    ]
+  ],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            342,
+            593.75,
+            104.167,
+            859.375,
+            487.5
+          ],
+          [
+            344,
+            603.125,
+            100.0,
+            837.5,
+            491.667
+          ],
+          [
+            346,
+            634.375,
+            100.0,
+            828.125,
+            525.0
+          ],
+          [
+            348,
+            571.875,
+            141.667,
+            762.5,
+            616.667
+          ],
+          [
+            349,
+            593.75,
+            112.5,
+            778.125,
+            608.333
+          ],
+          [
+            350,
+            709.375,
+            0.0,
+            818.75,
+            312.5
+          ]
+        ],
+        [
+          [
+            366,
+            459.375,
+            0.0,
+            578.125,
+            108.333
+          ],
+          [
+            367,
+            393.75,
+            0.0,
+            553.125,
+            141.667
+          ],
+          [
+            370,
+            346.875,
+            0.0,
+            490.625,
+            191.667
+          ],
+          [
+            374,
+            325.0,
+            0.0,
+            446.875,
+            204.167
+          ],
+          [
+            378,
+            306.25,
+            0.0,
+            475.0,
+            391.667
+          ],
+          [
+            379,
+            340.625,
+            16.667,
+            521.875,
+            445.833
+          ],
+          [
+            380,
+            378.125,
+            87.5,
+            568.75,
+            529.167
+          ],
+          [
+            381,
+            381.25,
+            162.5,
+            603.125,
+            633.333
+          ],
+          [
+            382,
+            387.5,
+            275.0,
+            646.875,
+            762.5
+          ],
+          [
+            383,
+            415.625,
+            387.5,
+            671.875,
+            887.5
+          ]
+        ]
+      ],
+      "occluded": [],
+      "truncated": [
+        [
+          350,
+          350
+        ],
+        [
+          366,
+          378
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "empty_background": [
+      [
+        351,
+        363
+      ]
+    ],
+    "out_of_view": [
+      [
+        351,
+        363
+      ]
+    ],
+    "reappearance": [
+      [
+        366,
+        383
+      ]
+    ],
+    "moving_camera": [
+      [
+        342,
+        383
+      ]
+    ]
+  },
+  "primary_note": "The octopus leaves over the upper margin as the camera sweeps the sediment. The same strongly banded animal comes back through that margin as the camera catches up. At 366 the possible fragment is weak under blur. Background motion continues through the gap.",
+  "adjudication": "Used the full-resolution reviewer bounds at the top margin and held the same track across the camera sweep. The clear gap has only substrate in frame. A similarly banded animal appears immediately at the same margin in the uninterrupted sequence. Treat this as reappearance after leaving the view, separate from partial physical occlusion in the observatory excerpt."
+}

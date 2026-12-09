@@ -1,0 +1,22 @@
+{
+  "clip_id": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+  "reviewer": "independent blind review",
+  "coordinate_system": "original decoded pixels, [left, top, right, bottom) on 1920 × 1080",
+  "reviewed_inclusive": [2073, 2110],
+  "inspection": "Inspected every full-frame thumbnail 2073–2110 in source order. Checked full-size and grid-referenced crops at eight frames for the camouflaged outline, especially the arms nearest the coral and the lower margin.",
+  "frame_status_intervals": {"positive": [[2073, 2110]], "negative": [], "uncertain": []},
+  "tracks": [
+    {
+      "id": "krake-A",
+      "description": "One octopus immediately below and to the right of pink branching coral. It is low-contrast at first, but the pale central animal tissue and white-spotted arms are jointly traceable through the gradual darkening. Its tapering upper appendage shifts off the pink coral and later curls independently; animal and coral have distinct outlines. The dark fish crossing the right edge is separate. There is no full disappearance or evidence of an identity switch.",
+      "visible_intervals": [[2073, 2110]], "visibility_gaps": [],
+      "truncated_intervals": [], "truncation_uncertain_intervals": [[2078, 2085]],
+      "partially_occluded_intervals": [], "occlusion_uncertain_intervals": [[2073, 2092]],
+      "low_contrast_intervals": [[2073, 2094]],
+      "keyframes": {"2073": [853, 754, 1178, 1072], "2078": [883, 748, 1220, 1074], "2084": [942, 744, 1241, 1079], "2091": [930, 720, 1218, 1063], "2097": [937, 691, 1240, 1019], "2104": [890, 708, 1160, 1024], "2107": [860, 713, 1143, 1045], "2110": [900, 697, 1165, 1039]}
+    }
+  ],
+  "uncertain_regions": [
+    {"id": "krake-fine-arms", "frames": [2073, 2094], "description": "The finest left and lower arm boundaries merge with irregular reef texture. Boxes show coherent visible tissue. At first the upper arm tip is against or under the pink coral skirt. A lower arm approaches the image edge during 2078–2085, but the visible contour does not decisively run through it."}
+  ]
+}

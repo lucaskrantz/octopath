@@ -1,0 +1,52 @@
+{
+  "clip_id": "wk215-deep-sea-octopuses",
+  "reviewer": "independent blind review",
+  "coordinate_system": "original decoded pixels, [left, top, right, bottom) on 1280 × 720; lower live-image edge y=688",
+  "reviewed_inclusive": [540, 572],
+  "inspection": "Inspected every frame 540–572 at 386-pixel width in order, and full-size frames 540, 556 and 572. The scene and relative ordering of bodies persist throughout.",
+  "frame_status_intervals": {"positive": [[540, 572]], "negative": [], "uncertain": []},
+  "tracks": [
+    {
+      "id": "wk-L",
+      "description": "Left-center round gray mantle inside white sucker-bearing arms; lower arm runs into the live-image edge.",
+      "visible_intervals": [[540, 572]], "visibility_gaps": [],
+      "truncated_intervals": [[540, 572]], "partially_occluded_intervals": [[540, 572]],
+      "keyframes": {"540": [150, 355, 458, 688], "556": [152, 348, 464, 688], "572": [160, 343, 468, 688]}
+    },
+    {
+      "id": "wk-R",
+      "description": "Large right-center octopus, mantle at right and bright upturned arms to left; rock and orange anemone overlap lower visible contour.",
+      "visible_intervals": [[540, 572]], "visibility_gaps": [],
+      "truncated_intervals": [], "partially_occluded_intervals": [[540, 572]],
+      "keyframes": {"540": [503, 276, 973, 561], "556": [507, 272, 978, 553], "572": [513, 266, 986, 548]}
+    },
+    {
+      "id": "wk-BL",
+      "description": "Bottom-left partial animal with white folded sucker-bearing arms and gray-blue tissue below; distinguishable from left-center body across foreground rock.",
+      "visible_intervals": [[540, 572]], "visibility_gaps": [],
+      "truncated_intervals": [[540, 572]], "partially_occluded_intervals": [],
+      "keyframes": {"540": [0, 521, 160, 688], "556": [0, 517, 163, 688], "572": [0, 514, 169, 688]}
+    },
+    {
+      "id": "wk-BC",
+      "description": "Bottom-center gray mantle and sucker-bearing ring on near side of the foreground rock; rock separates this body from the large upper animal.",
+      "visible_intervals": [[540, 572]], "visibility_gaps": [],
+      "truncated_intervals": [[540, 572]], "partially_occluded_intervals": [[540, 572]],
+      "keyframes": {"540": [422, 542, 773, 688], "556": [427, 537, 777, 688], "572": [432, 531, 784, 688]}
+    },
+    {
+      "id": "wk-BR",
+      "description": "Bottom-right round blue-gray tissue bordered by pale suckers, behind the Earth Blue mark; right and lower extent out of frame.",
+      "visible_intervals": [[540, 572]], "visibility_gaps": [],
+      "truncated_intervals": [[540, 572]], "partially_occluded_intervals": [[540, 572]],
+      "keyframes": {"540": [998, 553, 1280, 688], "556": [1003, 548, 1280, 688], "572": [1009, 543, 1280, 688]}
+    }
+  ],
+  "uncertain_regions": [
+    {
+      "id": "wk-UL-fragment", "frames": [540, 572],
+      "description": "Pale curved, likely sucker-bearing structure partly outside the upper-left edge. Octopus tissue is plausible, especially toward the end, but separate animal identity is uncertain because the attachment is out of frame. Do not silently use it as background or assign it to another track.",
+      "keyframes": {"540": [0, 136, 66, 288], "556": [0, 126, 67, 280], "572": [0, 107, 73, 272]}
+    }
+  ]
+}

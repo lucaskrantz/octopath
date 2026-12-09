@@ -1,0 +1,23 @@
+{
+  "negative": [[351,365]],
+  "presence_uncertain": [[366,366]],
+  "tracks": [
+    {"id": 0, "truncated": [[350,350],[367,377]], "segments": [
+      [
+        [342,623,86,850,483], [343,622,89,848,475], [344,621,99,825,476],
+        [345,626,103,824,465], [346,647,104,803,486], [347,598,93,790,515],
+        [348,577,104,751,586], [349,604,113,785,542], [350,748,0,840,187]
+      ],
+      [
+        [367,394,0,533,122], [368,326,0,507,185], [369,326,0,479,176],
+        [370,327,0,488,218], [371,324,0,488,250], [372,311,0,492,232],
+        [373,292,0,476,198], [374,312,0,468,210], [375,335,0,478,222],
+        [376,358,0,494,256], [377,363,0,484,288], [378,346,0,475,365],
+        [379,351,0,488,400], [380,393,0,486,480], [381,392,138,548,569],
+        [382,415,156,558,624], [383,438,238,600,714]
+      ]
+    ]}
+  ],
+  "challenges": {"empty_background": [[351,365]], "out_of_view": [[351,365]], "reappearance": [[367,383]], "moving_camera": [[342,383]]},
+  "primary_note": "The octopus leaves over the upper margin as the camera sweeps the sediment. The same strongly banded animal comes back through that margin as the camera catches up. At 366 the possible fragment is weak under blur. Background motion continues through the gap."
+}
