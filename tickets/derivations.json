@@ -56,6 +56,10 @@
     "T-015": {
       "authority": "docs/evaluation.md",
       "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
+    },
+    "T-017": {
+      "authority": "docs/field-stills.md",
+      "sha256": "d1cbd09916d567946123b9e1fd7c6f52618b3925e4cb85d37bf94dea4387f639"
     }
   }
 }
