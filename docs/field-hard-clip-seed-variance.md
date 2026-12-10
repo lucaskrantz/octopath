@@ -39,10 +39,11 @@ is therefore the control point, and it is what the three seeds vary.
 
 Checkpoint `sha256` is not a content hash of the weights on this instrument: the saved payload
 embeds the run's own absolute dataset and project paths, so two byte-identical fits written to
-different output directories hash differently. The video-only control has now been fitted at
-seed 42 four times and produced `970845a0…` in T-014, `3b15304d…` in T-017, `81e4d5c0…` in T-020
-and `76a93346…` here, with identical validator metrics, identical development scores and the same
-selected epoch each time. The overlay-free repeat reaches the same conclusion.
+different output directories hash differently. Four control fits at seed 42 record four
+different file hashes, `970845a0…` in T-014, `3b15304d…` in T-017, `81e4d5c0…` in T-020 and
+`76a93346…` here, with the same validator AP50 of 64.87%, the same AP50–95 of 47.87%, the same
+development AP50 of 71.08% and the same selected epoch 30 each time. The overlay-free repeat
+reaches the same conclusion.
 [T-018](../tickets/T-018-remove-broadcast-overlays-from-hard-clips.md) ·
 [T-020 metrics](../tools/annotate/field-v1/verification/empty-intervals-report.json)
 
