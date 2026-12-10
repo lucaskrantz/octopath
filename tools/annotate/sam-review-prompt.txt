@@ -1,0 +1,13 @@
+Review each numbered panel for a single visible octopus. Work in sheet order.
+Use the visible extent of the animal, including any visible arm tips. Exclude
+background and inferred portions hidden by occlusion or the image border.
+Return a pixel box in source-frame coordinates, an explicit negative for
+clearly empty frames, or an abstention when presence or extent is unresolved.
+
+In assisted passes, accept a box if it already bounds the visible animal.
+Otherwise replace it with a new box, mark an explicit negative, or abstain.
+An empty proposal still requires an independent presence judgment. Inspect
+boxes flagged for fragmentation and for low agreement between the routes.
+
+Record when inspection starts and when decisions are ready to submit.
+Score against the references after all three review passes.

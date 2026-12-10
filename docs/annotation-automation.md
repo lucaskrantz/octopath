@@ -30,6 +30,10 @@ with visual references two frames after a reset, but its predictions drifted bef
 anchor. T-004 used direct visual review for draft video labels, and T-007 measures direct visual
 review on the iNaturalist stills before deciding how they enter training.
 
+The follow-up SAM 2.1 test also fell short of the boundary requirement on the frozen
+pilot and independently reviewed field excerpts. Its 12-frame review timing did not
+establish a time saving at comparable quality. [SAM 2.1 pilot results](sam-annotation-pilot.md)
+
 ## Pilot method
 
 The December 6 baseline and December 8 hybrid run used an Apple M3 CPU. The cohort has three
