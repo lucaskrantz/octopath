@@ -1,6 +1,7 @@
 # T-023 — Acquire a broader empty-interval negative pool
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
