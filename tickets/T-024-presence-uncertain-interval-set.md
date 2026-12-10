@@ -1,6 +1,7 @@
 # T-024 — Add a presence-uncertain interval set without changing field-v1
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M6
 **Priority:** normal
 **Safe to build:** yes
