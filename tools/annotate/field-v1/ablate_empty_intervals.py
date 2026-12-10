@@ -14,10 +14,10 @@ import yaml
 from compare_detectors import (
     CONFIDENCE_LEVELS,
     REVIEW,
-    RFDETRDetector,
     RF_INPUT_SIZE,
     RF_TRAINING,
     SCORE_FLOOR,
+    RFDETRDetector,
     fit_rf,
     frozen_field,
     score,
@@ -78,9 +78,9 @@ def review_evidence(corpus: Path) -> dict:
     by_id = {asset.asset_id: asset for asset in assets}
     by_source = {source.source_id: source for source in sources}
     spans = {span["asset_id"]: span for span in evidence["spans"]}
-    harvested = {
-        row["asset_id"] for row in evidence["judgments"] if row["admitted"]
-    } | {row["asset_id"] for row in evidence["heldout"]}
+    harvested = {row["asset_id"] for row in evidence["judgments"] if row["admitted"]} | {
+        row["asset_id"] for row in evidence["heldout"]
+    }
     if len(spans) != 2 or set(spans) != harvested:
         raise ValueError("the review record must supply two harvest spans")
     for span in spans.values():
@@ -131,8 +131,11 @@ def review_evidence(corpus: Path) -> dict:
         if len(set(chosen)) != TRAIN_PER_SPAN:
             raise ValueError("training selection repeats a reviewed frame")
         selected = {indices[i] for i in chosen}
-        training.extend(row for row in admitted if row["source_frame"] in selected
-                        and row["asset_id"] == asset_id)
+        training.extend(
+            row
+            for row in admitted
+            if row["source_frame"] in selected and row["asset_id"] == asset_id
+        )
     if len(training) != TRAINED_NEGATIVES:
         raise ValueError("expected the frozen 38 training negatives")
     heldout, seen = [], set()
@@ -194,7 +197,9 @@ def verified_rows(corpus: Path, frames: list[dict]) -> list[dict]:
         path = dataset_path(corpus, frame["asset"].relative_path)
         pixels = dict(decode_frames(path, {frame["source_frame"]}))[frame["source_frame"]]
         if sha256(pixels.tobytes()).hexdigest() != frame["sha256"]:
-            raise ValueError(f"reviewed frame differs from the frozen source for {frame['asset_id']}")
+            raise ValueError(
+                f"reviewed frame differs from the frozen source for {frame['asset_id']}"
+            )
         rows.append({**frame, "pixels": pixels})
     return rows
 
@@ -370,9 +375,7 @@ def prepare(dataset: Path, corpus: Path, output: Path) -> dict:
         "heldout_frames": [
             {
                 **{key: row[key] for key in frame_keys if key != "phash"},
-                "media_path": str(
-                    dataset_path(corpus, row["asset"].relative_path)
-                ),
+                "media_path": str(dataset_path(corpus, row["asset"].relative_path)),
             }
             for row in heldout
         ],
@@ -416,8 +419,7 @@ def measure_empty_frames(output: Path, run: Path, arm: str) -> dict:
                 "timestamp_s": row["timestamp_s"],
                 "sha256": row["sha256"],
                 "detections": [
-                    {"confidence": d.confidence, "bbox_xyxy": list(d.bbox_xyxy)}
-                    for d in detections
+                    {"confidence": d.confidence, "bbox_xyxy": list(d.bbox_xyxy)} for d in detections
                 ],
             }
         )
@@ -582,7 +584,8 @@ def report(dataset: Path, output: Path) -> None:
             "development_images_for_checkpoint_selection": len(cohort["video_exports"]["val"]),
             # The pinned single-process RF-DETR loader drops the incomplete batch.
             "minibatches_per_epoch": train_images // resolved["batch"],
-            "optimizer_updates": (train_images // resolved["batch"]) * selection["completed_epochs"],
+            "optimizer_updates": (train_images // resolved["batch"])
+            * selection["completed_epochs"],
         }
         if training[arm]["optimizer_updates"] != cohort["matched_optimizer_updates"]:
             raise ValueError(f"{arm} did not spend the matched optimizer-update budget")
@@ -672,7 +675,9 @@ def report(dataset: Path, output: Path) -> None:
             "reserved_field_groups": cohort["reserved_field_groups"],
             "control_field_groups": cohort["control_field_groups"],
             "video_test_assets": sorted(
-                asset for asset in cohort["video_assets"] if cohort["video_assets"][asset][1] == "test"
+                asset
+                for asset in cohort["video_assets"]
+                if cohort["video_assets"][asset][1] == "test"
             ),
             "training": training,
             "resolved_backend": trainer_configs[ARMS[0]],
