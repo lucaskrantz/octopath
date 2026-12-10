@@ -1,6 +1,7 @@
 # T-021 — Separate checkpoint selection from the supplement effect
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
