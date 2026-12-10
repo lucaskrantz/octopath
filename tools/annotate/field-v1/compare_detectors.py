@@ -65,7 +65,9 @@ def frozen_field(dataset: Path) -> tuple[dict, Path]:
     return benchmark, prepared
 
 
-def fit_rf(prepared: Path, checkpoint: Path, output: Path) -> dict:
+def fit_rf(
+    prepared: Path, checkpoint: Path, output: Path, epochs: int | None = None, batch: int | None = None
+) -> dict:
     import torch
     from libreyolo import LibreRFDETR
 
@@ -96,7 +98,13 @@ def fit_rf(prepared: Path, checkpoint: Path, output: Path) -> dict:
     model = LibreRFDETR(str(checkpoint.resolve()), size="n", device="cpu")
     started = time.monotonic()
     run = output / "training"
-    result = model.train(data=str(data.resolve()), output_dir=str(run.resolve()), **RF_TRAINING)
+    schedule = dict(RF_TRAINING)
+    if epochs is not None:
+        # A shorter budget must not stop early: the matched-update ablations need every epoch.
+        schedule.update(epochs=epochs, patience=epochs)
+    if batch is not None:
+        schedule["batch_size"] = batch
+    result = model.train(data=str(data.resolve()), output_dir=str(run.resolve()), **schedule)
     best = run / "weights/best.pt"
     last = run / "weights/last.pt"
     status = read_json(run / "status.json")
@@ -108,7 +116,7 @@ def fit_rf(prepared: Path, checkpoint: Path, output: Path) -> dict:
         "initial_checkpoint_sha256": RF_PRETRAINED_SHA256,
         "best_checkpoint_sha256": checksum(best),
         "last_checkpoint_sha256": checksum(last),
-        "requested_training": RF_TRAINING,
+        "requested_training": schedule,
         "process_seed": seed,
         "torch_threads": CPU_THREADS,
         "elapsed_seconds": time.monotonic() - started,
@@ -119,9 +127,11 @@ def fit_rf(prepared: Path, checkpoint: Path, output: Path) -> dict:
     }
 
 
-def train_rf(dataset: Path, checkpoint: Path, output: Path) -> None:
+def train_rf(
+    dataset: Path, checkpoint: Path, output: Path, epochs: int | None = None, batch: int | None = None
+) -> None:
     benchmark, prepared = frozen_field(dataset)
-    result = fit_rf(prepared, checkpoint, output)
+    result = fit_rf(prepared, checkpoint, output, epochs, batch)
     _, assets = load_manifest(dataset)
     write_json(
         output / "selection.json",

@@ -1,0 +1,1423 @@
+{
+  "schema_version": 1,
+  "method": {
+    "reviewer": "Claude (agent session, vision)",
+    "reviewed_on": "2026-12-10",
+    "sample_selection": "Three video assets with verified training permission and recording groups disjoint from field-v1: caribbean-dwarf-octopus-260622, graneledone-boreopacifica-flees and flapjack-octopus-seafloor. For each clip, 24 presentation indices were taken at round(i*(N-1)/23) for i in 0..23, which spans the first to the last decoded frame. Every clip's whole decoded stream was read to locate the sampled indices before review.",
+    "review": "Inspect each sampled frame at native resolution, zoomed to the subject with a 100-pixel coordinate grid. Record a box for each confidently identified octopus around its visible extent, including arms. Abstain when identity or visible extent is uncertain, when a title card covers the frame, or when the decoded frame is black. No model output was consulted while placing boxes.",
+    "coordinates": "Zero-based xyxy pixel edges in the original OpenCV-decoded frame. Coordinates are visual estimates read from the overlay grid.",
+    "admission": "38 of the 61 boxed frames entered the ablation cohort: the largest count that matches the control arm's 270 optimizer updates exactly (37+38 = 75 prepared images, 18 minibatches per epoch, 15 epochs). Each clip contributes its most informative reviewed frames across the clip's span: 17 of 24 Caribbean frames, 8 of 21 Graneledone frames and all 13 Flapjack frames. Held-out boxed frames stay in this record so the cohort can be rebuilt with a different budget.",
+    "measurement_limits": "Single visual reviewer with no independent second pass or agreement measurement. Boxes are visual estimates. Two of the three clips carry a baked-in 'Ocean Exploration' broadcast logo and one carries intermittent title captions, so the supplement contains overlays that the field-v1 development recordings do not. No sampled frame is an explicit negative: the three animals stay in view for every usable frame, so empty-interval coverage rests on the 44 development negatives in the scoring set rather than on training data."
+  },
+  "clips": [
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_id": "commons-misc-octopus-clips",
+      "licence": "Mixed Creative Commons and public domain, stated per clip below",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "sampled_frames": 24,
+      "admitted_frames": 17,
+      "challenge": "small, camouflaged on rubble"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_id": "commons-noaa-deep-sea",
+      "licence": "Public domain (US federal government work)",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "sampled_frames": 24,
+      "admitted_frames": 8,
+      "challenge": "low-contrast camouflage on matching sediment, motion"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_id": "commons-noaa-deep-sea",
+      "licence": "Public domain (US federal government work)",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sampled_frames": 24,
+      "admitted_frames": 13,
+      "challenge": "small, resting on a sponge, long static intervals"
+    }
+  ],
+  "metrics": {
+    "sampled_frames": 72,
+    "boxed_frames": 58,
+    "abstained_frames": 14,
+    "negative_frames": 0,
+    "admitted_frames": 38,
+    "admitted_boxes": 38,
+    "admitted_box_area_fraction": {
+      "min": 0.004870876736111111,
+      "median": 0.03374662422839506,
+      "max": 0.828125
+    },
+    "admitted_frames_below_small_threshold": 6
+  },
+  "judgments": [
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "d2cdbdfd6b5cb3090039f015deb3b457ec89536e80144a92c4577d81ed852934",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          760,
+          462,
+          1050,
+          645
+        ]
+      ],
+      "admitted": true,
+      "note": "Long pale arm extends left of the coloured tissue."
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 26,
+      "timestamp_s": 0.8675333333333334,
+      "sha256": "922edf00e6ebe3ff33aa480a131302993e4c2e33b2346bf32e95ec0459711ebb",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          756,
+          434,
+          1057,
+          628
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 52,
+      "timestamp_s": 1.7350666666666668,
+      "sha256": "a7978534685ef2dc946f4adf97dfba81c5188fd83a69be2027dc2c404acdfd88",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          793,
+          452,
+          1055,
+          616
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 78,
+      "timestamp_s": 2.6026000000000002,
+      "sha256": "dac35a8952fb9fb1908210bdb12b29300e1d52f12969737ace1b982adc4e6d0e",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          715,
+          432,
+          1004,
+          576
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 104,
+      "timestamp_s": 3.4701333333333335,
+      "sha256": "aa0d04d84cdfb221e896a2725b5108d7838b0ce9ebd743b84e34723cc6ecb90f",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          752,
+          432,
+          1036,
+          602
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 130,
+      "timestamp_s": 4.337666666666666,
+      "sha256": "220e81f74bf9ff6f950fca9ad65dff0553f9adacf32c8c4ed557bc7ffdf8b1dc",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          812,
+          430,
+          1056,
+          608
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 156,
+      "timestamp_s": 5.2052000000000005,
+      "sha256": "c25d232599d9fe3eb65780fc4311566aa9675ab299d69e2baf47887b2ee82b86",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          798,
+          426,
+          1070,
+          582
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 182,
+      "timestamp_s": 6.072733333333334,
+      "sha256": "321e9d9de388acfb531fdf00403eff895bb7537e8ba385bfdc76fea2d8b06b35",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          818,
+          420,
+          1080,
+          582
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 208,
+      "timestamp_s": 6.940266666666667,
+      "sha256": "8cccd3404f9a18432aa02019a464b899a98058e7818c1443a0eff9ddddf17166",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          792,
+          474,
+          1000,
+          644
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 234,
+      "timestamp_s": 7.8078,
+      "sha256": "e3928340eddfcc99a8d31787eabf5c2616c227a35390a28b51b4318c66fac81c",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          721,
+          496,
+          924,
+          684
+        ]
+      ],
+      "admitted": true,
+      "note": "Partial view after a camera zoom; extent estimated."
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 260,
+      "timestamp_s": 8.675333333333333,
+      "sha256": "c9bb2d49448868be1209a86279c1131700916ca73d18d98a9389d1191db2fc2b",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          682,
+          515,
+          923,
+          678
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 286,
+      "timestamp_s": 9.542866666666667,
+      "sha256": "6142243432ec3c86c705944eb58b235390ee613c39f98c8fa8a7eda25ed697bb",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          730,
+          498,
+          968,
+          688
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 312,
+      "timestamp_s": 10.410400000000001,
+      "sha256": "28326c5eff7f47142c3c25f85bf0038eec54ca539b7f06fb2cc9bcdfc823003c",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          756,
+          534,
+          987,
+          716
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 338,
+      "timestamp_s": 11.277933333333333,
+      "sha256": "5bfd135dbf67a61ee7d865f62af3a4f4bba3e3010467c1d17b49eecc5172148b",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          730,
+          529,
+          1012,
+          735
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 364,
+      "timestamp_s": 12.145466666666668,
+      "sha256": "0290fa0c5cb010aecdf622128fa3e0eba957d5304a75f638f10831b6c64a0ff3",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          749,
+          503,
+          1024,
+          706
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 390,
+      "timestamp_s": 13.013,
+      "sha256": "996d66ce80b71bfa58e5bd56c6dfdf6328127365ad27c5c160a91f77f7cbd3d1",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          702,
+          473,
+          1032,
+          700
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 416,
+      "timestamp_s": 13.880533333333334,
+      "sha256": "4ad295db0a1da84f5c9d213c5163759cbebcd4870ace5f27cd1c35c4322a32b8",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          728,
+          487,
+          1050,
+          689
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 442,
+      "timestamp_s": 14.748066666666666,
+      "sha256": "abf40f9953b703cfa9ee8fa57e9f90a035c7f60e36815ce8c95dc39931644f34",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          706,
+          420,
+          1054,
+          678
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 468,
+      "timestamp_s": 15.6156,
+      "sha256": "5cee22a00444aa40203762bd96f79f873eb57f1f7b5ec1bfedf3193cd3af4f22",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          720,
+          454,
+          1066,
+          691
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 494,
+      "timestamp_s": 16.483133333333335,
+      "sha256": "cdb6cb98a9586c10adbc0f05cabf16667b0d6570c1026acc5640f20cbfd65bb2",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          689,
+          470,
+          1085,
+          698
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 520,
+      "timestamp_s": 17.350666666666665,
+      "sha256": "43413d6c868f9e00079272962bbf8696211d6857886ce5e075eada59e7288780",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          675,
+          457,
+          1048,
+          684
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 546,
+      "timestamp_s": 18.2182,
+      "sha256": "ec53d7f905363bdc434f21d602eb375099b7a3cb992a59803681f639253b3ee6",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          662,
+          420,
+          1021,
+          678
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 572,
+      "timestamp_s": 19.085733333333334,
+      "sha256": "eb6e0e41fdf4d286528dbe9936b6cff67c4656551bd0f74555c9a24117adb202",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          670,
+          386,
+          1003,
+          666
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 598,
+      "timestamp_s": 19.953266666666668,
+      "sha256": "a2170d4a63148ff78b3b6f300475d7ffc20d6f2135d479f987426ed41d83fc04",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          718,
+          380,
+          986,
+          683
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "426bd2e721aca84fc38b605989f63831c17c6b9642188f8bb4319b549a161d2a",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          465,
+          215,
+          1125,
+          700
+        ]
+      ],
+      "admitted": false,
+      "note": "Animal centred; arms reach the left and right thirds."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 55,
+      "timestamp_s": 1.8351666666666666,
+      "sha256": "59c9725473ac9140556bce3d1247e6379ae09869ff1081338ab961bbbb370e7b",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          400,
+          110,
+          1150,
+          645
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 110,
+      "timestamp_s": 3.6703333333333332,
+      "sha256": "44a1dbce3dcdb0b843117e5c0bf583a94dac407ddd244e402600e0e249ec5a0c",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          500,
+          55,
+          1235,
+          610
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 165,
+      "timestamp_s": 5.5055000000000005,
+      "sha256": "c08886d26d410448c822c91a32e2b04bc845cae0bb15a8d1944f08fbb0df0df6",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          595,
+          15,
+          1255,
+          640
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 220,
+      "timestamp_s": 7.3406666666666665,
+      "sha256": "c95662ad44dc0402051520faeb8f8faa0451a82a2c793df92407d6a4c6323c44",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          590,
+          0,
+          1430,
+          530
+        ]
+      ],
+      "admitted": true,
+      "note": "Upper arms leave the frame top; box is the visible extent."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 275,
+      "timestamp_s": 9.175833333333333,
+      "sha256": "4b132c0a63a489c7112f4968fe0ec4e5823e0f93ac7bbec31e8ee234da110724",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          600,
+          15,
+          1580,
+          755
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 330,
+      "timestamp_s": 11.011000000000001,
+      "sha256": "fd871f0fe6db711cd4e61b3f6f1148ebb85b9bb632dfe4e03a413cb34afb68ce",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          560,
+          90,
+          1730,
+          880
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 385,
+      "timestamp_s": 12.846166666666667,
+      "sha256": "a624849e550461185e93d8613bbd11068d5693d6b99f3157bfa5a03671d06515",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          620,
+          170,
+          1900,
+          1070
+        ]
+      ],
+      "admitted": true,
+      "note": "Extent cut by the frame edge on the right and bottom."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 440,
+      "timestamp_s": 14.681333333333333,
+      "sha256": "94c789f530ef54be57689b9720fe9b17488a5c1d86f6f044831417cf50a4fa35",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          450,
+          0,
+          1920,
+          1080
+        ]
+      ],
+      "admitted": false,
+      "note": "Camera is close; the animal fills the frame."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 495,
+      "timestamp_s": 16.5165,
+      "sha256": "d346696234b04e8aa1f9b40c5dbf02291ae479179ed2a5e5b4ad79782b970830",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          480,
+          0,
+          1920,
+          1080
+        ]
+      ],
+      "admitted": false,
+      "note": "Camera is close; the animal fills the frame."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 550,
+      "timestamp_s": 18.351666666666667,
+      "sha256": "ebe085966fb1a988803326d8320176ea1cf6f3d53ec2e76d9f9a985cff28340b",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          400,
+          0,
+          1920,
+          1080
+        ]
+      ],
+      "admitted": false,
+      "note": "Camera is close; the animal fills the frame."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 605,
+      "timestamp_s": 20.186833333333333,
+      "sha256": "7ca900b80a0fbc362f5c654f30d0a0dcf806edb674b2ac289b186cafc536908f",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          330,
+          0,
+          1920,
+          1080
+        ]
+      ],
+      "admitted": false,
+      "note": "Camera is close; the animal fills the frame."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 660,
+      "timestamp_s": 22.022000000000002,
+      "sha256": "4c20aa0bdc2d42810c9ed23cbb4131173e917a6d8c341e40baf1e98c6c0baf72",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          700,
+          0,
+          1920,
+          950
+        ]
+      ],
+      "admitted": false,
+      "note": "Animal fills the upper frame; extent cut on the right."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 715,
+      "timestamp_s": 23.857166666666668,
+      "sha256": "bcd76b80cafb11de4f7dfb2ad3d86cff61ba54c7f4d4d5f809a33da911b1d8d4",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          640,
+          80,
+          1920,
+          780
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 770,
+      "timestamp_s": 25.692333333333334,
+      "sha256": "b6f2b8717070ac46d13a2da32058337a8d68a3815f8c0a619b17a2a679a5114d",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1080,
+          250,
+          1720,
+          500
+        ]
+      ],
+      "admitted": true,
+      "note": "Swimming animal with extended arms, fully inside the frame."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 825,
+      "timestamp_s": 27.5275,
+      "sha256": "e1c0b2f0fbd13257a9f2679915fc7eb26bcf5da6dfa2dd7c266e961968bd1454",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1080,
+          380,
+          1720,
+          620
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 880,
+      "timestamp_s": 29.362666666666666,
+      "sha256": "58cf6f786fd58a5d38b79c740927babb0d492fae98e8e7a26815bfc032d41cb1",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1400,
+          600,
+          1920,
+          1000
+        ]
+      ],
+      "admitted": true,
+      "note": "Swimming animal entering from the right edge."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 935,
+      "timestamp_s": 31.197833333333335,
+      "sha256": "eb8871b97d557d2e5724e3152827b2f544a5e363edc30868a61c079b0e2e41e3",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1400,
+          700,
+          1920,
+          1070
+        ]
+      ],
+      "admitted": false,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 990,
+      "timestamp_s": 33.033,
+      "sha256": "416646eb7528c746b9f5d288e136fd60656442892546fa3c9f82b895ee3d619c",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1180,
+          470,
+          1920,
+          1000
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1045,
+      "timestamp_s": 34.86816666666667,
+      "sha256": "5fe3ff450faaf00f4f2d50f4e17ba2ff9907cb02a153c49ad08f6efed0945b61",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1000,
+          240,
+          1920,
+          1000
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1100,
+      "timestamp_s": 36.70333333333333,
+      "sha256": "312cbd2a2d01631a637cbfe52aa61074322df50f316e8dd919935d67d5c053a2",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1080,
+          0,
+          1920,
+          560
+        ]
+      ],
+      "admitted": false,
+      "note": "Animal entering the upper right corner; extent cut."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1155,
+      "timestamp_s": 38.5385,
+      "sha256": "d1c65d5c0d2ad5db5863e7ea6255543a8be79c7fe1a49a024369cdfe48cc0564",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Title card overlay over a dark frame; no animal visible."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1210,
+      "timestamp_s": 40.373666666666665,
+      "sha256": "472320c26ef9ef46b46f004c83f7dfa179f442b16562cb3ac8967f8df399148e",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Title card overlay over a dark frame; no animal visible."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1265,
+      "timestamp_s": 42.20883333333333,
+      "sha256": "6407a2ecf0fdbe0e9127cb63352abe794bb2fb8bc8bc711c46aa8b45b9851790",
+      "width": 1920,
+      "height": 1080,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Final decoded frame is black."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "061af84188cc80619b6ba6021c99faf8f036969ceaae6d551eede2a3c397b516",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Small disc on sediment; resembles both a small octopus and a sponge."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 116,
+      "timestamp_s": 3.8705333333333334,
+      "sha256": "032eaf511a8729a5e2c2197b3166ffa0d1c0fde1eb5249399ea0ecd875109c24",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Small disc on sediment; identity uncertain between octopus and sponge."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 233,
+      "timestamp_s": 7.7744333333333335,
+      "sha256": "a542d5b9615495a8770e86fa552c404e8f4f3014c6454fdc942174b47840a542",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Small disc on sediment; identity uncertain between octopus and sponge."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 349,
+      "timestamp_s": 11.644966666666667,
+      "sha256": "1a8ac01275d75988fac79f9593455c60d25669aeec30eb65ee80bd4957a5a0a2",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Small disc on sediment; identity uncertain between octopus and sponge."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 466,
+      "timestamp_s": 15.548866666666667,
+      "sha256": "33586a5ae01c86a5f4ff6e3f18d8fb774abf4f862f220e034ea732ed3d7405a7",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          968,
+          145,
+          1042,
+          218
+        ]
+      ],
+      "admitted": true,
+      "note": "Small animal resting on the edge of a large sponge."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 582,
+      "timestamp_s": 19.4194,
+      "sha256": "cd0fa5cfd90eb3819c70f63f54093afad9b55fef2dd6439303031c38c534dab0",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          985,
+          490,
+          1085,
+          600
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 698,
+      "timestamp_s": 23.289933333333334,
+      "sha256": "8476700554508e78f6a6f72f3e827ff64c5a0746aead349ec2f67a13cf093a58",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          900,
+          250,
+          1010,
+          350
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 815,
+      "timestamp_s": 27.193833333333334,
+      "sha256": "4fa2ca7df6501f8cbc05552c276ddb9cdd6fc6fac1a4d819992311ea7e0a1cb9",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1030,
+          140,
+          1140,
+          240
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 931,
+      "timestamp_s": 31.06436666666667,
+      "sha256": "ae749ab8392fdbc73213b4555c7c754ee5e638a9049e90cb754f1922b9145c17",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Animal at the frame edge under extreme zoom; visible extent uncertain."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1048,
+      "timestamp_s": 34.968266666666665,
+      "sha256": "6422b6de91b3a7896e4595c20749e04f70eaa0f44ac2b56423eed21f2c71cd45",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          320,
+          285,
+          400,
+          360
+        ]
+      ],
+      "admitted": true,
+      "note": "Small animal on the sponge surface; sponge is not labelled."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1164,
+      "timestamp_s": 38.8388,
+      "sha256": "23fb03464f970de31c55feea75947269b167d79935b24bf77a92420457141d2e",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          355,
+          290,
+          430,
+          355
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1280,
+      "timestamp_s": 42.70933333333333,
+      "sha256": "38bc0a298dd4d8b67ca7b36d3aa576f80442b33ca05660ce597071ce0398e8c4",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          345,
+          290,
+          420,
+          360
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1397,
+      "timestamp_s": 46.61323333333333,
+      "sha256": "14c6b4ab9337642ab679d6c6c3b1286e20d1eff7afbbdea14855a1695fe5d68e",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          425,
+          180,
+          492,
+          247
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1513,
+      "timestamp_s": 50.48376666666667,
+      "sha256": "4da71d4bb84e3fa32f69c606e0a39cfcbd431696e7eb82c6b0be0b6eb02c2f5a",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          455,
+          432,
+          522,
+          502
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1629,
+      "timestamp_s": 54.3543,
+      "sha256": "df1a3dc75ddc487501b3d36f5c45efb3cfb805064190ab0aa603689c91091040",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          338,
+          245,
+          502,
+          378
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1746,
+      "timestamp_s": 58.2582,
+      "sha256": "8a2710eeb5b6351108460d027fbfe8cdf89693536adc1833d5cdf61b739ae66b",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          318,
+          255,
+          482,
+          385
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1862,
+      "timestamp_s": 62.12873333333334,
+      "sha256": "d1681a2cd0663d85130d82a7ae0d0ad5b31e7e13298229ee9770b87c980ae62a",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          310,
+          190,
+          405,
+          290
+        ]
+      ],
+      "admitted": true,
+      "note": ""
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1979,
+      "timestamp_s": 66.03263333333334,
+      "sha256": "f46231afa7120b2aefcfeec6d0d1ab3b3b1e43ce072699f7a2ecd2087fdf8836",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Extreme zoom on the sponge; identity and extent of the animal uncertain."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2095,
+      "timestamp_s": 69.90316666666666,
+      "sha256": "b63a8505ac43303f6d391e7047b9b7a76300a57543b13fe79141934d90dcf11f",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Extreme zoom on the sponge; identity and extent of the animal uncertain."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2211,
+      "timestamp_s": 73.7737,
+      "sha256": "920d62cc4555fa1471fc47d5efec6346f6c3aeb9ed5d10f209f0000a560c48bc",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Extreme zoom on the sponge; identity and extent of the animal uncertain."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2328,
+      "timestamp_s": 77.6776,
+      "sha256": "0bd0f5df4e195d613288b496a03d90ec7fd53854d71d840290ca5cec8ef91272",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Extreme zoom on the sponge; identity and extent of the animal uncertain."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2444,
+      "timestamp_s": 81.54813333333334,
+      "sha256": "e02191cefbff44f10020cb8407d4a11c550e04c0af32c4dba1b12243c63f56b0",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Extreme zoom on the sponge; identity and extent of the animal uncertain."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2561,
+      "timestamp_s": 85.45203333333333,
+      "sha256": "7c246427eb02ef07b3aef2ec41b0aa7835e67d981b462d5e1340eeb52d6804bf",
+      "width": 1280,
+      "height": 720,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          445,
+          425,
+          570,
+          525
+        ]
+      ],
+      "admitted": true,
+      "note": "Title caption overlay crosses the lower half of the frame."
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2677,
+      "timestamp_s": 89.32256666666667,
+      "sha256": "2f8e27715b733737210ed549565a0df4c8e4f3863712837e223d211bcc4b229b",
+      "width": 1280,
+      "height": 720,
+      "outcome": "abstain",
+      "boxes_xyxy": [],
+      "admitted": false,
+      "note": "Final decoded frame is black."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Underwater stills ablation on field-v1
 
-Keep the 34-still supplement out of the next default detector training set. At confidence 0.50 it gained 13 matches, while precision fell by 10.1 percentage points and false positives on empty frames increased from one to nine. Both runs missed every small and camouflaged box at that operating point. Prioritize reviewed clips with those conditions and measure how long the detector sustains matches. [Follow-up T-017](../tickets/T-017-test-hard-video-detector-coverage.md)
+Keep the 34-still supplement out of the next default detector training set. At confidence 0.50 it gained 13 matches, while precision fell by 10.1 percentage points and false positives on empty frames increased from one to nine. Both runs missed every small and camouflaged box at that operating point. That follow-up, reviewed clips at hard conditions under a matched optimizer budget, has now been measured and did not help either threshold. [Hard-clip ablation](field-hard-clips.md) · [T-017](../tickets/T-017-test-hard-video-detector-coverage.md)
 
 ## Development results
 
