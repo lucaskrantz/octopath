@@ -532,7 +532,16 @@ def verdict(record: dict) -> dict:
             "supplement_precision": supplement["precision"],
             "supplement_recall": supplement["recall"],
             "recall_gap": supplement["recall"] - control["recall"],
-            "matched_history_ready_gap": entry["matched_history_ready_delta"],
+            "matched_instances_at_selected_threshold": entry["matched_instances"],
+            "matched_history_ready_at_selected_threshold": {
+                arm: entry["arms"][arm]["tracking_replay"]["all_clips"]["forecast_history"][
+                    "matched_history_ready"
+                ]
+                for arm in MATCHED_ARMS
+            },
+            "matched_history_ready_gap_at_selected_threshold": entry["matched_history_ready_delta"],
+            "matched_history_ready_at_fixed_0_10": entry["matched_history_ready_at_fixed_0_10"],
+            "matched_instances_at_fixed_0_10": entry["matched_instances_at_fixed_0_10"],
         }
         for confidence in FIXED_CONFIDENCES:
             key = f"{confidence:.2f}"
@@ -549,7 +558,7 @@ def verdict(record: dict) -> dict:
             row["supplement_recall"] < row["control_recall"] for row in matched.values()
         ),
         "matched_forecast_history_shortfall_survives": all(
-            row["matched_history_ready_gap"] < 0 for row in matched.values()
+            row["matched_history_ready_gap_at_selected_threshold"] < 0 for row in matched.values()
         ),
         "matched_points": matched,
         "fixed_threshold_points": fixed,
@@ -610,7 +619,20 @@ def report(dataset: Path, source: Path, output: Path) -> dict:
                     }
                     for clip, points in per_clip.items()
                 },
+                "visible_detections_at_0.50": next(
+                    point["visible_detections"]
+                    for point in fit["grid"]
+                    if point["confidence"] == 0.50
+                ),
+                "visible_detections_at_selected_threshold": next(
+                    point["visible_detections"]
+                    for point in fit["grid"]
+                    if point["confidence"] == selected["confidence"]
+                ),
                 "tracking_replay": replay_record,
+                "tracking_replay_at_fixed_0_10": read_json(
+                    arm_paths(output, seed, arm)[0] / "replay-fixed-0.10.json"
+                ),
             }
         entry["reference_precision"] = analysis["seeds"][str(seed)]["reference_precision"]["value"]
         for field in (
@@ -638,6 +660,24 @@ def report(dataset: Path, source: Path, output: Path) -> dict:
                 "matched_history_ready"
             ]
         )
+        entry["matched_history_ready_at_fixed_0_10"] = {
+            arm: entry["arms"][arm]["tracking_replay_at_fixed_0_10"]["all_clips"][
+                "forecast_history"
+            ]["matched_history_ready"]
+            for arm in MATCHED_ARMS
+        }
+        entry["matched_instances_at_fixed_0_10"] = {
+            arm: entry["arms"][arm]["tracking_replay_at_fixed_0_10"]["all_clips"][
+                "forecast_history"
+            ]["matched_instances"]
+            for arm in MATCHED_ARMS
+        }
+        entry["matched_instances"] = {
+            arm: entry["arms"][arm]["tracking_replay"]["all_clips"]["forecast_history"][
+                "matched_instances"
+            ]
+            for arm in MATCHED_ARMS
+        }
         seeds[str(seed)] = entry
 
     spread = {}
@@ -688,10 +728,6 @@ def report(dataset: Path, source: Path, output: Path) -> dict:
         "seeds": seeds,
         "spread": spread,
         "curves": str(CURVES.relative_to(REVIEW.parents[2])),
-        "grid": {
-            str(seed): {arm: analysis["seeds"][str(seed)][arm]["grid"] for arm in MATCHED_ARMS}
-            for seed in STUDY_SEEDS
-        },
         "notes": {
             "confidence_floor": (
                 "every grid point sits above the scorer's 0.01 confidence floor, so no point is "
