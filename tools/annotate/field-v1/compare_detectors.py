@@ -66,7 +66,12 @@ def frozen_field(dataset: Path) -> tuple[dict, Path]:
 
 
 def fit_rf(
-    prepared: Path, checkpoint: Path, output: Path, epochs: int | None = None, batch: int | None = None
+    prepared: Path,
+    checkpoint: Path,
+    output: Path,
+    epochs: int | None = None,
+    batch: int | None = None,
+    seed: int | None = None,
 ) -> dict:
     import torch
     from libreyolo import LibreRFDETR
@@ -90,15 +95,19 @@ def fit_rf(
             }
         ),
     )
-    # LibreYOLO 1.6 seeds workers and distributed ranks, but not this CPU process.
-    seed = int(RF_TRAINING["seed"])
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
+    # LibreYOLO 1.6 seeds workers and distributed ranks, but not this CPU process, and it
+    # applies the requested seed only under torchrun; the process RNG state below is what
+    # every minibatch shuffle and augmentation draw reads. A caller may pass a different
+    # seed to fit an arm under another process RNG stream; the trainer still records it.
+    process_seed = int(RF_TRAINING["seed"] if seed is None else seed)
+    random.seed(process_seed)
+    np.random.seed(process_seed)
+    torch.manual_seed(process_seed)
     model = LibreRFDETR(str(checkpoint.resolve()), size="n", device="cpu")
     started = time.monotonic()
     run = output / "training"
     schedule = dict(RF_TRAINING)
+    schedule["seed"] = process_seed
     if epochs is not None:
         # A shorter budget must not stop early: the matched-update ablations need every epoch.
         schedule.update(epochs=epochs, patience=epochs)
@@ -117,7 +126,7 @@ def fit_rf(
         "best_checkpoint_sha256": checksum(best),
         "last_checkpoint_sha256": checksum(last),
         "requested_training": schedule,
-        "process_seed": seed,
+        "process_seed": process_seed,
         "torch_threads": CPU_THREADS,
         "elapsed_seconds": time.monotonic() - started,
         "completed_epochs": status["completed_epochs"],
@@ -128,10 +137,15 @@ def fit_rf(
 
 
 def train_rf(
-    dataset: Path, checkpoint: Path, output: Path, epochs: int | None = None, batch: int | None = None
+    dataset: Path,
+    checkpoint: Path,
+    output: Path,
+    epochs: int | None = None,
+    batch: int | None = None,
+    seed: int | None = None,
 ) -> None:
     benchmark, prepared = frozen_field(dataset)
-    result = fit_rf(prepared, checkpoint, output, epochs, batch)
+    result = fit_rf(prepared, checkpoint, output, epochs, batch, seed)
     _, assets = load_manifest(dataset)
     write_json(
         output / "selection.json",
