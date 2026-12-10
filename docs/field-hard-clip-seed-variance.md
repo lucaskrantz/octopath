@@ -7,8 +7,8 @@ Recall at confidence 0.50 was 4.81% under seed 42, 32.69% under seed 7 and 24.04
 2024, against 52.88%, 56.73% and 53.37% for the video-only control, so the "collapse" is a range
 of 10 to 68 matched boxes rather than a property of the recipe. The confidence-0.10 camouflage
 gain appears only under seed 42, and the confidence-0.10 empty-frame false-positive increase
-reverses under seed 7. What repeats in every seed is the direction at confidence 0.50, the loss
-of both mimic-reappearance matches, and the early checkpoint selection.
+reverses under seed 7. What repeats in every seed is the direction at confidence 0.50, the
+loss of every mimic-reappearance match, and the early checkpoint selection.
 [T-017 ablation](field-hard-clips.md) · [Per-seed metrics](../tools/annotate/field-v1/verification/hard-clips-seed-variance-report.json)
 
 ## Design
@@ -135,9 +135,9 @@ add 21 and 15. What does repeat at 0.10 is lower precision in every seed, by 10.
 recall with less precise confidences rather than finding more of anything.
 
 The video-only recipe holds the confidence-0.50 operating point in direction and not in
-magnitude. Under every seed it matches far more boxes at 0.50, and the supplement buys a
-statistically indistinguishable AP50–95 at 51.15% and 50.88% against 51.30% and 52.53% in the two
-later seeds while still losing matched boxes. The supported recipe decision is therefore
+magnitude. Under every seed it matches far more boxes at 0.50, and the supplement's AP50–95
+differs by only 0.15 and 1.65 points in the two later seeds, 51.15% and 50.88% against 51.30% and
+52.53%, while it still loses matched boxes. The supported recipe decision is therefore
 unchanged but narrower: these 38 frames did not improve detection at either reported operating
 point under any seed, and the epoch-6 selection is systematic, while the 4.81% figure and the
 0.10 camouflage and empty-frame deltas are one sample from a wide distribution and should not be
@@ -178,6 +178,9 @@ for seed in 42 7 2024; do
 done
 artifacts/rfdetr-env/bin/python "$runner" --dataset "$cohort" --output "$out" probe \
   --checkpoint "$weights"
+# Against a local T-017 output directory that still holds both arms' training/weights.
+artifacts/rfdetr-env/bin/python "$runner" --dataset "$cohort" --output "$out" compare \
+  --reference artifacts/hard-clips-ablation
 artifacts/rfdetr-env/bin/python "$runner" --dataset "$cohort" --output "$out" report
 make check
 ```
