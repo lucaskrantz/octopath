@@ -12135,3 +12135,61 @@ sources:
         size_bytes: 129999
         media_type: image
         camera_mode: unknown
+
+  - source_id: figshare-825718
+    reference: https://doi.org/10.6084/m9.figshare.825718.v1
+    creator: Peter Godfrey-Smith and Matthew Lawrence
+    version: v1 (2012)
+    license: CC BY 4.0
+    attribution: "Godfrey-Smith, P. and Lawrence, M. (2012). Long-term high-density occupation of a site by Octopus tetricus and possible site modification due to foraging behavior. figshare. https://doi.org/10.6084/m9.figshare.825718.v1"
+    permitted_uses: [annotation, training, evaluation]
+    access: local
+    status: verified
+    notes: "Video records from one fixed camera at the Octopolis site, Jervis Bay. Each clip is stored as a separate file in the article and every file is registered here so the audit can be re-run. Staged 2026-12-10 from the article file endpoints (1241001, 1241002, 1241000, 1241003); publisher MD5 pinned per asset."
+    assets:
+      - asset_id: figshare-825718-gmfw-28632037
+        recording_group_id: figshare-825718
+        media_type: video
+        camera_mode: static
+        reference: ../data/staging/figshare-825718/gmfw-28632037.mov
+        size_bytes: 10379774
+        md5: 7df0f57efa269733d22d966a3f85e8dd
+      - asset_id: figshare-825718-gmfw-28632043
+        recording_group_id: figshare-825718
+        media_type: video
+        camera_mode: static
+        reference: ../data/staging/figshare-825718/gmfw-28632043.mov
+        size_bytes: 6856820
+        md5: 619fcbb38cf12396507588d33d92fa5e
+      - asset_id: figshare-825718-gmfw-28632049
+        recording_group_id: figshare-825718
+        media_type: video
+        camera_mode: static
+        reference: ../data/staging/figshare-825718/gmfw-28632049.mov
+        size_bytes: 13995449
+        md5: d5c250d91c0d001bc54e0603df9c9005
+      - asset_id: figshare-825718-gmfw-28632050
+        recording_group_id: figshare-825718
+        media_type: video
+        camera_mode: static
+        reference: ../data/staging/figshare-825718/gmfw-28632050.mov
+        size_bytes: 5077437
+        md5: ab6877e5ef8a2e351d82c1546fe88912
+  - source_id: commons-auv-flinders
+    reference: https://commons.wikimedia.org/wiki/File:Autonomous_Underwater_Vehicle_(AUV)_in_the_Flinders_Australian_Marine_Park.webm
+    creator: Australian Marine Parks Science
+    version: retrieved 2026-12-10
+    license: CC BY 3.0
+    attribution: "Australian Marine Parks Science, 'Autonomous Underwater Vehicle (AUV) in the Flinders Australian Marine Park', Wikimedia Commons, CC BY 3.0"
+    permitted_uses: [annotation, training, evaluation]
+    access: local
+    status: verified
+    notes: "Staged from Wikimedia Commons (1,280-pixel source transcoded to 640x480 by the uploader). Wikimedia rate-limits bulk downloads, so the file is staged and registered locally like the other Commons sources. Frames are letterboxed top and bottom and the vehicle projects two laser scale dots; neither is a burned-in overlay."
+    assets:
+      - asset_id: commons-auv-flinders-marine-park
+        recording_group_id: commons-auv-flinders
+        media_type: video
+        camera_mode: moving
+        reference: ../data/staging/commons-auv-flinders/auv-flinders-marine-park.webm
+        size_bytes: 4722267
+        sha256: 8e1a1557e1110c4f6921ecd0a275ff2cfdbcfeb3b4a66cf4741a3441df6f034f
