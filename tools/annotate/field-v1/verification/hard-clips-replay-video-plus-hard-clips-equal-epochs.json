@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "arm": "video-plus-hard-clips-equal-epochs",
+  "checkpoint_sha256": "ee296e448932863f0fa5b36dbf8706a9a53385cf27c42491771e4c3e30ad9f15",
+  "resolved_training_epochs": 30,
+  "camera_policy": {
+    "reef-exit": "stabilized",
+    "observatory-kelp": "static",
+    "red-sea-camouflage": "stabilized",
+    "mimic-reappearance": "stabilized"
+  },
+  "tracker": {
+    "backend": "bytetrack",
+    "high_confidence": 0.5,
+    "low_confidence": 0.1,
+    "high_match_iou": 0.25,
+    "low_match_iou": 0.3,
+    "minimum_confirmed_observations": 3,
+    "lost_seconds": 0.8,
+    "appearance_weight": 0.35
+  },
+  "camera_modes_source": "30cc5636c818c24ec7c2f6c9cdd558bc08528ba44c3c658dd83cba79658b1483",
+  "clips": {
+    "reef-exit": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.16531598557070698,
+        "deta": 0.16531598557070698,
+        "assa": 0.16531598557070698,
+        "idf1": 0.29333333333333333,
+        "mota": 0.171875,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 106,
+        "false_positives": 0,
+        "reviewed_frames": 150,
+        "ground_truth_instances": 128,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 128,
+        "matched_instances": 22,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 48,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {
+        "unconfirmed": 6,
+        "insufficient_history": 22,
+        "lost": 20
+      },
+      "detector_observations_fingerprint": "da59e9c5c8df965760dd08e9f3aaa3b982336d68711c7a22ca0f08e984b535f8"
+    },
+    "observatory-kelp": {
+      "audited_camera_mode": "static",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 15,
+        "false_positives": 0,
+        "reviewed_frames": 24,
+        "ground_truth_instances": 15,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 15,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "c701be997db494e76ff4a8f4a4da9d8b28e9353cb757efc28fab54a8c5117a25"
+    },
+    "red-sea-camouflage": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 38,
+        "false_positives": 0,
+        "reviewed_frames": 38,
+        "ground_truth_instances": 38,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 38,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "dfcd79787d3d96552230c38821dd7ee94b381970de5687a1a3d25eb71a457252"
+    },
+    "mimic-reappearance": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 27,
+        "false_positives": 0,
+        "reviewed_frames": 40,
+        "ground_truth_instances": 27,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 27,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "5202f7e4889dbf1523d4e7cc168a816030e4286fd142fac97845b89ae327e154"
+    }
+  },
+  "all_clips": {
+    "metrics": {
+      "reviewed_frames": 252,
+      "ground_truth_instances": 208,
+      "matched_instances": 22,
+      "false_positives": 0,
+      "misses": 186,
+      "identity_switches": 0,
+      "fragmentations": 0,
+      "instance_recall": 0.10576923076923077
+    },
+    "forecast_history": {
+      "reference_instances": 208,
+      "matched_instances": 22,
+      "matched_history_ready": 0,
+      "reviewed_track_records": 48,
+      "history_ready_track_records": 0
+    },
+    "forecast_suppression_counts": {
+      "unconfirmed": 6,
+      "insufficient_history": 22,
+      "lost": 20
+    }
+  }
+}
