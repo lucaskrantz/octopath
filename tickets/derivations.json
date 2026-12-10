@@ -60,6 +60,18 @@
     "T-017": {
       "authority": "docs/field-stills.md",
       "sha256": "d1cbd09916d567946123b9e1fd7c6f52618b3925e4cb85d37bf94dea4387f639"
+    },
+    "T-018": {
+      "authority": "docs/field-hard-clips.md",
+      "sha256": "399715a506c51dbc8d35348039b2f49f56e0ec8a04a6871ee43748b1821ffd8b"
+    },
+    "T-019": {
+      "authority": "docs/field-hard-clips.md",
+      "sha256": "399715a506c51dbc8d35348039b2f49f56e0ec8a04a6871ee43748b1821ffd8b"
+    },
+    "T-020": {
+      "authority": "docs/field-hard-clips.md",
+      "sha256": "399715a506c51dbc8d35348039b2f49f56e0ec8a04a6871ee43748b1821ffd8b"
     }
   }
 }

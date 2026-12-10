@@ -16,6 +16,7 @@ import numpy as np
 from octopus.config import CameraMode, PipelineConfig, load_config
 from octopus.datasets.manifest import Asset, load_manifest, read_labels, reviewed
 from octopus.datasets.split import prepared_path
+from octopus.detection.interface import Detector
 from octopus.detection.yolo import YoloDetector
 from octopus.evaluation.detection import detection_metrics
 from octopus.evaluation.tracking import MOTSequence, mot_metrics
@@ -209,8 +210,13 @@ def mantle_motion(
 
 
 def score_clip(
-    dataset: Path, asset: Asset, config: PipelineConfig, detector: YoloDetector, evidence: dict
-) -> tuple[dict, dict, list[dict]]:
+    dataset: Path,
+    asset: Asset,
+    config: PipelineConfig,
+    detector: Detector,
+    evidence: dict,
+    scores_type: type[TrackingScore] = TrackingScore,
+) -> tuple[dict, dict[str, TrackingScore], list[dict]]:
     clip = asset.asset_id.removeprefix("field-v1-")
     labels = read_labels(dataset, asset)
     annotations: dict[int, list] = {}
@@ -238,7 +244,7 @@ def score_clip(
         for mode, camera in cameras.items()
         for backend in BACKENDS
     }
-    scores = {key: TrackingScore() for key in pipes}
+    scores = {key: scores_type() for key in pipes}
     landmarks = evidence["landmarks"].get(clip, {})
     masks = audit_masks(landmarks)
     truths: dict[int, dict[int, Box]] = {}
