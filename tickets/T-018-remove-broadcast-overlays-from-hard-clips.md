@@ -1,6 +1,7 @@
 # T-018 — Remove broadcast overlays from the hard-clip cohort and repeat the ablation
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
