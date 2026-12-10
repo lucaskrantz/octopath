@@ -388,6 +388,9 @@ def measure_empty_frames(output: Path, run: Path, arm: str) -> dict:
     torch.set_num_threads(4)
     cohort = read_json(output / "cohort.json")
     checkpoint = run / "training/weights/best.pt"
+    selection = read_json(run / "selection.json")
+    if checksum(checkpoint) != selection["best_checkpoint_sha256"]:
+        raise ValueError(f"{arm} measurement does not use the selected checkpoint")
     detector = RFDETRDetector(checkpoint, SCORE_FLOOR)
     decoded: dict[str, dict[int, object]] = {}
     for row in cohort["heldout_frames"]:
@@ -419,23 +422,19 @@ def measure_empty_frames(output: Path, run: Path, arm: str) -> dict:
             }
         )
     by_span: dict[str, dict] = {}
+    for record in records:
+        span = by_span.setdefault(record["asset_id"], {})
+        for confidence in CONFIDENCE_LEVELS:
+            key = f"{confidence:.2f}"
+            counts = span.setdefault(
+                key, {"frames": 0, "frames_with_false_positives": 0, "false_positives": 0}
+            )
+            hits = [d for d in record["detections"] if d["confidence"] >= confidence]
+            counts["frames"] += 1
+            counts["frames_with_false_positives"] += bool(hits)
+            counts["false_positives"] += len(hits)
     totals = {}
     for confidence in CONFIDENCE_LEVELS:
-        for record in records:
-            hits = [d for d in record["detections"] if d["confidence"] >= confidence]
-            entry = by_span.setdefault(
-                record["asset_id"],
-                {
-                    f"{confidence:.2f}": {
-                        "frames": 0,
-                        "frames_with_false_positives": 0,
-                        "false_positives": 0,
-                    }
-                },
-            )[f"{confidence:.2f}"]
-            entry["frames"] += 1
-            entry["frames_with_false_positives"] += bool(hits)
-            entry["false_positives"] += len(hits)
         visible = [
             d for record in records for d in record["detections"] if d["confidence"] >= confidence
         ]
@@ -613,25 +612,43 @@ def report(dataset: Path, output: Path) -> None:
         if control[key] != treatment[key]:
             raise ValueError(f"detector scores disagree on {key}")
     hard_clips = read_json(REVIEW / "verification/hard-clips-ablation-report.json")
+    t017 = hard_clips["training"]["video-only"]
+    t017_scores = hard_clips["development"]["video-only"]
+    # T-017 recorded its own control checkpoint sha next to T-014's without asserting equality:
+    # torch serialisation of identical weights is not byte stable across runs. The instrument
+    # check therefore pins the observations, scores, selected epoch and COCO metrics.
     instrument = {
-        "t017_control_checkpoint_sha256": hard_clips["training"]["video-only"][
-            "best_checkpoint_sha256"
-        ],
+        "t017_control_checkpoint_sha256": t017["best_checkpoint_sha256"],
         "control_checkpoint_sha256": training["video-only"]["best_checkpoint_sha256"],
-        "same_checkpoint": training["video-only"]["best_checkpoint_sha256"]
-        == hard_clips["training"]["video-only"]["best_checkpoint_sha256"],
+        "same_checkpoint_bytes": training["video-only"]["best_checkpoint_sha256"]
+        == t017["best_checkpoint_sha256"],
         "same_reviewed_rows": control["reviewed_rows_fingerprint"]
         == hard_clips["reviewed_video_rows_fingerprint"],
-        "same_quality": control["quality"]
-        == hard_clips["development"]["video-only"]["quality"],
-        "quality_delta": score_delta(
-            hard_clips["development"]["video-only"]["quality"], control["quality"]
-        ),
+        "same_observations": scores["video-only"]["observations_sha256"]
+        == t017_scores["observations_sha256"],
+        "same_quality": control["quality"] == t017_scores["quality"],
+        "same_per_clip": scores["video-only"]["per_clip"] == t017_scores["per_clip"],
+        "same_best_epoch": training["video-only"]["best_epoch"] == t017["best_epoch"],
+        "same_best_coco_ap50": training["video-only"]["best_coco_ap50"] == t017["best_coco_ap50"],
+        "same_best_coco_ap50_95": training["video-only"]["best_coco_ap50_95"]
+        == t017["best_coco_ap50_95"],
+        "elapsed_seconds_ratio": training["video-only"]["elapsed_seconds"]
+        / t017["elapsed_seconds"],
+        "quality_delta": score_delta(t017_scores["quality"], control["quality"]),
     }
     if not all(
-        instrument[key] for key in ("same_checkpoint", "same_reviewed_rows", "same_quality")
+        instrument[key]
+        for key in (
+            "same_reviewed_rows",
+            "same_observations",
+            "same_quality",
+            "same_per_clip",
+            "same_best_epoch",
+            "same_best_coco_ap50",
+            "same_best_coco_ap50_95",
+        )
     ):
-        raise ValueError("the control arm did not reproduce the T-017 video-only checkpoint")
+        raise ValueError("the control arm did not reproduce the T-017 video-only scores")
     negative_frames = control["quality"]["negative_frames"]
     write_json(
         output / "report.json",
@@ -710,6 +727,8 @@ def main() -> None:
     run = commands.add_parser("run")
     run.add_argument("--arm", choices=ARMS, required=True)
     run.add_argument("--checkpoint", type=Path, required=True)
+    measure = commands.add_parser("measure")
+    measure.add_argument("--arm", choices=ARMS, required=True)
     commands.add_parser("report")
     args = parser.parse_args()
     cv2.setNumThreads(1)
@@ -718,6 +737,9 @@ def main() -> None:
         print(args.output / "cohort.json")
     elif args.command == "run":
         run_arm(args.dataset, args.checkpoint, args.output, args.arm)
+    elif args.command == "measure":
+        measure_empty_frames(args.output, args.output / args.arm, args.arm)
+        print(args.output / args.arm / "empty-frames.json")
     else:
         report(args.dataset, args.output)
         print(args.output / "report.json")
