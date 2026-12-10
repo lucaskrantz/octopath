@@ -180,6 +180,13 @@ def audit_residuals(states: list[CameraState], landmarks: dict, diagonal: float)
 def mantle_motion(
     measurement: dict, states: list[CameraState], truth: dict[int, dict[int, Box]]
 ) -> dict:
+    """Mantle-relative displacement over one audited interval.
+
+    A successful measurement keeps its recorded shape. A mark whose audited camera mode lost its
+    reference at that frame is recorded as unavailable instead of raised: the displacement is
+    then unmeasurable, and which checkpoint leaves too few background features to keep the
+    reference is itself worth recording.
+    """
     mantle = []
     box_centers = []
     reference_ids = set()
@@ -187,7 +194,12 @@ def mantle_motion(
         i = int(index)
         state = states[i]
         if state.image_to_reference is None:
-            raise ValueError(f"{measurement['clip']} has no camera reference for mantle mark {i}")
+            return {
+                **measurement,
+                "available": False,
+                "unavailable_mark": i,
+                "unavailable_reason": state.reason,
+            }
         reference_ids.add(state.reference_id)
         mantle.append(np.array(transform(tuple(xy), state.image_to_reference)))
         box_centers.append(
