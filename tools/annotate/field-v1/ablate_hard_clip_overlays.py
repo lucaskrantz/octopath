@@ -337,6 +337,8 @@ def prepare(dataset: Path, corpus: Path, output: Path) -> dict:
 
 
 def report(dataset: Path, output: Path) -> None:
+    import torch
+
     benchmark, prepared = frozen_field(dataset)
     cohort = read_json(output / "cohort.json")
     cohort_hash = checksum(output / "cohort.json")
@@ -412,14 +414,20 @@ def report(dataset: Path, output: Path) -> None:
         replays[arm] = entry
     t017 = read_json(T017_REPORT)
     t017_cohort = read_json(T017_COHORT)
-    video_only_reproduced = (
-        training[ARMS[0]]["best_checkpoint_sha256"]
-        == t017["training"][ARMS[0]]["best_checkpoint_sha256"]
+    validator_keys = ("completed_epochs", "best_epoch", "best_coco_ap50", "best_coco_ap50_95")
+    control_validator = {key: training[ARMS[0]][key] for key in validator_keys}
+    t017_control_validator = {key: t017["training"][ARMS[0]][key] for key in validator_keys}
+    if not (
+        control_validator == t017_control_validator
         and control["quality"] == t017["development"][ARMS[0]]["quality"]
         and control["per_clip"] == t017["development"][ARMS[0]]["per_clip"]
-    )
-    if not video_only_reproduced:
+    ):
         raise ValueError("the control arm no longer reproduces the T-017 video-only run")
+    ema_updates = torch.load(
+        output / ARMS[0] / "training/weights/best.pt", map_location="cpu", weights_only=False
+    )["ema_updates"]
+    if ema_updates != cohort["matched_optimizer_updates"]:
+        raise ValueError("the saved control checkpoint did not spend the matched update budget")
     write_json(
         output / "report.json",
         {
@@ -465,12 +473,24 @@ def report(dataset: Path, output: Path) -> None:
                 for arm in MATCHED_ARMS
             },
             "video_only_vs_t017": {
-                "same_checkpoint": training[ARMS[0]]["best_checkpoint_sha256"]
-                == t017["training"][ARMS[0]]["best_checkpoint_sha256"],
+                "same_validator_metrics": control_validator == t017_control_validator,
                 "same_quality": control["quality"] == t017["development"][ARMS[0]]["quality"],
                 "same_per_clip": control["per_clip"] == t017["development"][ARMS[0]]["per_clip"],
                 "same_training_fingerprint": cohort["training_fingerprints"][ARMS[0]]
                 == t017_cohort["training_fingerprints"][ARMS[0]],
+                "same_reviewed_rows": control["reviewed_rows_fingerprint"]
+                == t017["reviewed_video_rows_fingerprint"],
+                "t017_checkpoint_file_sha256": t017["training"][ARMS[0]]["best_checkpoint_sha256"],
+                "t018_checkpoint_file_sha256": training[ARMS[0]]["best_checkpoint_sha256"],
+                "checkpoint_file_identical": training[ARMS[0]]["best_checkpoint_sha256"]
+                == t017["training"][ARMS[0]]["best_checkpoint_sha256"],
+                "checkpoint_updates_recorded_in_payload": ema_updates,
+                "checkpoint_hash_note": (
+                    "The saved payload embeds the run's absolute dataset.yaml and project paths, "
+                    "so its file SHA-256 changes with the output directory even when the weights "
+                    "are identical. Identical validator metrics, dense development scores and "
+                    "per-clip scores reproduce the T-017 control from the weights."
+                ),
             },
             "treatment_vs_t017": {
                 "t017_frame_count": t017["hard_clip_frame_count"],
