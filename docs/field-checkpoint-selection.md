@@ -213,10 +213,19 @@ them.
 
 The supported recipe decision is unchanged and now better attributed: keep the reviewed hard clips
 out of the default training set, because they give back the ranking quality that made the
-video-only recipe's AP50–95 competitive and they charge a convergence cost under the matched-update
-budget this series compares at, and keep the reviewed empty negatives out, because their
-suppression is bought with a confidence shift that no checkpoint or schedule choice in this study
-repaired.
+video-only recipe's AP50–95 competitive, and they charge a convergence cost under the
+matched-update budget this series compares at; and keep the reviewed empty negatives out, because
+their suppression is bought with a confidence shift that no checkpoint or schedule choice in this
+study repaired.
+
+T-025, which landed on main while this study was running, reaches the same separation from the
+other side: at matched precision the overlay-free arm's box-level shortfall disappears while its
+forecast-ready history shortfall survives. Its explanation — the supplemented fits emit far fewer
+detections at or above the tracker's high-confidence gate — is the same convergence and
+calibration cost measured here at the fixed thresholds, and it agrees that the residual is not a
+coverage failure. That study rescores T-019's selected checkpoints; this one rescores the
+final-epoch checkpoints of the matched-update arms, so the two are complementary rather than
+duplicate measurements.
 
 ## Cohort rebuild, duplicates, rights and split reservation
 
@@ -314,9 +323,11 @@ Three gaps need separate work and are proposed, not filed.
 - **Measure the empty-interval arm at a threshold its confidences support.** Its confidence-0.50
   point sits switched off, 16 of 208 boxes at the matched budget and 38 at 540 updates, while its
   confidence-0.10 point is 85.29% to 87.50% precise against the control's 41.53%, so the fixed
-  thresholds compare two calibration states rather than two detectors. Done when: the negative arm
-  reports a development-selected threshold alongside 0.50 and 0.10, with the true and false
-  positive counts and the empty-frame false positives at that threshold, against the same control
-  under the same rule. Verify: record the selected threshold, the precision-recall curve it was
-  selected from, and the delta against the control at both fixed thresholds and at the selected
-  one. Depends on: T-021, T-025. [Evidence](field-checkpoint-selection.md)
+  thresholds compare two calibration states rather than two detectors. T-025 measured the two
+  hard-clip arms only, so the negative arm still has no precision-matched operating point. Done
+  when: the negative arm reports a development-selected threshold alongside 0.50 and 0.10, with
+  the true and false positive counts and the empty-frame false positives at that threshold,
+  against the same control under the same rule. Verify: record the selected threshold, the
+  precision-recall curve it was selected from, and the delta against the control at both fixed
+  thresholds and at the selected one. Depends on: T-021, T-025.
+  [Evidence](field-checkpoint-selection.md)
