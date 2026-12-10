@@ -146,7 +146,8 @@ tracking and forecast counts only: the mantle-motion audit needs a reliable came
 every marked frame, a raised floor withdraws it on some frames, and that audit feeds neither the
 tracker nor the forecast gate.
 [Mantle and camera audit](../tools/annotate/field-v1/verification/tracking-audit.json) ·
-[T-017 replay](../tools/annotate/field-v1/verification/hard-clips-replay-video-only.json)
+[T-017 replay](../tools/annotate/field-v1/verification/hard-clips-replay-video-only.json) ·
+[Harness audit](../tools/annotate/field-v1/verification/hard-clips-matched-precision-report.json)
 
 | Seed | Arm | Floor | Matched instances | Matched forecast-ready histories | Detections at or above the tracker's 0.50 gate |
 | ---: | --- | ---: | ---: | ---: | ---: |

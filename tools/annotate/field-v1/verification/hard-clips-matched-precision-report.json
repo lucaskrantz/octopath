@@ -3966,6 +3966,32 @@
       }
     }
   },
+  "replay_harness_audit": {
+    "schema_version": 1,
+    "claim": "the replay harness reproduces the committed T-017 ByteTrack replay for the same checkpoint and confidence floor, so its forecast-history counts are the audited ones",
+    "arm": "video-only",
+    "confidence_floor": 0.1,
+    "checkpoint_sha256": "3b15304da610bc97a1e25163de99162f4fba85347fd6bdef0a2f91d0cef90df1",
+    "reference": "tools/annotate/field-v1/verification/hard-clips-replay-video-only.json",
+    "reference_checkpoint_sha256": "3b15304da610bc97a1e25163de99162f4fba85347fd6bdef0a2f91d0cef90df1",
+    "matched_history_ready_committed_and_replayed": [
+      71,
+      71
+    ],
+    "matched_instances_committed_and_replayed": [
+      128,
+      128
+    ],
+    "reference_instances_committed_and_replayed": [
+      208,
+      208
+    ],
+    "pooled_clear_matched_instances_committed_and_replayed": [
+      128,
+      128
+    ],
+    "reproduced": true
+  },
   "curves": "tools/annotate/field-v1/verification/hard-clips-matched-precision-curves.json",
   "notes": {
     "confidence_floor": "every grid point sits above the scorer's 0.01 confidence floor, so no point is truncated by the stored detections, and the 0.50 and 0.10 points reproduce the committed T-019 operating points field by field",

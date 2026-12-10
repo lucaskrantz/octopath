@@ -709,6 +709,10 @@ def report(dataset: Path, source: Path, output: Path) -> dict:
             for field, values in series.items()
         }
 
+    harness = read_json(output / "replay-audit.json")
+    if not harness["reproduced"]:
+        raise ValueError("the replay harness does not reproduce the committed T-017 replay")
+
     split = read_json(REVIEW / "verification/split.json")["assets"]
     record = {
         "schema_version": 1,
@@ -727,6 +731,7 @@ def report(dataset: Path, source: Path, output: Path) -> dict:
         ),
         "seeds": seeds,
         "spread": spread,
+        "replay_harness_audit": harness,
         "curves": str(CURVES.relative_to(REVIEW.parents[2])),
         "notes": {
             "confidence_floor": (
