@@ -1,7 +1,10 @@
 # T-020 — Harvest explicit empty-interval negatives and measure false-positive control
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-10
+**Completed:** 2026-12-10
+**Evidence:** The [empty-interval report](../docs/field-empty-intervals.md), [review record](../tools/annotate/evidence/empty-intervals-report.json), [versioned cohort](../tools/annotate/field-v1/verification/empty-intervals-cohort.json) and [paired metrics](../tools/annotate/field-v1/verification/empty-intervals-report.json) audit 64 training-permitted video assets in 43 recording groups and freeze 48 reviewed explicit negatives from two empty spans of one disjoint group (`figshare-1558261`, frames 970–1156 at 38.80–46.24 s and 1272–1830 at 50.88–73.20 s); the other 62 clips are rejected with a recorded reason, 48 held-out empty frames stay out of training, and the cohort rebuilds byte for byte. Both matched arms spend 270 optimizer updates (37 images at 30 epochs of 9 minibatches, 75 images at 15 epochs of 18) and the control reproduces T-017's control observations (83db7e45), quality, per-clip metrics and best epoch 30 exactly, while checkpoint file bytes differ as they did between T-014 and T-017. Training on 38 of the negatives cut false positives on the 44 development negatives from 1 to 0 at confidence 0.50 and from 37 to 0 at 0.10, and on the 48 held-out empty frames from 22 to 0 and 83 to 1, but at 0.50 no detection cleared the threshold (recall 52.88% → 0/208) and at 0.10 precision rose from 41.53% to 98.95% while recall fell from 73.08% to 45.19%. AP50 fell from 71.08% to 61.45% at an epoch-3 selection, the reserved test groups took no training or selection images, the duplicate and rights checks passed, and `make check` passed 29 tests with one deselected.
+**Follow-up:** Three follow-ups are proposed below and no ticket file was created: pin the checkpoint selector or train to 30 epochs so the 0.50 recall collapse is separated from the early selection, broaden the negative cohort to at least twenty independent scenes across three recording groups, and record the buried-animal interval as an explicit presence-uncertain benchmark case. The negative harvest itself is a finding: the present corpus supplies no further admissible empty material outside the reserved field-v1 groups.
 **Milestone:** M2
 **Priority:** normal
 **Safe to build:** yes
@@ -16,3 +19,25 @@
 T-017 reviewed 72 hard-clip frames and found no explicit negative: each animal stayed in view for every usable frame. The supplemented arm therefore raised empty-frame false positives at confidence 0.10 from 37 to 58 with no negative training data to counter them, and the ticket's own premise, empty intervals that resemble deployment, remains untested. [Hard-clip ablation](../docs/field-hard-clips.md) · [Review record](../tools/annotate/evidence/hard-clips-report.json)
 
 Harvest frames where no octopus is identifiable across a continuous span, review them the same way with the same abstention rules, and reject any source whose overlays or lighting make it unusable as background. Keep the group isolation rule from T-017: no material from the four field-v1 development groups or the two reserved test groups.
+
+## Proposed follow-ups
+
+- **Separate the negative cohort from checkpoint selection.** Done when: the treatment recipe is
+  re-measured with the selector pinned to the control's epoch or with the extra epochs needed for
+  a 30-epoch budget, and the same two measurement sets are reported. Verify: `report` shows the
+  selected epoch, the matched or equal-epoch update counts, false positives per empty frame at
+  0.50 and 0.10 on both sets, and precision and recall at both thresholds. Depends on: T-020.
+  Evidence: [empty-interval report](../docs/field-empty-intervals.md#development-results).
+- **Broaden the negative cohort.** Done when: reviewed octopus-absent intervals from at least
+  three disjoint training-permitted recording groups and twenty independent scenes are frozen,
+  and the matched-update ablation is repeated on them. Verify: a review record with per-frame
+  hashes, spans, the overlay audit and the sampling rule; a cohort fingerprint; false positives
+  per empty frame at 0.50 and 0.10 on the development negatives and on held-out empty frames.
+  Depends on: T-020. Evidence: [candidate audit](../tools/annotate/evidence/empty-intervals-report.json)
+  (62 of 64 audited clips rejected).
+- **Record the buried-animal interval as a benchmark case.** Done when: the `figshare-1558261`
+  burial at frames 640–660 and its persistence cue are represented as an explicit
+  presence-uncertain interval in the review vocabulary and in a frozen review record. Verify: the
+  review record carries the interval, its frame hashes and the abstention reason, and the
+  reviewer instructions name it. Depends on: T-020. Evidence: [review record](../tools/annotate/evidence/empty-intervals-report.json)
+  (25 abstentions in the post-burial interval).
