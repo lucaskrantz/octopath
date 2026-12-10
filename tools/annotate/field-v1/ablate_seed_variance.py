@@ -104,11 +104,11 @@ def run_arm(dataset: Path, checkpoint: Path, output: Path, arm: str, seed: int) 
     score(dataset, DETECTOR_KIND, run / "training/weights/best.pt", run / "development")
 
 
-def epochs_run(run: Path) -> dict:
+def epochs_run(model_dir: Path) -> dict:
     """Per-epoch validation trajectory, the trace a process seed is expected to move."""
     rows = [
         json.loads(line)
-        for line in (run / "training/metrics.jsonl").read_text().splitlines()
+        for line in (model_dir / "training/metrics.jsonl").read_text().splitlines()
         if line.strip()
     ]
     return {
@@ -164,10 +164,10 @@ def probe_fit(
     return {
         "process_seed": process_seed,
         "trainer_seed": trainer_seed,
-        "epochs": epochs_run(run),
-        "best_checkpoint_weights_sha256": weights_digest(torch_load(run / "weights/best.pt"))[
-            "model"
-        ],
+        "epochs": epochs_run(output),
+        "best_checkpoint_weights_sha256": weights_digest(
+            torch_load(run / "weights/best.pt")["model"]
+        ),
     }
 
 
