@@ -1,0 +1,1113 @@
+{
+  "schema_version": 1,
+  "method": {
+    "reviewer": "Claude (agent session, vision)",
+    "reviewed_on": "2026-12-10",
+    "source_review": "tools/annotate/evidence/hard-clips-report.json",
+    "source_review_sha256": "961be78ecd4a48c2a181b70ad62ef30283cba46e4e4dbc9f4f65b4cb5b62e8e8",
+    "inspection": "Every one of the review's 38 admitted frames was decoded from the corpus and inspected at native resolution with a 10-20 pixel coordinate grid, in three passes: the whole frame, the top rows at 6x for the publisher logo, and the caption bands at 6x for the broadcast text. A per-pixel near-white and local contrast scan over all 72 sampled frames was used to cross-check for missed text; it could not be the recorded rule because bright sediment and pale sponge return the same response, so the recorded geometry comes from the gridded visual reading.",
+    "rule": "Paint the broadcast overlay rectangles with the background that surrounds them: each rectangle is replaced by a vertical mirror of the equal-sized band directly beyond its fill edge, taken from the same frame. Overlays are painted in the recorded order, logo first and then captions top to bottom, and each fill samples the frame as it stands at that point, so a fill only ever reads background or an already-painted rectangle. Nothing is cropped, so the field of view, the frame geometry and the label coordinate system are unchanged.",
+    "coordinates": "Zero-based half-open xyxy pixel edges in the original OpenCV-decoded frame, per clip because the logo is the same graphic at three halves and two thirds scale. Each rectangle is the measured glyph extent plus a 6-12 pixel margin.",
+    "box_handling": "The review's boxes are carried over unchanged and none is moved. Each frame records the rectangles painted on it, and the runner rejects the cohort if a labelled box or a fill band intersects a painted rectangle, so a silent shift or a fill that copies one overlay into another is impossible. The single frame whose caption crosses its own box is excluded, with its measured geometry and the reason recorded below.",
+    "validation": "The runner decodes each source frame from the read-only corpus, checks its SHA-256 against the frozen review, applies the recorded rectangles in the recorded order, and checks the resulting SHA-256 against this file before exporting anything, so the masked cohort is reproducible byte for byte.",
+    "measurement_limits": "Single visual reviewer with no independent second pass. A mirrored fill repeats a texture that was already in the frame; it does not reconstruct the hidden pixels. One of the 38 admitted frames is excluded because its caption is drawn across the labelled animal."
+  },
+  "clip_rules": [
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "width": 1920,
+      "height": 1080,
+      "overlays": [],
+      "note": "No broadcast overlay in any reviewed frame."
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "width": 1920,
+      "height": 1080,
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below",
+          "applies_to_frames": "all",
+          "note": "Globe plus the two-line OCEAN EXPLORATION caption, top left, in every frame. Glyph extents measured at x 38-394, y 31-116."
+        },
+        {
+          "name": "expedition-block",
+          "rect_xyxy": [
+            30,
+            876,
+            1324,
+            1052
+          ],
+          "fill_from": "above",
+          "applies_to_frames": [
+            55,
+            110
+          ],
+          "note": "Three stacked lines (Expedition, Site, Depth) on the seabed. Glyph extents measured at x 41-1314 with rows 883-926, 943-985 and 1003-1046."
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below",
+          "applies_to_frames": "all",
+          "note": "The same publisher logo at two thirds of the Graneledone scale. Glyph extents measured at x 26-262, y 21-80."
+        },
+        {
+          "name": "expedition-title",
+          "rect_xyxy": [
+            80,
+            172,
+            1190,
+            312
+          ],
+          "fill_from": "above",
+          "applies_to_frames": [
+            2561
+          ],
+          "note": "Voyage title (rows 184-224) and date (rows 266-304). Excluded from the cohort; geometry recorded so the exclusion can be re-derived."
+        },
+        {
+          "name": "expedition-url",
+          "rect_xyxy": [
+            342,
+            513,
+            894,
+            568
+          ],
+          "fill_from": "below",
+          "applies_to_frames": [
+            2561
+          ],
+          "note": "oceanexplorer.noaa.gov, glyph extents x 348-885, y 519-562. Excluded from the cohort; geometry recorded so the exclusion can be re-derived."
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 0,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "d2cdbdfd6b5cb3090039f015deb3b457ec89536e80144a92c4577d81ed852934",
+      "masked_sha256": "d2cdbdfd6b5cb3090039f015deb3b457ec89536e80144a92c4577d81ed852934",
+      "masked_phash": "47359b8b7e24c10b",
+      "boxes_xyxy": [
+        [
+          760,
+          462,
+          1050,
+          645
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 26,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "922edf00e6ebe3ff33aa480a131302993e4c2e33b2346bf32e95ec0459711ebb",
+      "masked_sha256": "922edf00e6ebe3ff33aa480a131302993e4c2e33b2346bf32e95ec0459711ebb",
+      "masked_phash": "47319b837766c00f",
+      "boxes_xyxy": [
+        [
+          756,
+          434,
+          1057,
+          628
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 52,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "a7978534685ef2dc946f4adf97dfba81c5188fd83a69be2027dc2c404acdfd88",
+      "masked_sha256": "a7978534685ef2dc946f4adf97dfba81c5188fd83a69be2027dc2c404acdfd88",
+      "masked_phash": "6333ba037e61c10f",
+      "boxes_xyxy": [
+        [
+          793,
+          452,
+          1055,
+          616
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 78,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "dac35a8952fb9fb1908210bdb12b29300e1d52f12969737ace1b982adc4e6d0e",
+      "masked_sha256": "dac35a8952fb9fb1908210bdb12b29300e1d52f12969737ace1b982adc4e6d0e",
+      "masked_phash": "56309b037c67c31e",
+      "boxes_xyxy": [
+        [
+          715,
+          432,
+          1004,
+          576
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 104,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "aa0d04d84cdfb221e896a2725b5108d7838b0ce9ebd743b84e34723cc6ecb90f",
+      "masked_sha256": "aa0d04d84cdfb221e896a2725b5108d7838b0ce9ebd743b84e34723cc6ecb90f",
+      "masked_phash": "7e32a886766f8318",
+      "boxes_xyxy": [
+        [
+          752,
+          432,
+          1036,
+          602
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 130,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "220e81f74bf9ff6f950fca9ad65dff0553f9adacf32c8c4ed557bc7ffdf8b1dc",
+      "masked_sha256": "220e81f74bf9ff6f950fca9ad65dff0553f9adacf32c8c4ed557bc7ffdf8b1dc",
+      "masked_phash": "76329a06704fd69c",
+      "boxes_xyxy": [
+        [
+          812,
+          430,
+          1056,
+          608
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 156,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "c25d232599d9fe3eb65780fc4311566aa9675ab299d69e2baf47887b2ee82b86",
+      "masked_sha256": "c25d232599d9fe3eb65780fc4311566aa9675ab299d69e2baf47887b2ee82b86",
+      "masked_phash": "7e30ae0670c7da98",
+      "boxes_xyxy": [
+        [
+          798,
+          426,
+          1070,
+          582
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 182,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "321e9d9de388acfb531fdf00403eff895bb7537e8ba385bfdc76fea2d8b06b35",
+      "masked_sha256": "321e9d9de388acfb531fdf00403eff895bb7537e8ba385bfdc76fea2d8b06b35",
+      "masked_phash": "7e309c0678c79ab8",
+      "boxes_xyxy": [
+        [
+          818,
+          420,
+          1080,
+          582
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 208,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "8cccd3404f9a18432aa02019a464b899a98058e7818c1443a0eff9ddddf17166",
+      "masked_sha256": "8cccd3404f9a18432aa02019a464b899a98058e7818c1443a0eff9ddddf17166",
+      "masked_phash": "7e30bc0670cf9a38",
+      "boxes_xyxy": [
+        [
+          792,
+          474,
+          1000,
+          644
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 234,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "e3928340eddfcc99a8d31787eabf5c2616c227a35390a28b51b4318c66fac81c",
+      "masked_sha256": "e3928340eddfcc99a8d31787eabf5c2616c227a35390a28b51b4318c66fac81c",
+      "masked_phash": "7c20bc44708fde39",
+      "boxes_xyxy": [
+        [
+          721,
+          496,
+          924,
+          684
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 260,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "c9bb2d49448868be1209a86279c1131700916ca73d18d98a9389d1191db2fc2b",
+      "masked_sha256": "c9bb2d49448868be1209a86279c1131700916ca73d18d98a9389d1191db2fc2b",
+      "masked_phash": "7c249e0761ce163b",
+      "boxes_xyxy": [
+        [
+          682,
+          515,
+          923,
+          678
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 286,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "6142243432ec3c86c705944eb58b235390ee613c39f98c8fa8a7eda25ed697bb",
+      "masked_sha256": "6142243432ec3c86c705944eb58b235390ee613c39f98c8fa8a7eda25ed697bb",
+      "masked_phash": "7d219c0663ce95a3",
+      "boxes_xyxy": [
+        [
+          730,
+          498,
+          968,
+          688
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 312,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "28326c5eff7f47142c3c25f85bf0038eec54ca539b7f06fb2cc9bcdfc823003c",
+      "masked_sha256": "28326c5eff7f47142c3c25f85bf0038eec54ca539b7f06fb2cc9bcdfc823003c",
+      "masked_phash": "7c21845d639a9673",
+      "boxes_xyxy": [
+        [
+          756,
+          534,
+          987,
+          716
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 338,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "5bfd135dbf67a61ee7d865f62af3a4f4bba3e3010467c1d17b49eecc5172148b",
+      "masked_sha256": "5bfd135dbf67a61ee7d865f62af3a4f4bba3e3010467c1d17b49eecc5172148b",
+      "masked_phash": "7d25842f63c89633",
+      "boxes_xyxy": [
+        [
+          730,
+          529,
+          1012,
+          735
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 364,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "0290fa0c5cb010aecdf622128fa3e0eba957d5304a75f638f10831b6c64a0ff3",
+      "masked_sha256": "0290fa0c5cb010aecdf622128fa3e0eba957d5304a75f638f10831b6c64a0ff3",
+      "masked_phash": "7d218c2c67d89c71",
+      "boxes_xyxy": [
+        [
+          749,
+          503,
+          1024,
+          706
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 390,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "996d66ce80b71bfa58e5bd56c6dfdf6328127365ad27c5c160a91f77f7cbd3d1",
+      "masked_sha256": "996d66ce80b71bfa58e5bd56c6dfdf6328127365ad27c5c160a91f77f7cbd3d1",
+      "masked_phash": "7925842d67489c77",
+      "boxes_xyxy": [
+        [
+          702,
+          473,
+          1032,
+          700
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 416,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "4ad295db0a1da84f5c9d213c5163759cbebcd4870ace5f27cd1c35c4322a32b8",
+      "masked_sha256": "4ad295db0a1da84f5c9d213c5163759cbebcd4870ace5f27cd1c35c4322a32b8",
+      "masked_phash": "71218d3d674f1835",
+      "boxes_xyxy": [
+        [
+          728,
+          487,
+          1050,
+          689
+        ]
+      ],
+      "overlays": []
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 55,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "59c9725473ac9140556bce3d1247e6379ae09869ff1081338ab961bbbb370e7b",
+      "masked_sha256": "335c9339a03dc97ce97e9911eced9f62cc7e437ae92509dc1ac80dd13373103a",
+      "masked_phash": "76c8c873331d8cc6",
+      "boxes_xyxy": [
+        [
+          400,
+          110,
+          1150,
+          645
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        },
+        {
+          "name": "expedition-block",
+          "rect_xyxy": [
+            30,
+            876,
+            1324,
+            1052
+          ],
+          "fill_from": "above"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 220,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "c95662ad44dc0402051520faeb8f8faa0451a82a2c793df92407d6a4c6323c44",
+      "masked_sha256": "dcae8d1fb3dd3001b5b005cf3e0d11b91b9fe1bf332f171d3274661ab5448c94",
+      "masked_phash": "61d999e6648cd923",
+      "boxes_xyxy": [
+        [
+          590,
+          0,
+          1430,
+          530
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 385,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "a624849e550461185e93d8613bbd11068d5693d6b99f3157bfa5a03671d06515",
+      "masked_sha256": "27a1ee84f45ac2377f57cf55cdeba85cbf06229594034df04ab3b59e343e1f9c",
+      "masked_phash": "638f2cb243ac4d99",
+      "boxes_xyxy": [
+        [
+          620,
+          170,
+          1900,
+          1070
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 770,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "b6f2b8717070ac46d13a2da32058337a8d68a3815f8c0a619b17a2a679a5114d",
+      "masked_sha256": "e351b9ee78c0c0f4919afed758b3cb491aec51cefeb02e1ddbf7a997d0609952",
+      "masked_phash": "545d73122c6d13b3",
+      "boxes_xyxy": [
+        [
+          1080,
+          250,
+          1720,
+          500
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 825,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "e1c0b2f0fbd13257a9f2679915fc7eb26bcf5da6dfa2dd7c266e961968bd1454",
+      "masked_sha256": "db1183de4df671232694b06972c42af599b2e7e011678999db08058ead1d9c36",
+      "masked_phash": "5a74352a4ab5b54a",
+      "boxes_xyxy": [
+        [
+          1080,
+          380,
+          1720,
+          620
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 880,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "58cf6f786fd58a5d38b79c740927babb0d492fae98e8e7a26815bfc032d41cb1",
+      "masked_sha256": "26900edc1f67db6a7e15e9033767f2620153e290c466d94ca0fc4923cd68a46a",
+      "masked_phash": "547d28a55aa55aa5",
+      "boxes_xyxy": [
+        [
+          1400,
+          600,
+          1920,
+          1000
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 990,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "416646eb7528c746b9f5d288e136fd60656442892546fa3c9f82b895ee3d619c",
+      "masked_sha256": "95cb11bed913198396c777454148d556fc07cfabb835fe6b839edd82d28f1b7c",
+      "masked_phash": "5c731a25b55aa594",
+      "boxes_xyxy": [
+        [
+          1180,
+          470,
+          1920,
+          1000
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1045,
+      "width": 1920,
+      "height": 1080,
+      "source_sha256": "5fe3ff450faaf00f4f2d50f4e17ba2ff9907cb02a153c49ad08f6efed0945b61",
+      "masked_sha256": "a9d024adaa8e114818101db78998b25fe9c3e2fc457659ae8a5775aa75072086",
+      "masked_phash": "5376246936b66b48",
+      "boxes_xyxy": [
+        [
+          1000,
+          240,
+          1920,
+          1000
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 466,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "33586a5ae01c86a5f4ff6e3f18d8fb774abf4f862f220e034ea732ed3d7405a7",
+      "masked_sha256": "21ef638eabd27264dfbe16ef9df500e20830415ed073e3044712386b77cb0d23",
+      "masked_phash": "611ab99667c26d46",
+      "boxes_xyxy": [
+        [
+          968,
+          145,
+          1042,
+          218
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 582,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "cd0fa5cfd90eb3819c70f63f54093afad9b55fef2dd6439303031c38c534dab0",
+      "masked_sha256": "214c89491620c9edd32b200586ab2559ab8d1b894bb25c865502a04f2fa2fec8",
+      "masked_phash": "7d9e9f8c209e6182",
+      "boxes_xyxy": [
+        [
+          985,
+          490,
+          1085,
+          600
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 698,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "8476700554508e78f6a6f72f3e827ff64c5a0746aead349ec2f67a13cf093a58",
+      "masked_sha256": "4c6be7c2bb10c3ab6c4596db4c927efdbe5b5f2e5161910e4bbd7a61b7a5a1d3",
+      "masked_phash": "78d4806982decb6b",
+      "boxes_xyxy": [
+        [
+          900,
+          250,
+          1010,
+          350
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 815,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "4fa2ca7df6501f8cbc05552c276ddb9cdd6fc6fac1a4d819992311ea7e0a1cb9",
+      "masked_sha256": "8884c2935ade9c5151cd823e08c2f4c05609045d7128c5d99c91d534f748b3b0",
+      "masked_phash": "717f958c968a7284",
+      "boxes_xyxy": [
+        [
+          1030,
+          140,
+          1140,
+          240
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1048,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "6422b6de91b3a7896e4595c20749e04f70eaa0f44ac2b56423eed21f2c71cd45",
+      "masked_sha256": "f63c75bedea180c5603b70549d9851181864d8d54fc01709d384a8bfd60508d7",
+      "masked_phash": "37c08b655c37c83a",
+      "boxes_xyxy": [
+        [
+          320,
+          285,
+          400,
+          360
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1164,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "23fb03464f970de31c55feea75947269b167d79935b24bf77a92420457141d2e",
+      "masked_sha256": "d6860e11839463167afc24a5d1f30df747611bd0ac5787b60a620a9c9451dcac",
+      "masked_phash": "36c1c209b26fcd33",
+      "boxes_xyxy": [
+        [
+          355,
+          290,
+          430,
+          355
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1280,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "38bc0a298dd4d8b67ca7b36d3aa576f80442b33ca05660ce597071ce0398e8c4",
+      "masked_sha256": "91aa837d5f2c91015a38db28ce296b0d8502a60c87c970c2bccbabba89899c81",
+      "masked_phash": "32e3c81de538f4c1",
+      "boxes_xyxy": [
+        [
+          345,
+          290,
+          420,
+          360
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1397,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "14c6b4ab9337642ab679d6c6c3b1286e20d1eff7afbbdea14855a1695fe5d68e",
+      "masked_sha256": "c95d5e8c703fb695b122feb84a7f50af47ee33c0ab1c4a05efec87f4dba67219",
+      "masked_phash": "35ebc8ba250936e4",
+      "boxes_xyxy": [
+        [
+          425,
+          180,
+          492,
+          247
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1513,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "4da71d4bb84e3fa32f69c606e0a39cfcbd431696e7eb82c6b0be0b6eb02c2f5a",
+      "masked_sha256": "a667a1cdc69ce9a52e6f21f0ede82ac05694ed3b17aca976c37f46b40132743e",
+      "masked_phash": "25d1643696eaaa2d",
+      "boxes_xyxy": [
+        [
+          455,
+          432,
+          522,
+          502
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1629,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "df1a3dc75ddc487501b3d36f5c45efb3cfb805064190ab0aa603689c91091040",
+      "masked_sha256": "cd638d9f8d2a3be8946b7b63ba55196a6f0b81f727d2c17872791b1a00d40797",
+      "masked_phash": "50be9e85629b9c13",
+      "boxes_xyxy": [
+        [
+          338,
+          245,
+          502,
+          378
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1746,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "8a2710eeb5b6351108460d027fbfe8cdf89693536adc1833d5cdf61b739ae66b",
+      "masked_sha256": "43e0d384dbc97cce13b552ad02304e0846eaf8fb953696d7d6904b358fcf37bf",
+      "masked_phash": "118e8da167f69919",
+      "boxes_xyxy": [
+        [
+          318,
+          255,
+          482,
+          385
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1862,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "d1681a2cd0663d85130d82a7ae0d0ad5b31e7e13298229ee9770b87c980ae62a",
+      "masked_sha256": "a10666bae6e08e90f7e75262ed403d3d9b0fcaa62c9f19ce54f2c63451ea0d5a",
+      "masked_phash": "71859f63b8274853",
+      "boxes_xyxy": [
+        [
+          310,
+          190,
+          405,
+          290
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "fill_from": "below"
+        }
+      ]
+    }
+  ],
+  "excluded_frames": [
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2561,
+      "width": 1280,
+      "height": 720,
+      "source_sha256": "7c246427eb02ef07b3aef2ec41b0aa7835e67d981b462d5e1340eeb52d6804bf",
+      "boxes_xyxy": [
+        [
+          445,
+          425,
+          570,
+          525
+        ]
+      ],
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ]
+        },
+        {
+          "name": "expedition-title",
+          "rect_xyxy": [
+            80,
+            172,
+            1190,
+            312
+          ]
+        },
+        {
+          "name": "expedition-url",
+          "rect_xyxy": [
+            342,
+            513,
+            894,
+            568
+          ]
+        }
+      ],
+      "box_overlay_overlap_xyxy": [
+        null,
+        null,
+        [
+          445,
+          513,
+          570,
+          525
+        ]
+      ],
+      "reason": "The semi-transparent oceanexplorer.noaa.gov caption is drawn across the top rows of the labelled animal: its tall glyphs reach row 519 while the review box ends at row 525, so the URL rectangle intersects 12 of the box's 100 rows. Removing the overlay there would paint over labelled pixels and leaving it would keep the one broadcast feature this study exists to remove, so the frame is excluded rather than repaired. The remaining 37 frames still fill the matched 270 optimizer updates exactly: 74 prepared images, 18 minibatches per epoch, 15 epochs."
+    }
+  ],
+  "metrics": {
+    "admitted_frames": 38,
+    "masked_frames": 37,
+    "excluded_frames": 1,
+    "frames_with_logo": 20,
+    "frames_with_caption_block": 1,
+    "frames_without_overlay": 17,
+    "masked_area_fraction": {
+      "min": 0.0,
+      "median": 0.019479166666666665,
+      "max": 0.12930941358024692
+    },
+    "boxes_moved": 0,
+    "boxes_intersecting_painted_rectangles": 0
+  }
+}
