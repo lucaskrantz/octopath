@@ -72,6 +72,26 @@
     "T-020": {
       "authority": "docs/field-hard-clips.md",
       "sha256": "a1bb75aec96725bf92784873ea60bf184150779ee873d06156c22f46fd4b8f3f"
+    },
+    "T-021": {
+      "authority": "docs/field-hard-clip-overlays.md",
+      "sha256": "747901be761ae59271547bab16f7abd3244c77abe981150ac05626499ca4a1fd"
+    },
+    "T-022": {
+      "authority": "docs/field-hard-clip-overlays.md",
+      "sha256": "747901be761ae59271547bab16f7abd3244c77abe981150ac05626499ca4a1fd"
+    },
+    "T-023": {
+      "authority": "docs/field-empty-intervals.md",
+      "sha256": "ef646bae101db669fa6428f76a70625bf78a0c9876fb4963578d869488575359"
+    },
+    "T-024": {
+      "authority": "docs/field-empty-intervals.md",
+      "sha256": "ef646bae101db669fa6428f76a70625bf78a0c9876fb4963578d869488575359"
+    },
+    "T-025": {
+      "authority": "docs/field-hard-clip-seed-variance.md",
+      "sha256": "8d93ed1f7f3dcd4ad1826b4cbf9e4bc4547dd74943fabad93c319bd688491e04"
     }
   }
 }
