@@ -4682,6 +4682,125 @@
         }
       }
     },
+    "video-plus-empty-frames-equal-30:final-epoch": {
+      "fit": "video-plus-empty-frames-equal-30",
+      "rule": "final-epoch",
+      "weights": "last",
+      "checkpoint_sha256": "c4fb18356700c8c923b059af0d7f7769375c6d2a81addb973a49c1a30ded361d",
+      "per_clip": {
+        "reef-exit": {
+          "audited_camera_mode": "stabilized",
+          "matched_instances": 60,
+          "ground_truth_instances": 128,
+          "false_positives": 0,
+          "misses": 68,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {
+            "unconfirmed": 5,
+            "insufficient_history": 60,
+            "lost": 39
+          },
+          "mantle_motion": [
+            {
+              "clip": "reef-exit",
+              "track_id": 0,
+              "condition": "arm_motion_near_stationary_mantle",
+              "points": {
+                "10": [
+                  1112,
+                  384
+                ],
+                "20": [
+                  1117,
+                  395
+                ],
+                "29": [
+                  1123,
+                  379
+                ]
+              },
+              "mantle_end_displacement_px": 12.836759571747654,
+              "box_end_displacement_px": 39.67492418403678,
+              "mantle_peak_displacement_px": 12.989235136601227,
+              "box_peak_displacement_px": 39.67492418403678,
+              "peak_box_mantle_disagreement_px": 30.77456476517938
+            },
+            {
+              "clip": "reef-exit",
+              "track_id": 0,
+              "condition": "body_locomotion_swim_exit",
+              "points": {
+                "59": [
+                  1197,
+                  331
+                ],
+                "64": [
+                  1267,
+                  293
+                ],
+                "69": [
+                  1304,
+                  267
+                ],
+                "74": [
+                  1395,
+                  211
+                ],
+                "79": [
+                  1520,
+                  141
+                ]
+              },
+              "available": false,
+              "unavailable_mark": 59,
+              "unavailable_reason": "reference_warmup"
+            }
+          ]
+        },
+        "observatory-kelp": {
+          "audited_camera_mode": "static",
+          "matched_instances": 0,
+          "ground_truth_instances": 15,
+          "false_positives": 0,
+          "misses": 15,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {},
+          "mantle_motion": []
+        },
+        "red-sea-camouflage": {
+          "audited_camera_mode": "stabilized",
+          "matched_instances": 0,
+          "ground_truth_instances": 38,
+          "false_positives": 0,
+          "misses": 38,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {},
+          "mantle_motion": []
+        },
+        "mimic-reappearance": {
+          "audited_camera_mode": "stabilized",
+          "matched_instances": 0,
+          "ground_truth_instances": 27,
+          "false_positives": 0,
+          "misses": 27,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {},
+          "mantle_motion": []
+        }
+      },
+      "all_clips": {
+        "matched_instances": 60,
+        "ground_truth_instances": 208,
+        "false_positives": 0,
+        "misses": 148,
+        "matched_forecast_ready_histories": 0,
+        "forecast_suppression_counts": {
+          "unconfirmed": 5,
+          "insufficient_history": 60,
+          "lost": 39
+        }
+      }
+    },
     "video-plus-empty-frames-matched-15:final-epoch": {
       "fit": "video-plus-empty-frames-matched-15",
       "rule": "final-epoch",
@@ -4912,6 +5031,133 @@
         "misses": 208,
         "matched_forecast_ready_histories": 0,
         "forecast_suppression_counts": {}
+      }
+    },
+    "video-plus-hard-clips-equal-30:final-epoch": {
+      "fit": "video-plus-hard-clips-equal-30",
+      "rule": "final-epoch",
+      "weights": "last",
+      "checkpoint_sha256": "8d47c1a0f4024b8822590d1c1b90e3a3110292de0f5d053ee9864356b1cea176",
+      "per_clip": {
+        "reef-exit": {
+          "audited_camera_mode": "stabilized",
+          "matched_instances": 123,
+          "ground_truth_instances": 128,
+          "false_positives": 0,
+          "misses": 5,
+          "matched_forecast_ready_histories": 72,
+          "forecast_suppression_counts": {
+            "camera_unreliable": 3,
+            "insufficient_history": 50,
+            "unconfirmed": 1,
+            "lost": 20
+          },
+          "mantle_motion": [
+            {
+              "clip": "reef-exit",
+              "track_id": 0,
+              "condition": "arm_motion_near_stationary_mantle",
+              "points": {
+                "10": [
+                  1112,
+                  384
+                ],
+                "20": [
+                  1117,
+                  395
+                ],
+                "29": [
+                  1123,
+                  379
+                ]
+              },
+              "mantle_end_displacement_px": 12.853348253503363,
+              "box_end_displacement_px": 39.687841826258854,
+              "mantle_peak_displacement_px": 12.981259690453975,
+              "box_peak_displacement_px": 39.687841826258854,
+              "peak_box_mantle_disagreement_px": 30.76834038735377
+            },
+            {
+              "clip": "reef-exit",
+              "track_id": 0,
+              "condition": "body_locomotion_swim_exit",
+              "points": {
+                "59": [
+                  1197,
+                  331
+                ],
+                "64": [
+                  1267,
+                  293
+                ],
+                "69": [
+                  1304,
+                  267
+                ],
+                "74": [
+                  1395,
+                  211
+                ],
+                "79": [
+                  1520,
+                  141
+                ]
+              },
+              "mantle_end_displacement_px": 392.7383149973268,
+              "box_end_displacement_px": 133.60466126826364,
+              "mantle_peak_displacement_px": 392.7383149973268,
+              "box_peak_displacement_px": 133.60466126826364,
+              "peak_box_mantle_disagreement_px": 267.7477980395257
+            }
+          ]
+        },
+        "observatory-kelp": {
+          "audited_camera_mode": "static",
+          "matched_instances": 0,
+          "ground_truth_instances": 15,
+          "false_positives": 0,
+          "misses": 15,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {
+            "unconfirmed": 2
+          },
+          "mantle_motion": []
+        },
+        "red-sea-camouflage": {
+          "audited_camera_mode": "stabilized",
+          "matched_instances": 0,
+          "ground_truth_instances": 38,
+          "false_positives": 0,
+          "misses": 38,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {},
+          "mantle_motion": []
+        },
+        "mimic-reappearance": {
+          "audited_camera_mode": "stabilized",
+          "matched_instances": 0,
+          "ground_truth_instances": 27,
+          "false_positives": 0,
+          "misses": 27,
+          "matched_forecast_ready_histories": 0,
+          "forecast_suppression_counts": {
+            "camera_unreliable": 3
+          },
+          "mantle_motion": []
+        }
+      },
+      "all_clips": {
+        "matched_instances": 123,
+        "ground_truth_instances": 208,
+        "false_positives": 0,
+        "misses": 85,
+        "matched_forecast_ready_histories": 72,
+        "forecast_suppression_counts": {
+          "camera_unreliable": 6,
+          "insufficient_history": 50,
+          "unconfirmed": 3,
+          "lost": 20
+        }
       }
     },
     "video-plus-hard-clips-matched-15:final-epoch": {

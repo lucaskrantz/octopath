@@ -767,9 +767,13 @@ def report(dataset: Path, output: Path) -> None:
         for name in (CONTROL_FIT,)
         + tuple(n for n, s in FITS.items() if s["role"] == "primary-supplement")
         for rule in (PRIMARY_RULE, PUBLISHED_RULE)
+    } | {
+        f"{name}:{PRIMARY_RULE}"
+        for name, spec in FITS.items()
+        if spec["role"] == "equal-schedule-supplement"
     }
-    if not required <= set(replays):
-        raise ValueError(f"missing ByteTrack replays: {sorted(required - set(replays))}")
+    if set(replays) != required:
+        raise ValueError(f"unexpected ByteTrack replays: {sorted(set(replays) ^ required)}")
     tracking_deltas = {
         f"{name}:{rule}": tracking_delta(
             replays[f"{CONTROL_FIT}:{rule}"], replays[f"{name}:{rule}"]
