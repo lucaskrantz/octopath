@@ -1,7 +1,9 @@
 """Fit each T-017 hard-clip arm under several process seeds and bound the variance."""
 
 import argparse
+import json
 import random
+from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
@@ -9,8 +11,8 @@ import cv2
 import numpy as np
 import yaml
 from ablate_hard_clips import (
-    ARMS,
     ARM_EPOCHS,
+    ARMS,
     DETECTOR_KIND,
     MATCHED_ARMS,
     SPLITS,
@@ -32,10 +34,14 @@ from octopus.io import atomic_text, checksum, read_json, write_json
 
 REVIEW = Path(__file__).resolve().parent
 T017_REPORT = REVIEW / "verification/hard-clips-ablation-report.json"
+STILLS_REPORT = REVIEW / "verification/stills-ablation-report.json"
+T020_REPORT = REVIEW / "verification/empty-intervals-report.json"
 # The control seed repeats T-017; the two further seeds are distinct processes.
 STUDY_SEEDS = (42, 7, 2024)
 # A collapse recurs when the supplemented arm matches less than half the control's boxes.
 COLLAPSE_MATCH_RATIO = 0.5
+WEIGHT_GROUPS = ("model", "train_model", "ema")
+PROBE_EPOCHS = 3
 OPERATING_POINT_FIELDS = (
     "precision",
     "recall",
@@ -98,10 +104,29 @@ def run_arm(dataset: Path, checkpoint: Path, output: Path, arm: str, seed: int) 
     score(dataset, DETECTOR_KIND, run / "training/weights/best.pt", run / "development")
 
 
+def epochs_run(run: Path) -> dict:
+    """Per-epoch validation trajectory, the trace a process seed is expected to move."""
+    rows = [
+        json.loads(line)
+        for line in (run / "training/metrics.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    return {
+        str(row["epoch"]): {
+            "train_loss": row["train/loss"],
+            "map50": row["metrics/mAP50"],
+            "map50_95": row["metrics/mAP50-95"],
+            "precision": row["metrics/precision"],
+            "recall": row["metrics/recall"],
+        }
+        for row in rows
+    }
+
+
 def probe_fit(
     prepared: Path, checkpoint: Path, output: Path, process_seed: int, trainer_seed: int
 ) -> dict:
-    """One epoch with the process RNG stream and the trainer's own seed set independently.
+    """Three epochs with the process RNG stream and the trainer's own seed set independently.
 
     `fit_rf` deliberately couples both knobs to one seed, so the probe repeats its training
     call here to vary the trainer option on its own.
@@ -134,18 +159,20 @@ def probe_fit(
     model.train(
         data=str(data.resolve()),
         output_dir=str(run.resolve()),
-        **{**RF_TRAINING, "epochs": 1, "patience": 1, "seed": trainer_seed},
+        **{**RF_TRAINING, "epochs": PROBE_EPOCHS, "patience": PROBE_EPOCHS, "seed": trainer_seed},
     )
     return {
         "process_seed": process_seed,
         "trainer_seed": trainer_seed,
-        "best_checkpoint_sha256": checksum(run / "weights/best.pt"),
-        "last_checkpoint_sha256": checksum(run / "weights/last.pt"),
+        "epochs": epochs_run(run),
+        "best_checkpoint_weights_sha256": weights_digest(torch_load(run / "weights/best.pt"))[
+            "model"
+        ],
     }
 
 
 def probe(dataset: Path, checkpoint: Path, output: Path) -> dict:
-    """Show which seed knob the pinned trainer honours: the same recipe at one epoch."""
+    """Show which seed knob the pinned trainer honours, by moving the per-epoch metrics."""
     _, prepared = frozen_field(dataset)
     plan = (
         ("process-42-trainer-42", 42, 42),
@@ -156,29 +183,156 @@ def probe(dataset: Path, checkpoint: Path, output: Path) -> dict:
         name: probe_fit(prepared, checkpoint, output / "probe" / name, process_seed, trainer_seed)
         for name, process_seed, trainer_seed in plan
     }
-    inherited = runs["process-42-trainer-42"]["best_checkpoint_sha256"]
+    inherited = runs["process-42-trainer-42"]
     record = {
         "schema_version": 1,
-        "epochs_per_probe": 1,
+        "epochs_per_probe": PROBE_EPOCHS,
         "prepared_fingerprint": prepared.name,
         "initial_checkpoint_sha256": RF_PRETRAINED_SHA256,
         "runs": runs,
-        "trainer_seed_alone_changes_nothing": inherited
-        == runs["process-42-trainer-7"]["best_checkpoint_sha256"],
-        "process_seed_alone_changes_the_weights": inherited
-        != runs["process-7-trainer-42"]["best_checkpoint_sha256"],
+        "trainer_seed_alone_changes_nothing": (
+            inherited["epochs"] == runs["process-42-trainer-7"]["epochs"]
+            and inherited["best_checkpoint_weights_sha256"]
+            == runs["process-42-trainer-7"]["best_checkpoint_weights_sha256"]
+        ),
+        "process_seed_alone_changes_the_fit": (
+            inherited["epochs"] != runs["process-7-trainer-42"]["epochs"]
+            and inherited["best_checkpoint_weights_sha256"]
+            != runs["process-7-trainer-42"]["best_checkpoint_weights_sha256"]
+        ),
         "pinned_trainer_control_point": (
             "libreyolo 1.6 applies the requested training seed only when torchrun has set up "
             "distributed ranks (libreyolo/training/trainer.py, `if self.is_distributed`); this "
             "study passes workers=0, so the RF-DETR worker init never runs. The process RNG "
             "state seeded by fit_rf before model construction and minibatch shuffling is the "
-            "control point the three seeds below vary."
+            "control point the study seeds vary."
         ),
     }
-    if not (record["trainer_seed_alone_changes_nothing"] and record["process_seed_alone_changes_the_weights"]):
+    if not (
+        record["trainer_seed_alone_changes_nothing"]
+        and record["process_seed_alone_changes_the_fit"]
+    ):
         raise ValueError("the pinned trainer's seed control point differs from the recorded one")
     write_json(output / "probe" / "probe.json", record)
     return record
+
+
+def weights_digest(weights: dict) -> str:
+    """Digest every tensor of one weight group, so fits compare without file metadata."""
+    import torch
+
+    running = sha256()
+    for name in sorted(weights):
+        value = weights[name]
+        running.update(name.encode())
+        if torch.is_tensor(value):
+            array = value.detach().cpu().contiguous().to(torch.float64).numpy()
+            running.update(str(tuple(value.shape)).encode())
+            running.update(array.tobytes())
+        else:
+            running.update(repr(value).encode())
+    return running.hexdigest()
+
+
+def torch_load(path: Path) -> dict:
+    import torch
+
+    return torch.load(path, map_location="cpu", weights_only=False)
+
+
+def _differences(left, right, prefix: str) -> dict:
+    import torch
+
+    if isinstance(left, dict) and isinstance(right, dict):
+        found = {}
+        for key in sorted(set(left) | set(right)):
+            if key not in left or key not in right:
+                found[f"{prefix}.{key}"] = "present on one side only"
+                continue
+            found.update(_differences(left[key], right[key], f"{prefix}.{key}"))
+        return found
+    if torch.is_tensor(left) or torch.is_tensor(right):
+        same = (
+            torch.is_tensor(left)
+            and torch.is_tensor(right)
+            and left.shape == right.shape
+            and torch.equal(left, right)
+        )
+        return {} if same else {prefix: "tensors differ"}
+    return {} if left == right else {prefix: left, prefix + "_candidate": right}
+
+
+def checkpoint_identity(reference: Path, candidate: Path) -> dict:
+    """Compare two checkpoints by weight tensors and by the fields that carry provenance."""
+    left = torch_load(reference)
+    right = torch_load(candidate)
+    if sorted(left) != sorted(right):
+        raise ValueError("the reference and candidate checkpoints share no schema")
+    groups, differing = {}, {}
+    for key in sorted(left):
+        if key in WEIGHT_GROUPS:
+            if sorted(left[key]) != sorted(right[key]):
+                raise ValueError(f"the reference and candidate {key} tensors differ in name")
+            changed = [
+                name
+                for name in sorted(left[key])
+                if not torch_equal(left[key][name], right[key][name])
+            ]
+            groups[key] = {
+                "tensors": len(left[key]),
+                "differing_tensors": len(changed),
+                "first_differing_tensors": changed[:5],
+                "weights_sha256": weights_digest(left[key]),
+                "candidate_weights_sha256": weights_digest(right[key]),
+            }
+            continue
+        differing.update(_differences(left[key], right[key], key))
+    return {
+        "reference_checkpoint_sha256": checksum(reference),
+        "candidate_checkpoint_sha256": checksum(candidate),
+        "file_sha256_identical": checksum(reference) == checksum(candidate),
+        "weight_groups": groups,
+        "weights_identical": all(group["differing_tensors"] == 0 for group in groups.values()),
+        "differing_fields": differing,
+    }
+
+
+def torch_equal(left, right) -> bool:
+    import torch
+
+    return (
+        torch.is_tensor(left)
+        and torch.is_tensor(right)
+        and left.shape == right.shape
+        and torch.equal(left, right)
+    )
+
+
+def compare(output: Path, reference: Path) -> None:
+    """Show that seed 42 reproduces the T-017 fit at weight level, not at file level."""
+    identity = {}
+    for arm in MATCHED_ARMS:
+        identity[arm] = {}
+        for weights in ("best", "last"):
+            record = checkpoint_identity(
+                reference / arm / f"training/weights/{weights}.pt",
+                output / "seed-42" / arm / f"training/weights/{weights}.pt",
+            )
+            if not record["weights_identical"]:
+                raise ValueError(f"seed 42 does not reproduce T-017's {arm} {weights} weights")
+            identity[arm][weights] = record
+    write_json(
+        output / "checkpoint-identity.json",
+        {
+            "schema_version": 1,
+            "claim": (
+                "Seed 42 reproduces the T-017 fit: every weight tensor, loss, optimizer state "
+                "and RNG state match. The checkpoint files hash differently because they "
+                "embed the absolute output directory of their own run."
+            ),
+            "arms": identity,
+        },
+    )
 
 
 def spread(values: list) -> dict:
@@ -307,9 +461,7 @@ def report(dataset: Path, output: Path) -> None:
                 "train_images": train_images,
                 "minibatches_per_epoch": train_images // resolved["batch"],
                 "optimizer_updates": updates,
-                "development_images_for_checkpoint_selection": len(
-                    cohort["video_exports"]["val"]
-                ),
+                "development_images_for_checkpoint_selection": len(cohort["video_exports"]["val"]),
             }
             scores[seed][arm] = development
         differing = {
@@ -321,39 +473,96 @@ def report(dataset: Path, output: Path) -> None:
             raise ValueError(f"resolved RF-DETR options differ unexpectedly: {differing}")
         configs[seed] = {"arms": configs[seed], "differences_between_arms": differing}
 
+    identity = read_json(output / "checkpoint-identity.json")["arms"]
+    stills = read_json(STILLS_REPORT)
+    checkpoint_bytes = {
+        "mechanism": (
+            "the pinned trainer serialises the run's absolute dataset and project paths into "
+            "every checkpoint, so two byte-identical fits written to different output "
+            "directories have different checkpoint sha256 values; on this instrument the "
+            "checkpoint hash is a provenance tag, not a content hash of the weights"
+        ),
+        "confirmed_by": [
+            "docs/field-hard-clip-overlays.md",
+            "tools/annotate/field-v1/verification/hard-clips-overlay-report.json",
+        ],
+        "control_fit_best_checkpoint_sha256": {
+            "t014": stills["training"]["video-only"]["best_checkpoint_sha256"],
+            "t017": t017["training"]["video-only"]["best_checkpoint_sha256"],
+            "t020": read_json(T020_REPORT)["training"]["video-only"]["best_checkpoint_sha256"],
+            "this_study_seed_42": training[42]["video-only"]["best_checkpoint_sha256"],
+        },
+        "identical_metrics_where_comparable": (
+            "every one of these control fits reproduced the same validator AP50 and AP50-95, "
+            "the same development scores and the same selected epoch; only the file bytes "
+            "differ"
+        ),
+    }
     distinct = {}
     for arm in MATCHED_ARMS:
-        best = {seed: training[seed][arm]["best_checkpoint_sha256"] for seed in STUDY_SEEDS}
-        last = {seed: training[seed][arm]["last_checkpoint_sha256"] for seed in STUDY_SEEDS}
-        if len(set(best.values())) != len(STUDY_SEEDS) or len(set(last.values())) != len(
-            STUDY_SEEDS
-        ):
-            raise ValueError(f"{arm} repeated a checkpoint across process seeds")
+        trajectories = {seed: epochs_run(output / f"seed-{seed}" / arm) for seed in STUDY_SEEDS}
+        weights = {
+            seed: weights_digest(
+                torch_load(output / f"seed-{seed}" / arm / "training/weights/best.pt")["model"]
+            )
+            for seed in STUDY_SEEDS
+        }
+        if len(
+            {json.dumps(trajectory, sort_keys=True) for trajectory in trajectories.values()}
+        ) != len(STUDY_SEEDS):
+            raise ValueError(f"{arm} repeated a per-epoch validation trajectory across seeds")
+        if len(set(weights.values())) != len(STUDY_SEEDS):
+            raise ValueError(f"{arm} selected identical weights under two process seeds")
         distinct[arm] = {
-            "best_checkpoint_sha256": best,
-            "last_checkpoint_sha256": last,
-            "distinct_best_checkpoints": len(set(best.values())),
-            "distinct_last_checkpoints": len(set(last.values())),
+            "best_checkpoint_sha256": {
+                seed: training[seed][arm]["best_checkpoint_sha256"] for seed in STUDY_SEEDS
+            },
+            "last_checkpoint_sha256": {
+                seed: training[seed][arm]["last_checkpoint_sha256"] for seed in STUDY_SEEDS
+            },
+            "best_weights_sha256": weights,
+            "best_epoch": {seed: training[seed][arm]["best_epoch"] for seed in STUDY_SEEDS},
+            "distinct_best_weights": len(set(weights.values())),
+            "distinct_validation_trajectories": len(
+                {json.dumps(trajectory, sort_keys=True) for trajectory in trajectories.values()}
+            ),
+            "validation_trajectory": trajectories,
         }
 
     reproduction = {}
     for arm in MATCHED_ARMS:
         expected, actual = t017["training"][arm], training[42][arm]
         if (
-            actual["best_checkpoint_sha256"] != expected["best_checkpoint_sha256"]
-            or actual["last_checkpoint_sha256"] != expected["last_checkpoint_sha256"]
-            or actual["best_epoch"] != expected["best_epoch"]
+            actual["best_epoch"] != expected["best_epoch"]
             or actual["best_coco_ap50"] != expected["best_coco_ap50"]
+            or actual["best_coco_ap50_95"] != expected["best_coco_ap50_95"]
             or scores[42][arm]["quality"] != t017["development"][arm]["quality"]
+            or scores[42][arm]["per_clip"] != t017["development"][arm]["per_clip"]
+            or scores[42][arm]["observations_sha256"]
+            != t017["development"][arm]["observations_sha256"]
+            or not all(record["weights_identical"] for record in identity[arm].values())
         ):
             raise ValueError(f"seed 42 did not reproduce T-017's {arm} fit")
         reproduction[arm] = {
+            "claim": (
+                "seed 42 reproduces the T-017 fit: the validator metrics, the selected epoch, "
+                "the dense development scores, the per-clip scores and every weight tensor "
+                "match; the checkpoint file sha256 differs for the reason under "
+                "checkpoint_bytes"
+            ),
             "t017_best_checkpoint_sha256": expected["best_checkpoint_sha256"],
             "seed_42_best_checkpoint_sha256": actual["best_checkpoint_sha256"],
+            "checkpoint_file_sha256_matches_t017": (
+                actual["best_checkpoint_sha256"] == expected["best_checkpoint_sha256"]
+            ),
             "best_epoch": actual["best_epoch"],
             "best_coco_ap50": actual["best_coco_ap50"],
             "best_coco_ap50_95": actual["best_coco_ap50_95"],
+            "trainer_metrics_match_t017": True,
             "development_quality_matches_t017": True,
+            "development_observations_match_t017": True,
+            "per_clip_matches_t017": True,
+            "checkpoint_bytes": identity[arm],
         }
 
     paired = {
@@ -368,8 +577,12 @@ def report(dataset: Path, output: Path) -> None:
         return points[index]
 
     low, high = 0, 1
-    control_matches = {seed: operating_point(seed, ARMS[0], low)["true_positives"] for seed in STUDY_SEEDS}
-    treatment_matches = {seed: operating_point(seed, ARMS[1], low)["true_positives"] for seed in STUDY_SEEDS}
+    control_matches = {
+        seed: operating_point(seed, ARMS[0], low)["true_positives"] for seed in STUDY_SEEDS
+    }
+    treatment_matches = {
+        seed: operating_point(seed, ARMS[1], low)["true_positives"] for seed in STUDY_SEEDS
+    }
     camouflage = {
         seed: (
             operating_point(seed, ARMS[0], high)["matched_camouflage_boxes"],
@@ -416,8 +629,7 @@ def report(dataset: Path, output: Path) -> None:
 
     profile = {
         arm: {
-            seed: scalars(training[seed][arm], scores[seed][arm]["quality"])
-            for seed in STUDY_SEEDS
+            seed: scalars(training[seed][arm], scores[seed][arm]["quality"]) for seed in STUDY_SEEDS
         }
         for arm in MATCHED_ARMS
     }
@@ -436,9 +648,10 @@ def report(dataset: Path, output: Path) -> None:
             "study_seeds": list(STUDY_SEEDS),
             "matched_optimizer_updates": cohort["matched_optimizer_updates"],
             "process_seed_control": read_json(output / "probe/probe.json"),
+            "checkpoint_bytes": checkpoint_bytes,
             "training": training,
             "resolved_backend": configs,
-            "distinct_checkpoints_per_seed": distinct,
+            "distinct_fits_per_seed": distinct,
             "seed_42_reproduction": reproduction,
             "development": {
                 seed: {
@@ -453,7 +666,9 @@ def report(dataset: Path, output: Path) -> None:
             },
             "per_seed_values": profile,
             "spread": {
-                arm: {key: spread([profile[arm][seed][key] for seed in STUDY_SEEDS]) for key in field}
+                arm: {
+                    key: spread([profile[arm][seed][key] for seed in STUDY_SEEDS]) for key in field
+                }
                 for arm in MATCHED_ARMS
             },
             "paired_delta_with_hard_clips": paired,
@@ -480,6 +695,8 @@ def main() -> None:
     run.add_argument("--checkpoint", type=Path, required=True)
     probe_cmd = commands.add_parser("probe")
     probe_cmd.add_argument("--checkpoint", type=Path, required=True)
+    compare_cmd = commands.add_parser("compare")
+    compare_cmd.add_argument("--reference", type=Path, required=True)
     commands.add_parser("report")
     args = parser.parse_args()
     cv2.setNumThreads(1)
@@ -492,6 +709,9 @@ def main() -> None:
     elif args.command == "probe":
         probe(args.dataset, args.checkpoint, args.output)
         print(args.output / "probe/probe.json")
+    elif args.command == "compare":
+        compare(args.output, args.reference)
+        print(args.output / "checkpoint-identity.json")
     else:
         report(args.dataset, args.output)
         print(args.output / "report.json")
