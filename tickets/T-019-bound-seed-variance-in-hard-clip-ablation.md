@@ -1,6 +1,7 @@
 # T-019 — Bound seed variance in the hard-clip ablation
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
