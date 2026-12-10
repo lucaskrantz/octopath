@@ -1,0 +1,1558 @@
+{
+  "schema_version": 1,
+  "version": "field-v1-t017-hard-clips-v1",
+  "field_benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+  "field_split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "field_prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+  "video_assets": {
+    "furvus-eyebrow-01": [
+      "furvus-tci-ethogram-pilot",
+      "train",
+      "83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4"
+    ],
+    "field-v1-reef-exit": [
+      "commons-octopus-vulgaris-5919",
+      "val",
+      "27666ce20dff3e821049278763a83fc6d5beabe75e77f226615858aff82c250e"
+    ],
+    "field-v1-observatory-kelp": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "val",
+      "360273f6e3dd11380da6052a7e2a2f69757d54fc02c0a7c07ede543c47a5f55d"
+    ],
+    "field-v1-red-sea-camouflage": [
+      "commons-kora27-red-sea",
+      "val",
+      "566939df9a7ee587fa74864e80d8af2b927e74d757349ba71f4ba3f663b844ce"
+    ],
+    "field-v1-mimic-reappearance": [
+      "commons-mimic-octopus-video",
+      "val",
+      "dff943b947cc9b3feb3bba2d42c0a525432f6170fa03bb0e781dc1765558c409"
+    ],
+    "field-v1-brooding-aggregation": [
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "test",
+      "73d187307fe9fed8ad41a3a3d2976460b4e813dd6fd74d4d2e3d405d9bff8993"
+    ],
+    "field-v1-bait-camera": [
+      "figshare-34021392",
+      "test",
+      "f7c0a3604f39fe609e0de08e31f4f7710065bb6cae5763268735e06a75304467"
+    ]
+  },
+  "video_exports": {
+    "train": {
+      "furvus-eyebrow-01-00000000": {
+        "image_sha256": "bae44b7aac614930aed9e73be7041197e82af26493a265113fe9fdf3c1248536",
+        "label_sha256": "a7916d02730780ff1fec890e42d73058fbe1e72c1b6565838775ccab0c2637d0"
+      },
+      "furvus-eyebrow-01-00000021": {
+        "image_sha256": "13952c12578955b65e97204985859cf871e3a23bc8ac491187521c3c350dbbc2",
+        "label_sha256": "aba5985dffd0fd9c6a9d08941187156c1a7f9e0bafd74f09a2fd19e67e0269e0"
+      },
+      "furvus-eyebrow-01-00000041": {
+        "image_sha256": "a04bfda680d90ac1f9453a215069fdd7501056e916b0517bedd04b25a680872c",
+        "label_sha256": "f1feb509852df83ea94390071f8bb8f86e2a8532698a5f6bd0f648bd77bb6d6d"
+      },
+      "furvus-eyebrow-01-00000061": {
+        "image_sha256": "e84837f698ded6b90d5ec33096dfc65876120a1dc77f4b96ba445c7ef530b511",
+        "label_sha256": "d92bb43660fe93db95db020465f8d36f25df5afe13fe847800e65bbbcfdd1e73"
+      },
+      "furvus-eyebrow-01-00000081": {
+        "image_sha256": "f1c573b7cf2b92637dd4eb951388cdd42dc5f3dc378dd49366c13453d690d821",
+        "label_sha256": "131222c5994f0e1a5b8fb6091e4a47233ca273c353eb8f277c1bcc51affa5713"
+      },
+      "furvus-eyebrow-01-00000101": {
+        "image_sha256": "1cfe545a75ba6e2d7ed945c1e3843dc8905f7d6aa5fd35fa3243feb6d749ddc3",
+        "label_sha256": "2ce8fd95a966fec7d95c55a9bb0a62b0f654153e19543aedf8cf25be314ced8e"
+      },
+      "furvus-eyebrow-01-00000121": {
+        "image_sha256": "1fe54801431626266d5bec8678dd8d0f4fa4b0a18e520ca0db330dac3241ac62",
+        "label_sha256": "5d84c875a4e76a6947e7434df67475e4f3552fa3a4ebae9dec71a94ddbfea4f5"
+      },
+      "furvus-eyebrow-01-00000141": {
+        "image_sha256": "caa088f5fe3ade2131d0f36f895827407f21cc74c9bbf50fea3da08cfc3f03a8",
+        "label_sha256": "e934399414fe165aba82a54078f9a9366d97f7ea4d819707f60d2d86c5ba65cd"
+      },
+      "furvus-eyebrow-01-00000161": {
+        "image_sha256": "ee466837881d7279ad98161366a0ed2f7bd20bd66e4de7c1b712c29343069aeb",
+        "label_sha256": "6ed94ca6314b246ab2a15fd0e7759ca2fdb60c999e701c321a151cd859895355"
+      },
+      "furvus-eyebrow-01-00000181": {
+        "image_sha256": "8a3c67871ff4b280141f684a4706a2974bf97dc884d3a2f91709b787263bb963",
+        "label_sha256": "863f2c53a3052ad670daadb9a68a436a0b5f755c8ca7e0e234b389270a93919f"
+      },
+      "furvus-eyebrow-01-00000201": {
+        "image_sha256": "d407927532e34ec1ba877713caf27f8f66776f5ca9c7f8f38bda71c637e712b1",
+        "label_sha256": "cdb3a3940b5a28335667d04efaab4ef44e9ae70fef19e33cbfe3670644bd3e23"
+      },
+      "furvus-eyebrow-01-00000221": {
+        "image_sha256": "e0ca4a7274a6fbbfae7c0b0d9c296e391f10d71a0aaf4f15a3d2d37932c35340",
+        "label_sha256": "61bf263fa08219f29c7f95c4abbf24460b5088b1cf474649479258404d01f121"
+      },
+      "furvus-eyebrow-01-00000241": {
+        "image_sha256": "6555917bffa635c55c753a96cfa3dbec3c853c70a2a2fc2f9b45e96b034434ce",
+        "label_sha256": "f47249f4ba6f400d5c3f943081d384f942b6274e4482ff8cc684706d6019c7f7"
+      },
+      "furvus-eyebrow-01-00000261": {
+        "image_sha256": "e851f267af79bd949a254ae44e328aec4b1a6247fba5d5b1b76365dfd3edd993",
+        "label_sha256": "ce98c68c4b83df66a08a539e8a4383bca986c86b6ace7023ed5106e3a6c6d679"
+      },
+      "furvus-eyebrow-01-00000281": {
+        "image_sha256": "ab9a4a72099676940b58a770ad3c36a94aeea53ff7fea016970d2816ca9bfa64",
+        "label_sha256": "9120b9501ca99b5708a2cc34dc9196ea5eda4dcc80d38b1b414b1e6bb19b68a4"
+      },
+      "furvus-eyebrow-01-00000301": {
+        "image_sha256": "bc1e2ede27cd8905f1fc3d6ff86677cb24101218a53947c6f04330563fff77ea",
+        "label_sha256": "1f920dfdd1c26bd641e5f039e7bd8c0f888f7a9f702f2342f411a46c3894c851"
+      },
+      "furvus-eyebrow-01-00000321": {
+        "image_sha256": "17441e30444038ba99e2dd44f6eb82d6e5736f9e9b3d44b0ffff4374463409a7",
+        "label_sha256": "90f96c5c3ec3cc521b3f164708620931014b0b3214d31aba72eef39d903b73d5"
+      },
+      "furvus-eyebrow-01-00000341": {
+        "image_sha256": "6d4e38e1756e02fcdaec39b02b7a498224c2840f46d9b9201aa101a6c4a460b3",
+        "label_sha256": "815a8424c5cb7ab17580bc2231a02fcd44aedc54f94dfe626d8dc3b4d68241ab"
+      },
+      "furvus-eyebrow-01-00000361": {
+        "image_sha256": "69b023c20fe538e9759a0b20f3e15451933274d34e1bc1c95b54da8fa597cb41",
+        "label_sha256": "f1cf2e3d8ed67ace0a58d2e669c9f3fbdff6531b3035845f88c02d4a9905ae27"
+      },
+      "furvus-eyebrow-01-00000381": {
+        "image_sha256": "882025a3c7a88cbd0d295474fd6589618644d15c6451007cc73e72dacf8dd0bb",
+        "label_sha256": "8c329af984507c250642df30ebd1a29cebf01f003811a823b97a9e21a9af8287"
+      },
+      "furvus-eyebrow-01-00000401": {
+        "image_sha256": "c0d3de538d29383d62beba2827bc8024421d2c7a4520f091cc6e29e70b193f13",
+        "label_sha256": "8d48274e9514897e725ab6a02e8effd95c4fc76e7fefd8e50c70a0c6c47bf0eb"
+      },
+      "furvus-eyebrow-01-00000421": {
+        "image_sha256": "b02cad0530ba704ec57f5c0930a729b0e3d646ed507065fa76def366628873f2",
+        "label_sha256": "f3dd8fc9b1eaaa5f3f42e7709a49950c83cf19cd1360b74c24cf26a1c882b217"
+      },
+      "furvus-eyebrow-01-00000441": {
+        "image_sha256": "bb5688fed659f51df96676dc79c37c31cb7887b2f1b64a2d05825449b329b4cd",
+        "label_sha256": "29119b00f207e232a71f4c4687bd80af52d1887f88bc65ac0a90002e73ee1485"
+      },
+      "furvus-eyebrow-01-00000461": {
+        "image_sha256": "de71b7f0d0dad4ed5d627f41c2f1e08478dfe7d496833916e99a2196c0f5fb0a",
+        "label_sha256": "008c3dd8d1fa722900ec3b03b294d63712783e29767a1e9bf9779807cddb856a"
+      },
+      "furvus-eyebrow-01-00000481": {
+        "image_sha256": "7e4883a8acd23d6d96f4483c453de0fbf97e1364cb0c0be2814a0e7262509eed",
+        "label_sha256": "d22fbf2616ffbb41e84da18b0baae971c767aec96dd18e1102a609fc2bbb8fce"
+      },
+      "furvus-eyebrow-01-00000501": {
+        "image_sha256": "997430bdcd07c0f8bc790871d64eae51f2e55a3ff2c9c6fa4a9ae2ad3deb754e",
+        "label_sha256": "7c62c484e070196e7560ab05c265ccc740e3769a6aabb80c9f2cd3ae1624bed8"
+      },
+      "furvus-eyebrow-01-00000521": {
+        "image_sha256": "e902a1fcd703d8223535ee72823f017a8e8b989a19eb66d18745157f8c1d89a4",
+        "label_sha256": "d9d1a41a41ddd39123049e21d565b919370d7958d5afabf4ab84495e4fc79600"
+      },
+      "furvus-eyebrow-01-00000541": {
+        "image_sha256": "a4c4997c2c6a0278eb704c24d737604eb25963e225609edf32401aa62299a85c",
+        "label_sha256": "85b32e07c7d55a146e789856b25b911bd760105744c45ad3b732208fa637e9ae"
+      },
+      "furvus-eyebrow-01-00000561": {
+        "image_sha256": "f0e39255bfdf0972af85a03efbe1ca7f62f79765948dbe8fdde2002617f312c7",
+        "label_sha256": "19d246e8ddca965d334d17c95ddb3acad9f6b34f61ba2193858243c6330ad06a"
+      },
+      "furvus-eyebrow-01-00000581": {
+        "image_sha256": "d194a29f3b129ada0ec48efe3afc68139117e6ad701de585c3f12eb31de65f80",
+        "label_sha256": "dbee7fd25069492755f4e8966a7b7e6cbac8709791241be273f01fce1bf35e46"
+      },
+      "furvus-eyebrow-01-00000601": {
+        "image_sha256": "935b18805801ab3387e11cc57b1a3b757e2fe28b8f01a6114c155687a06e409b",
+        "label_sha256": "630a1f656c2e6fb5de0d30c11505ff691a19bc305c51b4d2c019bce4b5988aed"
+      },
+      "furvus-eyebrow-01-00000621": {
+        "image_sha256": "2deabd565bbb9e7bc3254f01a60915647a7748611d42b83158675b6254651416",
+        "label_sha256": "ab5d60d2633bb64fe694fd5d655057ce8028376e71381117e0f4e54f2d4a4d45"
+      },
+      "furvus-eyebrow-01-00000641": {
+        "image_sha256": "ee94106fb1bd487bb926dcb97fe2146aaa546b2bad7929d26150693dc96eefba",
+        "label_sha256": "f2e145e91afbb3aca08980ca1f932617b9ff3d603b5b54913e17c545d56b2ca3"
+      },
+      "furvus-eyebrow-01-00000661": {
+        "image_sha256": "ef54ffda7ffb7a76d0d94e3c6f10814637a196a36f7e24068e841f7a8a505f06",
+        "label_sha256": "635bf2804fa40b022c1dd9aa35319527861aaab94945a2b1b10e3b014c7d46a5"
+      },
+      "furvus-eyebrow-01-00000681": {
+        "image_sha256": "057e1bba4a109ab79416917ff996f2f1f0d4921d2867cc8508bf23b6a3f6d297",
+        "label_sha256": "f27d24fd90ce5b5695990084e02ef8909078692a82044bf15919baed1e962e9d"
+      },
+      "furvus-eyebrow-01-00000701": {
+        "image_sha256": "a54aca8a5b44004992fb823055fa2879c04dbae3892b5f971df223634f39991f",
+        "label_sha256": "7d3f0a4df301aa65b746fcf5a64b0078051ac3a54dca73defb7b1ca84d3b5070"
+      },
+      "furvus-eyebrow-01-00000721": {
+        "image_sha256": "9279532af2add0a3541c60cb2b5e4eba291fa3853fbf0add208c7e9d4f727163",
+        "label_sha256": "e76e97368a9dec38fb18bc6ebe9ee9b0062d0cc56f47439dda6f1056382b1222"
+      }
+    },
+    "val": {
+      "field-v1-mimic-reappearance-00000000": {
+        "image_sha256": "bd417867fbfa5eedda9a6147f51661870a961f0c9d8567ba87c6e95f9b748602",
+        "label_sha256": "7ad0ced613dcd3bf499298fb756956aa5f0c1456daada6d3bf0ebd7ffaa178d3"
+      },
+      "field-v1-mimic-reappearance-00000010": {
+        "image_sha256": "44634fb7e5d0fe9b7dfca467d68956180d9c6c6912b2503f6cc98b99f927d875",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-mimic-reappearance-00000021": {
+        "image_sha256": "7019a4a2ff264fd68c520a9bf44a3c3fbef5ccd7f1ef179f3c2dce18573c730b",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-mimic-reappearance-00000031": {
+        "image_sha256": "eb4869096f3d888d7ebd23d4494a729507b5e4b6a85d2f8091a24decc383c06c",
+        "label_sha256": "b76960ce1b8ad58a5ee79e633122a03c966e67ed318a47939f57fb95ddb73f85"
+      },
+      "field-v1-observatory-kelp-00000000": {
+        "image_sha256": "6ea0b3d135988dd9dc0ed237f6848dfc300abe801c716fdbcf6fa48c23004ca4",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-observatory-kelp-00000003": {
+        "image_sha256": "c3c1a6863effaa91fcf702a142edb1ee6b7e528f611cd836240823081fd727dc",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-observatory-kelp-00000008": {
+        "image_sha256": "a87ee91247f14619becd0f80c1d4099d75f5bf38bcd5817e72f2c293ca4f780f",
+        "label_sha256": "efdda67f55779e624b42f409a5c977541925af367dcba5029c5385c814d9af2c"
+      },
+      "field-v1-observatory-kelp-00000011": {
+        "image_sha256": "e8b4f7593677b9937627c13229a14f3ead10c005770c1e81d2cab82c6a75911b",
+        "label_sha256": "0eb7699a6c9c05141b1ec94d1e4aa04a658856ba08285bded61f8082836e83ec"
+      },
+      "field-v1-observatory-kelp-00000014": {
+        "image_sha256": "97862943fd064c9a90c22fd0ffa6e7fc190c3ffd2b1223fe131357877b76de82",
+        "label_sha256": "8dfbf48008b8284d38fa87f2c9e0a7d70624ad8c045992f6bddedd30a9f47316"
+      },
+      "field-v1-observatory-kelp-00000017": {
+        "image_sha256": "79bd8939b42763307645a6b6106f6f46b32abb4e9e0aafb616875b17216d517f",
+        "label_sha256": "ebefb5eff1dc78287cdd6076e7ac00779280bd329e7b5c22891a9e7597a86b19"
+      },
+      "field-v1-observatory-kelp-00000020": {
+        "image_sha256": "ed29d4b7dff7821eeb781e92fcb096cb417e408ea9f368c70392a050ae930c79",
+        "label_sha256": "1fc44c5dd8f07f6e7984ecfeb8a7769c82f531b067160fb796ff97701b22f12d"
+      },
+      "field-v1-observatory-kelp-00000024": {
+        "image_sha256": "f3c5ecca3c21ee9e5348a0e9403467e701ac0f0d15ee702f786dbdf1cc93b73f",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-red-sea-camouflage-00000000": {
+        "image_sha256": "113baeb71a7b8183a9aa49a06d98698fafac7cfa66293a092e4ccd4db3ca2ca2",
+        "label_sha256": "24b5daaf6d75f131497a7ea0706a62f40d60eaae1764f9d7cd9819dce35ef3ab"
+      },
+      "field-v1-red-sea-camouflage-00000020": {
+        "image_sha256": "05e779cb0b6dd9d1db730462515c4f019bfd4b552e732cf9528e8d298d1e62b0",
+        "label_sha256": "f83b14d0491ec5a4030134bae071ad78cfe3fae7b6a00aed6b0ca00781ca901d"
+      },
+      "field-v1-reef-exit-00000000": {
+        "image_sha256": "e262f44e73a4312b7eccc60d1e40d0368595e53cbdd5deabc0fb084d56b89839",
+        "label_sha256": "6261e4c46df53b7cd09bfb712dc5d8dc1119d7c81cb9120d9b59408cd92fe1cd"
+      },
+      "field-v1-reef-exit-00000017": {
+        "image_sha256": "f499afab9ab68c4dafb6d8c2ffbd5890753cebe7d17e6d075208b9bfc2972ed8",
+        "label_sha256": "2e841233376b62a6ea514aa4a21629a6240b933e514878ec27a78c5613d6437f"
+      },
+      "field-v1-reef-exit-00000034": {
+        "image_sha256": "e0c222e6986b56db37bf8b8fc2b8311e66a0c0d0a067d2e542dffe44ec9f6062",
+        "label_sha256": "eb62605ec96e748315a6ac007874ad0d81aec66ae6a8b7d8e14f0c3585f42509"
+      },
+      "field-v1-reef-exit-00000051": {
+        "image_sha256": "7a85ce2c8f8292a2ea22221e84ed948601d97a1aff9de55a0adcc7fed1096ea8",
+        "label_sha256": "b938dd4d4a3337680c35e35f745155a80b46aabc1963228a0f015763455b937d"
+      },
+      "field-v1-reef-exit-00000068": {
+        "image_sha256": "a936cf4f84aa7498063bcb88458d30aadbb559ac1696201fff6d3d1c6e7e813b",
+        "label_sha256": "f98cc9fc4f10240ce97ce741a023c1180c12796e20097bcffa6c40324905e21f"
+      },
+      "field-v1-reef-exit-00000085": {
+        "image_sha256": "3b56c519c15e24cad8a31120f6a9835297bb9cacff092b605e7d0f8b33908faa",
+        "label_sha256": "424dd4aa325b2ee171bb41d65ecc30c12eff11ba2bdfe9faeeeff526e8b96d5a"
+      },
+      "field-v1-reef-exit-00000102": {
+        "image_sha256": "d78eb766b9f31b8e6a0ac0dcbb78a8a3d43ded3ea26c07d900517b9bf71f7cca",
+        "label_sha256": "1c949bbef38bf0e63a4fbeb114b5ad3110321260504d0749062563a6d2577c3b"
+      },
+      "field-v1-reef-exit-00000119": {
+        "image_sha256": "ca6c6088fbfe1cb701dc25f15f428ca069b7db40cf35cd3c5efae82a34b4e396",
+        "label_sha256": "4f61b10b8900f16d1603181b6f91dc58e7dcaeb8ea9938d6319db38bdfb6d7d5"
+      },
+      "field-v1-reef-exit-00000136": {
+        "image_sha256": "fdc3f3a943c1703f02ab792652a63440572bf6aa6a7683ced3a5acb773d0d61c",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test": {
+      "field-v1-bait-camera-00000000": {
+        "image_sha256": "f2d694f7d7cae82d744b94ae26efc25e7a2dd3f73258602a5a9b510b5b628c16",
+        "label_sha256": "e1d753e55b502d0103fccaf036ecea29ad6f3ead1ff8f196527910a65c1c8659"
+      },
+      "field-v1-bait-camera-00000020": {
+        "image_sha256": "28e4e3a0d0d5ed6ae547b936c57acc32deede2ec7e473ec06b01af6fc2236b59",
+        "label_sha256": "211f76b6c488aaf2b27f07df7a2d2e3a24afa79872fd024b91bd64759b48571e"
+      },
+      "field-v1-bait-camera-00000040": {
+        "image_sha256": "76b865990adac54e7543b3255868deb83ff0742cf0f4046395a7f40b2bbd3459",
+        "label_sha256": "18b816301d1c7affc2a677ded192a1b594fea5442e0a54ff2fd9749a6abd7064"
+      },
+      "field-v1-bait-camera-00000060": {
+        "image_sha256": "456f34e947054d147eb96d20425119277cbb777cf302191363412b42c63f36d2",
+        "label_sha256": "c95f9c3b9d2327cc464b548e31522f6094c7e639b275e665076f98b2f069be8a"
+      },
+      "field-v1-bait-camera-00000080": {
+        "image_sha256": "bd93e9059b366fe6ef7db472d779545506eed0d41384ddaf1393414098c2d950",
+        "label_sha256": "7836db0173d65386b0619715acf96832cbc864d06a1c259abb80d6fcecfd848e"
+      },
+      "field-v1-bait-camera-00000100": {
+        "image_sha256": "de852038854c962543c3f48fe3f3d2e60e70f4fc341e76d7dd8e77f61d4e9cd6",
+        "label_sha256": "28f53daf5abbb28222582e21b98e118e67f9b0d6f5a669bb48e30fd65dc49b89"
+      },
+      "field-v1-bait-camera-00000120": {
+        "image_sha256": "ba041b908a7be82ac1472ba0b8b43b19fc2c37a2c78f26bba859a39f9d41faf7",
+        "label_sha256": "3531de8fec63d263141be421d15a4a274f202d9ff7c8f42592bc4b1294834682"
+      },
+      "field-v1-brooding-aggregation-00000000": {
+        "image_sha256": "cac6d4b2f0dd575ffa6ac6bf5762ae2a8afe04489c4cd260fecc1f072b4a4af9",
+        "label_sha256": "3af69dc4aeb15a3028974c0ed8c731ac6adf420140abea67775d9c7102905c0b"
+      },
+      "field-v1-brooding-aggregation-00000016": {
+        "image_sha256": "00389efc8f01c10f3c7ea5cd96aad37852178ad35361e2279eac4f0da7441114",
+        "label_sha256": "1dd0e40378c44c4aef5acb08abc12e4538263487323c100880f277dfbce9fd4e"
+      },
+      "field-v1-brooding-aggregation-00000032": {
+        "image_sha256": "a4db12e792318d9c9144624df9f9194299ccb0346043051144d6b81ba6ab4072",
+        "label_sha256": "b74ffd67e6e776a354e036417e4587732bf1821d1ea34bd57f04d4313b994e0d"
+      }
+    }
+  },
+  "training_arms": {
+    "video-only": {
+      "furvus-eyebrow-01-00000000": {
+        "image_sha256": "bae44b7aac614930aed9e73be7041197e82af26493a265113fe9fdf3c1248536",
+        "label_sha256": "a7916d02730780ff1fec890e42d73058fbe1e72c1b6565838775ccab0c2637d0"
+      },
+      "furvus-eyebrow-01-00000021": {
+        "image_sha256": "13952c12578955b65e97204985859cf871e3a23bc8ac491187521c3c350dbbc2",
+        "label_sha256": "aba5985dffd0fd9c6a9d08941187156c1a7f9e0bafd74f09a2fd19e67e0269e0"
+      },
+      "furvus-eyebrow-01-00000041": {
+        "image_sha256": "a04bfda680d90ac1f9453a215069fdd7501056e916b0517bedd04b25a680872c",
+        "label_sha256": "f1feb509852df83ea94390071f8bb8f86e2a8532698a5f6bd0f648bd77bb6d6d"
+      },
+      "furvus-eyebrow-01-00000061": {
+        "image_sha256": "e84837f698ded6b90d5ec33096dfc65876120a1dc77f4b96ba445c7ef530b511",
+        "label_sha256": "d92bb43660fe93db95db020465f8d36f25df5afe13fe847800e65bbbcfdd1e73"
+      },
+      "furvus-eyebrow-01-00000081": {
+        "image_sha256": "f1c573b7cf2b92637dd4eb951388cdd42dc5f3dc378dd49366c13453d690d821",
+        "label_sha256": "131222c5994f0e1a5b8fb6091e4a47233ca273c353eb8f277c1bcc51affa5713"
+      },
+      "furvus-eyebrow-01-00000101": {
+        "image_sha256": "1cfe545a75ba6e2d7ed945c1e3843dc8905f7d6aa5fd35fa3243feb6d749ddc3",
+        "label_sha256": "2ce8fd95a966fec7d95c55a9bb0a62b0f654153e19543aedf8cf25be314ced8e"
+      },
+      "furvus-eyebrow-01-00000121": {
+        "image_sha256": "1fe54801431626266d5bec8678dd8d0f4fa4b0a18e520ca0db330dac3241ac62",
+        "label_sha256": "5d84c875a4e76a6947e7434df67475e4f3552fa3a4ebae9dec71a94ddbfea4f5"
+      },
+      "furvus-eyebrow-01-00000141": {
+        "image_sha256": "caa088f5fe3ade2131d0f36f895827407f21cc74c9bbf50fea3da08cfc3f03a8",
+        "label_sha256": "e934399414fe165aba82a54078f9a9366d97f7ea4d819707f60d2d86c5ba65cd"
+      },
+      "furvus-eyebrow-01-00000161": {
+        "image_sha256": "ee466837881d7279ad98161366a0ed2f7bd20bd66e4de7c1b712c29343069aeb",
+        "label_sha256": "6ed94ca6314b246ab2a15fd0e7759ca2fdb60c999e701c321a151cd859895355"
+      },
+      "furvus-eyebrow-01-00000181": {
+        "image_sha256": "8a3c67871ff4b280141f684a4706a2974bf97dc884d3a2f91709b787263bb963",
+        "label_sha256": "863f2c53a3052ad670daadb9a68a436a0b5f755c8ca7e0e234b389270a93919f"
+      },
+      "furvus-eyebrow-01-00000201": {
+        "image_sha256": "d407927532e34ec1ba877713caf27f8f66776f5ca9c7f8f38bda71c637e712b1",
+        "label_sha256": "cdb3a3940b5a28335667d04efaab4ef44e9ae70fef19e33cbfe3670644bd3e23"
+      },
+      "furvus-eyebrow-01-00000221": {
+        "image_sha256": "e0ca4a7274a6fbbfae7c0b0d9c296e391f10d71a0aaf4f15a3d2d37932c35340",
+        "label_sha256": "61bf263fa08219f29c7f95c4abbf24460b5088b1cf474649479258404d01f121"
+      },
+      "furvus-eyebrow-01-00000241": {
+        "image_sha256": "6555917bffa635c55c753a96cfa3dbec3c853c70a2a2fc2f9b45e96b034434ce",
+        "label_sha256": "f47249f4ba6f400d5c3f943081d384f942b6274e4482ff8cc684706d6019c7f7"
+      },
+      "furvus-eyebrow-01-00000261": {
+        "image_sha256": "e851f267af79bd949a254ae44e328aec4b1a6247fba5d5b1b76365dfd3edd993",
+        "label_sha256": "ce98c68c4b83df66a08a539e8a4383bca986c86b6ace7023ed5106e3a6c6d679"
+      },
+      "furvus-eyebrow-01-00000281": {
+        "image_sha256": "ab9a4a72099676940b58a770ad3c36a94aeea53ff7fea016970d2816ca9bfa64",
+        "label_sha256": "9120b9501ca99b5708a2cc34dc9196ea5eda4dcc80d38b1b414b1e6bb19b68a4"
+      },
+      "furvus-eyebrow-01-00000301": {
+        "image_sha256": "bc1e2ede27cd8905f1fc3d6ff86677cb24101218a53947c6f04330563fff77ea",
+        "label_sha256": "1f920dfdd1c26bd641e5f039e7bd8c0f888f7a9f702f2342f411a46c3894c851"
+      },
+      "furvus-eyebrow-01-00000321": {
+        "image_sha256": "17441e30444038ba99e2dd44f6eb82d6e5736f9e9b3d44b0ffff4374463409a7",
+        "label_sha256": "90f96c5c3ec3cc521b3f164708620931014b0b3214d31aba72eef39d903b73d5"
+      },
+      "furvus-eyebrow-01-00000341": {
+        "image_sha256": "6d4e38e1756e02fcdaec39b02b7a498224c2840f46d9b9201aa101a6c4a460b3",
+        "label_sha256": "815a8424c5cb7ab17580bc2231a02fcd44aedc54f94dfe626d8dc3b4d68241ab"
+      },
+      "furvus-eyebrow-01-00000361": {
+        "image_sha256": "69b023c20fe538e9759a0b20f3e15451933274d34e1bc1c95b54da8fa597cb41",
+        "label_sha256": "f1cf2e3d8ed67ace0a58d2e669c9f3fbdff6531b3035845f88c02d4a9905ae27"
+      },
+      "furvus-eyebrow-01-00000381": {
+        "image_sha256": "882025a3c7a88cbd0d295474fd6589618644d15c6451007cc73e72dacf8dd0bb",
+        "label_sha256": "8c329af984507c250642df30ebd1a29cebf01f003811a823b97a9e21a9af8287"
+      },
+      "furvus-eyebrow-01-00000401": {
+        "image_sha256": "c0d3de538d29383d62beba2827bc8024421d2c7a4520f091cc6e29e70b193f13",
+        "label_sha256": "8d48274e9514897e725ab6a02e8effd95c4fc76e7fefd8e50c70a0c6c47bf0eb"
+      },
+      "furvus-eyebrow-01-00000421": {
+        "image_sha256": "b02cad0530ba704ec57f5c0930a729b0e3d646ed507065fa76def366628873f2",
+        "label_sha256": "f3dd8fc9b1eaaa5f3f42e7709a49950c83cf19cd1360b74c24cf26a1c882b217"
+      },
+      "furvus-eyebrow-01-00000441": {
+        "image_sha256": "bb5688fed659f51df96676dc79c37c31cb7887b2f1b64a2d05825449b329b4cd",
+        "label_sha256": "29119b00f207e232a71f4c4687bd80af52d1887f88bc65ac0a90002e73ee1485"
+      },
+      "furvus-eyebrow-01-00000461": {
+        "image_sha256": "de71b7f0d0dad4ed5d627f41c2f1e08478dfe7d496833916e99a2196c0f5fb0a",
+        "label_sha256": "008c3dd8d1fa722900ec3b03b294d63712783e29767a1e9bf9779807cddb856a"
+      },
+      "furvus-eyebrow-01-00000481": {
+        "image_sha256": "7e4883a8acd23d6d96f4483c453de0fbf97e1364cb0c0be2814a0e7262509eed",
+        "label_sha256": "d22fbf2616ffbb41e84da18b0baae971c767aec96dd18e1102a609fc2bbb8fce"
+      },
+      "furvus-eyebrow-01-00000501": {
+        "image_sha256": "997430bdcd07c0f8bc790871d64eae51f2e55a3ff2c9c6fa4a9ae2ad3deb754e",
+        "label_sha256": "7c62c484e070196e7560ab05c265ccc740e3769a6aabb80c9f2cd3ae1624bed8"
+      },
+      "furvus-eyebrow-01-00000521": {
+        "image_sha256": "e902a1fcd703d8223535ee72823f017a8e8b989a19eb66d18745157f8c1d89a4",
+        "label_sha256": "d9d1a41a41ddd39123049e21d565b919370d7958d5afabf4ab84495e4fc79600"
+      },
+      "furvus-eyebrow-01-00000541": {
+        "image_sha256": "a4c4997c2c6a0278eb704c24d737604eb25963e225609edf32401aa62299a85c",
+        "label_sha256": "85b32e07c7d55a146e789856b25b911bd760105744c45ad3b732208fa637e9ae"
+      },
+      "furvus-eyebrow-01-00000561": {
+        "image_sha256": "f0e39255bfdf0972af85a03efbe1ca7f62f79765948dbe8fdde2002617f312c7",
+        "label_sha256": "19d246e8ddca965d334d17c95ddb3acad9f6b34f61ba2193858243c6330ad06a"
+      },
+      "furvus-eyebrow-01-00000581": {
+        "image_sha256": "d194a29f3b129ada0ec48efe3afc68139117e6ad701de585c3f12eb31de65f80",
+        "label_sha256": "dbee7fd25069492755f4e8966a7b7e6cbac8709791241be273f01fce1bf35e46"
+      },
+      "furvus-eyebrow-01-00000601": {
+        "image_sha256": "935b18805801ab3387e11cc57b1a3b757e2fe28b8f01a6114c155687a06e409b",
+        "label_sha256": "630a1f656c2e6fb5de0d30c11505ff691a19bc305c51b4d2c019bce4b5988aed"
+      },
+      "furvus-eyebrow-01-00000621": {
+        "image_sha256": "2deabd565bbb9e7bc3254f01a60915647a7748611d42b83158675b6254651416",
+        "label_sha256": "ab5d60d2633bb64fe694fd5d655057ce8028376e71381117e0f4e54f2d4a4d45"
+      },
+      "furvus-eyebrow-01-00000641": {
+        "image_sha256": "ee94106fb1bd487bb926dcb97fe2146aaa546b2bad7929d26150693dc96eefba",
+        "label_sha256": "f2e145e91afbb3aca08980ca1f932617b9ff3d603b5b54913e17c545d56b2ca3"
+      },
+      "furvus-eyebrow-01-00000661": {
+        "image_sha256": "ef54ffda7ffb7a76d0d94e3c6f10814637a196a36f7e24068e841f7a8a505f06",
+        "label_sha256": "635bf2804fa40b022c1dd9aa35319527861aaab94945a2b1b10e3b014c7d46a5"
+      },
+      "furvus-eyebrow-01-00000681": {
+        "image_sha256": "057e1bba4a109ab79416917ff996f2f1f0d4921d2867cc8508bf23b6a3f6d297",
+        "label_sha256": "f27d24fd90ce5b5695990084e02ef8909078692a82044bf15919baed1e962e9d"
+      },
+      "furvus-eyebrow-01-00000701": {
+        "image_sha256": "a54aca8a5b44004992fb823055fa2879c04dbae3892b5f971df223634f39991f",
+        "label_sha256": "7d3f0a4df301aa65b746fcf5a64b0078051ac3a54dca73defb7b1ca84d3b5070"
+      },
+      "furvus-eyebrow-01-00000721": {
+        "image_sha256": "9279532af2add0a3541c60cb2b5e4eba291fa3853fbf0add208c7e9d4f727163",
+        "label_sha256": "e76e97368a9dec38fb18bc6ebe9ee9b0062d0cc56f47439dda6f1056382b1222"
+      }
+    },
+    "video-plus-hard-clips": {
+      "caribbean-dwarf-octopus-260622-00000000": {
+        "image_sha256": "b3a27b2e5e08d2bfcdc3502c59a723d4389ce71dcad04d4caa24ca2ee58306dc",
+        "label_sha256": "d5365fdf5cdfd4aade7dccafa24916b1576ee3d9f6d728bf7cd7a8e7c5d77923"
+      },
+      "caribbean-dwarf-octopus-260622-00000026": {
+        "image_sha256": "3d28c0ddd1296aa4dbce13648bbb226c63b2140775f8a93e4501612ea922e778",
+        "label_sha256": "08924f18f9d09d01152b8c908a47620e14d92b258f27f2123f8011e520122eac"
+      },
+      "caribbean-dwarf-octopus-260622-00000052": {
+        "image_sha256": "302ce4a9bc75953c094473adf715742783ddf2953cd684231893419cbbaada78",
+        "label_sha256": "c8f1d0d6a1facf49ca3553aedbefda3eab83f58170f7d5b8bae6b05b6196601b"
+      },
+      "caribbean-dwarf-octopus-260622-00000078": {
+        "image_sha256": "6021e197bfe42bc092075af5b5695fda20d6ff9fa82dda69b12b717caeff9c5f",
+        "label_sha256": "2895fd552df52960c2cf553a95ba662b2e72a824c25b6c4f63917d81abe1cc0d"
+      },
+      "caribbean-dwarf-octopus-260622-00000104": {
+        "image_sha256": "eb40ad7c55211deff12c6b79563fb5196a4b1ad5050d0ca79e211e76679fad27",
+        "label_sha256": "15f85b77a94706cc0cb7026c895a02f9ac7d476bec14a9d78deef11dfe035b14"
+      },
+      "caribbean-dwarf-octopus-260622-00000130": {
+        "image_sha256": "5f86433747088517e47f5a4fbc30dfa866106de3f0e7b24b966870e18b120854",
+        "label_sha256": "6b7b8da42175b5aaa8e1fa28ef1a904923289051cc23d171821a3553c5cdb653"
+      },
+      "caribbean-dwarf-octopus-260622-00000156": {
+        "image_sha256": "d16270716efdc07c5c557918c69e32d8b1a90921b33fec52b9c8e9c1729e548b",
+        "label_sha256": "16d861d26b1c29175ebe64c260636683967961c7d85d467922f91639ca3995bc"
+      },
+      "caribbean-dwarf-octopus-260622-00000182": {
+        "image_sha256": "36692cef4893f6b9be0be49fe11c338dded125047f69a7878207edf305c1c9a7",
+        "label_sha256": "354aff2ca8c95e91a7f390c59c53eb8980c7c4bbfdcac47e2932bc45668f0e86"
+      },
+      "caribbean-dwarf-octopus-260622-00000208": {
+        "image_sha256": "8b6ee48839b529f7fdb73d998636128ef927ff911e64c1d10ecde33348ae5800",
+        "label_sha256": "48f18f5d8bada9a1e3486be3cf8308d329c8e4f944ad38291efdb46e4d982098"
+      },
+      "caribbean-dwarf-octopus-260622-00000234": {
+        "image_sha256": "90e68a8115e00438011c5db95347d95f691c5e7f85feed7cd0ebb80bd927c39a",
+        "label_sha256": "d036603241c8e9e0212d33c6cd9078b2b5eff737af92eea49763f83c90bb3ce7"
+      },
+      "caribbean-dwarf-octopus-260622-00000260": {
+        "image_sha256": "5698e968c6c52724c6643a011a038d3a11f556993eb3d8b6c392e5e2799537e6",
+        "label_sha256": "21fbab79624674da567e00a068ea1db38c72ecc332b730f2e535944cea65b21c"
+      },
+      "caribbean-dwarf-octopus-260622-00000286": {
+        "image_sha256": "49514f5251c1df63abb96dc022858161e7d4b0fbd54668f9b81f0590cc6e58af",
+        "label_sha256": "58d6ccf7fd82bbc4c411e583be8b280d77f2253edd2b72a42214100efa3ed792"
+      },
+      "caribbean-dwarf-octopus-260622-00000312": {
+        "image_sha256": "e8a6a27bd89b2a2c44227351bce6621df32f710a1fdc0df2f64c86d0d0ef437f",
+        "label_sha256": "ae57520af0fd37553ab39fef596c3006090c574a5e52cd9b6e1995b0e942552e"
+      },
+      "caribbean-dwarf-octopus-260622-00000338": {
+        "image_sha256": "7da3afae6c496e423a60b93b7a93797ff19be8c9538d3114b811c3b1c9b964a4",
+        "label_sha256": "e92feafcf9ea64c40d060da9c386bccd10c97be15b34909dd251bfe752c109b4"
+      },
+      "caribbean-dwarf-octopus-260622-00000364": {
+        "image_sha256": "547bbdaf17518125ca79990a3910130d7e9f60dface75e9af27bfa2d1323456c",
+        "label_sha256": "0fe9f926e6e7a7fa5667512a96444bff588a15efcef7d521df8aecc816cc9ab9"
+      },
+      "caribbean-dwarf-octopus-260622-00000390": {
+        "image_sha256": "295dd2113e287d3e759dfd658dd4b7d371f4910f5ecbcc8ce26cb9034f939867",
+        "label_sha256": "e8601c323bf041348183397a844f3ba70356ea2e6178f8bea969c6b942db493f"
+      },
+      "caribbean-dwarf-octopus-260622-00000416": {
+        "image_sha256": "ec13bc9e33920c03c03284e157db492653d0a1ea1c5daec5cd7ee7fc1b96b59d",
+        "label_sha256": "7db2a67e86af4be8a85cfae4eec5e9998e125e9e343116c2563c4515ddc32beb"
+      },
+      "flapjack-octopus-seafloor-00000466": {
+        "image_sha256": "bc8f4567c81e37c0437eb5a960cd329453eff0037ce6f5d0395e06c5b80a86bc",
+        "label_sha256": "fc9adfb1613714f35fed39c3ae694f89913814e14487d68b8789845e92101dc4"
+      },
+      "flapjack-octopus-seafloor-00000582": {
+        "image_sha256": "9007b0488e67ab1a0f1de6798a76b9fb1ff6bb40a129f2fd1e2bf2cf8142b339",
+        "label_sha256": "01d88b551bb45dacbf15c4ed83f56172d25eb0372e78171ad37a7dcc7a2eaee5"
+      },
+      "flapjack-octopus-seafloor-00000698": {
+        "image_sha256": "4b49e1915148cd73c53756f6418ec52f692c89d3b031e6e1307bf20f4db9217e",
+        "label_sha256": "819d14b551d8a168bc7c3f1a7cb09d765c1bbc70f0bb2a43c959330f9412f1f2"
+      },
+      "flapjack-octopus-seafloor-00000815": {
+        "image_sha256": "ca68dc78779846508862c2116daed39ee0b04ffed5178845f0dac38ed991f1d9",
+        "label_sha256": "2a8d9c8732386a31cf4972f9b6f87f416b0c7ce19ec35566745d7b7d32fc1c82"
+      },
+      "flapjack-octopus-seafloor-00001048": {
+        "image_sha256": "4fe13e29b676d2479ff2a41035411f7c23f2bd435e62925b6e48a0c6707b6986",
+        "label_sha256": "92c5006e255277e3e9f577e3196ff989cc6990f94eb8aa7fdfd4db1cc5c1b583"
+      },
+      "flapjack-octopus-seafloor-00001164": {
+        "image_sha256": "b658df869e128926b2af3232b8893d3ee3e6a157ab0c21c28e619492aa46727c",
+        "label_sha256": "bde504bf48711be6c95f44f5e409977f4be5b0ab5885aa0564aa9cb02e72fa9e"
+      },
+      "flapjack-octopus-seafloor-00001280": {
+        "image_sha256": "655987af273f00b93265923f61902fc9de5ccc78cbf02bafeeab37a81f3e19ae",
+        "label_sha256": "4a76255174bf3e2d6593fe3d5ec73e806969da1429050b88b42118ab50057692"
+      },
+      "flapjack-octopus-seafloor-00001397": {
+        "image_sha256": "cad2045270295bbc7c3ac249d3d5093b0151c06b7c69ade9b29fa3b4c878b792",
+        "label_sha256": "33b384cb4a4f97d10271fe38ee3c7f18170b0528133b57005cd3fb0ecc9fc0cf"
+      },
+      "flapjack-octopus-seafloor-00001513": {
+        "image_sha256": "8ff9795c0c0dd6e6d468bbe19bc562079ebdd7b905282137f91cef22b795a578",
+        "label_sha256": "073a3243fcbd50c787f591a956835ac8c2be6f2a2bff372c70de699db021a748"
+      },
+      "flapjack-octopus-seafloor-00001629": {
+        "image_sha256": "d38cf95c049333a2770802e8fecc9ac98c78f60f4741569f09de1c2738a838fd",
+        "label_sha256": "f8e274a29c62c3bb59f7ba18b01de5cdc893bb882b5e6ed73b95874ed3a6db4b"
+      },
+      "flapjack-octopus-seafloor-00001746": {
+        "image_sha256": "fe65133b0dcf884257d1f4c94a9402675bdfff242b3f730fb7f342bf0559e390",
+        "label_sha256": "306345188f59b81d32ff7c8b0de178599164c642488b6ff1c1b1fcb3ab4c75e7"
+      },
+      "flapjack-octopus-seafloor-00001862": {
+        "image_sha256": "c16693b1da892f001028d92ab27154f4bb43b0e2792c6f96fe45943dc89a39a1",
+        "label_sha256": "78ed0e74cdadd4203b122638fa7332e3d6a70aab6017d709fcdcf7243977e6b3"
+      },
+      "flapjack-octopus-seafloor-00002561": {
+        "image_sha256": "341c493b49a9a0adbf6734f45d5c7bf276340dd0d9767e454ddb9c241d9c84a4",
+        "label_sha256": "41287ea74da577c9cf84578edef464975a78bca1a6f4ed7066465eca818e1967"
+      },
+      "furvus-eyebrow-01-00000000": {
+        "image_sha256": "bae44b7aac614930aed9e73be7041197e82af26493a265113fe9fdf3c1248536",
+        "label_sha256": "a7916d02730780ff1fec890e42d73058fbe1e72c1b6565838775ccab0c2637d0"
+      },
+      "furvus-eyebrow-01-00000021": {
+        "image_sha256": "13952c12578955b65e97204985859cf871e3a23bc8ac491187521c3c350dbbc2",
+        "label_sha256": "aba5985dffd0fd9c6a9d08941187156c1a7f9e0bafd74f09a2fd19e67e0269e0"
+      },
+      "furvus-eyebrow-01-00000041": {
+        "image_sha256": "a04bfda680d90ac1f9453a215069fdd7501056e916b0517bedd04b25a680872c",
+        "label_sha256": "f1feb509852df83ea94390071f8bb8f86e2a8532698a5f6bd0f648bd77bb6d6d"
+      },
+      "furvus-eyebrow-01-00000061": {
+        "image_sha256": "e84837f698ded6b90d5ec33096dfc65876120a1dc77f4b96ba445c7ef530b511",
+        "label_sha256": "d92bb43660fe93db95db020465f8d36f25df5afe13fe847800e65bbbcfdd1e73"
+      },
+      "furvus-eyebrow-01-00000081": {
+        "image_sha256": "f1c573b7cf2b92637dd4eb951388cdd42dc5f3dc378dd49366c13453d690d821",
+        "label_sha256": "131222c5994f0e1a5b8fb6091e4a47233ca273c353eb8f277c1bcc51affa5713"
+      },
+      "furvus-eyebrow-01-00000101": {
+        "image_sha256": "1cfe545a75ba6e2d7ed945c1e3843dc8905f7d6aa5fd35fa3243feb6d749ddc3",
+        "label_sha256": "2ce8fd95a966fec7d95c55a9bb0a62b0f654153e19543aedf8cf25be314ced8e"
+      },
+      "furvus-eyebrow-01-00000121": {
+        "image_sha256": "1fe54801431626266d5bec8678dd8d0f4fa4b0a18e520ca0db330dac3241ac62",
+        "label_sha256": "5d84c875a4e76a6947e7434df67475e4f3552fa3a4ebae9dec71a94ddbfea4f5"
+      },
+      "furvus-eyebrow-01-00000141": {
+        "image_sha256": "caa088f5fe3ade2131d0f36f895827407f21cc74c9bbf50fea3da08cfc3f03a8",
+        "label_sha256": "e934399414fe165aba82a54078f9a9366d97f7ea4d819707f60d2d86c5ba65cd"
+      },
+      "furvus-eyebrow-01-00000161": {
+        "image_sha256": "ee466837881d7279ad98161366a0ed2f7bd20bd66e4de7c1b712c29343069aeb",
+        "label_sha256": "6ed94ca6314b246ab2a15fd0e7759ca2fdb60c999e701c321a151cd859895355"
+      },
+      "furvus-eyebrow-01-00000181": {
+        "image_sha256": "8a3c67871ff4b280141f684a4706a2974bf97dc884d3a2f91709b787263bb963",
+        "label_sha256": "863f2c53a3052ad670daadb9a68a436a0b5f755c8ca7e0e234b389270a93919f"
+      },
+      "furvus-eyebrow-01-00000201": {
+        "image_sha256": "d407927532e34ec1ba877713caf27f8f66776f5ca9c7f8f38bda71c637e712b1",
+        "label_sha256": "cdb3a3940b5a28335667d04efaab4ef44e9ae70fef19e33cbfe3670644bd3e23"
+      },
+      "furvus-eyebrow-01-00000221": {
+        "image_sha256": "e0ca4a7274a6fbbfae7c0b0d9c296e391f10d71a0aaf4f15a3d2d37932c35340",
+        "label_sha256": "61bf263fa08219f29c7f95c4abbf24460b5088b1cf474649479258404d01f121"
+      },
+      "furvus-eyebrow-01-00000241": {
+        "image_sha256": "6555917bffa635c55c753a96cfa3dbec3c853c70a2a2fc2f9b45e96b034434ce",
+        "label_sha256": "f47249f4ba6f400d5c3f943081d384f942b6274e4482ff8cc684706d6019c7f7"
+      },
+      "furvus-eyebrow-01-00000261": {
+        "image_sha256": "e851f267af79bd949a254ae44e328aec4b1a6247fba5d5b1b76365dfd3edd993",
+        "label_sha256": "ce98c68c4b83df66a08a539e8a4383bca986c86b6ace7023ed5106e3a6c6d679"
+      },
+      "furvus-eyebrow-01-00000281": {
+        "image_sha256": "ab9a4a72099676940b58a770ad3c36a94aeea53ff7fea016970d2816ca9bfa64",
+        "label_sha256": "9120b9501ca99b5708a2cc34dc9196ea5eda4dcc80d38b1b414b1e6bb19b68a4"
+      },
+      "furvus-eyebrow-01-00000301": {
+        "image_sha256": "bc1e2ede27cd8905f1fc3d6ff86677cb24101218a53947c6f04330563fff77ea",
+        "label_sha256": "1f920dfdd1c26bd641e5f039e7bd8c0f888f7a9f702f2342f411a46c3894c851"
+      },
+      "furvus-eyebrow-01-00000321": {
+        "image_sha256": "17441e30444038ba99e2dd44f6eb82d6e5736f9e9b3d44b0ffff4374463409a7",
+        "label_sha256": "90f96c5c3ec3cc521b3f164708620931014b0b3214d31aba72eef39d903b73d5"
+      },
+      "furvus-eyebrow-01-00000341": {
+        "image_sha256": "6d4e38e1756e02fcdaec39b02b7a498224c2840f46d9b9201aa101a6c4a460b3",
+        "label_sha256": "815a8424c5cb7ab17580bc2231a02fcd44aedc54f94dfe626d8dc3b4d68241ab"
+      },
+      "furvus-eyebrow-01-00000361": {
+        "image_sha256": "69b023c20fe538e9759a0b20f3e15451933274d34e1bc1c95b54da8fa597cb41",
+        "label_sha256": "f1cf2e3d8ed67ace0a58d2e669c9f3fbdff6531b3035845f88c02d4a9905ae27"
+      },
+      "furvus-eyebrow-01-00000381": {
+        "image_sha256": "882025a3c7a88cbd0d295474fd6589618644d15c6451007cc73e72dacf8dd0bb",
+        "label_sha256": "8c329af984507c250642df30ebd1a29cebf01f003811a823b97a9e21a9af8287"
+      },
+      "furvus-eyebrow-01-00000401": {
+        "image_sha256": "c0d3de538d29383d62beba2827bc8024421d2c7a4520f091cc6e29e70b193f13",
+        "label_sha256": "8d48274e9514897e725ab6a02e8effd95c4fc76e7fefd8e50c70a0c6c47bf0eb"
+      },
+      "furvus-eyebrow-01-00000421": {
+        "image_sha256": "b02cad0530ba704ec57f5c0930a729b0e3d646ed507065fa76def366628873f2",
+        "label_sha256": "f3dd8fc9b1eaaa5f3f42e7709a49950c83cf19cd1360b74c24cf26a1c882b217"
+      },
+      "furvus-eyebrow-01-00000441": {
+        "image_sha256": "bb5688fed659f51df96676dc79c37c31cb7887b2f1b64a2d05825449b329b4cd",
+        "label_sha256": "29119b00f207e232a71f4c4687bd80af52d1887f88bc65ac0a90002e73ee1485"
+      },
+      "furvus-eyebrow-01-00000461": {
+        "image_sha256": "de71b7f0d0dad4ed5d627f41c2f1e08478dfe7d496833916e99a2196c0f5fb0a",
+        "label_sha256": "008c3dd8d1fa722900ec3b03b294d63712783e29767a1e9bf9779807cddb856a"
+      },
+      "furvus-eyebrow-01-00000481": {
+        "image_sha256": "7e4883a8acd23d6d96f4483c453de0fbf97e1364cb0c0be2814a0e7262509eed",
+        "label_sha256": "d22fbf2616ffbb41e84da18b0baae971c767aec96dd18e1102a609fc2bbb8fce"
+      },
+      "furvus-eyebrow-01-00000501": {
+        "image_sha256": "997430bdcd07c0f8bc790871d64eae51f2e55a3ff2c9c6fa4a9ae2ad3deb754e",
+        "label_sha256": "7c62c484e070196e7560ab05c265ccc740e3769a6aabb80c9f2cd3ae1624bed8"
+      },
+      "furvus-eyebrow-01-00000521": {
+        "image_sha256": "e902a1fcd703d8223535ee72823f017a8e8b989a19eb66d18745157f8c1d89a4",
+        "label_sha256": "d9d1a41a41ddd39123049e21d565b919370d7958d5afabf4ab84495e4fc79600"
+      },
+      "furvus-eyebrow-01-00000541": {
+        "image_sha256": "a4c4997c2c6a0278eb704c24d737604eb25963e225609edf32401aa62299a85c",
+        "label_sha256": "85b32e07c7d55a146e789856b25b911bd760105744c45ad3b732208fa637e9ae"
+      },
+      "furvus-eyebrow-01-00000561": {
+        "image_sha256": "f0e39255bfdf0972af85a03efbe1ca7f62f79765948dbe8fdde2002617f312c7",
+        "label_sha256": "19d246e8ddca965d334d17c95ddb3acad9f6b34f61ba2193858243c6330ad06a"
+      },
+      "furvus-eyebrow-01-00000581": {
+        "image_sha256": "d194a29f3b129ada0ec48efe3afc68139117e6ad701de585c3f12eb31de65f80",
+        "label_sha256": "dbee7fd25069492755f4e8966a7b7e6cbac8709791241be273f01fce1bf35e46"
+      },
+      "furvus-eyebrow-01-00000601": {
+        "image_sha256": "935b18805801ab3387e11cc57b1a3b757e2fe28b8f01a6114c155687a06e409b",
+        "label_sha256": "630a1f656c2e6fb5de0d30c11505ff691a19bc305c51b4d2c019bce4b5988aed"
+      },
+      "furvus-eyebrow-01-00000621": {
+        "image_sha256": "2deabd565bbb9e7bc3254f01a60915647a7748611d42b83158675b6254651416",
+        "label_sha256": "ab5d60d2633bb64fe694fd5d655057ce8028376e71381117e0f4e54f2d4a4d45"
+      },
+      "furvus-eyebrow-01-00000641": {
+        "image_sha256": "ee94106fb1bd487bb926dcb97fe2146aaa546b2bad7929d26150693dc96eefba",
+        "label_sha256": "f2e145e91afbb3aca08980ca1f932617b9ff3d603b5b54913e17c545d56b2ca3"
+      },
+      "furvus-eyebrow-01-00000661": {
+        "image_sha256": "ef54ffda7ffb7a76d0d94e3c6f10814637a196a36f7e24068e841f7a8a505f06",
+        "label_sha256": "635bf2804fa40b022c1dd9aa35319527861aaab94945a2b1b10e3b014c7d46a5"
+      },
+      "furvus-eyebrow-01-00000681": {
+        "image_sha256": "057e1bba4a109ab79416917ff996f2f1f0d4921d2867cc8508bf23b6a3f6d297",
+        "label_sha256": "f27d24fd90ce5b5695990084e02ef8909078692a82044bf15919baed1e962e9d"
+      },
+      "furvus-eyebrow-01-00000701": {
+        "image_sha256": "a54aca8a5b44004992fb823055fa2879c04dbae3892b5f971df223634f39991f",
+        "label_sha256": "7d3f0a4df301aa65b746fcf5a64b0078051ac3a54dca73defb7b1ca84d3b5070"
+      },
+      "furvus-eyebrow-01-00000721": {
+        "image_sha256": "9279532af2add0a3541c60cb2b5e4eba291fa3853fbf0add208c7e9d4f727163",
+        "label_sha256": "e76e97368a9dec38fb18bc6ebe9ee9b0062d0cc56f47439dda6f1056382b1222"
+      },
+      "graneledone-boreopacifica-flees-00000055": {
+        "image_sha256": "0a6c9187aa8e90ced8e860eedea4d7a69046654edb9d992a54a2eab920937d05",
+        "label_sha256": "f5c113c15466004eca9293eb16c19eaf44501c61571ffb7988473511091233e3"
+      },
+      "graneledone-boreopacifica-flees-00000220": {
+        "image_sha256": "d635c9a715511c7a2454591cb7fe430057099155d0723dbf89b4b35c94901f00",
+        "label_sha256": "ba25e33040612b9a9f88afdadfb256692bccb3300f4a2a2145c5e8739d4afb04"
+      },
+      "graneledone-boreopacifica-flees-00000385": {
+        "image_sha256": "2aa7e4395d7d4f78c38abe1838fb95be73466dfecbe67495e5ad838088d300ed",
+        "label_sha256": "ee4f01cd97ec58b8be803103c62485d5240af8f7ff75a684aa36fda7cea49271"
+      },
+      "graneledone-boreopacifica-flees-00000770": {
+        "image_sha256": "9aa000c566f919458a04713434e3383a4962c67a27fd892e61813572809ac18c",
+        "label_sha256": "a9a81d4815d78f14781b4c78cc5b7573aac2b5911a49a0e8e1cab692e9414bfc"
+      },
+      "graneledone-boreopacifica-flees-00000825": {
+        "image_sha256": "409a19e203a4e48227655cb995709497239fb7de6f1eda7e8235ba839f372576",
+        "label_sha256": "57ba5a0aefe71b4f5a07a47bea53ccc068dc940f31e11dcd18a69d746275fdce"
+      },
+      "graneledone-boreopacifica-flees-00000880": {
+        "image_sha256": "59a77c5291ad56b88ad582f52f4ae9161d94d57f7e8f5a3f68941af7038773c5",
+        "label_sha256": "9803b08fdd922087c891f38ae445ab293081d4159a8e331327d7c9fc0ad7baa3"
+      },
+      "graneledone-boreopacifica-flees-00000990": {
+        "image_sha256": "7aad8912a603f8ef2d77926a1cd22ba79c63369e7e9816c0b1be6fef98f1e404",
+        "label_sha256": "c04299f4ccec680f7a1e1cee803e907e5edf3e7030f07089c47eece8c2e7dba0"
+      },
+      "graneledone-boreopacifica-flees-00001045": {
+        "image_sha256": "945f96a37af892da97121c907ee27f2120ec01989e9f411ede5aaf13895e3195",
+        "label_sha256": "b72c127abf304ff9e0673402c4e3f440a7bd42139a66f87bf277655adeb6825b"
+      }
+    }
+  },
+  "training_fingerprints": {
+    "video-only": "121b19057f7bea14412bccbc1b9ac41a97f55d5367a35d5e5fbeda117796a2e6",
+    "video-plus-hard-clips": "d7189cdcdea3e3cb7a760ac6805b29ed9373cc4c2c14f4ed07814ab663d3eea1"
+  },
+  "review_evidence_sha256": "961be78ecd4a48c2a181b70ad62ef30283cba46e4e4dbc9f4f65b4cb5b62e8e8",
+  "reviewed_sample_metrics": {
+    "sampled_frames": 72,
+    "boxed_frames": 58,
+    "abstained_frames": 14,
+    "negative_frames": 0,
+    "admitted_frames": 38,
+    "admitted_boxes": 38,
+    "admitted_box_area_fraction": {
+      "min": 0.004870876736111111,
+      "median": 0.03374662422839506,
+      "max": 0.828125
+    },
+    "admitted_frames_below_small_threshold": 6
+  },
+  "selection_rule": "Admit the review's admitted frames: 38 reviewed hard-clip frames from three training-permitted recording groups, the largest count that keeps 270 matched optimizer updates against the 37-frame video-only arm.",
+  "epochs": {
+    "video-only": 30,
+    "video-plus-hard-clips": 15
+  },
+  "minibatches_per_epoch": {
+    "video-only": 9,
+    "video-plus-hard-clips": 18
+  },
+  "matched_optimizer_updates": 270,
+  "hard_clip_frames": [
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "d2cdbdfd6b5cb3090039f015deb3b457ec89536e80144a92c4577d81ed852934",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          760,
+          462,
+          1050,
+          645
+        ]
+      ],
+      "note": "Long pale arm extends left of the coloured tissue.",
+      "phash": "47359b8b7e24c10b"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 26,
+      "timestamp_s": 0.8675333333333334,
+      "sha256": "922edf00e6ebe3ff33aa480a131302993e4c2e33b2346bf32e95ec0459711ebb",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          756,
+          434,
+          1057,
+          628
+        ]
+      ],
+      "note": "",
+      "phash": "47319b837766c00f"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 52,
+      "timestamp_s": 1.7350666666666668,
+      "sha256": "a7978534685ef2dc946f4adf97dfba81c5188fd83a69be2027dc2c404acdfd88",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          793,
+          452,
+          1055,
+          616
+        ]
+      ],
+      "note": "",
+      "phash": "6333ba037e61c10f"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 78,
+      "timestamp_s": 2.6026000000000002,
+      "sha256": "dac35a8952fb9fb1908210bdb12b29300e1d52f12969737ace1b982adc4e6d0e",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          715,
+          432,
+          1004,
+          576
+        ]
+      ],
+      "note": "",
+      "phash": "56309b037c67c31e"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 104,
+      "timestamp_s": 3.4701333333333335,
+      "sha256": "aa0d04d84cdfb221e896a2725b5108d7838b0ce9ebd743b84e34723cc6ecb90f",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          752,
+          432,
+          1036,
+          602
+        ]
+      ],
+      "note": "",
+      "phash": "7e32a886766f8318"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 130,
+      "timestamp_s": 4.337666666666666,
+      "sha256": "220e81f74bf9ff6f950fca9ad65dff0553f9adacf32c8c4ed557bc7ffdf8b1dc",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          812,
+          430,
+          1056,
+          608
+        ]
+      ],
+      "note": "",
+      "phash": "76329a06704fd69c"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 156,
+      "timestamp_s": 5.2052000000000005,
+      "sha256": "c25d232599d9fe3eb65780fc4311566aa9675ab299d69e2baf47887b2ee82b86",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          798,
+          426,
+          1070,
+          582
+        ]
+      ],
+      "note": "",
+      "phash": "7e30ae0670c7da98"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 182,
+      "timestamp_s": 6.072733333333334,
+      "sha256": "321e9d9de388acfb531fdf00403eff895bb7537e8ba385bfdc76fea2d8b06b35",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          818,
+          420,
+          1080,
+          582
+        ]
+      ],
+      "note": "",
+      "phash": "7e309c0678c79ab8"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 208,
+      "timestamp_s": 6.940266666666667,
+      "sha256": "8cccd3404f9a18432aa02019a464b899a98058e7818c1443a0eff9ddddf17166",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          792,
+          474,
+          1000,
+          644
+        ]
+      ],
+      "note": "",
+      "phash": "7e30bc0670cf9a38"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 234,
+      "timestamp_s": 7.8078,
+      "sha256": "e3928340eddfcc99a8d31787eabf5c2616c227a35390a28b51b4318c66fac81c",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          721,
+          496,
+          924,
+          684
+        ]
+      ],
+      "note": "Partial view after a camera zoom; extent estimated.",
+      "phash": "7c20bc44708fde39"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 260,
+      "timestamp_s": 8.675333333333333,
+      "sha256": "c9bb2d49448868be1209a86279c1131700916ca73d18d98a9389d1191db2fc2b",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          682,
+          515,
+          923,
+          678
+        ]
+      ],
+      "note": "",
+      "phash": "7c249e0761ce163b"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 286,
+      "timestamp_s": 9.542866666666667,
+      "sha256": "6142243432ec3c86c705944eb58b235390ee613c39f98c8fa8a7eda25ed697bb",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          730,
+          498,
+          968,
+          688
+        ]
+      ],
+      "note": "",
+      "phash": "7d219c0663ce95a3"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 312,
+      "timestamp_s": 10.410400000000001,
+      "sha256": "28326c5eff7f47142c3c25f85bf0038eec54ca539b7f06fb2cc9bcdfc823003c",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          756,
+          534,
+          987,
+          716
+        ]
+      ],
+      "note": "",
+      "phash": "7c21845d639a9673"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 338,
+      "timestamp_s": 11.277933333333333,
+      "sha256": "5bfd135dbf67a61ee7d865f62af3a4f4bba3e3010467c1d17b49eecc5172148b",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          730,
+          529,
+          1012,
+          735
+        ]
+      ],
+      "note": "",
+      "phash": "7d25842f63c89633"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 364,
+      "timestamp_s": 12.145466666666668,
+      "sha256": "0290fa0c5cb010aecdf622128fa3e0eba957d5304a75f638f10831b6c64a0ff3",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          749,
+          503,
+          1024,
+          706
+        ]
+      ],
+      "note": "",
+      "phash": "7d218c2c67d89c71"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 390,
+      "timestamp_s": 13.013,
+      "sha256": "996d66ce80b71bfa58e5bd56c6dfdf6328127365ad27c5c160a91f77f7cbd3d1",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          702,
+          473,
+          1032,
+          700
+        ]
+      ],
+      "note": "",
+      "phash": "7925842d67489c77"
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_frame": 416,
+      "timestamp_s": 13.880533333333334,
+      "sha256": "4ad295db0a1da84f5c9d213c5163759cbebcd4870ace5f27cd1c35c4322a32b8",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          728,
+          487,
+          1050,
+          689
+        ]
+      ],
+      "note": "",
+      "phash": "71218d3d674f1835"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 55,
+      "timestamp_s": 1.8351666666666666,
+      "sha256": "59c9725473ac9140556bce3d1247e6379ae09869ff1081338ab961bbbb370e7b",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          400,
+          110,
+          1150,
+          645
+        ]
+      ],
+      "note": "",
+      "phash": "77cc49e333198cc8"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 220,
+      "timestamp_s": 7.3406666666666665,
+      "sha256": "c95662ad44dc0402051520faeb8f8faa0451a82a2c793df92407d6a4c6323c44",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          590,
+          0,
+          1430,
+          530
+        ]
+      ],
+      "note": "Upper arms leave the frame top; box is the visible extent.",
+      "phash": "61d999a6648cd963"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 385,
+      "timestamp_s": 12.846166666666667,
+      "sha256": "a624849e550461185e93d8613bbd11068d5693d6b99f3157bfa5a03671d06515",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          620,
+          170,
+          1900,
+          1070
+        ]
+      ],
+      "note": "Extent cut by the frame edge on the right and bottom.",
+      "phash": "638f2cb243ac4cd9"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 770,
+      "timestamp_s": 25.692333333333334,
+      "sha256": "b6f2b8717070ac46d13a2da32058337a8d68a3815f8c0a619b17a2a679a5114d",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          1080,
+          250,
+          1720,
+          500
+        ]
+      ],
+      "note": "Swimming animal with extended arms, fully inside the frame.",
+      "phash": "545d73122c6d13f1"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 825,
+      "timestamp_s": 27.5275,
+      "sha256": "e1c0b2f0fbd13257a9f2679915fc7eb26bcf5da6dfa2dd7c266e961968bd1454",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          1080,
+          380,
+          1720,
+          620
+        ]
+      ],
+      "note": "",
+      "phash": "5a75352a4ab5b44a"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 880,
+      "timestamp_s": 29.362666666666666,
+      "sha256": "58cf6f786fd58a5d38b79c740927babb0d492fae98e8e7a26815bfc032d41cb1",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          1400,
+          600,
+          1920,
+          1000
+        ]
+      ],
+      "note": "Swimming animal entering from the right edge.",
+      "phash": "547d28b55aa55aa1"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 990,
+      "timestamp_s": 33.033,
+      "sha256": "416646eb7528c746b9f5d288e136fd60656442892546fa3c9f82b895ee3d619c",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          1180,
+          470,
+          1920,
+          1000
+        ]
+      ],
+      "note": "",
+      "phash": "5c721aa4b55aa5d4"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-flees",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "source_frame": 1045,
+      "timestamp_s": 34.86816666666667,
+      "sha256": "5fe3ff450faaf00f4f2d50f4e17ba2ff9907cb02a153c49ad08f6efed0945b61",
+      "width": 1920,
+      "height": 1080,
+      "boxes_xyxy": [
+        [
+          1000,
+          240,
+          1920,
+          1000
+        ]
+      ],
+      "note": "",
+      "phash": "53762469b4b66968"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 466,
+      "timestamp_s": 15.548866666666667,
+      "sha256": "33586a5ae01c86a5f4ff6e3f18d8fb774abf4f862f220e034ea732ed3d7405a7",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          968,
+          145,
+          1042,
+          218
+        ]
+      ],
+      "note": "Small animal resting on the edge of a large sponge.",
+      "phash": "611a399667c26ce6"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 582,
+      "timestamp_s": 19.4194,
+      "sha256": "cd0fa5cfd90eb3819c70f63f54093afad9b55fef2dd6439303031c38c534dab0",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          985,
+          490,
+          1085,
+          600
+        ]
+      ],
+      "note": "",
+      "phash": "7f9e9f84609a6182"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 698,
+      "timestamp_s": 23.289933333333334,
+      "sha256": "8476700554508e78f6a6f72f3e827ff64c5a0746aead349ec2f67a13cf093a58",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          900,
+          250,
+          1010,
+          350
+        ]
+      ],
+      "note": "",
+      "phash": "7997810f825e4b4b"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 815,
+      "timestamp_s": 27.193833333333334,
+      "sha256": "4fa2ca7df6501f8cbc05552c276ddb9cdd6fc6fac1a4d819992311ea7e0a1cb9",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          1030,
+          140,
+          1140,
+          240
+        ]
+      ],
+      "note": "",
+      "phash": "716f958c96ca7284"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1048,
+      "timestamp_s": 34.968266666666665,
+      "sha256": "6422b6de91b3a7896e4595c20749e04f70eaa0f44ac2b56423eed21f2c71cd45",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          320,
+          285,
+          400,
+          360
+        ]
+      ],
+      "note": "Small animal on the sponge surface; sponge is not labelled.",
+      "phash": "37c10b655c37c83a"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1164,
+      "timestamp_s": 38.8388,
+      "sha256": "23fb03464f970de31c55feea75947269b167d79935b24bf77a92420457141d2e",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          355,
+          290,
+          430,
+          355
+        ]
+      ],
+      "note": "",
+      "phash": "36c30309b26fcd33"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1280,
+      "timestamp_s": 42.70933333333333,
+      "sha256": "38bc0a298dd4d8b67ca7b36d3aa576f80442b33ca05660ce597071ce0398e8c4",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          345,
+          290,
+          420,
+          360
+        ]
+      ],
+      "note": "",
+      "phash": "32e3c91dc138f4e1"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1397,
+      "timestamp_s": 46.61323333333333,
+      "sha256": "14c6b4ab9337642ab679d6c6c3b1286e20d1eff7afbbdea14855a1695fe5d68e",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          425,
+          180,
+          492,
+          247
+        ]
+      ],
+      "note": "",
+      "phash": "35ebc8ba250972e4"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1513,
+      "timestamp_s": 50.48376666666667,
+      "sha256": "4da71d4bb84e3fa32f69c606e0a39cfcbd431696e7eb82c6b0be0b6eb02c2f5a",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          455,
+          432,
+          522,
+          502
+        ]
+      ],
+      "note": "",
+      "phash": "2591663696e8baac"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1629,
+      "timestamp_s": 54.3543,
+      "sha256": "df1a3dc75ddc487501b3d36f5c45efb3cfb805064190ab0aa603689c91091040",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          338,
+          245,
+          502,
+          378
+        ]
+      ],
+      "note": "",
+      "phash": "50be9e85609b9c33"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1746,
+      "timestamp_s": 58.2582,
+      "sha256": "8a2710eeb5b6351108460d027fbfe8cdf89693536adc1833d5cdf61b739ae66b",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          318,
+          255,
+          482,
+          385
+        ]
+      ],
+      "note": "",
+      "phash": "518e8da0e7f0d919"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 1862,
+      "timestamp_s": 62.12873333333334,
+      "sha256": "d1681a2cd0663d85130d82a7ae0d0ad5b31e7e13298229ee9770b87c980ae62a",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          310,
+          190,
+          405,
+          290
+        ]
+      ],
+      "note": "",
+      "phash": "71859d63b0e6c853"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_frame": 2561,
+      "timestamp_s": 85.45203333333333,
+      "sha256": "7c246427eb02ef07b3aef2ec41b0aa7835e67d981b462d5e1340eeb52d6804bf",
+      "width": 1280,
+      "height": 720,
+      "boxes_xyxy": [
+        [
+          445,
+          425,
+          570,
+          525
+        ]
+      ],
+      "note": "Title caption overlay crosses the lower half of the frame.",
+      "phash": "62d898a7b59a9c52"
+    }
+  ],
+  "duplicate_check": {
+    "video_frames_checked": {
+      "train": 725,
+      "val": 257,
+      "test": 172
+    },
+    "including_video_test_integrity_only": true,
+    "minimum_cross_clip_perceptual_distance": 16,
+    "minimum_within_clip_perceptual_distance": 4,
+    "minimum_frame_stride_within_clip": {
+      "caribbean-dwarf-octopus-260622": 26,
+      "flapjack-octopus-seafloor": 116,
+      "graneledone-boreopacifica-flees": 55
+    },
+    "perceptual_rejection_distance": 5,
+    "recording_group_overlaps": 0,
+    "exact_duplicates": 0,
+    "near_duplicates_at_threshold": 0
+  }
+}
