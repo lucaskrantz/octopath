@@ -1,6 +1,7 @@
 # T-022 — Bound seed variance on the overlay-free hard-clip arm
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M2
 **Priority:** normal
 **Safe to build:** yes
