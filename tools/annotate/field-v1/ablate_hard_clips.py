@@ -344,13 +344,14 @@ def score_delta(control: dict, supplemented: dict) -> dict:
     return {**diff(control, supplemented, ("ap50", "ap50_95")), "operating_points_iou50": matched}
 
 
-def replay(dataset: Path, output: Path, arm: str) -> dict:
+def replay(dataset: Path, output: Path, arm: str, weights: str = "best") -> dict:
     """Replay ByteTrack with the audited per-clip camera policy over the development split."""
     from track_audit import TrackingScore, score_clip
 
     from compare_detectors import RFDETRDetector
 
     resolved = yaml.safe_load((output / arm / "training/train_config.yaml").read_text())
+    checkpoint = output / arm / f"training/weights/{weights}.pt"
 
     class ForecastReplay(TrackingScore):
         def __init__(self) -> None:
@@ -374,7 +375,7 @@ def replay(dataset: Path, output: Path, arm: str) -> dict:
     )
     if config.tracker.backend != "bytetrack":
         raise ValueError("expected the audited ByteTrack backend")
-    detector = RFDETRDetector(output / arm / "training/weights/best.pt", config.detector.confidence)
+    detector = RFDETRDetector(checkpoint, config.detector.confidence)
     clips, counters = {}, {}
     for asset in development:
         clip = asset.asset_id.removeprefix("field-v1-")
@@ -400,7 +401,8 @@ def replay(dataset: Path, output: Path, arm: str) -> dict:
     report = {
         "schema_version": 1,
         "arm": arm,
-        "checkpoint_sha256": checksum(output / arm / "training/weights/best.pt"),
+        "weights": weights,
+        "checkpoint_sha256": checksum(checkpoint),
         "resolved_training_epochs": resolved.get("epochs"),
         "camera_policy": {
             clip: audited["clips"][clip]["audited_camera_mode"] for clip in clips
@@ -414,7 +416,8 @@ def replay(dataset: Path, output: Path, arm: str) -> dict:
             "forecast_suppression_counts": dict(suppression),
         },
     }
-    write_json(output / f"replay-{arm}.json", report)
+    suffix = "" if weights == "best" else f"-{weights}"
+    write_json(output / f"replay-{arm}{suffix}.json", report)
     return report
 
 
@@ -614,6 +617,7 @@ def main() -> None:
     run.add_argument("--checkpoint", type=Path, required=True)
     replay_cmd = commands.add_parser("replay")
     replay_cmd.add_argument("--arm", choices=(*ARMS, SECONDARY_ARM), required=True)
+    replay_cmd.add_argument("--weights", choices=("best", "last"), default="best")
     commands.add_parser("report")
     args = parser.parse_args()
     cv2.setNumThreads(1)
@@ -623,8 +627,9 @@ def main() -> None:
     elif args.command == "run":
         run_arm(args.dataset, args.checkpoint, args.output, args.arm)
     elif args.command == "replay":
-        replay(args.dataset, args.output, args.arm)
-        print(args.output / f"replay-{args.arm}.json")
+        replay(args.dataset, args.output, args.arm, args.weights)
+        suffix = "" if args.weights == "best" else f"-{args.weights}"
+        print(args.output / f"replay-{args.arm}{suffix}.json")
     else:
         report(args.dataset, args.output)
         print(args.output / "report.json")
