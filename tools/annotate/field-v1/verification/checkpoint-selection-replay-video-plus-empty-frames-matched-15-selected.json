@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "arm": "video-plus-empty-frames-matched-15",
+  "weights": "best",
+  "checkpoint_sha256": "5c2dca6f25244c89a99b94ff88e005f832c7c6da89f578b6c4953f1ebe4bbc73",
+  "resolved_training_epochs": 15,
+  "camera_policy": {
+    "reef-exit": "stabilized",
+    "observatory-kelp": "static",
+    "red-sea-camouflage": "stabilized",
+    "mimic-reappearance": "stabilized"
+  },
+  "tracker": {
+    "backend": "bytetrack",
+    "high_confidence": 0.5,
+    "low_confidence": 0.1,
+    "high_match_iou": 0.25,
+    "low_match_iou": 0.3,
+    "minimum_confirmed_observations": 3,
+    "lost_seconds": 0.8,
+    "appearance_weight": 0.35
+  },
+  "camera_modes_source": "30cc5636c818c24ec7c2f6c9cdd558bc08528ba44c3c658dd83cba79658b1483",
+  "clips": {
+    "reef-exit": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 128,
+        "false_positives": 0,
+        "reviewed_frames": 150,
+        "ground_truth_instances": 128,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 128,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "116bab5e524d392f059ba068ddf90d95e9527795abd31c22110edf7f2e1836e7",
+      "mantle_motion": [
+        {
+          "clip": "reef-exit",
+          "track_id": 0,
+          "condition": "arm_motion_near_stationary_mantle",
+          "points": {
+            "10": [
+              1112,
+              384
+            ],
+            "20": [
+              1117,
+              395
+            ],
+            "29": [
+              1123,
+              379
+            ]
+          },
+          "mantle_end_displacement_px": 12.819850535145367,
+          "box_end_displacement_px": 39.66152400030705,
+          "mantle_peak_displacement_px": 12.998756187391436,
+          "box_peak_displacement_px": 39.66152400030705,
+          "peak_box_mantle_disagreement_px": 30.772018267517517
+        },
+        {
+          "clip": "reef-exit",
+          "track_id": 0,
+          "condition": "body_locomotion_swim_exit",
+          "points": {
+            "59": [
+              1197,
+              331
+            ],
+            "64": [
+              1267,
+              293
+            ],
+            "69": [
+              1304,
+              267
+            ],
+            "74": [
+              1395,
+              211
+            ],
+            "79": [
+              1520,
+              141
+            ]
+          },
+          "available": false,
+          "unavailable_mark": 59,
+          "unavailable_reason": "reference_warmup"
+        }
+      ]
+    },
+    "observatory-kelp": {
+      "audited_camera_mode": "static",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 15,
+        "false_positives": 0,
+        "reviewed_frames": 24,
+        "ground_truth_instances": 15,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 15,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "76e133dd11ca0e6da144e6062550e31a20da2fd8372b314314341de1464b983a",
+      "mantle_motion": []
+    },
+    "red-sea-camouflage": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 38,
+        "false_positives": 0,
+        "reviewed_frames": 38,
+        "ground_truth_instances": 38,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 38,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "f4838f501ead5227b837568569c5f6c679cba77437abf22489c3f44d060cd796",
+      "mantle_motion": []
+    },
+    "mimic-reappearance": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 27,
+        "false_positives": 0,
+        "reviewed_frames": 40,
+        "ground_truth_instances": 27,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 27,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "f524b43343a3d78c847e6bca0d8c4fbc65f6d5f56172b9874b7b2620d09c1290",
+      "mantle_motion": []
+    }
+  },
+  "all_clips": {
+    "metrics": {
+      "reviewed_frames": 252,
+      "ground_truth_instances": 208,
+      "matched_instances": 0,
+      "false_positives": 0,
+      "misses": 208,
+      "identity_switches": 0,
+      "fragmentations": 0,
+      "instance_recall": 0.0
+    },
+    "forecast_history": {
+      "reference_instances": 208,
+      "matched_instances": 0,
+      "matched_history_ready": 0,
+      "reviewed_track_records": 0,
+      "history_ready_track_records": 0
+    },
+    "forecast_suppression_counts": {}
+  }
+}

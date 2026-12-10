@@ -62,6 +62,25 @@ OPERATING_POINT_FIELDS = (
     "small_box_recall",
     "camouflage_recall",
 )
+# The quantities the ticket asks about: confidence-0.50 precision and recall, the confidence-0.10
+# operating point, the empty-frame, small and camouflage strata, and matched forecast histories.
+COMPARED_SCALARS = (
+    "ap50",
+    "ap50_95",
+    "precision@0.50",
+    "recall@0.50",
+    "true_positives@0.50",
+    "precision@0.10",
+    "recall@0.10",
+    "true_positives@0.10",
+    "false_positives_on_negative_frames@0.50",
+    "false_positives_on_negative_frames@0.10",
+    "matched_small_boxes@0.50",
+    "matched_small_boxes@0.10",
+    "matched_camouflage_boxes@0.50",
+    "matched_camouflage_boxes@0.10",
+)
+COMPARED_TRACKING = ("matched_instances", "matched_forecast_ready_histories")
 
 # The two submitted supplement cohorts, rebuilt through their own prepare paths.
 COHORTS = {
@@ -372,23 +391,49 @@ def scalars(quality: dict) -> dict:
     return row
 
 
+def distance(control: float | int | None, treatment: float | int | None) -> float | None:
+    """Absolute gap to the control, undefined when either side has no value at that threshold."""
+    if control is None or treatment is None:
+        return None
+    return abs(treatment - control)
+
+
 def tracking(entry: dict) -> dict:
+    def totals(metrics: dict, history: dict, suppression: dict) -> dict:
+        return {
+            "matched_instances": metrics["matched_instances"],
+            "ground_truth_instances": metrics["ground_truth_instances"],
+            "false_positives": metrics["false_positives"],
+            "misses": metrics["misses"],
+            "matched_forecast_ready_histories": history["matched_history_ready"],
+            "forecast_suppression_counts": suppression,
+        }
+
     return {
         "weights": entry["weights"],
         "checkpoint_sha256": entry["checkpoint_sha256"],
         "per_clip": {
             clip: {
                 "audited_camera_mode": value["audited_camera_mode"],
-                "matched_instances": value["forecast_history"]["matched_instances"],
-                "ground_truth_instances": value["forecast_history"]["reference_instances"],
-                "matched_forecast_ready_histories": value["forecast_history"][
-                    "matched_history_ready"
-                ],
-                "forecast_suppression_counts": value["forecast_suppression_counts"],
+                **totals(
+                    {
+                        "matched_instances": value["forecast_history"]["matched_instances"],
+                        "ground_truth_instances": value["forecast_history"]["reference_instances"],
+                        "false_positives": value["metrics"]["false_positives"],
+                        "misses": value["metrics"]["misses"],
+                    },
+                    value["forecast_history"],
+                    value["forecast_suppression_counts"],
+                ),
+                "mantle_motion": value.get("mantle_motion", []),
             }
             for clip, value in entry["clips"].items()
         },
-        "all_clips": entry["all_clips"],
+        "all_clips": totals(
+            entry["all_clips"]["metrics"],
+            entry["all_clips"]["forecast_history"],
+            entry["all_clips"]["forecast_suppression_counts"],
+        ),
     }
 
 
@@ -550,13 +595,11 @@ def report(dataset: Path, output: Path) -> None:
     control_scalars = development[CONTROL_FIT][PRIMARY_RULE]["scalars"]
     instrument = {
         "control_fit": CONTROL_FIT,
-        "control_development_selected_quality": development[CONTROL_FIT][PUBLISHED_RULE][
-            "quality"
-        ],
-        "control_final_epoch_quality": development[CONTROL_FIT][PRIMARY_RULE]["quality"],
-        "t014_control_quality": stills["development"][CONTROL]["quality"],
-        "t017_control_quality": t017["development"][CONTROL]["quality"],
-        "t018_control_quality": t018["development"][CONTROL]["quality"],
+        "control_at_published_selection": scalars(development[CONTROL_FIT][PUBLISHED_RULE]["quality"]),
+        "control_at_final_epoch": scalars(development[CONTROL_FIT][PRIMARY_RULE]["quality"]),
+        "t014_control": scalars(stills["development"][CONTROL]["quality"]),
+        "t017_control": scalars(t017["development"][CONTROL]["quality"]),
+        "t018_control": scalars(t018["development"][CONTROL]["quality"]),
         "same_quality_as_t018": development[CONTROL_FIT][PUBLISHED_RULE]["quality"]
         == t018["development"][CONTROL]["quality"],
         "same_per_clip_as_t018": development[CONTROL_FIT][PUBLISHED_RULE]["per_clip"]
@@ -610,7 +653,7 @@ def report(dataset: Path, output: Path) -> None:
         ):
             raise ValueError(f"the {name} arm did not reproduce the report it was published in")
         instrument["supplement_reproduction"][fit] = {
-            "published_report": str(spec["published_report"].relative_to(REVIEW.parent.parent)),
+            "published_report": str(spec["published_report"].relative_to(REVIEW.parents[2])),
             "same_quality": True,
             "same_per_clip": True,
             "same_observations": True,
@@ -735,6 +778,81 @@ def report(dataset: Path, output: Path) -> None:
         for rule in (PRIMARY_RULE, PUBLISHED_RULE)
     }
 
+    # Does removing the early selection move each supplement toward the video-only control?
+    verdict = {}
+    for name in (n for n, s in FITS.items() if s["role"] == "primary-supplement"):
+        rows = {}
+        for key in COMPARED_SCALARS:
+            rows[key] = {
+                rule: (
+                    development[CONTROL_FIT][rule]["scalars"][key],
+                    development[name][rule]["scalars"][key],
+                )
+                for rule in (PUBLISHED_RULE, PRIMARY_RULE)
+            }
+        for key in COMPARED_TRACKING:
+            rows[key] = {
+                rule: (
+                    replays[f"{CONTROL_FIT}:{rule}"]["all_clips"][key],
+                    replays[f"{name}:{rule}"]["all_clips"][key],
+                )
+                for rule in (PUBLISHED_RULE, PRIMARY_RULE)
+            }
+        compared = {}
+        for key, values in rows.items():
+            published = distance(*values[PUBLISHED_RULE])
+            final = distance(*values[PRIMARY_RULE])
+            if published is None or final is None:
+                movement = "unavailable"
+            elif final < published:
+                movement = "toward-control"
+            elif final > published:
+                movement = "away-from-control"
+            else:
+                movement = "unchanged"
+            compared[key] = {
+                "control_at_published_selection": values[PUBLISHED_RULE][0],
+                "control_at_final_epoch": values[PRIMARY_RULE][0],
+                "supplement_at_published_selection": values[PUBLISHED_RULE][1],
+                "supplement_at_final_epoch": values[PRIMARY_RULE][1],
+                "distance_at_published_selection": published,
+                "distance_at_final_epoch": final,
+                "movement": movement,
+            }
+        verdict[name] = {
+            "arm": FITS[name]["arm"],
+            "control_fit": CONTROL_FIT,
+            "updates_at_control_checkpoint": fits[CONTROL_FIT]["updates_at_final_checkpoint"],
+            "updates_at_published_selection": fits[name]["updates_at_selected_checkpoint"],
+            "updates_at_final_epoch": fits[name]["updates_at_final_checkpoint"],
+            "distance_to_control": compared,
+            **{
+                movement: sorted(
+                    key for key, row in compared.items() if row["movement"] == movement
+                )
+                for movement in (
+                    "toward-control",
+                    "away-from-control",
+                    "unchanged",
+                    "unavailable",
+                )
+            },
+        }
+
+    differences = {
+        name: {
+            key: [backends[CONTROL_FIT][key], backends[name][key]]
+            for key in backends[CONTROL_FIT]
+            if backends[CONTROL_FIT][key] != backends[name][key]
+        }
+        for name in FITS
+        if name != CONTROL_FIT
+    }
+    for name, differing in differences.items():
+        expected = {"epochs", "patience"} if FITS[name]["epochs"] != FITS[CONTROL_FIT]["epochs"] else set()
+        if set(differing) != expected:
+            raise ValueError(f"{name} resolved trainer options differ unexpectedly: {differing}")
+
     control_scores = read_json(output / "fits" / CONTROL_FIT / SCORE_DIRS[PRIMARY_RULE] / "scores.json")
     write_json(
         output / "report.json",
@@ -750,10 +868,12 @@ def report(dataset: Path, output: Path) -> None:
             "selection_rules": SELECTION_RULES,
             "fits": fits,
             "resolved_backends": backends,
+            "resolved_backend_differences_vs_control": differences,
             "development": development,
             "comparisons": comparisons,
             "tracking_replay": replays,
             "tracking_deltas": tracking_deltas,
+            "verdict": verdict,
             "instrument_check": instrument,
             "split_reservation": split_reservation(cohorts),
             "cohort_rebuild": rebuilt,

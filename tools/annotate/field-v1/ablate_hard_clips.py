@@ -391,6 +391,7 @@ def replay(dataset: Path, output: Path, arm: str, weights: str = "best") -> dict
             "forecast_history": entry["forecast_history"],
             "forecast_suppression_counts": dict(replay_score.suppression),
             "detector_observations_fingerprint": summary["detector_observations_fingerprint"],
+            "mantle_motion": summary["mantle_motion"],
         }
         counters[clip] = replay_score
     total: Counter = Counter()

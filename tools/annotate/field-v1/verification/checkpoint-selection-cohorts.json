@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "cohorts": {
+    "hard-clips": {
+      "committed_sha256": "d0625704f007f8bf5f6bee7a026a5c88a624ba0d913ee6df92022d38f7c1817c",
+      "rebuilt_sha256": "d0625704f007f8bf5f6bee7a026a5c88a624ba0d913ee6df92022d38f7c1817c",
+      "byte_identical_to_committed": true,
+      "rebuilt_in_this_run": true,
+      "version": "field-v1-t018-hard-clip-overlays-v1",
+      "review_evidence_sha256": "e9b928a6372556d6004a1e7d3e8a1ca81a862ad68c53bd3f45590784752f27dc",
+      "supplement_arm": "video-plus-hard-clips",
+      "supplement_frames": 37,
+      "training_frames": {
+        "video-only": 37,
+        "video-plus-hard-clips": 74
+      },
+      "development_frames": 23,
+      "duplicate_check": {
+        "video_frames_checked": {
+          "train": 725,
+          "val": 257,
+          "test": 172
+        },
+        "including_video_test_integrity_only": true,
+        "minimum_cross_clip_perceptual_distance": 16,
+        "minimum_within_clip_perceptual_distance": 4,
+        "minimum_frame_stride_within_clip": {
+          "caribbean-dwarf-octopus-260622": 26,
+          "flapjack-octopus-seafloor": 116,
+          "graneledone-boreopacifica-flees": 55
+        },
+        "perceptual_rejection_distance": 5,
+        "recording_group_overlaps": 0,
+        "exact_duplicates": 0,
+        "near_duplicates_at_threshold": 0
+      },
+      "rights_check": {
+        "recording_groups": [
+          "commons-caribbean-dwarf-octopus-260622",
+          "commons-noaa-flapjack-octopus-seafloor",
+          "commons-noaa-graneledone-boreo-ifica-flees"
+        ],
+        "frames": 37,
+        "training_permitted_frames": 37,
+        "license_verified_frames": 37,
+        "frames_in_field_v1_split": 0,
+        "recording_groups_in_field_v1_split": []
+      }
+    },
+    "empty-frames": {
+      "committed_sha256": "5dfb283a21ce06d33e7bf6bc6e85205ee03ba76498572ebc0d9c0f9441efaca3",
+      "rebuilt_sha256": "5dfb283a21ce06d33e7bf6bc6e85205ee03ba76498572ebc0d9c0f9441efaca3",
+      "byte_identical_to_committed": true,
+      "rebuilt_in_this_run": true,
+      "version": "field-v1-t020-empty-intervals-v1",
+      "review_evidence_sha256": "203bb1657c368222879747585c99b5f1b99238bc8286536af30624eb2b674c3c",
+      "supplement_arm": "video-plus-empty-frames",
+      "supplement_frames": 38,
+      "training_frames": {
+        "video-only": 37,
+        "video-plus-empty-frames": 75
+      },
+      "development_frames": 23,
+      "duplicate_check": {
+        "video_frames_checked": {
+          "train": 725,
+          "val": 257,
+          "test": 172
+        },
+        "including_video_test_integrity_only": true,
+        "minimum_cross_clip_perceptual_distance": 14,
+        "minimum_within_clip_perceptual_distance": 0,
+        "minimum_frame_stride_within_clip": {
+          "figshare-1558261-beh-3313-supp-ary-video-1": 7,
+          "figshare-1558261-beh-3313-supp-ary-video-2": 23
+        },
+        "perceptual_rejection_distance": 5,
+        "recording_group_overlaps": 0,
+        "exact_duplicates": 0,
+        "near_duplicates_at_threshold": 0
+      },
+      "rights_check": {
+        "recording_groups": [
+          "figshare-1558261"
+        ],
+        "frames": 38,
+        "training_permitted_frames": 38,
+        "license_verified_frames": 38,
+        "frames_in_field_v1_split": 0,
+        "recording_groups_in_field_v1_split": []
+      }
+    }
+  }
+}
