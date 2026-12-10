@@ -1,6 +1,7 @@
 # T-020 — Harvest explicit empty-interval negatives and measure false-positive control
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-10
 **Milestone:** M2
 **Priority:** normal
 **Safe to build:** yes
