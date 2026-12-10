@@ -7,6 +7,9 @@ camouflaged boxes and 21 more false positives on empty frames. The equal-epoch r
 the same checkpoint and reproduced every score, so the loss is not an artefact of the shorter
 schedule. [Follow-ups](#follow-ups) · [Paired metrics](../tools/annotate/field-v1/verification/hard-clips-ablation-report.json)
 
+Overlay-corrected repeat: painting the broadcast logo and captions out of the same cohort keeps
+the confidence-0.50 recall loss but restores most tracking continuity. [Overlay-free ablation](field-hard-clip-overlays.md)
+
 ## Development results
 
 The control arm is the T-014 video-only recipe: the 37 prepared Furvus eyebrow frames, 30
