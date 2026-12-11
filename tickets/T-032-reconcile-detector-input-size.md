@@ -1,6 +1,7 @@
 # T-032 — Reconcile the detector input size between the CLI and the field reports
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M5
 **Priority:** normal
 **Safe to build:** yes
