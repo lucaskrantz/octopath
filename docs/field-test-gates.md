@@ -166,9 +166,8 @@ The two test groups supplied nothing to the fit, the checkpoint selection, the t
 camera policy. The trainer's dataset descriptor names only `images/train` (37 images from
 `furvus-eyebrow-01`, recording group `furvus-tci-ethogram-pilot`) and `images/val` (23 development
 images); the prepared export's 10-image `images/test` sampling is never read. The test recording
-groups `commons-noaa-wk215-deep-sea-octopuses` and `figshare-34021392` appear in no training or
-development export, the adapters contribute zero test images to either, and the training-export
-fingerprint is byte-identical to T-021's.
+groups `commons-noaa-wk215-deep-sea-octopuses` and `figshare-34021392` appear in neither export, and
+the training-export fingerprint is byte-identical to T-021's.
 
 The duplicate check compares every training image with every decoded test frame: exact
 decoded-pixel SHA-256 matches 0, perceptual-hash distance 0 at the five-bit threshold, and the
