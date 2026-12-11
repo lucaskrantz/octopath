@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ticket": "T-037",
+  "measured_on": "2026-12-11",
+  "host": {
+    "platform": "linux/amd64",
+    "cpu_count": 4,
+    "memory_gib": 5.7,
+    "gpu": null,
+    "note": "Homeserver VM; no CUDA device and no corpus. Builds were run one at a time."
+  },
+  "builds": [
+    {
+      "image": "octopath:baseline",
+      "source": "main before this ticket",
+      "exit": 0,
+      "size_gib": 2.95,
+      "extras": ["ml", "evaluation"],
+      "doctor": "exited 0; reported torch 2.8.0+cpu, torchvision 0.23.0+cpu, libreyolo 1.6.0, av 17.1.0, opencv-python 4.14.0.94, trackeval 1.1.0",
+      "field_detector_available": false,
+      "note": "The documented container route had never been built. It builds and runs, so the docs claim that the Docker build is unverified was stale. The image could not import transformers, so it could not load the field RF-DETR checkpoint."
+    },
+    {
+      "image": "octopath:rfdetr",
+      "source": "ticket/T-037 at 411a3da",
+      "exit": 0,
+      "size_gib": 3.05,
+      "extras": ["ml", "rfdetr", "evaluation"],
+      "transformers_version": "5.4.0",
+      "field_detector_available": true,
+      "note": "Adding the rfdetr extra costs about 0.10 GiB and makes the shipped entrypoint able to load the detector every field report uses."
+    }
+  ],
+  "end_to_end": {
+    "image": "octopath:rfdetr",
+    "command": "octopus process --input /w/clip.mp4 --output /w/out --config /work/configs/pipeline.yaml --detector /w/synthetic-detector.pt --forecast-model constant_velocity --camera-mode auto --predict-horizon 2.0 --visualize",
+    "input": {
+      "path": "synthetic clip generated with ffmpeg lavfi testsrc",
+      "frames": 45,
+      "width": 320,
+      "height": 240,
+      "size_bytes": 15360
+    },
+    "detector": {
+      "checkpoint": "synthetic octopus detector produced by the repository's own training-contract test",
+      "size_bytes": 11534336,
+      "classes": ["octopus"]
+    },
+    "run_directory": "run-8a64945231a1b95b",
+    "artifacts": {
+      "frames.jsonl": "f81d5db0bb5a461d58d04a62 (recorded in full on the host at collection time)",
+      "trajectories.parquet": "220a78070addbbff212bcadc",
+      "summary.json": "present, 1.1 KiB",
+      "annotated.mp4": "6191d55c65c2957a28ffb177"
+    },
+    "probe": {
+      "codec_name": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 320,
+      "height": 240,
+      "nb_frames": 45,
+      "duration_s": 3.0
+    },
+    "note": "The synthetic detector was trained only by the repository's contract test, so the detections are a plumbing check rather than a quality measure. The point established here is that the documented container entrypoint loads a checkpoint, decodes, tracks, forecasts with a configured baseline, and writes all four documented artifacts plus run.json and resolved-config.yaml."
+  },
+  "deferred": {
+    "ci_job": "A CI job that builds the image and runs doctor is written but not landed: pushing a change under .github/workflows requires the workflow OAuth scope, which this operator token does not hold. Tracked as a follow-up rather than silently dropped.",
+    "cuda": "Unchanged: this host has no CUDA device, so the 15 FPS CUDA target remains unverifiable here."
+  }
+}
