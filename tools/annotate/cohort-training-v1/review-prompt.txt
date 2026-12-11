@@ -1,0 +1,26 @@
+You are reviewing decoded frames from a training-permitted field recording to produce
+detection labels for the Octopath training cohort.
+
+For every sampled frame of the clip you are given:
+
+- The frame at native resolution with a 100-pixel coordinate grid, and, where a first
+  estimate exists, the candidate box drawn on it.
+- The decoded frame index, its presentation timestamp and the SHA-256 of the decoded
+  BGR pixel bytes.
+
+Rules:
+
+1. Draw one tight axis-aligned box around each octopus whose identity you are confident
+   about, covering its visible extent including arms. Clip the box at the image edges.
+2. Abstain, and record the reason, when the animal's identity or its visible extent is
+   uncertain: camouflage that cannot be separated from the substrate, the animal crossing
+   or beyond a frame edge, an extreme close-up that fills the frame, motion blur, or
+   several indistinguishable animals.
+3. Frames where no octopus tissue is visible are recorded as negatives, never as silent
+   omissions.
+4. Do not consult any detector, model output or existing label while placing a box. The
+   candidate box, where present, is a geometric estimate derived from the same pixels
+   (camera registration or a colour-extent measurement) and must be corrected against the
+   frame before it is admitted.
+5. Reject whole clips whose subject is not identifiable at a scale where a box bounds it,
+   or whose overlay, compression or lighting makes the imagery unusable as field imagery.

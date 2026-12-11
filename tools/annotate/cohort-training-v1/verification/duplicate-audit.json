@@ -1,0 +1,1437 @@
+{
+  "method": "64-bit DCT perceptual hash (octopus.datasets.acquire.image_perceptual_hash) of every admitted cohort frame compared with every decoded frame of all six field-v1 benchmark clips, plus exact decoded-pixel SHA-256 equality",
+  "threshold_bits": 5,
+  "cohort_frames": 156,
+  "benchmark_frames": 429,
+  "benchmark_clips": [
+    "field-v1-bait-camera",
+    "field-v1-brooding-aggregation",
+    "field-v1-mimic-reappearance",
+    "field-v1-observatory-kelp",
+    "field-v1-red-sea-camouflage",
+    "field-v1-reef-exit"
+  ],
+  "exact_matches": 0,
+  "near_duplicates": 0,
+  "minimum_distance_bits": 14,
+  "minimum_pair": {
+    "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+    "clip_id": "field-v1-brooding-aggregation",
+    "clip_frame": 7
+  },
+  "minimum_distance_histogram": {
+    "14": 1,
+    "16": 11,
+    "18": 28,
+    "20": 51,
+    "22": 35,
+    "24": 20,
+    "26": 10
+  },
+  "frames": [
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 0,
+      "perceptual_hash": "724c07710cb57ab6",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 3
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 20,
+      "perceptual_hash": "704e41386e157e3b",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 41,
+      "perceptual_hash": "7b655c0c2b1c7319",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 13
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 62,
+      "perceptual_hash": "61744e66355a70ad",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 83,
+      "perceptual_hash": "51774f3015ce5a85",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 12
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 104,
+      "perceptual_hash": "745b6731116f5886",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 93
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 125,
+      "perceptual_hash": "7659633f500f5886",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 41
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 146,
+      "perceptual_hash": "734d603d5f046e91",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 15
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 167,
+      "perceptual_hash": "7b467c215a0e25d5",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 116
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 188,
+      "perceptual_hash": "5d633e304a0767d8",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 105
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 209,
+      "perceptual_hash": "4079373e6d0172ec",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 61
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 230,
+      "perceptual_hash": "4c3c174be512e81f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-bait-camera",
+      "nearest_clip_frame": 0
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 251,
+      "perceptual_hash": "4c7e1365445be21e",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 23
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 272,
+      "perceptual_hash": "497619255669671d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 29
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 293,
+      "perceptual_hash": "6d36196017f8639c",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 314,
+      "perceptual_hash": "6c1b1d6017fe611c",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 13
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 335,
+      "perceptual_hash": "6c130f78477e611c",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 99
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 356,
+      "perceptual_hash": "6c130c785367f907",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 88
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 0,
+      "perceptual_hash": "47359b8b7e24c10b",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 10
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 20,
+      "perceptual_hash": "5711bb837e64c00f",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 72
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 40,
+      "perceptual_hash": "47309b837665cb0b",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 19
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 60,
+      "perceptual_hash": "5732bc837665c90a",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 77
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 80,
+      "perceptual_hash": "57309c827667c31e",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 100,
+      "perceptual_hash": "76308e8274ebcb0e",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 0
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 120,
+      "perceptual_hash": "7632ba46704fc29c",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 72
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 140,
+      "perceptual_hash": "76309a0670cfdb98",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 73
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 160,
+      "perceptual_hash": "7e30af0670c3da98",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 71
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 180,
+      "perceptual_hash": "7e309c0678c7da98",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 87
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 200,
+      "perceptual_hash": "7e309a0670cf9ab8",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 73
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 220,
+      "perceptual_hash": "76209e0661cdd63d",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 72
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 240,
+      "perceptual_hash": "7e208c0672cf9eb1",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 19
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 260,
+      "perceptual_hash": "7c249e0761ce163b",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 11
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 280,
+      "perceptual_hash": "7f25844c638e9731",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 300,
+      "perceptual_hash": "7d258c2d638e9433",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 10
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 320,
+      "perceptual_hash": "75258c2f63c89633",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 10
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 340,
+      "perceptual_hash": "7925842f63d89533",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 13
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 360,
+      "perceptual_hash": "7d25892c63d81c73",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 380,
+      "perceptual_hash": "71258d3d67489c35",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 81
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 400,
+      "perceptual_hash": "7127843d674c9c17",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 33
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 420,
+      "perceptual_hash": "7127813d674e1c35",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 80
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 440,
+      "perceptual_hash": "720d8d396e4b9833",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 84
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 460,
+      "perceptual_hash": "73278c316a4f5934",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 16
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 480,
+      "perceptual_hash": "730f8c332ace5839",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 108
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 500,
+      "perceptual_hash": "730d8d233a4c593b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 520,
+      "perceptual_hash": "732e8d2b32cc48b9",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 108
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 540,
+      "perceptual_hash": "730e0c2333cc4ef9",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 108
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 560,
+      "perceptual_hash": "730f8c2332ce4cd9",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 108
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 580,
+      "perceptual_hash": "722e8c333bcc44d3",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 11
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 480,
+      "perceptual_hash": "609ab9946582e4f7",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 81
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 500,
+      "perceptual_hash": "608a9f8c658bce65",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 36
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 520,
+      "perceptual_hash": "619a998c778a87c3",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 2
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 540,
+      "perceptual_hash": "609a9d9f658287e1",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 25
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1020,
+      "perceptual_hash": "33c4cb25d933cc38",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 15
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1040,
+      "perceptual_hash": "33c08b2ddd37c03a",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1060,
+      "perceptual_hash": "37c20b641d67e82b",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 71
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1080,
+      "perceptual_hash": "35ca8b651933cc3a",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 20
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1100,
+      "perceptual_hash": "37c18b25d933c439",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1120,
+      "perceptual_hash": "35c08a2dd332cd79",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1140,
+      "perceptual_hash": "34c31b2d913ecd32",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 41
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1160,
+      "perceptual_hash": "32c3872db176cd30",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 17
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1180,
+      "perceptual_hash": "36c8470d32cc1af7",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 16
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1200,
+      "perceptual_hash": "3bc0d506f2575037",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1220,
+      "perceptual_hash": "3be8c515f117d00b",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-bait-camera",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1240,
+      "perceptual_hash": "3be4cd15f017c258",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 9
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1260,
+      "perceptual_hash": "33e1cf1dc11ec451",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-bait-camera",
+      "nearest_clip_frame": 76
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1280,
+      "perceptual_hash": "32e3c91dc138f4e1",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-bait-camera",
+      "nearest_clip_frame": 76
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1300,
+      "perceptual_hash": "32c5c9dd03a5d4e4",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 40
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1320,
+      "perceptual_hash": "33a1c99d2b24f8e2",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 83
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1340,
+      "perceptual_hash": "3325ccc93721c9f2",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 35
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1360,
+      "perceptual_hash": "3279c8c975249af4",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-bait-camera",
+      "nearest_clip_frame": 22
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1380,
+      "perceptual_hash": "37a9c8986729d0e6",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 80,
+      "perceptual_hash": "12386def4875928d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 62
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 100,
+      "perceptual_hash": "12286deb4b35968d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 120,
+      "perceptual_hash": "12286deb4975968d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 140,
+      "perceptual_hash": "12386dfb4974928d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 96
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 160,
+      "perceptual_hash": "12286deb4b35968d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 180,
+      "perceptual_hash": "52286deb4a35960f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 200,
+      "perceptual_hash": "523c6ce95a25960f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 220,
+      "perceptual_hash": "52346ded5a25920f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 86
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 240,
+      "perceptual_hash": "523c6cf95a25920f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 260,
+      "perceptual_hash": "52386cfb4a34928f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 280,
+      "perceptual_hash": "52386cfb4b34928d",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 300,
+      "perceptual_hash": "13386cfb4b34924d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 320,
+      "perceptual_hash": "12386cfb4b74924d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 86
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 340,
+      "perceptual_hash": "52386cfb4a24968f",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 360,
+      "perceptual_hash": "12346ddb5b35920d",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 380,
+      "perceptual_hash": "12306dfb0976968b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 400,
+      "perceptual_hash": "12316cfb0b35968b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 420,
+      "perceptual_hash": "12316df80b35b61b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 440,
+      "perceptual_hash": "12316df80a35b69b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 121
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 460,
+      "perceptual_hash": "52316de80b35369b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 480,
+      "perceptual_hash": "12316cf91b249e9b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 500,
+      "perceptual_hash": "12246df9137496b3",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 103
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 520,
+      "perceptual_hash": "12246dfb0e34929f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 119
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 540,
+      "perceptual_hash": "12246deb1e34929f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 560,
+      "perceptual_hash": "12246cfb1f30d21f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 580,
+      "perceptual_hash": "52246ceb1e34961f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 600,
+      "perceptual_hash": "12246deb1634939f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 129
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 620,
+      "perceptual_hash": "1a346de916348e9b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 640,
+      "perceptual_hash": "1a306df917348e93",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 660,
+      "perceptual_hash": "12316df90f34869b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 38
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 680,
+      "perceptual_hash": "52316cf90f35069b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 700,
+      "perceptual_hash": "52306ce95f35069b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 720,
+      "perceptual_hash": "12316de91f35069b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 8
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 740,
+      "perceptual_hash": "1a306de91f30969b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 8
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 760,
+      "perceptual_hash": "12326deb1f30861f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 780,
+      "perceptual_hash": "13226deb0f30961f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 800,
+      "perceptual_hash": "13326de90f30961f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 820,
+      "perceptual_hash": "12326de90f70869f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 119
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 840,
+      "perceptual_hash": "1a306de91f70869d",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 860,
+      "perceptual_hash": "1a326de91f708699",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 880,
+      "perceptual_hash": "12326deb0f708697",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 8
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 900,
+      "perceptual_hash": "12326deb0d72169b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 6
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 920,
+      "perceptual_hash": "12b26c6f1974269b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 40,
+      "perceptual_hash": "52286ceb4975928f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 60,
+      "perceptual_hash": "162865eb5875928f",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 55
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 80,
+      "perceptual_hash": "52a86dcb4971968d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 100,
+      "perceptual_hash": "123b6dfb4930960d",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 96
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 120,
+      "perceptual_hash": "523b6dfb4830960d",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 37
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 140,
+      "perceptual_hash": "12386deb4a3d9689",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 160,
+      "perceptual_hash": "52306ded5a25921f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 180,
+      "perceptual_hash": "12256dfb4925921f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 96
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 200,
+      "perceptual_hash": "523c6cf95924921f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 220,
+      "perceptual_hash": "52346ce94a3c968f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 86
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 240,
+      "perceptual_hash": "523864ff4b649a0d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 86
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 260,
+      "perceptual_hash": "52306dfa4b75920d",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 280,
+      "perceptual_hash": "52306cfa4b75924d",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 300,
+      "perceptual_hash": "52a864fb4b64928f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 320,
+      "perceptual_hash": "52246dbb5b35820f",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 340,
+      "perceptual_hash": "13306dd90976938f",
+      "min_distance_bits": 14,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 7
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 360,
+      "perceptual_hash": "52396ccb0a74369b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 380,
+      "perceptual_hash": "123365f90b25b29b",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 47
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 400,
+      "perceptual_hash": "127965f84b34b21b",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 38
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 420,
+      "perceptual_hash": "127165f90b25b29b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 47
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 440,
+      "perceptual_hash": "123964fd1b15ba98",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 47
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 460,
+      "perceptual_hash": "13346cf913249eb3",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 480,
+      "perceptual_hash": "52246dfb0670968f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 500,
+      "perceptual_hash": "122c6ceb1f30d21f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 520,
+      "perceptual_hash": "12276ceb1d30d21f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 540,
+      "perceptual_hash": "12266ceb1d30da1f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 34
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 560,
+      "perceptual_hash": "52246deb1e309a8f",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 580,
+      "perceptual_hash": "12346de91234cf9b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 103
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 600,
+      "perceptual_hash": "13346cf903349eb3",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 95
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 620,
+      "perceptual_hash": "1a316cf9133416bb",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 640,
+      "perceptual_hash": "52316dca1f3506da",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 660,
+      "perceptual_hash": "52316ceb1f14269b",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 680,
+      "perceptual_hash": "52316ce91f3506da",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 700,
+      "perceptual_hash": "1a306deb132896f9",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 56
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 720,
+      "perceptual_hash": "1a366de80f30865f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 118
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 740,
+      "perceptual_hash": "53326de90f30861f",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 760,
+      "perceptual_hash": "532a6ceb0f30865d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 780,
+      "perceptual_hash": "5a326de90f30869d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 43
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 800,
+      "perceptual_hash": "1a306de91d78869d",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 2
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 820,
+      "perceptual_hash": "1b326ced1178869d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 0
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 840,
+      "perceptual_hash": "1a326dea0f708697",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 860,
+      "perceptual_hash": "12326cff0934569b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 1
+    }
+  ]
+}
