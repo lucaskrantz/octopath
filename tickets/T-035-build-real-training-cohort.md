@@ -3,7 +3,7 @@
 **Status:** done
 **Claimed:** 2026-12-11
 **Completed:** 2026-12-11
-**Evidence:** The cohort is frozen at 204 reviewed positive frames from 23 independent field recording groups, 196 frames short of the 400 the Done-when asks for: the limit is review throughput, not the corpus, and padding with the laboratory, aquarium and tank footage the ticket excludes was refused rather than met. It carries cohort fingerprint `e1219a83d6d1180e548d15a32bdf6c4eb37f4657f2ebb0f51f714e09aafc1eca` and prepared-dataset fingerprint `cad63e4e13b53c4d2b1b7a5647ee823a1dd373c8b3cbb455ffb3509bff390d6b`, rebuilt byte for byte from the review record in two independent builds that agree on all 501 files ([cohort](../tools/annotate/cohort-training-v1/verification/cohort.json) · [rebuild](../tools/annotate/cohort-training-v1/verification/rebuild.json)). Six field video groups supply 187 frames from six clips at the 1.5 Hz export stride and 17 iNaturalist observation groups supply one reviewed frame each, so the 15-group floor is met; the six-static-camera floor is met only by counting those still observations, because just two video groups measure a stationary camera (median inter-frame background displacement 0.087 px and 0.027 px per frame) and the corpus's remaining static-camera footage is laboratory material ([review record](../tools/annotate/evidence/training-cohort-v1-report.json)). The duplicate audit compares every admitted frame with all 429 decoded field-v1 benchmark frames: zero exact decoded-pixel matches, zero within the project's five-bit perceptual threshold, minimum distance 14 bits ([duplicate audit](../tools/annotate/cohort-training-v1/verification/duplicate-audit.json)). Group isolation is read from the field-v1 benchmark manifest at build time, no cohort group or frame comes from a reserved field-v1 group or from `furvus-tci-ethogram-pilot`, and field-v2 has not landed, which the record states ([isolation](../tools/annotate/cohort-training-v1/verification/group-isolation.json)). `make check` passes with ruff clean, pyright reporting 0 errors and 80 tests passing, and the 41 per-group accept/reject decisions, 24 abstentions and 10 negatives are recorded with their reasons under [the cohort readme](../tools/annotate/cohort-training-v1/README.md).
+**Evidence:** The cohort is frozen at **213 admitted video frames from five video recording groups**, plus 17 single-frame iNaturalist observations reported separately and counted toward neither floor: 187 frames short of the 400-frame target and ten groups short of the fifteen-group floor, because the training-permitted field video outside the reserved benchmark is five groups holding 5.6 minutes — 345 frames at 1.5 Hz before any abstention — and not the 39.6 minutes the ticket premise attributed to the whole training-permitted corpus, the remainder being laboratory, aquarium, market, overlay-contaminated or close-up-only material, which is [T-033](T-033-add-static-camera-training-coverage.md)'s corpus finding. Broadcast overlays are painted out rather than tolerated: the flapjack logo at [T-018](T-018-remove-broadcast-overlays-from-hard-clips.md)'s recorded geometry is painted on 44 frames and the very-deep NOAA globe and OKEANOS EXPLORER 2016 caption on 43, two frames are excluded where a box reaches the painted caption, and `commons-noaa-new-octopus-speci-deep-waters` is dropped because its caption is drawn across the animal's labelled box in 38 of its 43 reviewed frames ([overlay handling](../tools/annotate/cohort-training-v1/verification/cohort.json)). Every admitted frame records its box provenance — 74 eye-native, 87 colour-extent, 69 propagated-camera — and 75 were re-inspected individually at native 1:1, a pass that forced four recorded corrections (asymmetric extent margins, a relaxed pale threshold, two re-measured keyframes, one abstained frame) and leaves 155 inspected at 0.5-0.75 scale, which the record states as a limitation rather than claiming as native verification ([review record](../tools/annotate/evidence/training-cohort-v1-report.json)). The cohort fingerprint is `425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f` and the prepared-dataset fingerprint `e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0`; two independent builds agree on all 553 files byte for byte, including the painted media each re-encoded independently, and a third rebuild refuses to differ from the committed manifest ([rebuild](../tools/annotate/cohort-training-v1/verification/rebuild.json)). The duplicate audit compares every admitted frame with all 429 decoded field-v1 benchmark frames (0 exact, 0 within the five-bit threshold, minimum distance 14 bits), group isolation is read from the benchmark manifest at build time with no cohort group reserved and field-v2 absent, and `make check` passes with ruff clean, pyright reporting 0 errors and 80 tests passing ([cohort readme](../tools/annotate/cohort-training-v1/README.md)).
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
@@ -17,18 +17,26 @@
 
 Proposed in the closure, not filed as tickets.
 
-- **Extend `cohort-training-v1` to the 400-frame floor.** The 196-frame gap is review wall-clock on
-  the same protocol, not new work: roughly four more windows on already-admitted clips plus thirty
-  more observation groups. Done when: a cohort revision admits at least 400 reviewed positive frames
-  and keeps the 23-group composition, with a new fingerprint. Verify: the rebuild proof, the
-  duplicate audit and the per-group counts re-derived by `build.py` and `audit.py`. Depends on:
-  T-035. [Evidence](field-test-gates.md)
-- **Give T-033 a static-camera answer from this measurement.** The corpus's static-camera footage is
-  almost entirely laboratory, aquarium and tracking-tank material, and the two deep-sea ROV clips
-  that measure stationary are the only field exceptions found here. T-033's static-camera training
-  arm can therefore draw only on ROV hover footage and still observations. Done when: T-033 records
-  which groups it can use. Verify: its own done-when. Depends on: T-033, T-035.
+- **Decide what the corpus can still give this cohort.** 213 of 400 video frames is the honest
+  ceiling at 1.5 Hz with the abstention discipline this ticket sets: five field video groups, 5.6
+  minutes, minus close-up and empty spans and the two overlay exclusions. Closing the gap means
+  either accepting close-up frames whose animal crosses every frame edge, or acquiring new
+  field footage, and neither is a labelling decision this ticket can make alone. Done when: the
+  acquisition shortfall is either accepted or answered with new groups. Verify: the per-group
+  inventory and the abstention reasons in the review record. Depends on: T-035, T-033.
   [Evidence](../tools/annotate/cohort-training-v1/README.md)
+- **Give T-033 a static-camera answer from this measurement.** The corpus's static-camera footage is
+  almost entirely laboratory, aquarium and tracking-tank material; of the five admitted field video
+  groups exactly one measures a stationary camera (median inter-frame background displacement
+  0.087 px per frame). T-033's static-camera arm can draw only on that clip and on still
+  observations. Done when: T-033 records which groups it can use. Verify: its own done-when.
+  Depends on: T-033, T-035. [Evidence](../tools/annotate/cohort-training-v1/README.md)
+- **Re-inspect the 155 reduced-scale labels at native resolution before the next fit.** The
+  provenance audit records which frames were only checked at 0.5-0.75 scale; a second pass at
+  native resolution is the cheapest way to raise confidence in the mask-seeded boxes. Done when: the
+  audit reports every admitted frame re-inspected at native 1:1 with any correction recorded.
+  Verify: the updated `box_provenance` block and the unchanged cohort fingerprints. Depends on:
+  T-035. [Evidence](../tools/annotate/evidence/training-cohort-v1-report.json)
 
 ## Context
 

@@ -41,6 +41,23 @@
       "height": 1080
     },
     {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-1",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "source_license": "CC BY 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "license_status": "verified",
+      "media_sha256": "2a1ce896263d75b109ff907658150ac32ecc27d015bc6166047cff57e5bc3a85",
+      "media_type": "video",
+      "width": 640,
+      "height": 360
+    },
+    {
       "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
       "recording_group_id": "figshare-1558261",
       "source_id": "figshare-1558261",
@@ -347,23 +364,6 @@
       "media_type": "image",
       "width": 768,
       "height": 1024
-    },
-    {
-      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
-      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
-      "source_id": "commons-noaa-deep-sea",
-      "source_license": "Public domain (US federal government work)",
-      "permitted_uses": [
-        "annotation",
-        "training",
-        "evaluation",
-        "demo"
-      ],
-      "license_status": "verified",
-      "media_sha256": "4591f5df8b97916a3b527423b5ca8a7666f05da14375b27b7ad2e6e6aba7bbf6",
-      "media_type": "video",
-      "width": 640,
-      "height": 360
     },
     {
       "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",

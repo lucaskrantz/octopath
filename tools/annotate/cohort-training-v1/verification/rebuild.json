@@ -1,40 +1,49 @@
 {
  "schema_version": 1,
  "cohort_version": "cohort-training-v1",
- "cohort_fingerprint": "e1219a83d6d1180e548d15a32bdf6c4eb37f4657f2ebb0f51f714e09aafc1eca",
- "prepared_fingerprint": "cad63e4e13b53c4d2b1b7a5647ee823a1dd373c8b3cbb455ffb3509bff390d6b",
- "split_fingerprint": "091f0ad21363b86cad3d3dbe22c411b1f24053b9dd0ddda028329b1ec464fb8f",
- "review_record_sha256": "fd1b23de6ffdc24539c9bba4539f55bbe579de1bb6016eb379644c26e81e174b",
+ "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+ "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+ "split_fingerprint": "3ed7ac73eeabbb194d689d06bb5e210b56a6b719c63aa220ae1498b02c9c0bdc",
+ "review_record_sha256": "f4a177aec3059e752e4bb1ddfaa75f0db92feb0a3c48a26fb3ebe18d5ae64424",
  "builds": [
   {
    "command": "python tools/annotate/cohort-training-v1/build.py --source data --output artifacts/cohort",
-   "cohort_fingerprint": "e1219a83d6d1180e548d15a32bdf6c4eb37f4657f2ebb0f51f714e09aafc1eca",
-   "prepared_fingerprint": "cad63e4e13b53c4d2b1b7a5647ee823a1dd373c8b3cbb455ffb3509bff390d6b",
-   "files": 501
+   "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+   "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+   "files": 553
   },
   {
    "command": "python tools/annotate/cohort-training-v1/build.py --source data --output artifacts/cohort-2",
-   "cohort_fingerprint": "e1219a83d6d1180e548d15a32bdf6c4eb37f4657f2ebb0f51f714e09aafc1eca",
-   "prepared_fingerprint": "cad63e4e13b53c4d2b1b7a5647ee823a1dd373c8b3cbb455ffb3509bff390d6b",
-   "files": 501
+   "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+   "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+   "files": 553
+  },
+  {
+   "command": "python tools/annotate/cohort-training-v1/build.py --source data --output artifacts/cohort-3 (against the committed manifest)",
+   "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+   "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+   "files": 553
   }
  ],
  "byte_identical": {
   "method": "SHA-256 of every file under both build roots, compared path by path",
-  "files_compared": 501,
+  "files_compared": 553,
   "differing_files": [],
-  "identical": true
+  "identical": true,
+  "note": "Both builds re-encoded the two painted clips independently with FFV1 at bitexact settings; the painted media files themselves are byte-identical, so the overlay rule is deterministic as well as the labels and the prepared JPEGs."
  },
  "counts": {
-  "recording_groups": 23,
+  "recording_groups": 22,
+  "video_recording_groups": 5,
+  "still_observations": 17,
+  "static_video_groups": 1,
   "assets": 23,
-  "reviewed_frames": 238,
-  "admitted_frames": 204,
-  "admitted_boxes": 204,
-  "abstained_frames": 24,
-  "negative_frames": 10,
-  "static_camera_groups": 19,
-  "video_groups": 6,
-  "still_groups": 17
+  "reviewed_frames": 326,
+  "admitted_frames": 230,
+  "admitted_video_frames": 213,
+  "admitted_still_observations": 17,
+  "admitted_boxes": 230,
+  "abstained_frames": 78,
+  "negative_frames": 10
  }
 }
