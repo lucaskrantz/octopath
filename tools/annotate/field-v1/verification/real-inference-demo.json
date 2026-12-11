@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "ticket": "T-029",
+  "clip": {
+    "asset_id": "octopus",
+    "source_id": "commons-misc-octopus-clips",
+    "recording_group_id": "commons-octopus",
+    "media_type": "video",
+    "camera_mode": "moving",
+    "size_bytes": 24069030,
+    "sha256": "92ff3b916666b911f521fbb54f78fa58780fbdbb33dcc9f941214048c2b63f44",
+    "license": "Mixed Creative Commons and public domain, stated per clip below",
+    "per_clip_license_and_credit": "prilfish (Silke Baron) (CC BY 2.0)",
+    "version": "retrieved 2026-12-05",
+    "permitted_uses": [
+      "annotation",
+      "training",
+      "evaluation",
+      "demo"
+    ],
+    "source_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+    "attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+    "source_status": "verified",
+    "input_path": "$OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv"
+  },
+  "split_check": {
+    "field_v1_split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+    "field_v1_benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+    "reserved_test_groups": [
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "figshare-34021392"
+    ],
+    "development_groups": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-mimic-octopus-video",
+      "commons-octopus-vulgaris-5919"
+    ],
+    "training_groups": [
+      "furvus-tci-ethogram-pilot"
+    ],
+    "demo_recording_group": "commons-octopus",
+    "group_in_any_field_v1_partition": false,
+    "group_in_reserved_test_split": false,
+    "media_sha256_in_any_field_v1_partition": false,
+    "field_v1_frames_used": 0
+  },
+  "config": {
+    "path": "configs/pipeline.yaml",
+    "sha256": "2ac7c6b28e508299e65e9e5ef6510d422fb1c98eb94f4c9f779008c30a61010f",
+    "resolved": {
+      "detector": {
+        "model": "yolox-nano",
+        "num_classes": 1,
+        "class_names": [
+          "octopus"
+        ],
+        "input_size": 416,
+        "max_epochs": 100,
+        "patience": 20,
+        "batch_size": "auto",
+        "seed": 42,
+        "pretrained": true,
+        "device": "auto",
+        "confidence": 0.1,
+        "nms_iou": 0.45,
+        "optimizer": "SGD",
+        "learning_rate": 0.01
+      },
+      "tracker": {
+        "backend": "bytetrack",
+        "high_confidence": 0.5,
+        "low_confidence": 0.1,
+        "high_match_iou": 0.25,
+        "low_match_iou": 0.3,
+        "minimum_confirmed_observations": 3,
+        "lost_seconds": 0.8,
+        "appearance_weight": 0.35
+      },
+      "forecast": {
+        "sample_rate_hz": 5,
+        "observation_seconds": 2.0,
+        "prediction_seconds": 2.0,
+        "min_valid_history_fraction": 0.8,
+        "max_observation_gap_seconds": 0.4,
+        "minimum_confirmed_observations": 3,
+        "velocity_window_s": 0.8,
+        "process_noise": 20.0,
+        "measurement_noise": 4.0,
+        "max_target_gap_s": 0.25,
+        "moving_threshold_diagonal": 0.012,
+        "noninferiority_fraction": 0.05,
+        "hidden_size": 64,
+        "learning_rate": 0.001,
+        "batch_size": 64,
+        "max_epochs": 100,
+        "patience": 15,
+        "gradient_clip": 1.0,
+        "seed": 42,
+        "device": "cpu",
+        "nominal_coverage": 0.9,
+        "minimum_calibration_groups": 5,
+        "minimum_calibration_samples": 30
+      },
+      "camera": {
+        "mode": "auto",
+        "min_matches": 20,
+        "min_inlier_ratio": 0.65,
+        "max_residual_px": 2.0,
+        "static_motion_px": 1.0,
+        "max_step_fraction": 0.12,
+        "max_drift_fraction": 0.3,
+        "cut_histogram_distance": 0.7,
+        "max_frame_gap_s": 1.0,
+        "recovery_frames": 3
+      },
+      "render": {
+        "preset": "compact",
+        "visible_confidence": 0.5,
+        "trail_seconds": 3.0,
+        "uncertainty": true,
+        "audio": false,
+        "box_color": [
+          230,
+          82,
+          30
+        ],
+        "forecast_color": [
+          30,
+          240,
+          250
+        ]
+      }
+    },
+    "forecast_model": "constant_velocity",
+    "forecast_model_why": "documented explicit baseline; it led the field development comparison, needs no forecaster or calibration artifact, and keeps this demo a detector-and-pipeline measurement rather than a forecast measurement",
+    "torch_threads": 4
+  },
+  "fit": {
+    "checkpoint_sha256": "186e3d97296d79c24a9455a34d8bd1b9051eba5c8aa294a73f96064f5042387d",
+    "input_size": 384,
+    "detector": "rf-detr-nano",
+    "libreyolo_version": "1.6.0",
+    "adapter": "tools/annotate/field-v1/compare_detectors.py:RFDETRDetector",
+    "instrument_check": {
+      "expected_at_confidence_0_50": {
+        "ap50": 0.7108,
+        "ap50_95": 0.5093,
+        "recall": 0.5288,
+        "true_positives": 110,
+        "reference_boxes": 208
+      },
+      "observed": {
+        "ap50": 0.7108,
+        "ap50_95": 0.5093,
+        "precision": 0.9322,
+        "recall": 0.5288,
+        "true_positives": 110,
+        "reference_boxes": 208
+      },
+      "reproduced": true,
+      "selected_equals_final_quality": true,
+      "selected_equals_final_per_clip": true,
+      "selected_equals_final_observations": true,
+      "selected_weights_sha256": {
+        "model": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0",
+        "train_model": "f1808706389ff5d115f9db7171d5b6aadff7d8ce6ac2e69441404191dd2ecd4e",
+        "ema": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0"
+      },
+      "final_weights_sha256": {
+        "model": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0",
+        "train_model": "f1808706389ff5d115f9db7171d5b6aadff7d8ce6ac2e69441404191dd2ecd4e",
+        "ema": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0"
+      },
+      "selected_epoch": 30,
+      "final_epoch": 30,
+      "process_seed": 42,
+      "benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+      "observations_sha256": "83db7e455053813c3fc75e6ff1d2b36ccf66a9765ba2c0d9e69ad35b68ed7f89",
+      "quality": {
+        "ap50": 0.7107655906852971,
+        "ap50_95": 0.5092534475468926,
+        "reviewed_frames": 252,
+        "negative_frames": 44,
+        "reference_boxes": 208,
+        "reference_small_boxes": 3,
+        "reference_camouflage_boxes": 22,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 0.9322033898305084,
+            "recall": 0.5288461538461539,
+            "true_positives": 110,
+            "false_positives": 8,
+            "false_negatives": 98,
+            "negative_frames_with_false_positives": 1,
+            "false_positives_on_negative_frames": 1,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.0
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.41530054644808745,
+            "recall": 0.7307692307692307,
+            "true_positives": 152,
+            "false_positives": 214,
+            "false_negatives": 56,
+            "negative_frames_with_false_positives": 16,
+            "false_positives_on_negative_frames": 37,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 1,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.045454545454545456
+          }
+        ]
+      },
+      "per_clip": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9541500123698968,
+          "ap50_95": 0.7375177138551663,
+          "reviewed_frames": 150,
+          "negative_frames": 22,
+          "reference_boxes": 128,
+          "reference_small_boxes": 3,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.9716981132075472,
+              "recall": 0.8046875,
+              "true_positives": 103,
+              "false_positives": 3,
+              "false_negatives": 25,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": 0.0,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.7560975609756098,
+              "recall": 0.96875,
+              "true_positives": 124,
+              "false_positives": 40,
+              "false_negatives": 4,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": 0.0,
+              "camouflage_recall": null
+            }
+          ]
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.2659333249740962,
+          "ap50_95": 0.10444483728926598,
+          "reviewed_frames": 24,
+          "negative_frames": 9,
+          "reference_boxes": 15,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.2,
+              "recall": 0.06666666666666667,
+              "true_positives": 1,
+              "false_positives": 4,
+              "false_negatives": 14,
+              "negative_frames_with_false_positives": 1,
+              "false_positives_on_negative_frames": 1,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.12658227848101267,
+              "recall": 0.6666666666666666,
+              "true_positives": 10,
+              "false_positives": 69,
+              "false_negatives": 5,
+              "negative_frames_with_false_positives": 9,
+              "false_positives_on_negative_frames": 30,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.06970614568434548,
+          "ap50_95": 0.02496420321643758,
+          "reviewed_frames": 38,
+          "negative_frames": 0,
+          "reference_boxes": 38,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 22,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "true_positives": 0,
+              "false_positives": 1,
+              "false_negatives": 38,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": 0.0
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.0425531914893617,
+              "recall": 0.10526315789473684,
+              "true_positives": 4,
+              "false_positives": 90,
+              "false_negatives": 34,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 1,
+              "small_box_recall": null,
+              "camouflage_recall": 0.045454545454545456
+            }
+          ]
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.46873145305339237,
+          "ap50_95": 0.2594939857485483,
+          "reviewed_frames": 40,
+          "negative_frames": 13,
+          "reference_boxes": 27,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 1.0,
+              "recall": 0.2222222222222222,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 21,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.4827586206896552,
+              "recall": 0.5185185185185185,
+              "true_positives": 14,
+              "false_positives": 15,
+              "false_negatives": 13,
+              "negative_frames_with_false_positives": 7,
+              "false_positives_on_negative_frames": 7,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "run": {
+    "run_id": "run-edd20aaa49ff3c3a",
+    "video_id": "video-92ff3b916666b911",
+    "identity_fingerprint": "a2af53ec918837d88c5f900a2990b30345a6795eb442526cfff3151e676f0ff7",
+    "input_sha256": "92ff3b916666b911f521fbb54f78fa58780fbdbb33dcc9f941214048c2b63f44",
+    "camera_mode": "auto",
+    "position_reference": "bbox_center",
+    "decoder": {
+      "backend": "pyav",
+      "version": "17.1.0",
+      "codec": "theora",
+      "width": 960,
+      "height": 720,
+      "time_base": "1001/24000",
+      "nominal_fps": 23.976023976023978,
+      "duration_s": 53.30325,
+      "has_audio": true
+    },
+    "hardware": "macOS-27.0.1-arm64-arm-64bit",
+    "provenance": {
+      "source_commit": "ec4ddc958f353c020baa6fb629de29f57921c221eb063f6ddc49481908292d93",
+      "command": [
+        "tools/annotate/field-v1/real_inference_demo.py",
+        "run",
+        "--dataset",
+        "$OCTOPATH_ARTIFACTS/field-v1",
+        "--fit",
+        "artifacts/real-inference-demo",
+        "--clip",
+        "$OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv",
+        "--config",
+        "configs/pipeline.yaml",
+        "--output",
+        "artifacts/real-inference-demo/outputs"
+      ],
+      "start_time": "2026-12-11T07:52:08.527817+00:00"
+    },
+    "dependencies": {
+      "octopath": "0.1.0",
+      "torch": "2.8.0",
+      "torchvision": "0.23.0",
+      "libreyolo": "1.6.0",
+      "av": "17.1.0",
+      "opencv-python": "4.14.0.94",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.4",
+      "pyarrow": "24.0.0",
+      "trackeval": "1.1.0"
+    },
+    "artifact_names": [
+      "frames.jsonl",
+      "trajectories.parquet",
+      "summary.json",
+      "resolved-config.yaml",
+      "annotated.mp4"
+    ]
+  },
+  "summary": {
+    "schema_version": 1,
+    "status": "finished",
+    "frames_decoded": 1278,
+    "frames_processed": 1278,
+    "elapsed_s": 286.27517524990253,
+    "effective_fps": 4.464236198211655,
+    "timings_s": {
+      "renderer": 11.30969008919783,
+      "decode": 4.798607742181048,
+      "detector": 243.72648078901693,
+      "camera": 19.4624668834731,
+      "tracker": 0.13094332511536777,
+      "forecaster": 0.13631502143107355
+    },
+    "peak_process_memory_bytes": 945029120,
+    "track_count": 17,
+    "track_frame_count": 897,
+    "forecast_availability_rate": 0.16833890746934224,
+    "forecast_suppression_counts": {
+      "unconfirmed": 25,
+      "insufficient_history": 489,
+      "lost": 103,
+      "camera_unreliable": 129
+    },
+    "camera_status_counts": {
+      "unreliable": 268,
+      "stabilized": 1010
+    },
+    "warnings": [
+      "camera reference unreliable in some frames"
+    ],
+    "rendered_video": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "width": 960,
+      "height": 720,
+      "frames": 1278,
+      "duration_s": 53.30325555555556
+    },
+    "warmup_frames": 0,
+    "post_warmup_fps": 4.56769703764423,
+    "latency_ms": {
+      "p50": 222.06277051009238,
+      "p90": 253.94212948158383,
+      "p95": 272.49937761807814,
+      "p99": 308.10188174713403
+    }
+  },
+  "throughput": {
+    "frames_processed": 1278,
+    "elapsed_s": 286.275,
+    "effective_fps": 4.464,
+    "post_warmup_fps": 4.568,
+    "per_frame_ms": {
+      "renderer": 8.85,
+      "decode": 3.755,
+      "detector": 190.709,
+      "camera": 15.229,
+      "tracker": 0.102,
+      "forecaster": 0.107
+    },
+    "latency_ms": {
+      "p50": 222.063,
+      "p90": 253.942,
+      "p95": 272.499,
+      "p99": 308.102
+    },
+    "peak_process_memory_bytes": 945029120,
+    "warmup_frames": 0,
+    "machine": {
+      "note": "host load average read with uptime 2026-12-11 08:57 local, about one minute after the run finished; a concurrent agent process held about 2.2 of 8 cores for the run's duration",
+      "load_average_1m_5m_15m": [
+        4.89,
+        7.13,
+        7.95
+      ],
+      "cpu_count": 8,
+      "torch_threads": 4
+    }
+  },
+  "artifacts": {
+    "frames.jsonl": {
+      "sha256": "81cc010581dddd200e735c64cdb3df6d60b067a1f19931f644eb58dd77076228",
+      "bytes": 1526302
+    },
+    "trajectories.parquet": {
+      "sha256": "200f54cfae3c83152c3304ab8fec1eb05132d44311d6f0327705fc656532fdc1",
+      "bytes": 44710
+    },
+    "summary.json": {
+      "sha256": "ea26d33f9cb4b9f516934820214335cd587bf6bf166960d9b35c3bf8e937c454",
+      "bytes": 1223
+    },
+    "resolved-config.yaml": {
+      "sha256": "752e1660e1b904ea94775c7d366d3c4ae9915e02f838b20354291b725c9d5a4a",
+      "bytes": 1463
+    },
+    "annotated.mp4": {
+      "sha256": "52372598938fb0ebf388e537b76e33b91bab6fa32e3d24d6fc65505af7131cef",
+      "bytes": 28627814
+    }
+  },
+  "ffprobe": {
+    "codec_name": "h264",
+    "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "width": 960,
+    "height": 720,
+    "r_frame_rate": "24000/1001",
+    "avg_frame_rate": "115020000/4797293",
+    "time_base": "1/90000",
+    "nb_read_frames": "1278",
+    "nb_frames": "1278",
+    "codec_type": "video",
+    "stream_duration_s": 53.303256,
+    "container_duration_s": 53.303256,
+    "container_format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "bit_rate": "4294872"
+  },
+  "pts_replay": {
+    "frames_in_mp4": 1278,
+    "frames_in_jsonl": 1278,
+    "source_origin_s": 0.0,
+    "first_expected_s": 0.0,
+    "last_expected_s": 53.261542,
+    "first_observed_s": 0.0,
+    "last_observed_s": 53.261544,
+    "max_abs_deviation_s": 6e-06,
+    "expected_duration_including_last_gap_s": 53.30325,
+    "container_duration_s": 53.303256,
+    "identical_within_1ms": true,
+    "non_monotonic_pairs": 0
+  },
+  "independent_replay": {
+    "path": "artifacts/real-inference-demo/outputs/run-edd20aaa49ff3c3a/rerendered.mp4",
+    "sha256": "52372598938fb0ebf388e537b76e33b91bab6fa32e3d24d6fc65505af7131cef",
+    "bytes": 28627814,
+    "ffprobe": {
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "pix_fmt": "yuv420p",
+      "width": 960,
+      "height": 720,
+      "r_frame_rate": "24000/1001",
+      "avg_frame_rate": "115020000/4797293",
+      "time_base": "1/90000",
+      "nb_read_frames": "1278",
+      "nb_frames": "1278",
+      "codec_type": "video",
+      "stream_duration_s": 53.303256,
+      "container_duration_s": 53.303256,
+      "container_format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "bit_rate": "4294872"
+    },
+    "pts_replay": {
+      "frames_in_mp4": 1278,
+      "frames_in_jsonl": 1278,
+      "source_origin_s": 0.0,
+      "first_expected_s": 0.0,
+      "last_expected_s": 53.261542,
+      "first_observed_s": 0.0,
+      "last_observed_s": 53.261544,
+      "max_abs_deviation_s": 6e-06,
+      "expected_duration_including_last_gap_s": 53.30325,
+      "container_duration_s": 53.303256,
+      "identical_within_1ms": true,
+      "non_monotonic_pairs": 0
+    },
+    "same_timestamps_as_demo_encode": true
+  },
+  "cli_path_check": {
+    "log": "artifacts/real-inference-demo/cli-attempt.log",
+    "sha256": "c0a0a3fdb9a59a3f5e6cf3cab1e54ec43cdfd7adb20c7466373a06d3bcd42162",
+    "lines": [
+      "octopus: Failed to load model weights from $OCTOPATH_WORKTREE/artifacts/real-inference-demo/fit-video-only/training/weights/last.pt: Checkpoint was trained with model_family='rfdetr' but is being loaded into 'yolox'. Use the correct model class for this checkpoint."
+    ],
+    "succeeded": false
+  },
+  "detections": {
+    "frames": 1278,
+    "detection_confidence_floor": 0.1,
+    "detections": 1243,
+    "frames_with_detection_at_floor": 1053,
+    "frames_with_detection_at_display_threshold": 460,
+    "detections_per_frame": 0.9726,
+    "max_confidence": 0.8243,
+    "mean_confidence": 0.4113,
+    "median_confidence": 0.3935,
+    "tracks": 17,
+    "observed_track_ids": 17,
+    "frame_max_confidence_p50": 0.3789
+  },
+  "presence_review": {
+    "sampled_frames": 26,
+    "sampled_frames_with_visible_octopus": 26,
+    "detected_at_display_threshold": 8,
+    "detected_at_floor": 22,
+    "miss_rate_at_display_threshold": 0.6923,
+    "miss_rate_at_floor": 0.1538,
+    "reviewer": "agent:claude-code@2026-12-11 (single reviewer, frame-level presence only, no boxes)",
+    "sampling_rule": "every 50th decoded frame from index 0 across the 1278-frame clip: frames 0, 50, ..., 1250",
+    "frames": [
+      {
+        "frame_index": 0,
+        "timestamp_s": 0.0,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.4844,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 50,
+        "timestamp_s": 2.0854,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.5313,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 100,
+        "timestamp_s": 4.1708,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.6094,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 150,
+        "timestamp_s": 6.2563,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.0,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": false
+      },
+      {
+        "frame_index": 200,
+        "timestamp_s": 8.3417,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.153,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 250,
+        "timestamp_s": 10.4271,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.0,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": false
+      },
+      {
+        "frame_index": 300,
+        "timestamp_s": 12.5125,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.2249,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 350,
+        "timestamp_s": 14.5979,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.206,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 400,
+        "timestamp_s": 16.6833,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.317,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 450,
+        "timestamp_s": 18.7688,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.3199,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 500,
+        "timestamp_s": 20.8542,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.0,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": false
+      },
+      {
+        "frame_index": 550,
+        "timestamp_s": 22.9396,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.7915,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 600,
+        "timestamp_s": 25.025,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.6959,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 650,
+        "timestamp_s": 27.1104,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.2043,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 700,
+        "timestamp_s": 29.1958,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.6474,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 750,
+        "timestamp_s": 31.2813,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.4562,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 800,
+        "timestamp_s": 33.3667,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.4626,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 850,
+        "timestamp_s": 35.4521,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.3341,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 900,
+        "timestamp_s": 37.5375,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.3175,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 950,
+        "timestamp_s": 39.6229,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.3783,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 1000,
+        "timestamp_s": 41.7083,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.2215,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 1050,
+        "timestamp_s": 43.7938,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.1854,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 1100,
+        "timestamp_s": 45.8792,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.0,
+        "detected_at_display_threshold": false,
+        "detected_at_floor": false
+      },
+      {
+        "frame_index": 1150,
+        "timestamp_s": 47.9646,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.5704,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 1200,
+        "timestamp_s": 50.05,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.773,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      },
+      {
+        "frame_index": 1250,
+        "timestamp_s": 52.1354,
+        "octopus_visible": true,
+        "max_detection_confidence": 0.8141,
+        "detected_at_display_threshold": true,
+        "detected_at_floor": true
+      }
+    ]
+  },
+  "hardware": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 8,
+    "torch_threads": 4,
+    "device": "cpu"
+  },
+  "reproduce": [
+    "UV_PROJECT_ENVIRONMENT=$PWD/artifacts/rfdetr-env uv sync --locked --extra ml --extra evaluation",
+    "uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'",
+    "artifacts/rfdetr-env/bin/python tools/annotate/field-v1/real_inference_demo.py fit --dataset $OCTOPATH_ARTIFACTS/field-v1 --checkpoint $OCTOPATH_ARTIFACTS/pretrained/rf-detr-nano.pth --output artifacts/real-inference-demo",
+    "artifacts/rfdetr-env/bin/python tools/annotate/field-v1/real_inference_demo.py run --dataset $OCTOPATH_ARTIFACTS/field-v1 --fit artifacts/real-inference-demo --clip $OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv --config configs/pipeline.yaml --output artifacts/real-inference-demo/outputs",
+    "artifacts/rfdetr-env/bin/octopus render --input $OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv --records artifacts/real-inference-demo/outputs/run-edd20aaa49ff3c3a/frames.jsonl --metadata artifacts/real-inference-demo/outputs/run-edd20aaa49ff3c3a/run.json --output artifacts/real-inference-demo/outputs/run-edd20aaa49ff3c3a/rerendered.mp4",
+    "artifacts/rfdetr-env/bin/python tools/annotate/field-v1/real_inference_demo.py verify --run-dir artifacts/real-inference-demo/outputs/run-edd20aaa49ff3c3a --clip $OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv --presence tools/annotate/evidence/real-inference-demo-presence.json --replay artifacts/real-inference-demo/outputs/run-edd20aaa49ff3c3a/rerendered.mp4 --cli-log artifacts/real-inference-demo/cli-attempt.log --output tools/annotate/field-v1/verification/real-inference-demo.json"
+  ]
+}
