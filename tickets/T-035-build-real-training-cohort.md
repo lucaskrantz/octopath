@@ -1,6 +1,7 @@
 # T-035 — Build a real training cohort from the unused corpus
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
