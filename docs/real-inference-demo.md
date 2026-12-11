@@ -17,8 +17,9 @@ checkpoint's family, and its closing run is recorded below.
 
 ## Which input resolution each number was measured at
 
-Every behaviour table in this document and every field-v1 table was measured at **384-pixel
-inputs**, RF-DETR Nano's native resolution, which the field-v1 adapter passes explicitly
+Every behaviour table in this document, and every field-v1 table that scores RF-DETR Nano, was
+measured at **384-pixel inputs**, the model's native resolution, which the field-v1 adapter passes
+explicitly
 (`RF_INPUT_SIZE` in `tools/annotate/field-v1/compare_detectors.py`) and which `DetectorConfig` now
 resolves for `detector.model: rfdetr-nano`. `detector.model: yolox-nano` keeps 416. T-030's CLI
 run was measured at **416 pixels** because the shipped config pinned `detector.input_size: 416`
@@ -281,10 +282,10 @@ move between runs while the encode and the trajectories do not.
 ### The T-032 run, at 384-pixel inputs
 
 T-032 removed the pinned 416, so the shipped config resolves RF-DETR Nano's 384 and the CLI now
-runs the same operating point as every table above. Both runs below used the frozen video-only
-recipe refitted in this worktree (`last.pt` file SHA-256 `d0d34955…`, model weight digest
-`1d8b3431a645d4e5…` — the T-030 file hash differs because the trainer serialises absolute paths),
-and the second is the shipped-config command.
+runs the same operating point as every table above. Both runs in the table used the frozen
+video-only recipe refitted in this worktree (`last.pt` file SHA-256 `d0d34955…`, model weight
+digest `1d8b3431a645d4e5…` — the T-030 file hash differs because the trainer serialises absolute
+paths), and the command quoted is the shipped-config one.
 
 ```console
 $ artifacts/rfdetr-env/bin/octopus process \
