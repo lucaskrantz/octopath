@@ -128,6 +128,14 @@
     "T-034": {
       "authority": "docs/field-test-gates.md",
       "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-035": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-036": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
     }
   }
 }

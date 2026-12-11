@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-34 tickets: 2 open, 0 doing, 1 owner, 0 blocked, 29 done, 1 obsolete, 1 superseded.
+36 tickets: 4 open, 0 doing, 1 owner, 0 blocked, 29 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -26,6 +26,7 @@ an agent.
 | --- | --- | --- | --- |
 | [`T-033`](T-033-static-camera-training-coverage.md) Add static-camera training coverage for the bait-camera failure | high | M2 | A matched-optimizer-update RF-DETR Nano comparison fits the frozen video-only recipe with and without reviewed static-camera training frames harvested from training-permitted recording groups disjoint from every field-v1 group, and reports whether per-clip AP50 on a held-out static-camera recording and the small-object stratum improve without losing development performance. |
 | [`T-034`](T-034-field-v2-benchmark.md) Freeze a field-v2 benchmark with an unspent reserved test split | high | M1 | A field-v2 benchmark freezes independently reviewed recording groups drawn from the existing corpus, disjoint from every field-v1 group and from field-v2's own training and development groups, with a reserved test split that has never been scored, and a written rule that the split may be spent exactly once. |
+| [`T-035`](T-035-build-real-training-cohort.md) Build a real training cohort from the unused corpus | high | M2 | A versioned training cohort of at least 400 reviewed positive frames from at least 15 independent field recording groups, at least 6 of them static-camera, is frozen with its own fingerprint, per-group counts and a duplicate audit, and the cohort rebuilds byte for byte from its documented review record. |
 
 ## In progress
 
@@ -37,7 +38,9 @@ _None._
 
 ## Open but waiting on another ticket
 
-_None._
+| Ticket | Depends on | Safe to build |
+| --- | --- | --- |
+| [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | T-034, T-035 | yes |
 
 ## Done
 
