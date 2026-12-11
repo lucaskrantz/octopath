@@ -1,6 +1,7 @@
 # T-028 — Measure deployed forecast error and empirical coverage on the reserved test groups
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M6
 **Priority:** high
 **Safe to build:** yes
