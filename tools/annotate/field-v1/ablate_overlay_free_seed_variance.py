@@ -246,6 +246,18 @@ def spread(values: list) -> dict:
     return row
 
 
+def scalar_delta(control: dict, treatment: dict) -> dict:
+    """Treatment minus control for every scalar measure; undefined where either side has none."""
+    return {
+        key: (
+            None
+            if control[key] is None or treatment[key] is None
+            else treatment[key] - control[key]
+        )
+        for key in control
+    }
+
+
 def operating_point(quality: dict, confidence: float) -> dict:
     points = {round(point["confidence"], 2): point for point in quality["operating_points_iou50"]}
     return points[confidence]
@@ -479,7 +491,7 @@ def report(dataset: Path, output: Path, equal_seeds: tuple[int, ...]) -> None:
                 "per_clip": supplement["per_clip"],
                 "observations_sha256": supplement["observations_sha256"],
                 "tracking": replays[supplement_name]["all_clips"],
-                "delta_vs_control": score_delta(control["quality"], supplement["quality"]),
+                "delta_vs_control": scalar_delta(control["scalars"], supplement["scalars"]),
                 "per_clip_delta_vs_control": {
                     clip: score_delta(control["per_clip"][clip], supplement["per_clip"][clip])
                     for clip in control["per_clip"]
@@ -504,7 +516,7 @@ def report(dataset: Path, output: Path, equal_seeds: tuple[int, ...]) -> None:
                 "per_clip": equal["per_clip"],
                 "observations_sha256": equal["observations_sha256"],
                 "tracking": replays[equal_name]["all_clips"],
-                "delta_vs_same_seed_control": score_delta(control["quality"], equal["quality"]),
+                "delta_vs_same_seed_control": scalar_delta(control["scalars"], equal["scalars"]),
                 "per_clip_delta_vs_same_seed_control": {
                     clip: score_delta(control["per_clip"][clip], equal["per_clip"][clip])
                     for clip in control["per_clip"]
