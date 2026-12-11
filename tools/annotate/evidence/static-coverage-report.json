@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "method": {
+    "reviewer": "Claude (agent session, vision)",
+    "reviewed_on": "2026-12-11",
+    "question": "Which recording groups outside the seven field-v1 groups can supply deployment-like static-camera training coverage for the bait-camera failure (278 boxes, AP50 11.93%, 0 of 28 small boxes matched at either operating point)?",
+    "corpus_audit": "All 73 acquired videos were enumerated from data/manifests/media.json. 30 assets carry camera_mode static in 21 recording groups; three of those groups are the field-v1 split itself (commons-octopus-vulgaris-5919 = reef-exit, commons-an-octopus-is-visiting-00384-49520 = observatory-kelp, figshare-34021392 = bait-camera) and stay reserved. The remaining 18 groups / 27 assets were each judged against the deployment domain: a static camera watching a seabed or den at distance, small subject, natural or ROV lighting. Every group was rejected; the per-group reasons are recorded under rejected_groups, and the frames cited there were decoded and inspected at native resolution.",
+    "training_selection": "The only field footage at a usable resolution that is disjoint from field-v1 and shows a held view of a natural seabed is the NOAA Ocean Exploration ROV set. 22 presentation indices were sampled from commons-noaa-very-deep-ghostli--moana-2016 (31 of 1281 decoded frames inspected, 1400-2680 ms apart) and one from commons-noaa-graneledone-boreo-ca-seafloor (frame 0, the only reviewed frame in which the animal is whole and the view is unobstructed by captions). The 22 ghost frames span the station: the ROV holds position over one animal on sediment and the background is unchanged between frames 20 and 900, which is the held-view property the deployment camera has.",
+    "heldout_selection": "commons-noaa-flapjack-octopus-seafloor was held out entirely: no frame of it is in the training cohort and its indices informed nothing else. Its reviewed frames carry small subjects on bare sediment (box areas 1.3% to 9.6% of the frame), so its per-clip AP50 is the nearest available read on the deployment view.",
+    "review": "Each sampled frame was inspected at native resolution with a labelled 100-pixel coordinate grid. One box was drawn around the octopus visible extent, including arms, clipped at the frame edge when the animal is truncated. Frames whose animal is not separable from the substrate, or which are black, title cards, or macro details without an animal outline, were not admitted.",
+    "coordinates": "Zero-based xyxy pixel edges in the original OpenCV-decoded frame. Coordinates are visual estimates read from the overlay grid.",
+    "overlays": "Both training clips carry the publisher watermark (a corner logo) in every frame and intermittent burned-in expedition captions. No reviewed frame was painted: unlike the T-018 cohort these frames are not reused with a mask rule, and every review box was kept clear of the recorded overlay rectangles instead, which prepare re-checks frame by frame. The watermark band is 0.6% of the frame area for the ghost clip and 0.9% for the Graneledone clip and never hides the animal in an admitted frame.",
+    "measurement_limits": "Single visual reviewer with no independent second pass or agreement measurement. Boxes are visual estimates from a half-resolution tiled rendering for some frames, so edges are accurate to roughly 10-20 original pixels, well inside the 0.50 IoU matching threshold for these large boxes. The material is deep-sea ROV footage with a moving vehicle, not a bolted static camera, so this study measures deployment-like fixed-view field coverage rather than the corpus's lab and aquarium static cameras, which were rejected. Held-out reference boxes are 1.3% to 9.6% of the frame, so no held-out box falls in the <=1% small stratum; the small-object question is answered on the development stratum only, whose three reference boxes no fit in this series has ever matched."
+  },
+  "corpus_audit": {
+    "videos_in_corpus": 73,
+    "static_assets": 30,
+    "static_groups": 21,
+    "field_v1_groups": [
+      "commons-octopus-vulgaris-5919",
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-mimic-octopus-video",
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "figshare-34021392",
+      "furvus-tci-ethogram-pilot"
+    ],
+    "candidate_groups": 18,
+    "candidate_assets": 27,
+    "admitted_static_groups": 0,
+    "rejected_groups": [
+      {
+        "recording_group_id": "commons-arm-kinematics",
+        "assets": 2,
+        "resolution": "640x480 and 720x576",
+        "reason": "laboratory: kinematic-analysis supplementary movies of arm movements in a filming tank. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "commons-eggs-of-giant-pacific-octopus",
+        "assets": 1,
+        "resolution": "1920x1080",
+        "reason": "macro close-up of an egg cluster. Reviewed frames 0, 30, 90, 150, 180 and 300 show eggs filling the frame and no separable octopus outline, so the clip cannot supply a detection box."
+      },
+      {
+        "recording_group_id": "commons-octopus-in-aquarium",
+        "assets": 1,
+        "resolution": "1920x1080",
+        "reason": "aquarium: the review's own note records pebbles and a dark tank background through the shot."
+      },
+      {
+        "recording_group_id": "commons-plos-0065074-suckers",
+        "assets": 1,
+        "resolution": "640x480",
+        "reason": "microscope: ultrasound scan window of sucker attachment. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "commons-plos-0134152-striped-octopus",
+        "assets": 3,
+        "resolution": "854x480",
+        "reason": "laboratory: gravel tank with a white PVC shelter; reviewed frame 40 is a close-up of a teacher-raised animal on artificial substrate. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "commons-plos-0152048-puzzle",
+        "assets": 2,
+        "resolution": "720x576",
+        "reason": "laboratory: puzzle-solving trials against a blue tank border and black hose. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "figshare-20725027",
+        "assets": 1,
+        "resolution": "1280x720",
+        "reason": "laboratory: mirror self-recognition trial tank."
+      },
+      {
+        "recording_group_id": "figshare-20725036",
+        "assets": 1,
+        "resolution": "1280x720",
+        "reason": "laboratory: mirror self-recognition trial tank."
+      },
+      {
+        "recording_group_id": "figshare-20725039",
+        "assets": 1,
+        "resolution": "1280x720",
+        "reason": "laboratory: mirror self-recognition trial tank."
+      },
+      {
+        "recording_group_id": "figshare-20725042",
+        "assets": 1,
+        "resolution": "1280x720",
+        "reason": "laboratory: mirror self-recognition trial tank."
+      },
+      {
+        "recording_group_id": "figshare-23574264",
+        "assets": 6,
+        "resolution": "1280x720 and 1920x1080",
+        "reason": "laboratory: prey-consumption trials in rectangular containers and trays under fixed illumination."
+      },
+      {
+        "recording_group_id": "figshare-29494452",
+        "assets": 1,
+        "resolution": "1920x1080",
+        "reason": "aquarium: reviewed frame 200 is a bare glass tank with a blue background, a plastic pipe and artificial plants, carrying burned-in captions."
+      },
+      {
+        "recording_group_id": "figshare-5951587",
+        "assets": 1,
+        "resolution": "854x480",
+        "reason": "laboratory: projected-stimulus trial in a tank. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "figshare-5951590",
+        "assets": 1,
+        "resolution": "854x480",
+        "reason": "laboratory: projected-stimulus trial in a tank. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "figshare-5951593",
+        "assets": 1,
+        "resolution": "854x480",
+        "reason": "laboratory: projected-stimulus trial in a tank. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "figshare-5951596",
+        "assets": 1,
+        "resolution": "854x480",
+        "reason": "laboratory: projected-stimulus trial in a tank. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "figshare-5951599",
+        "assets": 1,
+        "resolution": "854x480",
+        "reason": "laboratory: projected-stimulus trial in a tank. Rejected on content and on resolution."
+      },
+      {
+        "recording_group_id": "figshare-8052482",
+        "assets": 1,
+        "resolution": "1920x1080",
+        "reason": "laboratory: circular observation tank with a contrast stimulus inset."
+      }
+    ],
+    "rejected_field_groups": [
+      {
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "resolution": "640x360",
+        "reason": "field footage at a resolution below the usable bar: the review's own asset record is 640x360, which the cohort rule rejects."
+      },
+      {
+        "recording_group_id": "commons-noaa-graneledone-boreo-ca-seafloor",
+        "resolution": "1920x1080",
+        "reason": "admitted for one frame only (frame 0, animal whole, no captions). Frames 164 and 327 reviewed at full resolution are truncated close-ups that fill the frame, and every later frame carries the expedition caption block, so the group cannot carry a cohort on its own."
+      }
+    ]
+  },
+  "clips": [
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "role": "training",
+      "description": "NOAA Ocean Exploration ROV station over one octopus on sediment at 1,000+ m. ROV lighting, natural substrate, held view.",
+      "width": 1920,
+      "height": 1080,
+      "decoded_frames": 1281,
+      "overlays": [
+        {
+          "name": "ocean-exploration-watermark",
+          "rect_xyxy": [26, 18, 870, 122],
+          "applies_to_frames": "all",
+          "note": "Publisher logo plus the OCEANOS EXPLORER 2016 wordmark across the top-left of every frame. Measured from the decoded frames."
+        }
+      ]
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-seafloor",
+      "recording_group_id": "commons-noaa-graneledone-boreo-ca-seafloor",
+      "role": "training (single frame)",
+      "description": "NOAA Ocean Exploration ROV station over a Graneledone on sand. Frame 0 is the only reviewed frame with the animal whole and no caption block.",
+      "width": 1920,
+      "height": 1080,
+      "decoded_frames": 1800,
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [26, 18, 400, 126],
+          "applies_to_frames": "all",
+          "note": "The publisher logo measured in the T-018 overlay review for the same series."
+        }
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "role": "held out",
+      "description": "NOAA Ocean Exploration ROV footage of Opisthoteuthis californiana on bare sediment at 814 m. Small subjects on a fixed seabed view; held out of every fit in this study.",
+      "width": 1280,
+      "height": 720,
+      "decoded_frames": 2678,
+      "overlays": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [18, 10, 274, 89],
+          "applies_to_frames": "all",
+          "note": "The publisher logo measured in the T-018 overlay review. Evaluation frames are scored unmodified, so both arms see it."
+        }
+      ]
+    }
+  ],
+  "training_frames": [
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 20, "boxes_xyxy": [[350, 122, 800, 760]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 40, "boxes_xyxy": [[1300, 250, 1750, 700]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 60, "boxes_xyxy": [[1290, 95, 1810, 800]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 80, "boxes_xyxy": [[460, 340, 900, 820]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 100, "boxes_xyxy": [[330, 600, 850, 880]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 140, "boxes_xyxy": [[1300, 280, 1740, 780]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 160, "boxes_xyxy": [[1290, 600, 1780, 890]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 180, "boxes_xyxy": [[340, 122, 820, 800]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 200, "boxes_xyxy": [[360, 135, 865, 775]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 220, "boxes_xyxy": [[1280, 95, 1750, 800]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 240, "boxes_xyxy": [[340, 570, 810, 880]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 260, "boxes_xyxy": [[1280, 570, 1760, 890]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 280, "boxes_xyxy": [[1345, 140, 1820, 760]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 300, "boxes_xyxy": [[370, 640, 860, 880]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 340, "boxes_xyxy": [[360, 170, 820, 790]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 420, "boxes_xyxy": [[1440, 170, 1900, 790]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 500, "boxes_xyxy": [[340, 150, 800, 780]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 580, "boxes_xyxy": [[1310, 145, 1795, 800]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 660, "boxes_xyxy": [[300, 190, 830, 830]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 740, "boxes_xyxy": [[1310, 200, 1830, 800]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 820, "boxes_xyxy": [[330, 122, 830, 800]]},
+    {"asset_id": "very-deep-ghostlike-incirrate-o--moana-2016", "source_frame": 900, "boxes_xyxy": [[1250, 75, 1850, 830]]},
+    {"asset_id": "graneledone-boreopacifica-seafloor", "source_frame": 0, "boxes_xyxy": [[175, 260, 620, 880]]}
+  ],
+  "heldout_frames": [
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 100, "boxes_xyxy": [[500, 250, 620, 350]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 300, "boxes_xyxy": [[920, 120, 1090, 265]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 500, "boxes_xyxy": [[140, 470, 1040, 700]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 1100, "boxes_xyxy": [[530, 195, 1020, 375]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 1300, "boxes_xyxy": [[110, 470, 450, 660]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 1500, "boxes_xyxy": [[900, 515, 1200, 665]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 1700, "boxes_xyxy": [[300, 215, 490, 330]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 1900, "boxes_xyxy": [[470, 30, 1280, 530]]},
+    {"asset_id": "flapjack-octopus-seafloor", "source_frame": 2100, "boxes_xyxy": [[0, 480, 1050, 720]]}
+  ],
+  "metrics": {
+    "candidate_groups": 18,
+    "candidate_assets": 27,
+    "admitted_training_frames": 23,
+    "admitted_training_groups": 2,
+    "heldout_frames": 9,
+    "heldout_groups": 1,
+    "training_box_area_fraction": {"min": 0.062, "median": 0.185, "max": 0.292},
+    "heldout_box_area_fraction": {"min": 0.013, "median": 0.049, "max": 0.375}
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "schema_version": 1,
+  "field_benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+  "field_split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "reviewed_video_rows_fingerprint": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec",
+  "cohort_sha256": "c4d0b3b2e6dbbadc5e8b4995e2e08f79b30ec9b265b2acae68685dafc0fa520d",
+  "review_evidence_sha256": "3c33e603ae38c9e19185665bd89aa6a77635093b55ab976e6404a24120e48370",
+  "seeds": [
+    42
+  ],
+  "cohort": {
+    "training_frames": 23,
+    "training_groups": [
+      "commons-noaa-graneledone-boreo-ca-seafloor",
+      "commons-noaa-very-deep-ghostli--moana-2016"
+    ],
+    "heldout_frames": 9,
+    "heldout_groups": [
+      "commons-noaa-flapjack-octopus-seafloor"
+    ],
+    "training_box_area_fraction": {
+      "min": 0.056712962962962965,
+      "median": 0.1384548611111111,
+      "max": 0.21846064814814814,
+      "at_or_below_small_threshold": 0
+    },
+    "heldout_box_area_fraction": {
+      "min": 0.013020833333333334,
+      "median": 0.0700954861111111,
+      "max": 0.439453125,
+      "at_or_below_small_threshold": 0
+    },
+    "group_isolation": {
+      "field_v1_groups": [
+        "commons-an-octopus-is-visiting-00384-49520",
+        "commons-kora27-red-sea",
+        "commons-mimic-octopus-video",
+        "commons-noaa-wk215-deep-sea-octopuses",
+        "commons-octopus-vulgaris-5919",
+        "figshare-34021392",
+        "furvus-tci-ethogram-pilot"
+      ],
+      "training_groups": [
+        "commons-noaa-graneledone-boreo-ca-seafloor",
+        "commons-noaa-very-deep-ghostli--moana-2016"
+      ],
+      "heldout_groups": [
+        "commons-noaa-flapjack-octopus-seafloor"
+      ],
+      "overlap_with_field_v1": 0
+    },
+    "overlay_audit": {
+      "clip_overlays": {
+        "very-deep-ghostlike-incirrate-o--moana-2016": [
+          {
+            "name": "ocean-exploration-watermark",
+            "rect_xyxy": [
+              26,
+              18,
+              870,
+              122
+            ],
+            "applies_to_frames": "all",
+            "note": "Publisher logo plus the OCEANOS EXPLORER 2016 wordmark across the top-left of every frame. Measured from the decoded frames."
+          }
+        ],
+        "graneledone-boreopacifica-seafloor": [
+          {
+            "name": "ocean-exploration-logo",
+            "rect_xyxy": [
+              26,
+              18,
+              400,
+              126
+            ],
+            "applies_to_frames": "all",
+            "note": "The publisher logo measured in the T-018 overlay review for the same series."
+          }
+        ],
+        "flapjack-octopus-seafloor": [
+          {
+            "name": "ocean-exploration-logo",
+            "rect_xyxy": [
+              18,
+              10,
+              274,
+              89
+            ],
+            "applies_to_frames": "all",
+            "note": "The publisher logo measured in the T-018 overlay review. Evaluation frames are scored unmodified, so both arms see it."
+          }
+        ]
+      },
+      "boxes_meeting_an_overlay": 0,
+      "painted_frames": 0,
+      "note": "No reviewed frame is painted. Every box was kept clear of the recorded overlay rectangles instead, which this build re-checks frame by frame, so the training cohort carries the publisher watermark outside its labels."
+    },
+    "rights_check": {
+      "recording_groups": [
+        "commons-noaa-flapjack-octopus-seafloor",
+        "commons-noaa-graneledone-boreo-ca-seafloor",
+        "commons-noaa-very-deep-ghostli--moana-2016"
+      ],
+      "frames": 32,
+      "license_verified_frames": 32,
+      "frames_in_field_v1_split": 0
+    },
+    "duplicate_check": {
+      "video_frames_checked": {
+        "train": 725,
+        "val": 257,
+        "test": 172
+      },
+      "including_video_test_integrity_only": true,
+      "minimum_cross_clip_perceptual_distance": 14,
+      "minimum_within_clip_perceptual_distance": 2,
+      "minimum_frame_stride_within_clip": {
+        "graneledone-boreopacifica-seafloor": null,
+        "very-deep-ghostlike-incirrate-o--moana-2016": 20
+      },
+      "perceptual_rejection_distance": 5,
+      "recording_group_overlaps": 0,
+      "exact_duplicates": 0,
+      "near_duplicates_at_threshold": 0
+    }
+  },
+  "training": {
+    "video-only-seed-42": {
+      "requested_epochs": 30,
+      "completed_epochs": 30,
+      "selected_epoch": 30,
+      "selected_coco_ap50": 0.6486684931535248,
+      "selected_coco_ap50_95": 0.4786619008222414,
+      "last_checkpoint_sha256": "32f16003b7f84fc527d3b4ef2ef7b51deb764b62f9a90d09a79fc12cfdcaf562",
+      "train_images": 37,
+      "minibatches_per_epoch": 9,
+      "optimizer_updates": 270,
+      "elapsed_seconds": 398.3
+    },
+    "video-plus-static-coverage-seed-42": {
+      "requested_epochs": 18,
+      "completed_epochs": 18,
+      "selected_epoch": 7,
+      "selected_coco_ap50": 0.5449240455631114,
+      "selected_coco_ap50_95": 0.41475160364204045,
+      "last_checkpoint_sha256": "5d429ef2aef5045693f1b73b8b09528271276d5e68d5b2198623aaef04069e96",
+      "train_images": 60,
+      "minibatches_per_epoch": 15,
+      "optimizer_updates": 270,
+      "elapsed_seconds": 496.7
+    }
+  },
+  "inference": {
+    "input_size": 384,
+    "confidence_floor": 0.01,
+    "yolox_nms_iou": null
+  },
+  "development": {
+    "video-only-seed-42": {
+      "quality": {
+        "ap50": 0.7107655906852971,
+        "ap50_95": 0.5092534475468926,
+        "reviewed_frames": 252,
+        "negative_frames": 44,
+        "reference_boxes": 208,
+        "reference_small_boxes": 3,
+        "reference_camouflage_boxes": 22,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 0.9322033898305084,
+            "recall": 0.5288461538461539,
+            "true_positives": 110,
+            "false_positives": 8,
+            "false_negatives": 98,
+            "negative_frames_with_false_positives": 1,
+            "false_positives_on_negative_frames": 1,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.0
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.41530054644808745,
+            "recall": 0.7307692307692307,
+            "true_positives": 152,
+            "false_positives": 214,
+            "false_negatives": 56,
+            "negative_frames_with_false_positives": 16,
+            "false_positives_on_negative_frames": 37,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 1,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.045454545454545456
+          }
+        ]
+      },
+      "per_clip": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9541500123698968,
+          "ap50_95": 0.7375177138551663,
+          "reviewed_frames": 150,
+          "negative_frames": 22,
+          "reference_boxes": 128,
+          "reference_small_boxes": 3,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.9716981132075472,
+              "recall": 0.8046875,
+              "true_positives": 103,
+              "false_positives": 3,
+              "false_negatives": 25,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": 0.0,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.7560975609756098,
+              "recall": 0.96875,
+              "true_positives": 124,
+              "false_positives": 40,
+              "false_negatives": 4,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": 0.0,
+              "camouflage_recall": null
+            }
+          ]
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.2659333249740962,
+          "ap50_95": 0.10444483728926598,
+          "reviewed_frames": 24,
+          "negative_frames": 9,
+          "reference_boxes": 15,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.2,
+              "recall": 0.06666666666666667,
+              "true_positives": 1,
+              "false_positives": 4,
+              "false_negatives": 14,
+              "negative_frames_with_false_positives": 1,
+              "false_positives_on_negative_frames": 1,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.12658227848101267,
+              "recall": 0.6666666666666666,
+              "true_positives": 10,
+              "false_positives": 69,
+              "false_negatives": 5,
+              "negative_frames_with_false_positives": 9,
+              "false_positives_on_negative_frames": 30,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.06970614568434548,
+          "ap50_95": 0.02496420321643758,
+          "reviewed_frames": 38,
+          "negative_frames": 0,
+          "reference_boxes": 38,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 22,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.0,
+              "recall": 0.0,
+              "true_positives": 0,
+              "false_positives": 1,
+              "false_negatives": 38,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": 0.0
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.0425531914893617,
+              "recall": 0.10526315789473684,
+              "true_positives": 4,
+              "false_positives": 90,
+              "false_negatives": 34,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 1,
+              "small_box_recall": null,
+              "camouflage_recall": 0.045454545454545456
+            }
+          ]
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.46873145305339237,
+          "ap50_95": 0.2594939857485483,
+          "reviewed_frames": 40,
+          "negative_frames": 13,
+          "reference_boxes": 27,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 1.0,
+              "recall": 0.2222222222222222,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 21,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.4827586206896552,
+              "recall": 0.5185185185185185,
+              "true_positives": 14,
+              "false_positives": 15,
+              "false_negatives": 13,
+              "negative_frames_with_false_positives": 7,
+              "false_positives_on_negative_frames": 7,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        }
+      },
+      "observations_sha256": "83db7e455053813c3fc75e6ff1d2b36ccf66a9765ba2c0d9e69ad35b68ed7f89"
+    },
+    "video-plus-static-coverage-seed-42": {
+      "quality": {
+        "ap50": 0.3491336228116469,
+        "ap50_95": 0.25033432362971986,
+        "reviewed_frames": 252,
+        "negative_frames": 44,
+        "reference_boxes": 208,
+        "reference_small_boxes": 3,
+        "reference_camouflage_boxes": 22,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 1.0,
+            "recall": 0.004807692307692308,
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 207,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.0
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.16170212765957448,
+            "recall": 0.5480769230769231,
+            "true_positives": 114,
+            "false_positives": 591,
+            "false_negatives": 94,
+            "negative_frames_with_false_positives": 18,
+            "false_positives_on_negative_frames": 93,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.0
+          }
+        ]
+      },
+      "per_clip": {
+        "field-v1-reef-exit": {
+          "ap50": 0.601433735024296,
+          "ap50_95": 0.4572446122263997,
+          "reviewed_frames": 150,
+          "negative_frames": 22,
+          "reference_boxes": 128,
+          "reference_small_boxes": 3,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 1.0,
+              "recall": 0.0078125,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 127,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": 0.0,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.23132530120481928,
+              "recall": 0.75,
+              "true_positives": 96,
+              "false_positives": 319,
+              "false_negatives": 32,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": 0.0,
+              "camouflage_recall": null
+            }
+          ]
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.06664521597583965,
+          "ap50_95": 0.027053532708838025,
+          "reviewed_frames": 24,
+          "negative_frames": 9,
+          "reference_boxes": 15,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": null,
+              "recall": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 15,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.05511811023622047,
+              "recall": 0.4666666666666667,
+              "true_positives": 7,
+              "false_positives": 120,
+              "false_negatives": 8,
+              "negative_frames_with_false_positives": 9,
+              "false_positives_on_negative_frames": 47,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.11758944550075924,
+          "ap50_95": 0.043318390581041,
+          "reviewed_frames": 38,
+          "negative_frames": 0,
+          "reference_boxes": 38,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 22,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": null,
+              "recall": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 38,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": 0.0
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.07692307692307693,
+              "recall": 0.02631578947368421,
+              "true_positives": 1,
+              "false_positives": 12,
+              "false_negatives": 37,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": 0.0
+            }
+          ]
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.19919538465229172,
+          "ap50_95": 0.09074188253288476,
+          "reviewed_frames": 40,
+          "negative_frames": 13,
+          "reference_boxes": 27,
+          "reference_small_boxes": 0,
+          "reference_camouflage_boxes": 0,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": null,
+              "recall": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 27,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.06666666666666667,
+              "recall": 0.37037037037037035,
+              "true_positives": 10,
+              "false_positives": 140,
+              "false_negatives": 17,
+              "negative_frames_with_false_positives": 9,
+              "false_positives_on_negative_frames": 46,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        }
+      },
+      "observations_sha256": "7dff275476cc00a703987aee5176cd70f0b6744e29c12046795650c978f24338"
+    }
+  },
+  "heldout": {
+    "video-only-seed-42": {
+      "recording_groups": [
+        "commons-noaa-flapjack-octopus-seafloor"
+      ],
+      "quality": {
+        "ap50": 0.011881188118811883,
+        "ap50_95": 0.0023762376237623766,
+        "reviewed_frames": 9,
+        "negative_frames": 0,
+        "reference_boxes": 9,
+        "reference_small_boxes": 0,
+        "reference_camouflage_boxes": 0,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "true_positives": 0,
+            "false_positives": 7,
+            "false_negatives": 9,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": null,
+            "camouflage_recall": null
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.07692307692307693,
+            "recall": 0.1111111111111111,
+            "true_positives": 1,
+            "false_positives": 12,
+            "false_negatives": 8,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": null,
+            "camouflage_recall": null
+          }
+        ]
+      }
+    },
+    "video-plus-static-coverage-seed-42": {
+      "recording_groups": [
+        "commons-noaa-flapjack-octopus-seafloor"
+      ],
+      "quality": {
+        "ap50": 0.003413364975859873,
+        "ap50_95": 0.0006112698245493705,
+        "reviewed_frames": 9,
+        "negative_frames": 0,
+        "reference_boxes": 9,
+        "reference_small_boxes": 0,
+        "reference_camouflage_boxes": 0,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": null,
+            "recall": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 9,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": null,
+            "camouflage_recall": null
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "true_positives": 0,
+            "false_positives": 34,
+            "false_negatives": 9,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": null,
+            "camouflage_recall": null
+          }
+        ]
+      }
+    }
+  },
+  "development_delta": {
+    "seed-42": {
+      "ap50": -0.3616319678736502,
+      "ap50_95": -0.25891912391717276,
+      "operating_points_iou50": [
+        {
+          "confidence": 0.5,
+          "precision": 0.06779661016949157,
+          "recall": -0.5240384615384616,
+          "true_positives": -109,
+          "false_positives": -8,
+          "false_negatives": 109,
+          "negative_frames_with_false_positives": -1,
+          "false_positives_on_negative_frames": -1,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 0,
+          "small_box_recall": 0.0,
+          "camouflage_recall": 0.0
+        },
+        {
+          "confidence": 0.1,
+          "precision": -0.25359841878851297,
+          "recall": -0.1826923076923076,
+          "true_positives": -38,
+          "false_positives": 377,
+          "false_negatives": 38,
+          "negative_frames_with_false_positives": 2,
+          "false_positives_on_negative_frames": 56,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": -1,
+          "small_box_recall": 0.0,
+          "camouflage_recall": -0.045454545454545456
+        }
+      ]
+    }
+  },
+  "heldout_delta": {
+    "seed-42": {
+      "ap50": -0.00846782314295201,
+      "ap50_95": -0.0017649677992130062,
+      "operating_points_iou50": [
+        {
+          "confidence": 0.5,
+          "precision": null,
+          "recall": 0.0,
+          "true_positives": 0,
+          "false_positives": -7,
+          "false_negatives": 0,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 0,
+          "small_box_recall": null,
+          "camouflage_recall": null
+        },
+        {
+          "confidence": 0.1,
+          "precision": -0.07692307692307693,
+          "recall": -0.1111111111111111,
+          "true_positives": -1,
+          "false_positives": 22,
+          "false_negatives": 1,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 0,
+          "small_box_recall": null,
+          "camouflage_recall": null
+        }
+      ]
+    }
+  }
+}
