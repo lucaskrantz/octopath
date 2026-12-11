@@ -4,17 +4,22 @@ Carry **RF-DETR Nano at confidence 0.50** into the offline field evaluation. On 
 
 ## Detection quality
 
-| Checkpoint | AP50 | AP50–95 | Precision at 0.50 | Recall at 0.50 | False positives on negatives at 0.50 | Precision at 0.10 | Recall at 0.10 | False positives on negatives at 0.10 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Historical YOLOX-Nano, T-008 | 2.72% | 0.28% | 11.97% | 14.90% | 22 | 1.51% | 17.31% | 416 |
-| YOLOX-Nano, field selection | 20.66% | 6.15% | 14.48% | 25.00% | 55 | 9.42% | 27.88% | 75 |
-| RF-DETR Nano, field selection | 71.16% | 52.32% | 94.96% | 54.33% | 1 | 39.02% | 72.60% | 54 |
+Each row was scored at the input size its checkpoint was trained and deployed at: 416 × 416 for
+both YOLOX-Nano checkpoints, 384 × 384 for RF-DETR Nano, the configuration `DetectorConfig`
+resolves for each family. The `octopus process` CLI honours the same resolution, so its run on a
+field checkpoint and these tables measure one operating point.
+
+| Checkpoint | Input size | AP50 | AP50–95 | Precision at 0.50 | Recall at 0.50 | False positives on negatives at 0.50 | Precision at 0.10 | Recall at 0.10 | False positives on negatives at 0.10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Historical YOLOX-Nano, T-008 | 416 × 416 | 2.72% | 0.28% | 11.97% | 14.90% | 22 | 1.51% | 17.31% | 416 |
+| YOLOX-Nano, field selection | 416 × 416 | 20.66% | 6.15% | 14.48% | 25.00% | 55 | 9.42% | 27.88% | 75 |
+| RF-DETR Nano, field selection | 384 × 384 | 71.16% | 52.32% | 94.96% | 54.33% | 1 | 39.02% | 72.60% | 54 |
 
 At confidence 0.50, RF-DETR's 113 matches came from reef-exit (107 of 128) and mimic-reappearance (6 of 27). At 0.10 it also found 11 of 15 observatory instances and 2 of 38 Red Sea instances, with a large increase in false positives. All three checkpoints matched **0 of 3** small boxes and **0 of 22** camouflage boxes at both operating points.
 
 ## CPU cost
 
-Each checkpoint ran in a separate process on the same Apple M3 with 24 GiB of unified memory, using PyAV decoding, float32 inference, batch size one, and four PyTorch threads. Timings cover 245 frames after a 12-frame warmup. Decode-plus-inference includes model preprocessing and postprocessing. Peak RSS covers the whole scoring process. The models ran at their native configured input sizes. CUDA and accelerated exports remain unmeasured.
+Each checkpoint ran in a separate process on the same Apple M3 with 24 GiB of unified memory, using PyAV decoding, float32 inference, batch size one, and four PyTorch threads. Timings cover 245 frames after a 12-frame warmup. Decode-plus-inference includes model preprocessing and postprocessing. Peak RSS covers the whole scoring process. The models ran at the input sizes `DetectorConfig` resolves for their families, which is also what `octopus process` uses for a checkpoint of that family. CUDA and accelerated exports remain unmeasured.
 
 | Checkpoint | Model input | Inference p50 / p95 | Decode + inference p50 / p95 | Peak RSS |
 | --- | ---: | ---: | ---: | ---: |

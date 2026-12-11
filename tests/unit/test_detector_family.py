@@ -191,3 +191,17 @@ def test_cli_metadata_records_the_resolved_detector_input_size(tmp_path, monkeyp
     assert metadata["detector"]["input_size"] == 384
     assert metadata["detector"]["checkpoint_input_size"] == 384
     assert metadata["detector"]["checkpoint_sha256"] == "digest"
+
+
+def test_field_v1_report_evidence_uses_the_resolved_rfdetr_input_size():
+    import json
+
+    evidence = json.loads(
+        (
+            Path(__file__).resolve().parents[2]
+            / "tools/annotate/field-v1/verification/real-inference-demo.json"
+        ).read_text()
+    )
+
+    assert evidence["fit"]["detector"] == "rf-detr-nano"
+    assert evidence["fit"]["input_size"] == DetectorConfig(model="rfdetr-nano").input_size

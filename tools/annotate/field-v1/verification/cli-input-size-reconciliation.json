@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "ticket": "T-032",
+  "config": {
+    "path": "configs/pipeline.yaml",
+    "sha256": "d471f7e26855f56b40d0a66ad87a35e08f2566cb2e83f6c41d06edb606283ce5",
+    "resolved_input_sizes": {
+      "yolox-nano": 416,
+      "rfdetr-nano": 384
+    }
+  },
+  "checkpoint": {
+    "path": "$OCTOPATH_WORKTREE/artifacts/real-inference-demo/fit-video-only/training/weights/last.pt",
+    "file_sha256": "d0d3495578aca4214b2078696fe7d8d1d148b1f7e73d60c4a9e98b53f50df441",
+    "recorded_input_size": 384,
+    "instrument_reproduced": true,
+    "model_weights_sha256": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0",
+    "observations_sha256": "83db7e455053813c3fc75e6ff1d2b36ccf66a9765ba2c0d9e69ad35b68ed7f89",
+    "published_model_weights_sha256": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0"
+  },
+  "field_v1_tables": {
+    "input_size": 384,
+    "measured_by": "tools/annotate/field-v1/compare_detectors.py:RF_INPUT_SIZE",
+    "published_detections": {
+      "frames": 1278,
+      "detection_confidence_floor": 0.1,
+      "detections": 1243,
+      "frames_with_detection_at_floor": 1053,
+      "frames_with_detection_at_display_threshold": 460,
+      "detections_per_frame": 0.9726,
+      "max_confidence": 0.8243,
+      "mean_confidence": 0.4113,
+      "median_confidence": 0.3935,
+      "tracks": 17,
+      "observed_track_ids": 17,
+      "frame_max_confidence_p50": 0.3789
+    }
+  },
+  "runs": {
+    "before": {
+      "run_id": "run-0574cc8b5af714bf",
+      "source_commit": "28eff7555ae0a893fa811a092691ed02ebbde5122238aea48503c954337638d5",
+      "command": [
+        "artifacts/rfdetr-env/bin/octopus",
+        "process",
+        "--input",
+        "$OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv",
+        "--output",
+        "artifacts/cli-input-size/before",
+        "--config",
+        "artifacts/scratch/pipeline-input-416.yaml",
+        "--detector",
+        "artifacts/real-inference-demo/fit-video-only/training/weights/last.pt",
+        "--detector-model",
+        "rfdetr-nano",
+        "--forecast-model",
+        "constant_velocity",
+        "--camera-mode",
+        "auto",
+        "--predict-horizon",
+        "2.0",
+        "--visualize"
+      ],
+      "detector": {
+        "name": "rfdetr-nano",
+        "version": "1.6.0",
+        "checkpoint_sha256": "d0d3495578aca4214b2078696fe7d8d1d148b1f7e73d60c4a9e98b53f50df441",
+        "input_size": 416,
+        "checkpoint_input_size": 384
+      },
+      "resolved_detector": {
+        "model": "rfdetr-nano",
+        "input_size": 416
+      },
+      "frames": 1278,
+      "detections": 1201,
+      "detections_per_frame": 0.9397,
+      "frames_with_detection_at_floor": 1056,
+      "frames_with_detection_at_display_threshold": 454,
+      "mean_confidence": 0.4045,
+      "median_confidence": 0.4089,
+      "max_confidence": 0.8161,
+      "tracks": 15,
+      "track_frames": 821,
+      "trajectory_rows": 821,
+      "forecast_availability_rate": 0.11571,
+      "forecast_suppression_counts": {
+        "camera_unreliable": 122,
+        "insufficient_history": 465,
+        "lost": 118,
+        "unconfirmed": 21
+      },
+      "camera_status_counts": {
+        "unreliable": 267,
+        "stabilized": 1011
+      },
+      "elapsed_s": 98.239,
+      "effective_fps": 13.009,
+      "warnings": [
+        "camera reference unreliable in some frames"
+      ],
+      "artifacts": {
+        "frames.jsonl": {
+          "sha256": "4609042877bf3ea5712c50715d5c8611e7a762b2193627d158ed9748f916abd2",
+          "bytes": 1350546
+        },
+        "trajectories.parquet": {
+          "sha256": "3b4fd45439018c25da9b93a5dd7338026288ba1c7750531b124d3b2d627e1a0f",
+          "bytes": 41391
+        },
+        "summary.json": {
+          "sha256": "2b172b7bace4855df9bc432942f0a8a7a3df08f2d34f122f272c9ff39133c167",
+          "bytes": 1222
+        },
+        "resolved-config.yaml": {
+          "sha256": "54496990efc1bcf802f424005983246b24ce41e9a9b568c730630b0f39de0a67",
+          "bytes": 1464
+        },
+        "annotated.mp4": {
+          "sha256": "cb48ba363a1691ce558025173af7848feffabc267ab739d847424dfdf5cb6ce2",
+          "bytes": 28563990
+        }
+      }
+    },
+    "after": {
+      "run_id": "run-55c7f85733148daa",
+      "source_commit": "28eff7555ae0a893fa811a092691ed02ebbde5122238aea48503c954337638d5",
+      "command": [
+        "artifacts/rfdetr-env/bin/octopus",
+        "process",
+        "--input",
+        "$OCTOPATH_CORPUS/raw/commons-misc-octopus-clips/octopus.ogv",
+        "--output",
+        "artifacts/cli-input-size/after",
+        "--config",
+        "configs/pipeline.yaml",
+        "--detector",
+        "artifacts/real-inference-demo/fit-video-only/training/weights/last.pt",
+        "--detector-model",
+        "rfdetr-nano",
+        "--forecast-model",
+        "constant_velocity",
+        "--camera-mode",
+        "auto",
+        "--predict-horizon",
+        "2.0",
+        "--visualize"
+      ],
+      "detector": {
+        "name": "rfdetr-nano",
+        "version": "1.6.0",
+        "checkpoint_sha256": "d0d3495578aca4214b2078696fe7d8d1d148b1f7e73d60c4a9e98b53f50df441",
+        "input_size": 384,
+        "checkpoint_input_size": 384
+      },
+      "resolved_detector": {
+        "model": "rfdetr-nano",
+        "input_size": 384
+      },
+      "frames": 1278,
+      "detections": 1243,
+      "detections_per_frame": 0.9726,
+      "frames_with_detection_at_floor": 1053,
+      "frames_with_detection_at_display_threshold": 460,
+      "mean_confidence": 0.4113,
+      "median_confidence": 0.3935,
+      "max_confidence": 0.8243,
+      "tracks": 17,
+      "track_frames": 897,
+      "trajectory_rows": 897,
+      "forecast_availability_rate": 0.16834,
+      "forecast_suppression_counts": {
+        "unconfirmed": 25,
+        "insufficient_history": 489,
+        "lost": 103,
+        "camera_unreliable": 129
+      },
+      "camera_status_counts": {
+        "unreliable": 268,
+        "stabilized": 1010
+      },
+      "elapsed_s": 90.478,
+      "effective_fps": 14.125,
+      "warnings": [
+        "camera reference unreliable in some frames"
+      ],
+      "artifacts": {
+        "frames.jsonl": {
+          "sha256": "3792a0131c360bf1a05555318d8d28a83552bf186f2c1326fa6bab28708aaf11",
+          "bytes": 1525673
+        },
+        "trajectories.parquet": {
+          "sha256": "200f54cfae3c83152c3304ab8fec1eb05132d44311d6f0327705fc656532fdc1",
+          "bytes": 44710
+        },
+        "summary.json": {
+          "sha256": "ff57a68def7503080b783e9c4d736da752a970842fda4b17c1a4bd7b53b52e1f",
+          "bytes": 1219
+        },
+        "resolved-config.yaml": {
+          "sha256": "78d8fe09b66c7b5116f99c7f28bcd3c89fdf08981a6b63b19f4c79452988641a",
+          "bytes": 1464
+        },
+        "annotated.mp4": {
+          "sha256": "52372598938fb0ebf388e537b76e33b91bab6fa32e3d24d6fc65505af7131cef",
+          "bytes": 28627814
+        }
+      }
+    }
+  },
+  "reconciliation": {
+    "before": {
+      "detections": 1201,
+      "detections_per_frame": 0.9397,
+      "frames_with_detection_at_floor": 1056,
+      "frames_with_detection_at_display_threshold": 454,
+      "mean_confidence": 0.4045,
+      "median_confidence": 0.4089,
+      "max_confidence": 0.8161,
+      "tracks": 15,
+      "track_frames": 821,
+      "forecast_availability_rate": 0.11571
+    },
+    "after": {
+      "detections": 1243,
+      "detections_per_frame": 0.9726,
+      "frames_with_detection_at_floor": 1053,
+      "frames_with_detection_at_display_threshold": 460,
+      "mean_confidence": 0.4113,
+      "median_confidence": 0.3935,
+      "max_confidence": 0.8243,
+      "tracks": 17,
+      "track_frames": 897,
+      "forecast_availability_rate": 0.16834
+    },
+    "delta": {
+      "detections": 42,
+      "detections_per_frame": 0.0329,
+      "frames_with_detection_at_floor": -3,
+      "frames_with_detection_at_display_threshold": 6,
+      "mean_confidence": 0.0068,
+      "median_confidence": -0.0154,
+      "max_confidence": 0.0082,
+      "tracks": 2,
+      "track_frames": 76,
+      "forecast_availability_rate": 0.0526
+    },
+    "mismatch_reported_before": true,
+    "mismatch_message": "checkpoint $OCTOPATH_WORKTREE/artifacts/real-inference-demo/fit-video-only/training/weights/last.pt records 384-pixel training inputs but detector.input_size is 416; set detector.input_size: 384 to infer at the resolution the checkpoint was trained at",
+    "after_matches_field_v1_tables": {
+      "detections": true,
+      "detections_per_frame": true,
+      "frames_with_detection_at_floor": true,
+      "frames_with_detection_at_display_threshold": true,
+      "mean_confidence": true,
+      "median_confidence": true,
+      "max_confidence": true,
+      "tracks": true
+    },
+    "after_reproduces_published_artifacts": {
+      "trajectories.parquet": true,
+      "annotated.mp4": true
+    }
+  }
+}

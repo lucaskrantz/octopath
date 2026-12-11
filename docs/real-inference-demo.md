@@ -12,7 +12,28 @@ checkpoint's family, and its closing run is recorded below.
 
 [Machine-readable record](../tools/annotate/field-v1/verification/real-inference-demo.json) ·
 [Presence review](../tools/annotate/evidence/real-inference-demo-presence.json) ·
-[Field benchmark](../tools/annotate/field-v1/README.md) · [Runbook](runbook.md)
+[Field benchmark](../tools/annotate/field-v1/README.md) · [Runbook](runbook.md) ·
+[Input-size reconciliation](../tools/annotate/field-v1/verification/cli-input-size-reconciliation.json)
+
+## Which input resolution each number was measured at
+
+Every behaviour table in this document and every field-v1 table was measured at **384-pixel
+inputs**, RF-DETR Nano's native resolution, which the field-v1 adapter passes explicitly
+(`RF_INPUT_SIZE` in `tools/annotate/field-v1/compare_detectors.py`) and which `DetectorConfig` now
+resolves for `detector.model: rfdetr-nano`. `detector.model: yolox-nano` keeps 416. T-030's CLI
+run was measured at **416 pixels** because the shipped config pinned `detector.input_size: 416`
+and the CLI honours the configured size; T-032 removed that pin so each family resolves its
+published operating point.
+
+A run cannot hide which size it used: `run.json` records the resolved size in
+`detector.input_size` and the size the checkpoint was trained at in `detector.checkpoint_input_size`,
+and `build_detector` warns when the two differ instead of scoring at the wrong resolution
+silently. Two CLI runs of the clip below pin the change down. The 416-pixel run, the operating
+point T-030 recorded, emitted 1,201 detections, 15 tracks and 821 track-frames. The 384-pixel run
+emitted 1,243 detections, 17 tracks and 897 track-frames, reproduced every detection count the
+field-v1 records report for this clip, and wrote the same `trajectories.parquet` and
+`annotated.mp4` bytes as the adapter run. The T-029 record keeps the `configs/pipeline.yaml`
+SHA-256 of the config as it stood at run time, before T-032 removed the pin.
 
 ## The clip and why it was chosen
 
@@ -187,6 +208,9 @@ holding about 2.2 cores, so treat these as a loaded-host probe.
 
 ## What the detector actually found
 
+Measured at **384-pixel inputs** on the T-029 adapter run `run-edd20aaa49ff3c3a`; the T-032
+`octopus process` run at the same resolution reproduces every count in this table.
+
 No reviewed ground truth exists for this clip, so the miss rate below comes from one reviewer's
 frame-level presence judgment on every 50th decoded frame (26 frames), written before any detection
 record was read. It is a presence measure, not a box measure.
@@ -223,7 +247,10 @@ Each change clears trajectory histories, which is why 489 of 897 track-frames ar
 ## The `octopus process` gap
 
 T-030 closed this gap: `detector.model` now selects the detector family, so the CLI loads a field
-checkpoint itself. The commands and artifacts of the closing run are recorded here.
+checkpoint itself. The commands and artifacts of the closing run, and of the T-032 run at the
+tables' resolution, are recorded here.
+
+### The T-030 run, at 416-pixel inputs
 
 ```console
 $ PYTHONPATH=$PWD/src artifacts/rfdetr-env/bin/octopus process \
@@ -247,6 +274,60 @@ with zero non-monotonic pairs, the same properties reported for the adapter run 
 `octopus: checkpoint …/last.pt was trained with model_family='rfdetr' but detector.model is
 'yolox-nano'; set detector.model to 'rfdetr-nano' in the pipeline config (process and benchmark
 also accept --detector-model rfdetr-nano)` instead of the libreyolo loader error quoted below.
+
+That run's `frames.jsonl` and `summary.json` carry per-frame inference timing, so their digests
+move between runs while the encode and the trajectories do not.
+
+### The T-032 run, at 384-pixel inputs
+
+T-032 removed the pinned 416, so the shipped config resolves RF-DETR Nano's 384 and the CLI now
+runs the same operating point as every table above. Both runs below used the frozen video-only
+recipe refitted in this worktree (`last.pt` file SHA-256 `d0d34955…`, model weight digest
+`1d8b3431a645d4e5…` — the T-030 file hash differs because the trainer serialises absolute paths),
+and the second is the shipped-config command.
+
+```console
+$ artifacts/rfdetr-env/bin/octopus process \
+    --input /Users/lucas/PythonProjects/octopath/data/raw/commons-misc-octopus-clips/octopus.ogv \
+    --output artifacts/cli-input-size/after --config configs/pipeline.yaml \
+    --detector artifacts/real-inference-demo/fit-video-only/training/weights/last.pt \
+    --detector-model rfdetr-nano --forecast-model constant_velocity --camera-mode auto \
+    --predict-horizon 2.0 --visualize
+{"run": "artifacts/cli-input-size/after/run-55c7f85733148daa"}
+```
+
+| Quantity | 416-pixel run `run-0574cc8b5af714bf` | 384-pixel run `run-55c7f85733148daa` |
+| --- | ---: | ---: |
+| `run.json → detector.input_size` | 416 | 384 |
+| `run.json → detector.checkpoint_input_size` | 384 | 384 |
+| Detections emitted | 1,201 (0.94 per frame) | 1,243 (0.97 per frame) |
+| Frames with a detection at the 0.10 floor | 1,056 (82.6%) | 1,053 (82.4%) |
+| Frames with a detection at the 0.50 display threshold | 454 (35.5%) | 460 (36.0%) |
+| Confidence mean / median / max | 0.4045 / 0.4089 / 0.8161 | 0.4113 / 0.3935 / 0.8243 |
+| Track IDs | 15 | 17 |
+| Track-frames (`trajectories.parquet` rows) | 821 | 897 |
+| Forecasts available | 11.57% | 16.83% |
+| Camera statuses (stabilized / unreliable) | 1,011 / 267 | 1,010 / 268 |
+| CPU time for 1,278 frames | 98.239 s | 90.478 s |
+| `trajectories.parquet` | `3b4fd454…`, 41,391 B | `200f54cf…`, 44,710 B |
+| `annotated.mp4` | `cb48ba36…`, 28,563,990 B | `52372598…`, 28,627,814 B |
+
+The 384-pixel run reproduces the T-029 adapter run's `annotated.mp4` and `trajectories.parquet`
+byte for byte (`52372598…` and `200f54cf…` above are that run's recorded digests), so the CLI and
+the field-v1 adapter now score one operating point; `octopus render` re-encoded the run's own
+records to the same `annotated.mp4` hash. The 416-pixel run reproduces the T-030 digests
+(`3b4fd454…` and `cb48ba36…`) from the same weights, which is what makes the row-to-row comparison
+a measurement of the input size rather than of the checkpoint. The 416-pixel run also reports the
+mismatch instead of hiding it:
+
+```console
+UserWarning: checkpoint …/last.pt records 384-pixel training inputs but detector.input_size is 416;
+set detector.input_size: 384 to infer at the resolution the checkpoint was trained at
+```
+
+[Input-size reconciliation](../tools/annotate/field-v1/verification/cli-input-size-reconciliation.json)
+carries both run records, the checkpoint digest each used, the before-and-after counts and the
+check that the 384-pixel run matches the field-v1 counts and artifacts.
 
 ### The gap as T-029 recorded it
 
@@ -296,6 +377,14 @@ Not filed; recorded for the roadmap owner.
    camouflage strata in the dev split suggest this is a threshold decision, not a bug. Done when a
    matched-precision or matched-recall operating-point analysis states which threshold an exported
    demo should use and why.
+4. **Route the field-v1 runners through `build_detector`.** `compare_detectors.py` and the runners
+   that import from it build their own `RFDETRDetector` and score at `RF_INPUT_SIZE`, so they do
+   not honour `DetectorConfig.input_size` and cannot emit the mismatch warning T-032 added. The
+   adapter and the CLI agree at 384 because `RF_INPUT_SIZE` reads `DetectorConfig`'s `rfdetr-nano`
+   default, which is a shared constant rather than a shared code path. Done when every field-v1
+   runner loads its detector through `build_detector`, so a config change reaches the reports and a
+   checkpoint/config size mismatch is reported there too. Evidence: the adapter class and
+   `RF_INPUT_SIZE` in `compare_detectors.py`, and the T-032 reconciliation record.
 
 ## Doc wording for the roadmap owner
 
@@ -322,5 +411,10 @@ UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" uv sync --locked --extra ml -
 uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
 # then the commands in "The exact commands" above, in order
 ```
+
+The two CLI runs in "The T-032 run, at 384-pixel inputs" are the same command with and without a
+`detector.input_size: 416` line added to a copy of the shipped config; the script's docstring in
+`tools/annotate/field-v1/cli_input_size_reconciliation.py` shows the call that turns both run
+directories into the committed reconciliation record.
 
 `make check` and `.venv-tickets/bin/tickets check --topic` pass on the closing commit.
