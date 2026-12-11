@@ -1,6 +1,7 @@
 # T-034 — Freeze a field-v2 benchmark with an unspent reserved test split
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
