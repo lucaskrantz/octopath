@@ -112,6 +112,14 @@
     "T-030": {
       "authority": "docs/real-inference-demo.md",
       "sha256": "33d68d443dd2cb599892d5fc022c8689504cd1c6b39ba97c075dbda57b9807a4"
+    },
+    "T-031": {
+      "authority": "docs/runbook.md",
+      "sha256": "3057f8849e3702664c8add6ca3fe861b1658665e1be1a65b9e06f54cda07f199"
+    },
+    "T-032": {
+      "authority": "docs/real-inference-demo.md",
+      "sha256": "37531f4744a34a3c519f341156502edf659d549dea1975de32fe9baf73cc91a5"
     }
   }
 }
