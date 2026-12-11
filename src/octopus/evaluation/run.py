@@ -7,7 +7,7 @@ from octopus.datasets.manifest import load_manifest
 from octopus.datasets.split import prepared_path
 from octopus.datasets.trajectories import collect
 from octopus.datasets.validate import require_ready
-from octopus.detection.yolo import YoloDetector
+from octopus.detection.family import build_detector
 from octopus.evaluation.detection import detection_metrics, sliced
 from octopus.evaluation.forecasting import forecast_metrics
 from octopus.evaluation.tracking import mot_metrics
@@ -36,7 +36,7 @@ def evaluate(
     ):
         raise ValueError("evaluation needs the selected data fingerprint and camera policy")
     radii = load_calibration(calibration, selection, config) if calibration else None
-    detector = YoloDetector(checkpoint, config.detector)
+    detector = build_detector(checkpoint, config.detector)
     _, assets = load_manifest(root)
     cohort_assets = [asset for asset in assets if asset.split == split]
     prepared = prepared_path(root)

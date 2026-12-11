@@ -6,7 +6,8 @@ from octopus.config import ForecastConfig, PipelineConfig
 from octopus.datasets.manifest import load_manifest
 from octopus.datasets.trajectories import Window, collect
 from octopus.datasets.validate import require_ready
-from octopus.detection.yolo import YoloDetector, resolve_device
+from octopus.detection.family import build_detector
+from octopus.detection.yolo import resolve_device
 from octopus.evaluation.forecasting import errors
 from octopus.forecasting.baselines import Baseline
 from octopus.forecasting.interface import Forecaster
@@ -94,7 +95,7 @@ def calibrate(
     reserved = [
         a for a in assets if a.split == "val" and a.recording_group_id in calibration_groups
     ]
-    detector = YoloDetector(checkpoint, config.detector)
+    detector = build_detector(checkpoint, config.detector)
     cohort = collect(root, reserved, config, detector)
     cfg = config.forecast
     radii, steps = calibration_steps(cohort.windows, errors(model, cohort.windows, cfg), cfg)
