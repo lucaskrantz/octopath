@@ -215,8 +215,8 @@ where the same-seed controls sit at 68 and 66. T-021's reading — that the over
 is a training-budget effect that a 30-epoch schedule removes — holds for the fit it measured and
 not as a property of the recipe: two of three seeds still trail the control at 540 updates. What
 does survive is the rank-quality cost: AP50–95 falls further under every seed, to 37.28–41.32%
-against the control's 50.59–51.81%, and no camouflage box is matched at 0.10 in any of the six
-supplemented fits.
+against the control's 50.59–51.81%, and no camouflage box is matched at 0.10 in any of the nine
+supplemented fits measured here.
 
 ## Verdict
 
@@ -224,10 +224,11 @@ The confidence-0.50 recall gap survives the seed change and is wider than the pu
 supplemented arm matches fewer boxes than its own control in all three seeds, 101 against 110, 99
 against 115 and 81 against 114, a 24-box range with a median of −16, and it is worse on AP50,
 AP50–95, confidence-0.10 precision and confidence-0.10 empty-frame false positives in every
-seed. T-021's −9 boxes is therefore a lower bound on the deficit, not an estimate of it. The support
-for the recipe decision is strengthened: these 37 frames cost boxes at the matched budget under every seed measured, and the
-cost is largest exactly where the supplement is supposed to help, since the arm ends at or below
-the control in every recording and matches fewer mimic-reappearance boxes in every seed.
+seed. T-021's −9 boxes is therefore a lower bound on the deficit, not an estimate of it. The
+support for the recipe decision is strengthened: these 37 frames cost boxes at the matched budget
+under every seed measured, the arm ends at or below the control in every recording, and in
+mimic-reappearance it keeps no box at all at seed 42 and two or three at the other two seeds
+against six, seven and six.
 
 The confidence-0.10 camouflage gain does not survive. T-018's four extra camouflage matches came
 from one published checkpoint, and at T-021's final-epoch rule the arm matches no camouflage box
@@ -248,8 +249,8 @@ three seeds this study can say the arm never exceeds the control, not that it al
 The 540-update advantage does not survive. It reproduces exactly at seed 42 — 115 boxes and 72
 histories against the same seed's 110 and 71, both matching T-021 — and it disappears at the
 other two seeds, 97 and 104 boxes against 115 and 114, and 66 and 66 histories against 68 and 66.
-A recipe decision cannot rest on the doubling: the same 540 updates produce a range of 18 boxes
-around the same-seed control, and only one of three seeds clears it.
+A recipe decision cannot rest on the doubling: the same 540 updates give −18, +5 and −10 boxes
+against the same-seed control, a 23-box range, and only one of three seeds clears it.
 
 The supported recipe decision is unchanged and now carries a seed bound: keep the reviewed
 overlay-free hard frames out of the default training set. The residual is not a coverage effect
@@ -269,7 +270,8 @@ from the nearest field-v1 frame, and the within-clip minimum strides are 26, 116
 
 The rights check re-read the corpus manifest for every supplement frame: all 37 are
 training-permitted and licence-verified, no supplement frame or recording group belongs to the
-field-v1 split, and the supplied export contains the frozen train and development splits only.
+field-v1 split, and the supplemented export contains the frozen train and development splits
+only.
 The test groups stay reserved: `commons-noaa-wk215-deep-sea-octopuses` and
 `figshare-34021392` contribute zero images to any of the nine training arms, the 23 development
 images used for checkpoint selection are byte-identical in every arm, and every operating-point
@@ -343,7 +345,7 @@ Three gaps need separate work and are proposed, not filed.
 - **Compare the two arms at matched precision under the same three seeds.** T-025 shows the
   box-level gap disappears at matched precision on T-019's selected checkpoints, but the
   final-epoch checkpoints and the seed spread have not been rescored that way, and the
-  supplemented arm is worse at 0.10 in every seed here. Done when: both arms report a
+  supplemented arm is less precise at 0.10 than the control in every seed here. Done when: both arms report a
   development-selected threshold alongside 0.50 and 0.10 under at least three process seeds at
   the final epoch, with the precision-recall curve the threshold was selected from. Verify: record
   each seed's curve, threshold, true and false positives and empty-frame false positives at all
