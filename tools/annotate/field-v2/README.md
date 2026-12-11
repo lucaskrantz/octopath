@@ -2,8 +2,8 @@
 
 Field benchmark v2 freezes five wild recording groups from the existing corpus on top of the
 frozen recipe's original training asset. Two groups are development and three are reserved test.
-It is a *new* reservation: field-v1's test split was scored by [T-027](../field-test-gates.md) and
-its forecast gate by [T-028](field-forecast-test-gates.md), so no honest held-out measurement is
+It is a *new* reservation: field-v1's test split was scored by [T-027](../../../docs/field-test-gates.md) and
+its forecast gate by [T-028](../../../docs/field-forecast-test-gates.md), so no honest held-out measurement is
 left in field-v1.
 
 The reserved split must be spent exactly once, under the rule in
