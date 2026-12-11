@@ -211,6 +211,8 @@ def runtime(args: argparse.Namespace) -> tuple:
             "name": config.detector.model,
             "version": version("libreyolo"),
             "checkpoint_sha256": detector.checkpoint_sha256,
+            "input_size": config.detector.input_size,
+            "checkpoint_input_size": detector.checkpoint_input_size,
         },
         "tracker": {
             "backend": config.tracker.backend,

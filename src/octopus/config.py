@@ -10,6 +10,12 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 Device = Literal["auto", "cpu", "cuda", "mps"]
 CameraMode = Literal["auto", "static", "stabilized"]
 BaselineName = Literal["stationary", "constant_velocity", "kalman"]
+DetectorModel = Literal["yolox-nano", "rfdetr-nano"]
+
+# The image size each detector family resolves to when a config leaves `input_size` unset.
+# RF-DETR Nano's native resolution is 384 and every field-v1 report from T-012 scores it there;
+# YOLOX-Nano keeps the pilot's 416. A config that sets `input_size` explicitly keeps that value.
+DEFAULT_INPUT_SIZES: dict[DetectorModel, int] = {"yolox-nano": 416, "rfdetr-nano": 384}
 
 
 class Config(BaseModel):
@@ -17,7 +23,7 @@ class Config(BaseModel):
 
 
 class DetectorConfig(Config):
-    model: Literal["yolox-nano", "rfdetr-nano"] = "yolox-nano"
+    model: DetectorModel = "yolox-nano"
     num_classes: Literal[1] = 1
     class_names: tuple[Literal["octopus"]] = ("octopus",)
     input_size: int = Field(416, ge=128, le=1280, multiple_of=32)
@@ -36,6 +42,12 @@ class DetectorConfig(Config):
     def valid_batch(self) -> DetectorConfig:
         if isinstance(self.batch_size, int) and self.batch_size < 1:
             raise ValueError("batch_size must be positive or auto")
+        return self
+
+    @model_validator(mode="after")
+    def resolve_input_size(self) -> DetectorConfig:
+        if "input_size" not in self.model_fields_set:
+            self.input_size = DEFAULT_INPUT_SIZES[self.model]
         return self
 
 
