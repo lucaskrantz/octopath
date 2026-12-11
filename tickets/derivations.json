@@ -108,6 +108,10 @@
     "T-029": {
       "authority": "docs/runbook.md",
       "sha256": "316d03abd27afec492f3eef02f85af48726da41d671bfeb279982da390171484"
+    },
+    "T-030": {
+      "authority": "docs/real-inference-demo.md",
+      "sha256": "33d68d443dd2cb599892d5fc022c8689504cd1c6b39ba97c075dbda57b9807a4"
     }
   }
 }
