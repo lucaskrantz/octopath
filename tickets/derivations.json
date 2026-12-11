@@ -136,6 +136,10 @@
     "T-036": {
       "authority": "docs/field-test-gates.md",
       "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-037": {
+      "authority": "docs/runbook.md",
+      "sha256": "7704d2ea7c4e29e07262cf8e34c9e58cc896a99d66ac00a50ce1787a6e88eaf4"
     }
   }
 }

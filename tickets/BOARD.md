@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-36 tickets: 3 open, 0 doing, 1 owner, 0 blocked, 30 done, 1 obsolete, 1 superseded.
+37 tickets: 4 open, 0 doing, 1 owner, 0 blocked, 30 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -26,6 +26,7 @@ an agent.
 | --- | --- | --- | --- |
 | [`T-033`](T-033-static-camera-training-coverage.md) Add static-camera training coverage for the bait-camera failure | high | M2 | A matched-optimizer-update RF-DETR Nano comparison fits the frozen video-only recipe with and without reviewed static-camera training frames harvested from training-permitted recording groups disjoint from every field-v1 group, and reports whether per-clip AP50 on a held-out static-camera recording and the small-object stratum improve without losing development performance. |
 | [`T-035`](T-035-build-real-training-cohort.md) Build a real training cohort from the unused corpus | high | M2 | A versioned training cohort of at least 400 reviewed positive frames from at least 15 independent field recording groups, at least 6 of them static-camera, is frozen with its own fingerprint, per-group counts and a duplicate audit, and the cohort rebuilds byte for byte from its documented review record. |
+| [`T-037`](T-037-verify-docker-image.md) Verify and fix the Docker image on Linux x86-64 | high | M7 | `docker build --platform linux/amd64 -t octopath .` succeeds on Linux x86-64, the resulting image runs `octopus doctor` cleanly, and a container runs the pipeline end to end on a synthetic clip to produce `frames.jsonl`, `trajectories.parquet`, `summary.json` and an H.264 `annotated.mp4`, with the image's detector coverage — including whether the field RF-DETR model can load — documented and either working or explicitly refused with an actionable message. |
 
 ## In progress
 
