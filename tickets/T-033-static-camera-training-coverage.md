@@ -1,6 +1,7 @@
 # T-033 — Add static-camera training coverage for the bait-camera failure
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
