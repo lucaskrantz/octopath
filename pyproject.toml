@@ -23,6 +23,7 @@ dependencies = [
 ml = ["libreyolo==1.6.0", "matplotlib>=3.9,<4", "torch==2.8.0", "torchvision==0.23.0"]
 cuda = ["libreyolo==1.6.0", "matplotlib>=3.9,<4", "torch==2.8.0", "torchvision==0.23.0"]
 evaluation = ["trackeval==1.1.0"]
+rfdetr = ["libreyolo[rfdetr]==1.6.0", "torch==2.8.0", "torchvision==0.23.0", "transformers==5.4.0"]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.13,<1", "pyright>=1.1.400,<2"]
@@ -36,15 +37,17 @@ packages = ["src/octopus"]
 [tool.uv]
 environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
 
-conflicts = [[{ extra = "ml" }, { extra = "cuda" }]]
+conflicts = [[{ extra = "ml" }, { extra = "cuda" }], [{ extra = "cuda" }, { extra = "rfdetr" }]]
 
 [tool.uv.sources]
 torch = [
   { index = "pytorch-cpu", extra = "ml", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cpu", extra = "rfdetr", marker = "sys_platform == 'linux'" },
   { index = "pytorch-cu128", extra = "cuda", marker = "sys_platform == 'linux'" },
 ]
 torchvision = [
   { index = "pytorch-cpu", extra = "ml", marker = "sys_platform == 'linux'" },
+  { index = "pytorch-cpu", extra = "rfdetr", marker = "sys_platform == 'linux'" },
   { index = "pytorch-cu128", extra = "cuda", marker = "sys_platform == 'linux'" },
 ]
 

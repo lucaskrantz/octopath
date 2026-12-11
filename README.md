@@ -6,7 +6,7 @@ The CPU pipeline, detector training and independent replay have been verified wi
 
 ## Quick start
 
-Install Python 3.12 through [uv](https://docs.astral.sh/uv/), and install FFmpeg with FFprobe through your system package manager. The lock supports macOS arm64 and Linux x86-64. The `ml` extra selects CPU PyTorch on Linux. For Linux with a compatible NVIDIA driver, use `--extra cuda --extra evaluation` in place of `--extra ml --extra evaluation`.
+Install Python 3.12 through [uv](https://docs.astral.sh/uv/), and install FFmpeg with FFprobe through your system package manager. The lock supports macOS arm64 and Linux x86-64. The `ml` extra selects CPU PyTorch on Linux. For Linux with a compatible NVIDIA driver, use `--extra cuda --extra evaluation` in place of `--extra ml --extra evaluation`. For RF-DETR checkpoints, add `--extra rfdetr`.
 
 ```bash
 uv sync --locked --extra ml --extra evaluation

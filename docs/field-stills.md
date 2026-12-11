@@ -40,8 +40,7 @@ Replaying the archived T-012 checkpoint reproduced its observations and scores e
 Install the frozen field-v1 dataset and use the acquired corpus with its per-photograph attribution manifest. Use the original RF-DETR Nano initializer from the T-012 recipe. The archived T-012 checkpoint command verifies the historical scores when that local artifact is available. The cohort can be rebuilt in a fresh output directory and compared byte for byte with the versioned manifest. [Field-v1 installation](../tools/annotate/field-v1/README.md#reproduce) · [RF-DETR setup](field-detectors.md#reproduce)
 
 ```bash
-uv sync --locked --extra ml --extra evaluation
-uv pip install --python .venv/bin/python 'transformers==5.4.0'
+uv sync --locked --extra ml --extra rfdetr --extra evaluation
 
 runner=tools/annotate/field-v1/ablate_stills.py
 cohort=data/field-v1

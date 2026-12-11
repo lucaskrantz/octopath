@@ -162,13 +162,13 @@ extended or re-frozen by any command in this ticket.
 
 ## Reproduce
 
-`transformers==5.4.0` is not in the lockfile, so build the RF-DETR environment as its own directory
-and never into the project `.venv`. The installed field-v1 benchmark and the corpus are read-only
-inputs.
+The `rfdetr` extra installs `transformers==5.4.0` on the locked PyTorch build, so build the
+RF-DETR environment as its own directory and never into the project `.venv`. The installed
+field-v1 benchmark and the corpus are read-only inputs.
 
 ```bash
-UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" uv sync --locked --extra ml --extra evaluation
-uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
+UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" \
+  uv sync --locked --extra ml --extra rfdetr --extra evaluation
 
 runner=tools/annotate/field-v1/presence_uncertain.py
 dataset=/Users/lucas/PythonProjects/octopath-artifacts/field-v1  # installed field-v1, read-only

@@ -95,7 +95,7 @@
     },
     "T-026": {
       "authority": "docs/field-empty-intervals.md",
-      "sha256": "ef646bae101db669fa6428f76a70625bf78a0c9876fb4963578d869488575359"
+      "sha256": "11aecdc5615ed71dc7165ad72763b3a56ed1fb193562d45d77aa6c6ebc8a3259"
     },
     "T-027": {
       "authority": "docs/evaluation.md",
@@ -120,6 +120,14 @@
     "T-032": {
       "authority": "docs/real-inference-demo.md",
       "sha256": "37531f4744a34a3c519f341156502edf659d549dea1975de32fe9baf73cc91a5"
+    },
+    "T-033": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-034": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
     }
   }
 }

@@ -251,12 +251,12 @@ operating-point row comes from the benchmark's development assets.
 
 ## Reproduce
 
-Build the RF-DETR environment as its own directory, because `transformers==5.4.0` is not in the
-lockfile and `uv sync` prunes it from the project `.venv`.
+Build the RF-DETR environment as its own directory with the `rfdetr` extra, which pins
+`transformers==5.4.0` on the locked PyTorch build.
 
 ```bash
-UV_PROJECT_ENVIRONMENT=artifacts/rfdetr-env uv sync --locked --extra ml --extra evaluation
-uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
+UV_PROJECT_ENVIRONMENT=artifacts/rfdetr-env \
+  uv sync --locked --extra ml --extra rfdetr --extra evaluation
 
 runner=tools/annotate/field-v1/ablate_checkpoint_selection.py
 cohort=/Users/lucas/PythonProjects/octopath-artifacts/field-v1
