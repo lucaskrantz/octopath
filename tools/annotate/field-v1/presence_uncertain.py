@@ -20,6 +20,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import yaml
+from ablate_seed_variance import torch_load, weights_digest
 from compare_detectors import (
     RF_PRETRAINED_SHA256,
     RF_TRAINING,
@@ -57,6 +58,11 @@ EPOCHS = 30
 MINIBATCHES = 9
 BATCH = RF_TRAINING["batch_size"]
 VERDICTS = ("no_tissue", "unresolved", "tissue_identifiable")
+WEIGHT_GROUPS = ("model", "train_model", "ema")
+# The pinned trainer serialises the run's absolute dataset and project paths into every
+# checkpoint, so the same weights written under another output directory have another file
+# hash. The per-group weight digests are the identity that survives a fresh clone.
+PATH_DEPENDENT = ("checkpoint_file_sha256",)
 CONTROL_EXPECTED = {
     "ap50": 0.7108,
     "ap50_95": 0.5093,
@@ -310,6 +316,11 @@ def freeze(dataset: Path, corpus: Path, output: Path) -> dict:
     return record
 
 
+def weight_digests(checkpoint: Path) -> dict:
+    payload = torch_load(checkpoint)
+    return {group: weights_digest(payload[group]) for group in WEIGHT_GROUPS}
+
+
 def fit(dataset: Path, checkpoint: Path, output: Path) -> dict:
     """Fit the current default recipe: the video-only arm at 30 epochs of nine minibatches."""
     benchmark, prepared = frozen_field(dataset)
@@ -341,6 +352,9 @@ def fit(dataset: Path, checkpoint: Path, output: Path) -> dict:
         "final_epoch": result["completed_epochs"],
         "best_checkpoint_sha256": checksum(selected),
         "last_checkpoint_sha256": checksum(final),
+        "best_weights_sha256": weight_digests(selected),
+        "last_weights_sha256": weight_digests(final),
+        "selected_and_final_weights_identical": weight_digests(selected) == weight_digests(final),
         "resolved_training": {
             key: value for key, value in resolved.items() if key not in {"data", "project"}
         },
@@ -386,8 +400,8 @@ def instrument_check(run: Path) -> dict:
         "selected_equals_final_observations": (
             scores["observations_sha256"] == final["observations_sha256"]
         ),
-        "selected_checkpoint_sha256": scores["checkpoint_sha256"],
-        "final_checkpoint_sha256": final["checkpoint_sha256"],
+        "selected_weights_sha256": weight_digests(run / "training/weights/best.pt"),
+        "final_weights_sha256": weight_digests(run / "training/weights/last.pt"),
         "selected_epoch": record["best_epoch"],
         "final_epoch": record["final_epoch"],
         "process_seed": record["process_seed"],
@@ -601,6 +615,9 @@ def measure(dataset: Path, corpus: Path, output: Path) -> dict:
     checkpoint = run / "training/weights/last.pt"
     if checksum(checkpoint) != fit_record["last_checkpoint_sha256"]:
         raise ValueError("the final-epoch checkpoint changed after fitting")
+    final_weights = weight_digests(checkpoint)
+    if final_weights != weight_digests(run / "training/weights/best.pt"):
+        raise ValueError("the control's final and development-selected weights differ")
     detector = RFDETRDetector(checkpoint)
     config = load_config(
         PipelineConfig, PROJECT / "configs/pipeline.yaml", {"detector": {"device": "cpu"}}
@@ -646,7 +663,9 @@ def measure(dataset: Path, corpus: Path, output: Path) -> dict:
             "arm": "video-only",
             "family": "rf-detr-nano",
             "checkpoint": "final epoch (training/weights/last.pt)",
-            "checkpoint_sha256": checksum(checkpoint),
+            "checkpoint_file_sha256": checksum(checkpoint),
+            "weights_sha256": final_weights,
+            "selected_and_final_weights_identical": True,
             "initial_checkpoint_sha256": fit_record["initial_checkpoint_sha256"],
             "process_seed": fit_record["process_seed"],
             "epochs": fit_record["epochs"],
@@ -754,6 +773,19 @@ def verdict(intervals: dict) -> dict:
     }
 
 
+def strip_path_dependent(value):
+    """Drop the output-directory-dependent checkpoint file hashes before comparing runs."""
+    if isinstance(value, dict):
+        return {
+            key: strip_path_dependent(item)
+            for key, item in value.items()
+            if key not in PATH_DEPENDENT
+        }
+    if isinstance(value, list):
+        return [strip_path_dependent(item) for item in value]
+    return value
+
+
 def report(dataset: Path, output: Path) -> dict:
     """Write the behaviour report and refuse it unless the set and field-v1 still check out."""
     frozen = read_json(output / "set.json")
@@ -817,7 +849,8 @@ def report(dataset: Path, output: Path) -> dict:
         "intervals": intervals["intervals"],
         "verdict": verdict(intervals["intervals"]),
     }
-    if REPORT.is_file() and read_json(REPORT) != record:
+    committed = read_json(REPORT) if REPORT.is_file() else None
+    if committed is not None and strip_path_dependent(committed) != strip_path_dependent(record):
         raise ValueError("the rebuilt report differs from the committed one")
     write_json(output / "report.json", record)
     return record
