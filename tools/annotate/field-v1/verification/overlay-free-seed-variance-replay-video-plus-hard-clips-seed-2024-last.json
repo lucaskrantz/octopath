@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "arm": "video-plus-hard-clips-seed-2024",
+  "weights": "last",
+  "checkpoint_sha256": "61b92687322a103b2a7799299bff65229eff2f607a5c0f11d6ad5638eb3ab2a4",
+  "resolved_training_epochs": 15,
+  "camera_policy": {
+    "reef-exit": "stabilized",
+    "observatory-kelp": "static",
+    "red-sea-camouflage": "stabilized",
+    "mimic-reappearance": "stabilized"
+  },
+  "tracker": {
+    "backend": "bytetrack",
+    "high_confidence": 0.5,
+    "low_confidence": 0.1,
+    "high_match_iou": 0.25,
+    "low_match_iou": 0.3,
+    "minimum_confirmed_observations": 3,
+    "lost_seconds": 0.8,
+    "appearance_weight": 0.35
+  },
+  "camera_modes_source": "30cc5636c818c24ec7c2f6c9cdd558bc08528ba44c3c658dd83cba79658b1483",
+  "clips": {
+    "reef-exit": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.7760462818878565,
+        "deta": 0.7760462818878565,
+        "assa": 0.7760462818878565,
+        "idf1": 0.9551020408163265,
+        "mota": 0.9140625,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 11,
+        "false_positives": 0,
+        "reviewed_frames": 150,
+        "ground_truth_instances": 128,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 128,
+        "matched_instances": 117,
+        "matched_history_ready": 66,
+        "reviewed_track_records": 140,
+        "history_ready_track_records": 66
+      },
+      "forecast_suppression_counts": {
+        "camera_unreliable": 3,
+        "insufficient_history": 50,
+        "unconfirmed": 1,
+        "lost": 20
+      },
+      "detector_observations_fingerprint": "60e8ca8d01ebf5c12409e26a52131c59d3834947ec7444d36223fcc336434fa9",
+      "mantle_motion": [
+        {
+          "clip": "reef-exit",
+          "track_id": 0,
+          "condition": "arm_motion_near_stationary_mantle",
+          "points": {
+            "10": [
+              1112,
+              384
+            ],
+            "20": [
+              1117,
+              395
+            ],
+            "29": [
+              1123,
+              379
+            ]
+          },
+          "mantle_end_displacement_px": 12.883762995831168,
+          "box_end_displacement_px": 39.69473333073405,
+          "mantle_peak_displacement_px": 12.956190145348451,
+          "box_peak_displacement_px": 39.69473333073405,
+          "peak_box_mantle_disagreement_px": 30.78091765754437
+        },
+        {
+          "clip": "reef-exit",
+          "track_id": 0,
+          "condition": "body_locomotion_swim_exit",
+          "points": {
+            "59": [
+              1197,
+              331
+            ],
+            "64": [
+              1267,
+              293
+            ],
+            "69": [
+              1304,
+              267
+            ],
+            "74": [
+              1395,
+              211
+            ],
+            "79": [
+              1520,
+              141
+            ]
+          },
+          "mantle_end_displacement_px": 392.7953160643831,
+          "box_end_displacement_px": 133.70860722132997,
+          "mantle_peak_displacement_px": 392.7953160643831,
+          "box_peak_displacement_px": 133.70860722132997,
+          "peak_box_mantle_disagreement_px": 267.6868777191444
+        }
+      ]
+    },
+    "observatory-kelp": {
+      "audited_camera_mode": "static",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 15,
+        "false_positives": 0,
+        "reviewed_frames": 24,
+        "ground_truth_instances": 15,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 15,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "5290c892ea5e42d8d79bb0d3458a3260ac1c01a9e93cc114ae0d623ec710ff79",
+      "mantle_motion": []
+    },
+    "red-sea-camouflage": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 38,
+        "false_positives": 0,
+        "reviewed_frames": 38,
+        "ground_truth_instances": 38,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 38,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 0,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {},
+      "detector_observations_fingerprint": "7b03c44c8ef53030ac2798454f4f1e24d34b7b07d975fd099025f1fc77bced24",
+      "mantle_motion": []
+    },
+    "mimic-reappearance": {
+      "audited_camera_mode": "stabilized",
+      "metrics": {
+        "available": true,
+        "hota": 0.0,
+        "deta": 0.0,
+        "assa": 0.0,
+        "idf1": 0.0,
+        "mota": 0.0,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 27,
+        "false_positives": 0,
+        "reviewed_frames": 40,
+        "ground_truth_instances": 27,
+        "ground_truth_tracks": 1,
+        "multi_instance_frames": 0
+      },
+      "forecast_history": {
+        "reference_instances": 27,
+        "matched_instances": 0,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 2,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {
+        "camera_unreliable": 2
+      },
+      "detector_observations_fingerprint": "3aa8ba5978ff42ee728809eb17a39623e1080fa90440072bde5005f1f000dfbd",
+      "mantle_motion": []
+    }
+  },
+  "all_clips": {
+    "metrics": {
+      "reviewed_frames": 252,
+      "ground_truth_instances": 208,
+      "matched_instances": 117,
+      "false_positives": 0,
+      "misses": 91,
+      "identity_switches": 0,
+      "fragmentations": 0,
+      "instance_recall": 0.5625
+    },
+    "forecast_history": {
+      "reference_instances": 208,
+      "matched_instances": 117,
+      "matched_history_ready": 66,
+      "reviewed_track_records": 142,
+      "history_ready_track_records": 66
+    },
+    "forecast_suppression_counts": {
+      "camera_unreliable": 5,
+      "insufficient_history": 50,
+      "unconfirmed": 1,
+      "lost": 20
+    }
+  }
+}
