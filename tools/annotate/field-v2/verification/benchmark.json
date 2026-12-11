@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "field-v2",
+  "first_detector_split_fingerprint": "9ba6477fee95e1d1698c50a6db923f89423d1ad2c302b840cffa14325043efb6",
+  "split_fingerprint": "2438d2ebe1c8a02e63187d4e79c2bb11955d26850eca051c89f094104764c9c2",
+  "prepared_fingerprint": "4f697064388d2b867db803b4b3bc98bba8083089a47083646984f6f8ff45d400",
+  "forecast_configuration": {
+    "detector": {
+      "model": "yolox-nano",
+      "num_classes": 1,
+      "class_names": [
+        "octopus"
+      ],
+      "input_size": 416,
+      "max_epochs": 100,
+      "patience": 20,
+      "batch_size": "auto",
+      "seed": 42,
+      "pretrained": true,
+      "device": "auto",
+      "confidence": 0.1,
+      "nms_iou": 0.45,
+      "optimizer": "SGD",
+      "learning_rate": 0.01
+    },
+    "tracker": {
+      "backend": "bytetrack",
+      "high_confidence": 0.5,
+      "low_confidence": 0.1,
+      "high_match_iou": 0.25,
+      "low_match_iou": 0.3,
+      "minimum_confirmed_observations": 3,
+      "lost_seconds": 0.8,
+      "appearance_weight": 0.35
+    },
+    "forecast": {
+      "sample_rate_hz": 5,
+      "observation_seconds": 2.0,
+      "prediction_seconds": 2.0,
+      "min_valid_history_fraction": 0.8,
+      "max_observation_gap_seconds": 0.4,
+      "minimum_confirmed_observations": 3,
+      "velocity_window_s": 0.8,
+      "process_noise": 20.0,
+      "measurement_noise": 4.0,
+      "max_target_gap_s": 0.25,
+      "moving_threshold_diagonal": 0.012,
+      "noninferiority_fraction": 0.05,
+      "hidden_size": 64,
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "max_epochs": 100,
+      "patience": 15,
+      "gradient_clip": 1.0,
+      "seed": 42,
+      "device": "cpu",
+      "nominal_coverage": 0.9,
+      "minimum_calibration_groups": 5,
+      "minimum_calibration_samples": 30
+    },
+    "camera": {
+      "mode": "auto",
+      "min_matches": 20,
+      "min_inlier_ratio": 0.65,
+      "max_residual_px": 2.0,
+      "static_motion_px": 1.0,
+      "max_step_fraction": 0.12,
+      "max_drift_fraction": 0.3,
+      "cut_histogram_distance": 0.7,
+      "max_frame_gap_s": 1.0,
+      "recovery_frames": 3
+    },
+    "render": {
+      "preset": "compact",
+      "visible_confidence": 0.5,
+      "trail_seconds": 3.0,
+      "uncertainty": true,
+      "audio": false,
+      "box_color": [
+        230,
+        82,
+        30
+      ],
+      "forecast_color": [
+        30,
+        240,
+        250
+      ]
+    }
+  },
+  "clips": [
+    {
+      "id": "atlantic-walk",
+      "source_asset": "atlantic-white-spotted-octopus-vember-2026",
+      "split": "val",
+      "source_ranges": [
+        [
+          150,
+          171
+        ]
+      ],
+      "source_credit": "TropicLens (CC BY-SA 4.0)",
+      "asset_id": "field-v2-atlantic-walk",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/atlantic-white-spotted-octopus-vember-2026.webm",
+      "source_sha256": "a78d1bc98cd3949f5a82c8f4a4f28dafeebec73155c4371c8095972555999dd7",
+      "media_sha256": "b1520900cc1e05376155a233a5454f113db44888c308eaa738e099e131cebbda",
+      "labels_sha256": "87753c023b1a3eeaa545de1244b25542daee66fb4b492ff4fff2ee302810860c",
+      "review_record_sha256": "eb0813a3e999b0fe2c5214e90e9d315484c33588c8f44b687bd0f30237bce75b",
+      "first_review_sha256": "cd111bbd8191c5634f92b4f03a6cb46fdf3c43e6a588e6bc9b74cf5b1943ae55",
+      "review_independence": "single agent session; no blind second reviewer",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 22,
+        "positive_frames": 22,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 22,
+        "challenge_frames:camouflage": 22
+      }
+    },
+    {
+      "id": "blue-camouflage",
+      "source_asset": "octopus",
+      "split": "val",
+      "source_ranges": [
+        [
+          780,
+          795
+        ]
+      ],
+      "source_credit": "prilfish / Silke Baron (CC BY 2.0)",
+      "asset_id": "field-v2-blue-camouflage",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-octopus",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/octopus.ogv",
+      "source_sha256": "92ff3b916666b911f521fbb54f78fa58780fbdbb33dcc9f941214048c2b63f44",
+      "media_sha256": "1dab572933a46cb8422000b88258b10778eae4ad2b675810bc65b720f6dab561",
+      "labels_sha256": "fb1a29ad53cc4f82f23e55a571b3c142e2334dc55437c2eb1987a23e2fe69a6f",
+      "review_record_sha256": "507da8b0b583a28e9f6580f2e97123ce71bc4b7e98cde6752cc49b158b199002",
+      "first_review_sha256": "e47a1ecbcb64d3b4ae0bdf43d127e722cc10e008d5d5bf493b7ccaa423efd291",
+      "review_independence": "single agent session; no blind second reviewer",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:camouflage": 16
+      }
+    },
+    {
+      "id": "brooding-macro",
+      "source_asset": "eggs-of-giant-pacific-octopus",
+      "split": "test",
+      "source_ranges": [
+        [
+          1500,
+          1511
+        ]
+      ],
+      "source_credit": "Laura James (CC BY 3.0)",
+      "asset_id": "field-v2-brooding-macro",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-eggs-of-giant-pacific-octopus",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/eggs-of-giant-pacific-octopus.webm",
+      "source_sha256": "f8ca213dae6bed23de37d9ed2b6b97a64d96265d0cc86df758505b6561621ccd",
+      "media_sha256": "70142655e2596a09424be8cfdab6ddde083e93f6f5a2d25987247d5299d4ba77",
+      "labels_sha256": "2851d5be4c2e43ba1788b33bb5f899fa461dc626244efc13482e25ea8e1b4a8e",
+      "review_record_sha256": "5ff06bd8ac94a1e3617b819232387a9c3b6442273cf9a28dea5631c7a986703d",
+      "first_review_sha256": "4b02f4919218e6ff61039e4538e73896ab2e653548627c5df9e08630083cfd56",
+      "review_independence": "single agent session; no blind second reviewer",
+      "camera_mode": "static",
+      "counts": {
+        "frames": 12,
+        "positive_frames": 12,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:static_camera": 12,
+        "challenge_frames:occlusion": 12,
+        "challenge_frames:extreme_close_up": 12
+      }
+    },
+    {
+      "id": "ledge-den",
+      "source_asset": "giant-pacific-octopus-in-washington",
+      "split": "test",
+      "source_ranges": [
+        [
+          960,
+          975
+        ]
+      ],
+      "source_credit": "John (CC BY 3.0)",
+      "asset_id": "field-v2-ledge-den",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-giant-pacific-octopus-in-washington",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/giant-pacific-octopus-in-washington.webm",
+      "source_sha256": "9ec4002883ab5648a14b346dea2226994501c2a6cf45c5e84de3732625dd4d3b",
+      "media_sha256": "171cff8c62cf5831548c5fd8bffe210216bdbf47ccb4844da7a30969e25cca69",
+      "labels_sha256": "f20b923deb19708537c7ccda5dbf081b6206f611b2a80bb14833da9ac23f6a0f",
+      "review_record_sha256": "0320dd43d7b126cfa46e27044497cd3a46fcef92dd8c670591ec8fb09b01b7ac",
+      "first_review_sha256": "020fe2c7400086e805f71879355de9018f89ca6b9d596e4b5dce217dda73f95b",
+      "review_independence": "single agent session; no blind second reviewer",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:low_light": 16,
+        "challenge_frames:occlusion": 16,
+        "challenge_frames:camouflage": 16
+      }
+    },
+    {
+      "id": "den-macro",
+      "source_asset": "octopus-vulgaris-poulpe-commun",
+      "split": "test",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "source_credit": "Ericsfr (CC BY-SA 4.0)",
+      "asset_id": "field-v2-den-macro",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/octopus-vulgaris-poulpe-commun.webm",
+      "source_sha256": "99ea46b47a594f000a4adeae82d696ef1c349a842aa6f1beb0d001317788d605",
+      "media_sha256": "51cd7ee34b9788fa52af071ee6912a9ed4b0a6416f9dc599426dcf3a7239fc77",
+      "labels_sha256": "d1b1fe8e4a2c48aab3b1542b7e2b60ef3c23c8b8cd7b243f556d8c33f85d5c5d",
+      "review_record_sha256": "439d62e673c5c5e231358b06a842fef44852c06cf2823b8b46ee31e0630647a0",
+      "first_review_sha256": "45988721d67113c818750e0f3a55dfa6dbad3888eff5cd59fa9d84402ab765ff",
+      "review_independence": "single agent session; no blind second reviewer",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:occlusion": 16,
+        "challenge_frames:extreme_close_up": 16,
+        "challenge_frames:camouflage": 16
+      }
+    }
+  ],
+  "partitions": {
+    "val": {
+      "recording_groups": [
+        "commons-atlantic-white-spotted-vember-2026",
+        "commons-octopus"
+      ],
+      "camera_modes": {
+        "moving": 2
+      },
+      "counts": {
+        "frames": 38,
+        "positive_frames": 38,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 38,
+        "challenge_frames:camouflage": 38
+      }
+    },
+    "test": {
+      "recording_groups": [
+        "commons-eggs-of-giant-pacific-octopus",
+        "commons-giant-pacific-octopus-in-washington",
+        "commons-octopus-vulgaris-poulpe-commun"
+      ],
+      "camera_modes": {
+        "moving": 2,
+        "static": 1
+      },
+      "counts": {
+        "frames": 44,
+        "positive_frames": 44,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:static_camera": 12,
+        "challenge_frames:occlusion": 44,
+        "challenge_frames:extreme_close_up": 28,
+        "challenge_frames:moving_camera": 32,
+        "challenge_frames:low_light": 16,
+        "challenge_frames:camouflage": 32
+      }
+    }
+  },
+  "train_partition": {
+    "recording_groups": [
+      "furvus-tci-ethogram-pilot"
+    ],
+    "camera_modes": {
+      "moving": 1
+    },
+    "carried_from": "tools/annotate/reviewed (the frozen recipe's training asset)"
+  },
+  "disjoint_from_field_v1": {
+    "field_v1_recording_groups": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-mimic-octopus-video",
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "commons-octopus-vulgaris-5919",
+      "figshare-34021392"
+    ],
+    "field_v1_assets": [
+      "an-octopus-is-visiting-the-emso-00384-49520",
+      "figshare-34021392-a-mototi-supp-material",
+      "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "mimic-octopus-video",
+      "octopus-vulgaris-5919",
+      "wk215-deep-sea-octopuses"
+    ],
+    "overlap": {
+      "recording_groups": [],
+      "assets": [],
+      "media_sha256": []
+    }
+  },
+  "prior_export_membership_check": {
+    "subject_count": 9,
+    "method": "recording group, asset ID and media SHA-256",
+    "training_or_selection_exports": [],
+    "no_training_or_selection_membership": true,
+    "demo_exports": [],
+    "scanned": 12
+  },
+  "duplicate_check": {
+    "method": "exact decoded pixel SHA-256 plus 64-bit DCT perceptual hash, every decoded benchmark frame",
+    "frames": 807,
+    "frame_count_by_split": {
+      "test": 44,
+      "train": 725,
+      "val": 38
+    },
+    "cross_split_exact_matches": 0,
+    "minimum_cross_split_perceptual_distance": [
+      16,
+      18,
+      22
+    ],
+    "perceptual_rejection_distance": 5,
+    "degenerate_perceptual_hashes": {},
+    "pairs": [
+      "train/val",
+      "train/test",
+      "val/test"
+    ]
+  },
+  "reserved_split_rule": {
+    "split": "test",
+    "spent": false,
+    "spend_rule": "The field-v2 test groups may be scored exactly once, by one recorded run whose recipe, checkpoint, camera policy and operating points are fixed and committed before the run. After that run the split is spent and cannot select, tune, calibrate or re-read anything."
+  },
+  "agreement_rule": "source-frame presence state, corresponding track count or box IoU below 0.50",
+  "fingerprint": "5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372"
+}

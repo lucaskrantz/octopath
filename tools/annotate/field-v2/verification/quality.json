@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "errors": [],
+  "warnings": [
+    "train has 1 independent groups",
+    "val has 2 independent groups",
+    "no reviewed coverage of both positives and negatives"
+  ],
+  "counts": {
+    "train:video:reviewed": 1,
+    "source:furvus-zenodo": 1,
+    "val:video:reviewed": 2,
+    "source:commons-misc-octopus-clips": 5,
+    "test:video:reviewed": 3
+  },
+  "coverage": {
+    "instances": 807,
+    "occluded": 769,
+    "reviewed_positive_frames": 807,
+    "reviewed_negative_frames": 0,
+    "unoccluded": 38
+  },
+  "near_duplicate_pairs": [],
+  "independent_groups": 6
+}
