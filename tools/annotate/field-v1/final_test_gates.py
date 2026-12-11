@@ -36,7 +36,6 @@ from octopus.config import PipelineConfig, load_config
 from octopus.datasets.acquire import image_perceptual_hash
 from octopus.datasets.manifest import (
     Asset,
-    labels_path,
     load_manifest,
     read_labels,
     reviewed,
@@ -96,6 +95,11 @@ def frozen_test(dataset: Path) -> tuple[dict, Path, list[Asset]]:
     if set(entries) != {asset.asset_id for asset in test}:
         raise ValueError("the test assets differ from the benchmark test clips")
     return benchmark, prepared, test
+
+
+def fingerprinted_labels(labels) -> str:
+    """The label fingerprint the benchmark records, which is not the file checksum."""
+    return fingerprint(labels.model_dump(mode="json"))
 
 
 def weight_digests(checkpoint: Path) -> dict[str, str]:
@@ -298,7 +302,7 @@ def score_test(dataset: Path, checkpoint: Path, output: Path) -> dict:
     for asset in assets:
         entry = entries[asset.asset_id]
         labels = read_labels(dataset, asset)
-        if checksum(labels_path(dataset, asset.asset_id)) != entry["labels_sha256"]:
+        if fingerprinted_labels(labels) != entry["labels_sha256"]:
             raise ValueError(f"reviewed labels changed for {asset.asset_id}")
         annotations: dict[int, list] = {}
         for annotation in labels.annotations:
@@ -754,12 +758,16 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run")
     run.add_argument("--checkpoint", type=Path, required=True)
+    commands.add_parser("score")
     commands.add_parser("replay")
     commands.add_parser("report")
     args = parser.parse_args()
     cv2.setNumThreads(1)
     if args.command == "run":
         run_fit(args.dataset, args.checkpoint, args.output)
+    elif args.command == "score":
+        run = args.output / "fit" / FIT_NAME
+        score_test(args.dataset, run / f"training/weights/{WEIGHTS}.pt", run / "test")
     elif args.command == "replay":
         print(replay_test(args.dataset, args.output))
     else:
