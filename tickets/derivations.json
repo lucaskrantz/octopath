@@ -92,6 +92,18 @@
     "T-025": {
       "authority": "docs/field-hard-clip-seed-variance.md",
       "sha256": "8d93ed1f7f3dcd4ad1826b4cbf9e4bc4547dd74943fabad93c319bd688491e04"
+    },
+    "T-027": {
+      "authority": "docs/evaluation.md",
+      "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
+    },
+    "T-028": {
+      "authority": "docs/evaluation.md",
+      "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
+    },
+    "T-029": {
+      "authority": "docs/runbook.md",
+      "sha256": "316d03abd27afec492f3eef02f85af48726da41d671bfeb279982da390171484"
     }
   }
 }
