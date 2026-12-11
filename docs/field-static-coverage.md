@@ -129,7 +129,8 @@ reef-exit, the development recording closest to the supplement's held seabed vie
 ## Verdict
 
 No. The held-out static-view recording does not improve — it falls from 1.19% to 0.34% AP50, with
-zero of nine boxes matched at either operating point in either arm — and development performance
+no box matched at 0.50 in either arm and the control's single 0.10 match (1 of 9) gone in the
+supplement — and development performance
 collapses: AP50 −36.17 points, AP50–95 −25.90, and the confidence-0.50 operating point effectively
 switches off, 110 matched boxes down to one, exactly the calibration shift T-021 and T-022 measured
 for the empty-interval arm. The supplement keeps its precision at 0.50 only because it stops
@@ -145,9 +146,9 @@ Second, both training clips carry a publisher watermark band that no review box 
 was painted, so the complement adds an out-of-domain element the control does not have. What the
 measurement establishes is narrower and still useful: the frozen recipe at a matched 270-update
 budget cannot absorb 23 extra field frames from a different recording, camera and depth without
-losing most of its development quality — the same convergence cost T-021 attributed to the
-overlay-free hard-clip arm, now reproduced with a cohort whose subjects sit on natural sediment
-rather than on reef — and the deployment-like held-out clip is not rescued by it. The hypothesis
+losing most of its development quality — a convergence cost far larger than the 5.00 AP50 points
+T-021 measured for the overlay-free hard-clip arm, measured here on a cohort whose subjects sit on
+natural sediment rather than on reef — and the deployment-like held-out clip is not rescued by it. The hypothesis
 that static-camera training coverage would fix the bait camera therefore remains **untested**,
 because the footage needed to test it does not exist in this corpus outside the reserved split.
 
