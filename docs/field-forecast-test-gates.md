@@ -225,8 +225,8 @@ five. Nothing here licenses a forecast-error figure on the reserved split, and n
 ## Reproduce
 
 ```bash
-UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" uv sync --locked --extra ml --extra evaluation
-uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
+UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" \
+  uv sync --locked --extra ml --extra rfdetr --extra evaluation
 
 runner=tools/annotate/field-v1/forecast_test_gates.py
 dataset=/Users/lucas/PythonProjects/octopath-artifacts/field-v1

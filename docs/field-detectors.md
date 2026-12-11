@@ -46,11 +46,11 @@ The dense comparison uses score-ranked 101-point AP with up to 100 detections pe
 
 ## Reproduce
 
-Install the frozen dataset under `data/field-v1` using the [field-v1 runbook](../tools/annotate/field-v1/README.md#reproduce). The experiment installs the locked project first and adds Transformers 5.4.0 to an isolated environment for the RF-DETR backbone.
+Install the frozen dataset under `data/field-v1` using the [field-v1 runbook](../tools/annotate/field-v1/README.md#reproduce). The experiment installs the locked project and its `rfdetr` extra, which carries the Transformers 5.4.0 pin the RF-DETR backbone needs, into an isolated environment.
 
 ```bash
-UV_PROJECT_ENVIRONMENT=artifacts/rfdetr-env uv sync --locked --extra ml --extra evaluation
-uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
+UV_PROJECT_ENVIRONMENT=artifacts/rfdetr-env \
+  uv sync --locked --extra ml --extra rfdetr --extra evaluation
 mkdir -p artifacts/pretrained
 curl -fL https://repo.roboflow.com/rfdetr/nano_coco/checkpoint_best_regular.pth \
   -o artifacts/pretrained/rf-detr-nano.pth

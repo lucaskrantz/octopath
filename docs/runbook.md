@@ -9,6 +9,16 @@ uv run --no-sync pytest -m 'not training and not real'
 
 For Docker, target Linux x86-64 with `docker build --platform linux/amd64 -t octopath .`. Mount datasets and outputs at subpaths such as `/work/data` and `/work/outputs` to keep the image's environment under `/work` available. [Platform verification](status.md)
 
+## Install the RF-DETR detector
+
+An RF-DETR checkpoint needs libreyolo's optional RF-DETR dependencies, which the core install omits. The `rfdetr` extra adds them in one command, pinned to the same `torch==2.8.0` build as `ml`:
+
+```bash
+uv sync --locked --extra ml --extra rfdetr --extra evaluation
+```
+
+On Linux the extra uses the CPU PyTorch build, the way `ml` does, and declares the conflict with `cuda`, so the locked RF-DETR install is CPU-only. The extra installs `transformers==5.4.0` through `libreyolo[rfdetr]`, so no package is installed by hand.
+
 ## Resume training
 
 Use the same dataset, config and artifact paths plus `--resume` after an interrupted detector or GRU training run. Detector training resumes from the experiment's `training/weights/last.pt`. The GRU saves the model, optimizer and data-loader state at each epoch. Keep the detector's `selection.json` alongside the detector checkpoint for forecast training, calibration and evaluation.
@@ -30,7 +40,7 @@ uv run --no-sync octopus benchmark --input specimen.mp4 --config configs/pipelin
 
 Use `--render-preset diagnostic` with `process` or `benchmark` for timestamp, track count, camera status and latency. Set `--preserve-audio` only when permitted by the source. If selected forecast files are missing, pass `--baseline-fallback constant_velocity` and omit `--calibration` to process with an uncalibrated baseline. An incompatible checkpoint, changed camera policy with calibration, or invalid forecast horizon exits with an error.
 
-`detector.model` selects the detector family, and every command that loads a detector reads it: `yolox-nano` is the default, and an RF-DETR checkpoint needs `--detector-model rfdetr-nano` on `process` and `benchmark` or `detector.model: rfdetr-nano` in the pipeline config. A checkpoint trained with another family exits with the trained family, the configured kind and the setting to change rather than a loader error; RF-DETR also needs `transformers==5.4.0` installed in the environment because the locked install omits it.
+`detector.model` selects the detector family, and every command that loads a detector reads it: `yolox-nano` is the default, and an RF-DETR checkpoint needs `--detector-model rfdetr-nano` on `process` and `benchmark` or `detector.model: rfdetr-nano` in the pipeline config. A checkpoint trained with another family exits with the trained family, the configured kind and the setting to change rather than a loader error; RF-DETR checkpoints also need the `rfdetr` extra, installed as [above](#install-the-rf-detr-detector).
 
 ## Run the optional real-video test
 
