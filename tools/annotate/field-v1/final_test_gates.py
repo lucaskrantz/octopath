@@ -492,6 +492,76 @@ def replay_test(dataset: Path, output: Path) -> dict:
     return replay
 
 
+def ignore_sensitivity(dataset: Path, output: Path, test: dict) -> dict:
+    """Score the same detections with the ambiguous-only ones counted as false positives."""
+    benchmark, _, assets = frozen_test(dataset)
+    entries = {entry["asset_id"]: entry for entry in benchmark["clips"] if entry["split"] == "test"}
+    observations = read_json(output / "fit" / FIT_NAME / "test/observations.json")
+    rows, predictions = [], []
+    for asset in assets:
+        entry = entries[asset.asset_id]
+        labels = read_labels(dataset, asset)
+        annotations: dict[int, list] = {}
+        for annotation in labels.annotations:
+            annotations.setdefault(annotation.frame_index, []).append(annotation)
+        camouflaged = read_json(REVIEW / "reviews" / f"{entry['id']}.json")["challenges"].get(
+            "camouflage", []
+        )
+        stream = {row["frame_index"]: row["detections"] for row in observations[asset.asset_id]}
+        for frame_index, detections in sorted(stream.items()):
+            if not reviewed(labels, frame_index):
+                continue
+            truth = annotations.get(frame_index, [])
+            source_index = frame_index + entry["source_frames"][0]
+            rows.append(
+                {
+                    "asset_id": asset.asset_id,
+                    "frame_index": frame_index,
+                    "image_area": asset.width * asset.height,
+                    "camouflage": any(first <= source_index <= last for first, last in camouflaged),
+                    "reference_boxes": sum(not a.identity_ambiguous for a in truth),
+                    "ignored_boxes": sum(a.identity_ambiguous for a in truth),
+                    "boxes": [a.bbox_xyxy for a in truth if not a.identity_ambiguous],
+                }
+            )
+            predictions.append([Detection.model_validate(detection) for detection in detections])
+    if fingerprint(rows) != test["reviewed_rows_fingerprint"]:
+        raise ValueError("the rebuilt test rows differ from the scored rows")
+    result = quality(rows, predictions)
+    operating = {point["confidence"]: point for point in result["operating_points_iou50"]}
+    return {
+        "rule": "ambiguous-only detections counted as false positives instead of ignored",
+        "recounted_detections": sum(
+            test["coverage"]["ignored_detections"].get(asset.asset_id, 0) for asset in assets
+        ),
+        "ap50": result["ap50"],
+        "precision_at_0_50": operating[0.50]["precision"],
+        "recall_at_0_50": operating[0.50]["recall"],
+        "true_positives_at_0_50": operating[0.50]["true_positives"],
+        "false_positives_at_0_50": operating[0.50]["false_positives"],
+        "per_recording": {
+            asset.asset_id.removeprefix("field-v1-"): {
+                "ap50": scores["ap50"],
+                "operating_points_iou50": scores["operating_points_iou50"],
+            }
+            for asset, scores in (
+                (
+                    asset,
+                    quality(
+                        [row for row in rows if row["asset_id"] == asset.asset_id],
+                        [
+                            items
+                            for row, items in zip(rows, predictions, strict=True)
+                            if row["asset_id"] == asset.asset_id
+                        ],
+                    ),
+                )
+                for asset in assets
+            )
+        },
+    }
+
+
 def run_fit(dataset: Path, checkpoint: Path, output: Path) -> None:
     """Fit the frozen recipe once, pass the instrument check, then spend the test split."""
     benchmark, prepared, _ = frozen_test(dataset)
@@ -696,6 +766,7 @@ def report(dataset: Path, output: Path) -> None:
                 "reference_camouflage_boxes": test["quality"]["reference_camouflage_boxes"],
             },
             "per_recording": test_scalars,
+            "ignore_sensitivity": ignore_sensitivity(dataset, output, test),
             "duplicate_check": test["duplicate_check"],
             "rights_check": test["rights_check"],
         },

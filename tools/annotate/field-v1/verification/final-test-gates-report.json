@@ -338,6 +338,83 @@
         "reference_camouflage_boxes": 0
       }
     },
+    "ignore_sensitivity": {
+      "rule": "ambiguous-only detections counted as false positives instead of ignored",
+      "recounted_detections": 22,
+      "ap50": 0.296567425706569,
+      "precision_at_0_50": 0.5,
+      "recall_at_0_50": 0.045146726862302484,
+      "true_positives_at_0_50": 20,
+      "false_positives_at_0_50": 20,
+      "per_recording": {
+        "bait-camera": {
+          "ap50": 0.11929107689594574,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 0.09090909090909091,
+              "recall": 0.007194244604316547,
+              "true_positives": 2,
+              "false_positives": 20,
+              "false_negatives": 276,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 2,
+              "small_box_recall": 0.0,
+              "camouflage_recall": 0.007194244604316547
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.17590361445783131,
+              "recall": 0.26258992805755393,
+              "true_positives": 73,
+              "false_positives": 342,
+              "false_negatives": 205,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 73,
+              "small_box_recall": 0.0,
+              "camouflage_recall": 0.26258992805755393
+            }
+          ]
+        },
+        "brooding-aggregation": {
+          "ap50": 0.7780044704755871,
+          "operating_points_iou50": [
+            {
+              "confidence": 0.5,
+              "precision": 1.0,
+              "recall": 0.10909090909090909,
+              "true_positives": 18,
+              "false_positives": 0,
+              "false_negatives": 147,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            },
+            {
+              "confidence": 0.1,
+              "precision": 0.6833333333333333,
+              "recall": 0.9939393939393939,
+              "true_positives": 164,
+              "false_positives": 76,
+              "false_negatives": 1,
+              "negative_frames_with_false_positives": 0,
+              "false_positives_on_negative_frames": 0,
+              "matched_small_boxes": 0,
+              "matched_camouflage_boxes": 0,
+              "small_box_recall": null,
+              "camouflage_recall": null
+            }
+          ]
+        }
+      }
+    },
     "duplicate_check": {
       "method": "exact decoded-pixel SHA-256 and 64-bit perceptual hash of every training image against every decoded test frame",
       "training_images": 37,

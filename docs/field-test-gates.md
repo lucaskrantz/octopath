@@ -82,7 +82,9 @@ from a 0.01 confidence floor, at the configured 0.50 and 0.10 operating points w
 unresolved sixth fragment) are excluded from the reference set, and 22 detections that overlap
 only that fragment at IoU 0.50 are ignored rather than counted as false positives, mirroring the
 tracking instrument's ambiguous-ground-truth rule. Reference counts are the reviewed,
-unambiguous boxes.
+unambiguous boxes. Counting those 22 detections as false positives instead leaves every operating
+point unchanged, because all 22 sit below the 0.10 confidence floor, and moves aggregate AP50 from
+29.6577% to 29.6567%; the reported verdict does not depend on the ignore rule.
 
 | Metric | Bait camera | Brooding aggregation | Aggregate |
 | --- | ---: | ---: | ---: |
