@@ -1,6 +1,6 @@
 # T-037 — Verify and fix the Docker image on Linux x86-64
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-11
 **Milestone:** M7
 **Priority:** high
