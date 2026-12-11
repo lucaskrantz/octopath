@@ -9,6 +9,8 @@ uv run --no-sync pytest -m 'not training and not real'
 
 For Docker, target Linux x86-64 with `docker build --platform linux/amd64 -t octopath .`. Mount datasets and outputs at subpaths such as `/work/data` and `/work/outputs` to keep the image's environment under `/work` available. [Platform verification](status.md)
 
+The image installs the `ml`, `rfdetr` and `evaluation` extras, so `docker run --rm octopath doctor` works and the container can load a field RF-DETR checkpoint. It was built and exercised on Linux x86-64 with 4 vCPUs and no GPU: the image is about 3.05 GiB, `doctor` exits 0, and processing a generated synthetic clip writes `frames.jsonl`, `trajectories.parquet`, `summary.json` and an H.264 `annotated.mp4`. Mount checkpoints from the host; nothing from `data/` is baked into a layer. [Container evidence](../tools/annotate/evidence/docker-image-report.json)
+
 ## Install the RF-DETR detector
 
 An RF-DETR checkpoint needs libreyolo's optional RF-DETR dependencies, which the core install omits. The `rfdetr` extra adds them in one command, pinned to the same `torch==2.8.0` build as `ml`:
