@@ -18,10 +18,10 @@ animal. The tracker holds a confirmed instance to three frames before the burial
 re-confirms a new identity 223 frames later on the mound, and issues no forecast for any of the 84
 track records.
 
-[Frozen set](tools/annotate/field-v1/verification/presence-uncertain-intervals.json) ·
-[Review record](tools/annotate/evidence/presence-uncertain-intervals.json) ·
-[Behaviour report](tools/annotate/field-v1/verification/presence-uncertain-report.json) ·
-[Box review](tools/annotate/field-v1/presence-uncertain-instances.json) ·
+[Frozen set](../tools/annotate/field-v1/verification/presence-uncertain-intervals.json) ·
+[Review record](../tools/annotate/evidence/presence-uncertain-intervals.json) ·
+[Behaviour report](../tools/annotate/field-v1/verification/presence-uncertain-report.json) ·
+[Box review](../tools/annotate/field-v1/presence-uncertain-instances.json) ·
 [Empty-interval negatives](field-empty-intervals.md)
 
 ## The intervals
@@ -171,7 +171,7 @@ UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" uv sync --locked --extra ml -
 uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
 
 runner=tools/annotate/field-v1/presence_uncertain.py
-dataset=/Users/lucas/PythonProjects/octopath-artifacts/field-v1
+dataset=/Users/lucas/PythonProjects/octopath-artifacts/field-v1  # installed field-v1, read-only
 corpus=data
 out=artifacts/presence-uncertain
 weights=/Users/lucas/PythonProjects/octopath-artifacts/pretrained/rf-detr-nano.pth
