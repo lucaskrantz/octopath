@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "assignment": "field-v2",
+  "sampling_hz": 1.5,
+  "assets": {
+    "furvus-eyebrow-01": [
+      "furvus-tci-ethogram-pilot",
+      "train",
+      "83230ac5a5a3e848d62d89f3cf19eb13377a7e252cbbeeec8cd50947896c7ce4"
+    ],
+    "field-v2-atlantic-walk": [
+      "commons-atlantic-white-spotted-vember-2026",
+      "val",
+      "b1520900cc1e05376155a233a5454f113db44888c308eaa738e099e131cebbda"
+    ],
+    "field-v2-blue-camouflage": [
+      "commons-octopus",
+      "val",
+      "1dab572933a46cb8422000b88258b10778eae4ad2b675810bc65b720f6dab561"
+    ],
+    "field-v2-brooding-macro": [
+      "commons-eggs-of-giant-pacific-octopus",
+      "test",
+      "70142655e2596a09424be8cfdab6ddde083e93f6f5a2d25987247d5299d4ba77"
+    ],
+    "field-v2-ledge-den": [
+      "commons-giant-pacific-octopus-in-washington",
+      "test",
+      "171cff8c62cf5831548c5fd8bffe210216bdbf47ccb4844da7a30969e25cca69"
+    ]
+  },
+  "fingerprint": "3679e2f1876d58147704193290512083be7fe49c4259cf044d63f3c5113d9b90"
+}

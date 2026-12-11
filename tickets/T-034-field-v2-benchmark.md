@@ -1,7 +1,9 @@
 # T-034 — Freeze a field-v2 benchmark with an unspent reserved test split
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-11
+**Completed:** 2026-12-11
+**Evidence:** field-v2 freezes four new wild recording groups: `commons-atlantic-white-spotted-vember-2026` and `commons-octopus` in development, and the reserved test groups `commons-eggs-of-giant-pacific-octopus` (the corpus's only untrained wild `static` group) and `commons-giant-pacific-octopus-in-washington` (small partly hidden animal under a ledge in torch light), on top of the frozen recipe's carried training asset. 66 of the 791 decoded benchmark frames are newly reviewed here: development 38 frames in 2 groups with 2 `moving` modes, test 28 frames in 2 groups with 1 `static` and 1 `moving`, 66 reviewed boxes, 0 explicit negatives and 0 unresolved-presence frames, with every box keyframe read off a one-to-one pixel crop and every excerpt frame inspected in consecutive order ([review record](../tools/annotate/evidence/field-v2-review.json), [frozen benchmark](../tools/annotate/field-v2/verification/benchmark.json)). Disjointness is proven twice in the freeze: no field-v1 recording group, source asset or source SHA-256 overlaps, and none of the test groups appears in the twelve committed training, selection or calibration exports, with a control run that fails on `commons-caribbean-dwarf-octopus-260622` as it should ([candidate audit](../tools/annotate/field-v2/plan.json) rejects 17 laboratory, aquarium or market static groups, 6 spent field-v1 groups, 4 already-trained groups, 4 overlay clips and 3 inseparable ones). `octopus data validate --require-splits` reports zero errors ([quality.json](../tools/annotate/field-v2/verification/quality.json)), the duplicate audit finds zero cross-split exact matches and minimum cross-split perceptual distances of 16, 20 and 22 bits, and the fingerprints are benchmark `309f51ee9a99ad01cdef8fed9f0d799fa43f07da81a46b7426e2a518a32669df` and split `3679e2f1876d58147704193290512083be7fe49c4259cf044d63f3c5113d9b90`. No detector, tracker or forecast model was run on any field-v2 frame: freezing is the deliverable and the [single-spend rule](../docs/field-v2-benchmark.md) makes spending a separate recorded run. The review is a single agent session without a blind second pass, so the manifest records `review_independence: single agent session; no blind second reviewer` and no disagreement count instead of a zero.
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
@@ -24,3 +26,29 @@ adjudicated presence, explicit negatives, group-based splits, a frozen fingerpri
 discipline that the test groups are never touched until a recorded single spend.
 [Field-v1 benchmark](../tools/annotate/field-v1/README.md) ·
 [Evaluation protocol](../docs/evaluation.md)
+
+## Follow-ups
+
+Proposed, not filed.
+
+- **Blind second review of the field-v2 test groups before the spend.** field-v2 has one agent
+  review pass and no reviewer-disagreement count, while field-v1 paired its first pass with a
+  separate blind session and recorded 151 disagreements. Done when: a reviewer that never saw the
+  first pass adjudicates every `field-v2-brooding-macro` and `field-v2-ledge-den` frame, the
+  disagreements are recorded, and any extent difference is adjudicated from the footage. Verify: the
+  second-pass records, the disagreement ranges and an unchanged or republished split fingerprint.
+  Depends on: T-010. [Evidence](../tools/annotate/evidence/field-v2-review.json)
+- **Acquire wild fixed-camera footage with small subjects and empty intervals.** field-v2's reserved
+  split has one static group whose animal fills a third of the frame, no negatives and no
+  small-object stratum, because the corpus's small-subject camouflage group is in the T-017/T-018
+  training arms and its only untrained wild empty intervals are in the T-020 negatives. Done when:
+  at least three wild fixed-camera or BRUV recording groups with sub-1%-area animals and reviewed
+  empty intervals exist in the corpus and are disjoint from every training arm. Verify: the rights
+  and overlay audits, the duplicate audit against every decoded benchmark frame and a reviewed
+  negative count per group. Depends on: T-023, T-034. [Evidence](../docs/field-v2-benchmark.md)
+- **Score field-v2 once, under a pre-registered recipe.** The split is frozen and unspent; scoring
+  is a separate ticket with its own pre-registration commit. Done when: one recorded run fixes the
+  recipe, checkpoint, camera policy and operating points in a commit that precedes the first test
+  inference, reports per-group AP50/AP50-95 and tracking, and marks the split spent. Verify: the
+  pre-registration commit, the run fingerprints, the per-group counts and the spent flag. Depends on:
+  T-034, T-027, T-033.

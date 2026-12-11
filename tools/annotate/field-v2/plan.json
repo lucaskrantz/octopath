@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "field-v2",
+  "reviewed_by": "agent:claude-t034-reviewer@field-v2-first-pass",
+  "clips": [
+    {
+      "id": "atlantic-walk",
+      "source_asset": "atlantic-white-spotted-octopus-vember-2026",
+      "split": "val",
+      "source_ranges": [
+        [
+          150,
+          171
+        ]
+      ],
+      "source_credit": "TropicLens (CC BY-SA 4.0)"
+    },
+    {
+      "id": "blue-camouflage",
+      "source_asset": "octopus",
+      "split": "val",
+      "source_ranges": [
+        [
+          780,
+          795
+        ]
+      ],
+      "source_credit": "prilfish / Silke Baron (CC BY 2.0)"
+    },
+    {
+      "id": "brooding-macro",
+      "source_asset": "eggs-of-giant-pacific-octopus",
+      "split": "test",
+      "source_ranges": [
+        [
+          1500,
+          1511
+        ]
+      ],
+      "source_credit": "Laura James (CC BY 3.0)"
+    },
+    {
+      "id": "ledge-den",
+      "source_asset": "giant-pacific-octopus-in-washington",
+      "split": "test",
+      "source_ranges": [
+        [
+          960,
+          975
+        ]
+      ],
+      "source_credit": "John (CC BY 3.0)"
+    }
+  ],
+  "rejected_static_groups": {
+    "commons-octopus-in-aquarium": "aquarium exhibit footage (public information film)",
+    "commons-plos-0134152-striped-octopus": "laboratory tank, PVC shelter and tank rim visible",
+    "commons-plos-0152048-puzzle": "laboratory tank puzzle apparatus",
+    "commons-plos-0065074-suckers": "ultrasound arm-adhesion footage, no free-swimming animal",
+    "commons-arm-kinematics": "laboratory tank with handlers, and already the reviewed pilot test split",
+    "figshare-5951587": "laboratory tank with projected stimuli",
+    "figshare-5951590": "laboratory trials separated by title slides",
+    "figshare-5951593": "laboratory tray trials",
+    "figshare-5951596": "laboratory tank with projected stimuli",
+    "figshare-5951599": "laboratory tray trials",
+    "figshare-8052482": "laboratory circular tank with inset stimulus",
+    "figshare-20725027": "laboratory mirror-recognition tank",
+    "figshare-20725036": "laboratory mirror-recognition tank",
+    "figshare-20725039": "laboratory mirror-recognition tank",
+    "figshare-20725042": "laboratory mirror-recognition tank",
+    "figshare-23574264": "laboratory feeding containers under fixed illumination",
+    "figshare-29494452": "laboratory tank with clay shelter",
+    "commons-eggs-of-giant-pacific-octopus#0-1479": "same static field group; earlier frames show only the egg curtain with no separable octopus tissue"
+  },
+  "rejected_field_groups": {
+    "commons-kora27-red-sea": "field-v1 development group",
+    "commons-mimic-octopus-video": "field-v1 development group",
+    "commons-an-octopus-is-visiting-00384-49520": "field-v1 development group",
+    "commons-octopus-vulgaris-5919": "field-v1 development group",
+    "commons-noaa-wk215-deep-sea-octopuses": "field-v1 reserved test group, already spent",
+    "figshare-34021392": "field-v1 reserved test group, already spent",
+    "commons-caribbean-dwarf-octopus-260622": "trained on as a T-017/T-018 hard clip; not admissible as a frozen test group",
+    "commons-noaa-flapjack-octopus-seafloor": "trained on as a T-017/T-018 hard clip; burned-in broadcast overlay",
+    "commons-noaa-graneledone-boreo-ifica-flees": "trained on as a T-017/T-018 hard clip; burned-in broadcast overlay",
+    "figshare-1558261": "supplied the T-020 empty-interval training negatives",
+    "commons-noaa-graneledone-boreo-ca-seafloor": "burned-in species and depth overlay across the sampled frames",
+    "commons-noaa-new-octopus-speci-deep-waters": "burned-in timecode and dive overlay",
+    "commons-noaa-very-deep-ghostli--moana-2016": "burned-in broadcast overlay",
+    "figshare-4239260": "burned-in behaviour annotations and torch-only illumination",
+    "commons-hairy-octopus": "visible extent not separable from the enclosing sponge across the sampled frames",
+    "commons-saltwater-state-park-octopus": "visible extent not separable from the algae-covered tyre rim; diver hands enter later frames",
+    "commons-octopus-vulgaris-poulpe-commun#den": "visible extent not separable from the overhanging ledge at the sampled frames"
+  }
+}

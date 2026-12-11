@@ -1,0 +1,59 @@
+{
+  "reviewed_by": "agent:claude-t034-reviewer@field-v2-first-pass",
+  "coordinate_system": "normalised 0-1000 over the excerpt frame",
+  "frames_inspected": "every excerpt frame as a full-frame thumbnail in consecutive order; one-to-one pixel crops at the recorded keyframes",
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            150,
+            263.02,
+            509.26,
+            674.48,
+            751.85
+          ],
+          [
+            158,
+            270.83,
+            507.41,
+            721.35,
+            751.85
+          ],
+          [
+            166,
+            281.25,
+            504.63,
+            700.52,
+            754.63
+          ],
+          [
+            171,
+            286.46,
+            500.0,
+            697.92,
+            754.63
+          ]
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "moving_camera": [
+      [
+        150,
+        171
+      ]
+    ],
+    "camouflage": [
+      [
+        150,
+        171
+      ]
+    ]
+  },
+  "primary_note": "One white-spotted red-brown octopus crosses pale sand and shell rubble in blue natural light. The camera drifts slowly left, so the animal's box shifts with the substrate. Arms sweep and extend between keyframes; the mantle stays compact. No second octopus is present in the excerpt and no part of the animal leaves the frame."
+}
