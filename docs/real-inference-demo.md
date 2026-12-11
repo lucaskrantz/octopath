@@ -6,9 +6,9 @@ detector the field reports measure, and recorded what it produced. The run wrote
 replay reproduced the encode byte for byte, and the detector's behaviour on the clip is known:
 it fires above the display threshold on 36.0% of frames, keeps six tracks through confirmed
 status, and misses the animal in 18 of the 26 sampled frames where a reviewer can see it, because
-the animal is camouflaged for most of the take. One gap remains and is recorded below: the `octopus process`
-CLI entry point loads YOLOX-Nano checkpoints only, so the field-v1 RF-DETR checkpoint cannot go
-through it.
+the animal is camouflaged for most of the take. The gap this run exposed — the `octopus process`
+CLI entry point loaded YOLOX-Nano checkpoints only — is closed: T-030 made the CLI load the
+checkpoint's family, and its closing run is recorded below.
 
 [Machine-readable record](../tools/annotate/field-v1/verification/real-inference-demo.json) ·
 [Presence review](../tools/annotate/evidence/real-inference-demo-presence.json) ·
@@ -222,8 +222,36 @@ Each change clears trajectory histories, which is why 489 of 897 track-frames ar
 
 ## The `octopus process` gap
 
-The literal command from the brief, with the required forecast option added, cannot run this or any
-other field-v1 checkpoint:
+T-030 closed this gap: `detector.model` now selects the detector family, so the CLI loads a field
+checkpoint itself. The commands and artifacts of the closing run are recorded here.
+
+```console
+$ PYTHONPATH=$PWD/src artifacts/rfdetr-env/bin/octopus process \
+    --input /Users/lucas/PythonProjects/octopath/data/raw/commons-misc-octopus-clips/octopus.ogv \
+    --output artifacts/scratch/cli-rfdetr-committed --config configs/pipeline.yaml \
+    --detector artifacts/real-inference-demo/fit-video-only/training/weights/last.pt \
+    --detector-model rfdetr-nano --forecast-model constant_velocity --camera-mode auto \
+    --predict-horizon 2.0 --visualize
+{"run": "artifacts/scratch/cli-rfdetr-committed/run-c0d5e875c34ee9cd"}
+```
+
+`PYTHONPATH` pointed the T-029 environment at the closing commit `79180ec`; an environment
+installed from that commit needs no override. The checkpoint records `model_family='rfdetr'` and
+has file SHA-256 `186e3d97…`, which `run.json` carries as the detector digest. The run wrote
+`frames.jsonl` (`0028282c…`, 1,351,071 B), `trajectories.parquet` (`3b4fd454…`, 821 rows),
+`summary.json` (`fa211697…`) and `annotated.mp4` (`cb48ba36…`, H.264 yuv420p, 1,278 frames,
+53.303 s) at 416-pixel inputs, 1,278 frames in 136.4 s of CPU. `octopus render` reproduced the
+encode byte for byte and replaying `frames.jsonl` against it gives a maximum deviation of 6 µs
+with zero non-monotonic pairs, the same properties reported for the adapter run above. Without
+`--detector-model` the same command now exits 1 with
+`octopus: checkpoint …/last.pt was trained with model_family='rfdetr' but detector.model is
+'yolox-nano'; set detector.model to 'rfdetr-nano' in the pipeline config (process and benchmark
+also accept --detector-model rfdetr-nano)` instead of the libreyolo loader error quoted below.
+
+### The gap as T-029 recorded it
+
+The literal command from the brief, with the required forecast option added, could not run this or
+any other field-v1 checkpoint:
 
 ```console
 $ artifacts/rfdetr-env/bin/octopus process --input .../octopus.ogv --output artifacts/scratch/cli-attempt \
@@ -242,19 +270,23 @@ model_family='rfdetr' but is being loaded into 'yolox'. Use the correct model cl
 reaches the pipeline only through a `Detector` adapter, as it has in every field report since
 T-012, and the shipped CLI path is still verified with YOLOX-Nano and synthetic or pilot footage
 only. `octopus process` also requires exactly one of `--forecaster`/`--forecast-model`; the demo
-command in the runbook shows a `--forecaster` run, so a baseline run needs the explicit flag.
+command in the runbook shows a `--forecaster` run, so a baseline run needs the explicit flag. At the
+time of that recording the CLI was a single-package module, `octopus/cli.py`, which holds the
+runtime both commands share.
 
 ## Proposed follow-ups
 
 Not filed; recorded for the roadmap owner.
 
-1. **Wire the selected detector family into the inference entry points.** Add `rf-detr-nano` to
-   `DetectorConfig.model` with a `Detector` implementation and dispatch in `process`, `evaluate`,
-   `train forecaster` and `calibrate`, keeping the import lazy so the core install stays
-   transformers-free. Evidence: the CLI error above and the adapter in
-   `tools/annotate/field-v1/compare_detectors.py`. Done when `octopus process --detector
-   <video-only control last.pt>` runs on a licensed clip and writes the same four artifacts with
-   replay-identical timestamps on a locked environment.
+1. **Choose how the RF-DETR dependency ships.** T-030 closed the dispatch half of this
+   follow-up: `detector.model` selects the family, `process`, `benchmark`, `evaluate`,
+   `train forecaster` and `calibrate` load through `build_detector`, and the import stays lazy so
+   the core install remains transformers-free. The environment is still the gap: RF-DETR needs
+   `transformers==5.4.0`, which `uv.lock` omits, so this run used the hand-built T-029 environment.
+   Done when a locked install (`uv sync --locked --extra ml` plus a documented extra) runs
+   `octopus process --detector <video-only control last.pt> --detector-model rfdetr-nano` on a
+   licensed clip and writes the four artifacts with replay-identical timestamps. Evidence: the CLI
+   run and the lazy-import error recorded above.
 2. **Audit a camera policy for hand-held low-quality clips.** 268 unreliable frames, 143 reference
    changes and 489 `insufficient_history` suppressions on this take. Done when a policy experiment
    on non-test hand-held clips reports reference churn and forecast availability against the

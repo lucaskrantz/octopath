@@ -14,8 +14,8 @@ from octopus.datasets.acquire import acquire
 from octopus.datasets.convert import import_labels
 from octopus.datasets.split import prepare
 from octopus.datasets.validate import validate
+from octopus.detection.family import MODEL_FAMILIES, build_detector
 from octopus.detection.train import train_detector
-from octopus.detection.yolo import YoloDetector
 from octopus.doctor import doctor
 from octopus.evaluation.benchmark import benchmark
 from octopus.evaluation.run import evaluate
@@ -37,7 +37,15 @@ def _runtime_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--output", type=Path, required=True, help="Root for versioned output runs")
     parser.add_argument("--config", type=Path, help="Pipeline YAML configuration")
     parser.add_argument(
-        "--detector", type=Path, required=True, help="Trained Octopath YOLOX checkpoint"
+        "--detector",
+        type=Path,
+        required=True,
+        help="Trained Octopath checkpoint; its model_family must match --detector-model",
+    )
+    parser.add_argument(
+        "--detector-model",
+        choices=tuple(MODEL_FAMILIES),
+        help="Detector family the checkpoint was trained with",
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument(
@@ -164,6 +172,8 @@ def runtime(args: argparse.Namespace) -> tuple:
     overrides = {}
     if args.device:
         overrides["detector"] = {"device": args.device}
+    if args.detector_model:
+        overrides["detector"] = {**overrides.get("detector", {}), "model": args.detector_model}
     if args.camera_mode:
         overrides["camera"] = {"mode": args.camera_mode}
     render = {
@@ -176,7 +186,7 @@ def runtime(args: argparse.Namespace) -> tuple:
     config = load_config(PipelineConfig, args.config, overrides)
     if args.predict_horizon is not None:
         config.forecast.horizon_steps(args.predict_horizon)
-    detector = YoloDetector(args.detector, config.detector)
+    detector = build_detector(args.detector, config.detector)
     fallback = None
     if args.forecast_model:
         if args.baseline_fallback or args.calibration:
