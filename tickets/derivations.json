@@ -120,6 +120,14 @@
     "T-032": {
       "authority": "docs/real-inference-demo.md",
       "sha256": "37531f4744a34a3c519f341156502edf659d549dea1975de32fe9baf73cc91a5"
+    },
+    "T-033": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-034": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
     }
   }
 }
