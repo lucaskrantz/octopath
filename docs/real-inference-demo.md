@@ -227,8 +227,10 @@ other field-v1 checkpoint:
 
 ```console
 $ artifacts/rfdetr-env/bin/octopus process --input .../octopus.ogv --output artifacts/scratch/cli-attempt \
-    --config configs/pipeline.yaml --detector artifacts/real-inference-demo/fit-video-only/training/weights/last.pt \
-    --forecast-model constant_velocity --camera-mode auto --predict-horizon 2.0 --visualize
+    --config configs/pipeline.yaml \
+    --detector artifacts/real-inference-demo/fit-video-only/training/weights/last.pt \
+    --forecast-model constant_velocity --camera-mode auto --predict-horizon 2.0 --visualize \
+    > artifacts/real-inference-demo/cli-attempt.log 2>&1; echo $?
 octopus: Failed to load model weights from .../last.pt: Checkpoint was trained with
 model_family='rfdetr' but is being loaded into 'yolox'. Use the correct model class for this checkpoint.
 ```
