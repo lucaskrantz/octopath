@@ -37,7 +37,7 @@
     },
     "reproduced": true,
     "observations": {
-      "checkpoint_file_sha256": "8ba5e472f9572a4d511ed0a69fcbfff2a4c84a33b9a078934b6b6f97e245a310",
+      "checkpoint_file_sha256": "19c7e2a776e21749ee0f71f26014b40146e551f56f9993ca66d7ac6e3f01dd09",
       "t027_checkpoint_file_sha256": "c499c8184d405c3066bff84c528787a118f66b80c309f43a1b9c91cf316885b3",
       "checkpoint_file_sha256_reproduced": false,
       "note": "The refitted checkpoint file's sha256 differs from the one T-027 recorded, because the serialized container bytes are not stable across runs; the content digests of all three weight groups match T-027's control exactly, and the development instrument check, the reserved-test detection records and the reserved-test tracking records are identical through this checkpoint."
@@ -47,7 +47,7 @@
       "process_seed": 42,
       "initial_checkpoint_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d",
       "checkpoint": "training/weights/last.pt",
-      "checkpoint_sha256": "8ba5e472f9572a4d511ed0a69fcbfff2a4c84a33b9a078934b6b6f97e245a310",
+      "checkpoint_sha256": "19c7e2a776e21749ee0f71f26014b40146e551f56f9993ca66d7ac6e3f01dd09",
       "weight_digests": {
         "model": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0",
         "train_model": "f1808706389ff5d115f9db7171d5b6aadff7d8ce6ac2e69441404191dd2ecd4e",

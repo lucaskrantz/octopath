@@ -998,7 +998,11 @@ def main() -> None:
     args = parser.parse_args()
     cv2.setNumThreads(1)
     if args.command == "gate":
-        gates.run_fit(args.dataset, args.checkpoint, args.detector_run)
+        run = args.detector_run / "fit" / gates.FIT_NAME
+        if (run / "run.json").is_file():
+            print(f"reusing the spent fit at {run}")
+        else:
+            gates.run_fit(args.dataset, args.checkpoint, args.detector_run)
         gates.replay_test(args.dataset, args.detector_run)
     elif args.command == "forecast":
         gate_record = detector_gate(args.dataset, args.detector_run)
