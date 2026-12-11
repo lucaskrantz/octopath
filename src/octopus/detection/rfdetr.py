@@ -26,9 +26,8 @@ class RFDETRDetector:
             from libreyolo import LibreRFDETR
         except ImportError as error:
             raise ValueError(
-                "RF-DETR checkpoints need libreyolo's optional RF-DETR dependencies, which the "
-                "locked Octopath install omits; install transformers==5.4.0 in this environment "
-                "(uv pip install 'transformers==5.4.0') and retry"
+                "RF-DETR checkpoints need libreyolo's optional RF-DETR dependencies; install the "
+                "rfdetr extra (uv sync --locked --extra ml --extra rfdetr) and retry"
             ) from error
         self.config = config
         self.model = LibreRFDETR(str(checkpoint), size="n", device=self.device)

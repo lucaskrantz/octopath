@@ -43,8 +43,7 @@ Development uses the audited per-clip modes. The fixed bait camera keeps the sou
 Install the frozen field-v1 data and use the exact T-008 and T-012 best checkpoints recorded in the run report. Those checkpoints are local training artifacts. The original training recipes and hashes are in the detector reports. [Field-v1 installation](../tools/annotate/field-v1/README.md#reproduce) · [Pilot checkpoint](detector-pilot.md#reproduce-the-training-run) · [RF-DETR checkpoint](field-detectors.md#reproduce)
 
 ```bash
-uv sync --locked --extra ml --extra evaluation
-uv pip install --python .venv/bin/python 'transformers==5.4.0'
+uv sync --locked --extra ml --extra rfdetr --extra evaluation
 .venv/bin/python tools/annotate/field-v1/benchmark_forecasts.py \
   --dataset data/field-v1 \
   --pilot-checkpoint artifacts/detector/best.pt \

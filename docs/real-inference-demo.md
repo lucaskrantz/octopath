@@ -103,8 +103,8 @@ here would add a forecast measurement this ticket does not claim. The run direct
 ## The exact commands
 
 ```bash
-UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" uv sync --locked --extra ml --extra evaluation
-uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
+UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" \
+  uv sync --locked --extra ml --extra rfdetr --extra evaluation
 
 # instrument check: refit the frozen video-only recipe and score development
 artifacts/rfdetr-env/bin/python tools/annotate/field-v1/real_inference_demo.py fit \
@@ -363,9 +363,9 @@ Not filed; recorded for the roadmap owner.
 1. **Choose how the RF-DETR dependency ships.** T-030 closed the dispatch half of this
    follow-up: `detector.model` selects the family, `process`, `benchmark`, `evaluate`,
    `train forecaster` and `calibrate` load through `build_detector`, and the import stays lazy so
-   the core install remains transformers-free. The environment is still the gap: RF-DETR needs
-   `transformers==5.4.0`, which `uv.lock` omits, so this run used the hand-built T-029 environment.
-   Done when a locked install (`uv sync --locked --extra ml` plus a documented extra) runs
+   the core install remains transformers-free. The `rfdetr` extra closes the environment half:
+   `uv sync --locked --extra ml --extra rfdetr` installs `transformers==5.4.0` from the lock, so
+   a locked install runs
    `octopus process --detector <video-only control last.pt> --detector-model rfdetr-nano` on a
    licensed clip and writes the four artifacts with replay-identical timestamps. Evidence: the CLI
    run and the lazy-import error recorded above.
@@ -408,8 +408,8 @@ supervisor's file:
 ## Reproduce from clean
 
 ```bash
-UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" uv sync --locked --extra ml --extra evaluation
-uv pip install --python artifacts/rfdetr-env/bin/python 'transformers==5.4.0'
+UV_PROJECT_ENVIRONMENT="$PWD/artifacts/rfdetr-env" \
+  uv sync --locked --extra ml --extra rfdetr --extra evaluation
 # then the commands in "The exact commands" above, in order
 ```
 
