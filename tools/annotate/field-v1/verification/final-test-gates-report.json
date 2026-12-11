@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "recipe": {
+    "model": "RF-DETR Nano (COCO initializer)",
+    "initial_checkpoint_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d",
+    "input_size": 384,
+    "encoder": "DINOv2 frozen (freeze=backbone.encoder)",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "batch_size": 4,
+    "process_seed": 42,
+    "epochs": 30,
+    "train_images": 37,
+    "minibatches_per_epoch": 9,
+    "optimizer_updates": 270,
+    "checkpoint": "training/weights/last.pt",
+    "selection_rule": "final-epoch (T-021): score the checkpoint at the end of the budget",
+    "best_epoch": 30,
+    "selected_and_final_weights_identical": true,
+    "final_checkpoint_sha256": "c499c8184d405c3066bff84c528787a118f66b80c309f43a1b9c91cf316885b3",
+    "final_weights_sha256": {
+      "model": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0",
+      "train_model": "f1808706389ff5d115f9db7171d5b6aadff7d8ce6ac2e69441404191dd2ecd4e",
+      "ema": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0"
+    },
+    "resolved_training": {
+      "size": "n",
+      "num_classes": 1,
+      "data_dir": null,
+      "imgsz": 384,
+      "single_cls": false,
+      "classes": null,
+      "epochs": 30,
+      "batch": 4,
+      "device": "cpu",
+      "sync_bn": false,
+      "optimizer": "adamw",
+      "lr0": 0.0001,
+      "momentum": 0.937,
+      "weight_decay": 0.0001,
+      "nesterov": true,
+      "scheduler": "step",
+      "warmup_epochs": 0,
+      "warmup_lr_start": 1e-06,
+      "no_aug_epochs": 0,
+      "min_lr_ratio": 0.0,
+      "mosaic_prob": 0.0,
+      "mixup_prob": 0.0,
+      "hsv_prob": 0.0,
+      "flip_prob": 0.5,
+      "degrees": 0.0,
+      "translate": 0.0,
+      "mosaic_scale": [
+        0.1,
+        2.0
+      ],
+      "mixup_scale": [
+        0.5,
+        1.5
+      ],
+      "shear": 0.0,
+      "perspective": 0.0,
+      "flipud": 0.0,
+      "auto_augment": null,
+      "erasing": 0.0,
+      "mixup": 0.0,
+      "cutmix": 0.0,
+      "scale": [
+        0.5,
+        1.0
+      ],
+      "crop_pct": null,
+      "ema": true,
+      "ema_decay": 0.993,
+      "amp": false,
+      "amp_dtype": "float16",
+      "cuda_graph": false,
+      "compile": false,
+      "freeze": "backbone.encoder",
+      "lora": false,
+      "nbs": 4,
+      "distill_model": null,
+      "dis": null,
+      "distill_loss_type": "mgd",
+      "distill_mask_ratio": 0.65,
+      "distill_tau": 1.0,
+      "distill_normalize": false,
+      "name": "training",
+      "exist_ok": false,
+      "save_period": 10,
+      "eval_interval": 1,
+      "max_det": 300,
+      "eval_max_det": null,
+      "faster_coco_eval": true,
+      "save_plots": false,
+      "plot_samples": 8,
+      "val_loss": false,
+      "workers": 0,
+      "cache": false,
+      "min_samples": 0,
+      "class_balanced": false,
+      "cls_pw": 0.0,
+      "class_weights": false,
+      "average_best": 0,
+      "export_check": false,
+      "precise_bn": 0,
+      "patience": 30,
+      "resume": false,
+      "log_interval": 10,
+      "seed": 42,
+      "allow_download_scripts": false,
+      "profile": false,
+      "profile_then_stop": false,
+      "profile_warmup": 5,
+      "profile_steps": 20,
+      "profile_trace": true,
+      "profile_open": true,
+      "lr_drop": 100,
+      "ema_tau": 100,
+      "multi_scale": false,
+      "expanded_scales": true,
+      "do_random_resize_via_padding": false,
+      "crop_resize_prob": 0.5,
+      "copy_paste": 0.0,
+      "copy_paste_mode": "flip",
+      "backbone_lr_mult": 0.1,
+      "clip_max_norm": 0.1,
+      "num_keypoints": 17,
+      "keypoint_dim": 3,
+      "oks_sigmas": null,
+      "keypoint_l1_loss_coef": 1.0,
+      "keypoint_findable_loss_coef": 1.0,
+      "keypoint_visible_loss_coef": 1.0,
+      "keypoint_nll_loss_coef": 1.0,
+      "pin_memory": false,
+      "prefetch_factor": 1,
+      "persistent_workers": true,
+      "decode_scale": 1
+    },
+    "elapsed_seconds": 1061.678140875185
+  },
+  "fingerprints": {
+    "benchmark": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+    "split": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+    "prepared": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+    "training_export": "121b19057f7bea14412bccbc1b9ac41a97f55d5367a35d5e5fbeda117796a2e6",
+    "reviewed_development_rows": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec",
+    "reviewed_test_rows": "0cc9234430e44202d6e2437882294f843e485487c518c2f35ad4e7266cdffb62",
+    "test_observations_sha256": "0fa55e8f23a0acd951fe6c0353c6c5e2f32611168f09542cc0cfc70145546217"
+  },
+  "instrument_check": {
+    "reference_report": "tools/annotate/field-v1/verification/checkpoint-selection-report.json",
+    "reference_fit": "video-only-matched-30",
+    "reference_rule": "final-epoch",
+    "same_quality": true,
+    "same_per_clip": true,
+    "same_observations": true,
+    "same_reviewed_rows": true,
+    "same_weights": true,
+    "same_training_fingerprint": true,
+    "ap50": 0.7107655906852971,
+    "ap50_95": 0.5092534475468926,
+    "precision_at_0_50": 0.9322033898305084,
+    "recall_at_0_50": 0.5288461538461539,
+    "true_positives_at_0_50": 110,
+    "reference_boxes": 208
+  },
+  "camera_policy": {
+    "rule": "auto",
+    "policy_sha256": "7e2c427a91f3eaededea7aef76ac89679a4cd1030c116d61a210e627746e00d4",
+    "fixed_before_test_scoring": true,
+    "informed_by": [
+      "configs/pipeline.yaml camera.mode, which already ships `auto` as the pipeline default",
+      "docs/evaluation.md and docs/field-tracking.md, which fix the tracking instrument and the reviewed-frame protocol"
+    ],
+    "not_informed_by": [
+      "any detection score, AP, precision or recall computed on the reserved test frames",
+      "any tracking, HOTA or IDF1 score computed on the reserved test frames",
+      "the test clips' own recorded camera_mode metadata, which is not consulted",
+      "the four development recordings' audited per-clip camera modes, which were not extended to the test groups"
+    ],
+    "clips": {
+      "bait-camera": {
+        "recording_group": "figshare-34021392",
+        "camera_state_counts": {
+          "unreliable": 3,
+          "static": 136
+        },
+        "camera_reference_changes": 0
+      },
+      "brooding-aggregation": {
+        "recording_group": "commons-noaa-wk215-deep-sea-octopuses",
+        "camera_state_counts": {
+          "unreliable": 3,
+          "stabilized": 30
+        },
+        "camera_reference_changes": 1
+      }
+    }
+  },
+  "detection": {
+    "operating_points": [
+      0.5,
+      0.1
+    ],
+    "ignore_rule": "A detection whose best IoU with a reference box is below 0.50 and whose best IoU with an identity-ambiguous reference box is at least 0.50 is ignored: it counts as neither a match nor a false positive, mirroring the tracking instrument's ambiguous-ground-truth rule in docs/evaluation.md.",
+    "coverage": {
+      "decoded_frames": {
+        "field-v1-bait-camera": 139,
+        "field-v1-brooding-aggregation": 33
+      },
+      "reviewed_frames": 172,
+      "reviewed_frames_with_ambiguous_boxes": 33,
+      "reference_boxes": 443,
+      "ignored_ambiguous_boxes": 33,
+      "ignored_detections": {
+        "field-v1-bait-camera": 0,
+        "field-v1-brooding-aggregation": 22
+      },
+      "explicit_negative_frames": 0
+    },
+    "aggregate": {
+      "ap50": 0.29657769086998664,
+      "ap50_95": 0.15478842068118823,
+      "operating_points_iou50": [
+        {
+          "confidence": 0.5,
+          "precision": 0.5,
+          "recall": 0.045146726862302484,
+          "true_positives": 20,
+          "false_positives": 20,
+          "false_negatives": 423,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 2,
+          "small_box_recall": 0.0,
+          "camouflage_recall": 0.007194244604316547
+        },
+        {
+          "confidence": 0.1,
+          "precision": 0.3618320610687023,
+          "recall": 0.5349887133182845,
+          "true_positives": 237,
+          "false_positives": 418,
+          "false_negatives": 206,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 73,
+          "small_box_recall": 0.0,
+          "camouflage_recall": 0.26258992805755393
+        }
+      ],
+      "reviewed_frames": 172,
+      "negative_frames": 0,
+      "reference_boxes": 443,
+      "reference_small_boxes": 28,
+      "reference_camouflage_boxes": 278
+    },
+    "per_recording": {
+      "field-v1-bait-camera": {
+        "ap50": 0.11929107689594574,
+        "ap50_95": 0.054686301191457745,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 0.09090909090909091,
+            "recall": 0.007194244604316547,
+            "true_positives": 2,
+            "false_positives": 20,
+            "false_negatives": 276,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 2,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.007194244604316547
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.17590361445783131,
+            "recall": 0.26258992805755393,
+            "true_positives": 73,
+            "false_positives": 342,
+            "false_negatives": 205,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 73,
+            "small_box_recall": 0.0,
+            "camouflage_recall": 0.26258992805755393
+          }
+        ],
+        "reviewed_frames": 139,
+        "negative_frames": 0,
+        "reference_boxes": 278,
+        "reference_small_boxes": 28,
+        "reference_camouflage_boxes": 278
+      },
+      "field-v1-brooding-aggregation": {
+        "ap50": 0.7780044704755871,
+        "ap50_95": 0.45708194321744927,
+        "operating_points_iou50": [
+          {
+            "confidence": 0.5,
+            "precision": 1.0,
+            "recall": 0.10909090909090909,
+            "true_positives": 18,
+            "false_positives": 0,
+            "false_negatives": 147,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": null,
+            "camouflage_recall": null
+          },
+          {
+            "confidence": 0.1,
+            "precision": 0.6833333333333333,
+            "recall": 0.9939393939393939,
+            "true_positives": 164,
+            "false_positives": 76,
+            "false_negatives": 1,
+            "negative_frames_with_false_positives": 0,
+            "false_positives_on_negative_frames": 0,
+            "matched_small_boxes": 0,
+            "matched_camouflage_boxes": 0,
+            "small_box_recall": null,
+            "camouflage_recall": null
+          }
+        ],
+        "reviewed_frames": 33,
+        "negative_frames": 0,
+        "reference_boxes": 165,
+        "reference_small_boxes": 0,
+        "reference_camouflage_boxes": 0
+      }
+    },
+    "duplicate_check": {
+      "method": "exact decoded-pixel SHA-256 and 64-bit perceptual hash of every training image against every decoded test frame",
+      "training_images": 37,
+      "test_frames": 172,
+      "exact_duplicate_frames": 0,
+      "near_duplicates_at_five_bits": 0,
+      "minimum_cross_split_perceptual_distance": 22,
+      "perceptual_rejection_distance": 5,
+      "recording_group_overlap": 0,
+      "benchmark_cross_split_matches": 0
+    },
+    "rights_check": {
+      "field-v1-bait-camera": {
+        "recording_group_id": "figshare-34021392",
+        "source_id": "figshare-34021392",
+        "license": "Not stated by the publisher; used under the operator's any-licence approval",
+        "version": "figshare article published 2026-09-29",
+        "source_status": "verified",
+        "asset_license_status": "verified",
+        "permitted_uses": [
+          "annotation",
+          "demo",
+          "evaluation",
+          "training"
+        ],
+        "evaluation_permitted": true,
+        "annotation_status": "reviewed",
+        "media_sha256": "f7c0a3604f39fe609e0de08e31f4f7710065bb6cae5763268735e06a75304467"
+      },
+      "field-v1-brooding-aggregation": {
+        "recording_group_id": "commons-noaa-wk215-deep-sea-octopuses",
+        "source_id": "commons-noaa-deep-sea",
+        "license": "Public domain (US federal government work)",
+        "version": "retrieved 2026-12-05",
+        "source_status": "verified",
+        "asset_license_status": "verified",
+        "permitted_uses": [
+          "annotation",
+          "demo",
+          "evaluation",
+          "training"
+        ],
+        "evaluation_permitted": true,
+        "annotation_status": "reviewed",
+        "media_sha256": "73d187307fe9fed8ad41a3a3d2976460b4e813dd6fd74d4d2e3d405d9bff8993"
+      }
+    }
+  },
+  "tracking": {
+    "instrument": "TrackEval 1.1.0 through octopus.evaluation.tracking.mot_metrics: HOTA, DetA and AssA averaged over the IoU grid, IDF1/MOTA/ID-switch/FRAG at IoU 0.50, only confirmed observed tracks, ambiguous-only predictions ignored",
+    "tracker": {
+      "backend": "bytetrack",
+      "high_confidence": 0.5,
+      "low_confidence": 0.1,
+      "high_match_iou": 0.25,
+      "low_match_iou": 0.3,
+      "minimum_confirmed_observations": 3,
+      "lost_seconds": 0.8,
+      "appearance_weight": 0.35
+    },
+    "per_recording": {
+      "bait-camera": {
+        "recording_group": "figshare-34021392",
+        "reviewed_frames": 139,
+        "metrics": {
+          "available": true,
+          "hota": 0.07516498812700734,
+          "deta": 0.055428358514612835,
+          "assa": 0.1020165883686434,
+          "idf1": 0.025157232704402517,
+          "mota": -0.11510791366906475,
+          "identity_switches": 0,
+          "fragmentations": 2,
+          "misses": 274,
+          "false_positives": 36,
+          "reviewed_frames": 139,
+          "ground_truth_instances": 278,
+          "ground_truth_tracks": 2,
+          "multi_instance_frames": 139
+        },
+        "matched_instances": 4,
+        "matched_forecast_ready_histories": 0,
+        "forecast_history": {
+          "reference_instances": 278,
+          "matched_instances": 4,
+          "matched_history_ready": 0,
+          "reviewed_track_records": 78,
+          "history_ready_track_records": 0
+        },
+        "forecast_suppression_counts": {
+          "unconfirmed": 7,
+          "insufficient_history": 40,
+          "lost": 31
+        }
+      },
+      "brooding-aggregation": {
+        "recording_group": "commons-noaa-wk215-deep-sea-octopuses",
+        "reviewed_frames": 33,
+        "metrics": {
+          "available": true,
+          "hota": 0.4026694536994073,
+          "deta": 0.18052350126653532,
+          "assa": 0.8985645933014357,
+          "idf1": 0.3163265306122449,
+          "mota": 0.18787878787878787,
+          "identity_switches": 0,
+          "fragmentations": 0,
+          "misses": 134,
+          "false_positives": 0,
+          "reviewed_frames": 33,
+          "ground_truth_instances": 165,
+          "ground_truth_tracks": 5,
+          "multi_instance_frames": 33
+        },
+        "matched_instances": 31,
+        "matched_forecast_ready_histories": 0,
+        "forecast_history": {
+          "reference_instances": 165,
+          "matched_instances": 31,
+          "matched_history_ready": 0,
+          "reviewed_track_records": 33,
+          "history_ready_track_records": 0
+        },
+        "forecast_suppression_counts": {
+          "camera_unreliable": 3,
+          "insufficient_history": 30
+        }
+      }
+    },
+    "aggregate": {
+      "metrics": {
+        "available": true,
+        "hota": 0.2540496453666217,
+        "deta": 0.099034722407724,
+        "assa": 0.7102049695254526,
+        "idf1": 0.13618677042801555,
+        "mota": -0.002257336343115124,
+        "identity_switches": 0,
+        "fragmentations": 2,
+        "misses": 408,
+        "false_positives": 36,
+        "reviewed_frames": 172,
+        "ground_truth_instances": 443,
+        "ground_truth_tracks": 7,
+        "multi_instance_frames": 172
+      },
+      "matched_instances": 35,
+      "matched_forecast_ready_histories": 0,
+      "forecast_history": {
+        "reference_instances": 443,
+        "matched_instances": 35,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 111,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {
+        "unconfirmed": 7,
+        "insufficient_history": 70,
+        "lost": 31,
+        "camera_unreliable": 3
+      }
+    }
+  },
+  "targets": {
+    "map50": {
+      "target": 0.75,
+      "measured": 0.29657769086998664,
+      "met": false,
+      "margin": -0.45342230913001336,
+      "shortfall": 0.45342230913001336,
+      "metric": "AP50"
+    },
+    "idf1": {
+      "target": 0.8,
+      "measured": 0.13618677042801555,
+      "met": false,
+      "margin": -0.6638132295719845,
+      "shortfall": 0.6638132295719845,
+      "metric": "IDF1"
+    }
+  },
+  "split_reservation": {
+    "training_images": 37,
+    "training_assets": [
+      "furvus-eyebrow-01"
+    ],
+    "training_recording_groups": [
+      "furvus-tci-ethogram-pilot"
+    ],
+    "development_images_for_checkpoint_selection": 23,
+    "development_assets": [
+      "field-v1-mimic-reappearance",
+      "field-v1-observatory-kelp",
+      "field-v1-red-sea-camouflage",
+      "field-v1-reef-exit"
+    ],
+    "development_recording_groups": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-mimic-octopus-video",
+      "commons-octopus-vulgaris-5919"
+    ],
+    "reserved_test_assets": [
+      "field-v1-bait-camera",
+      "field-v1-brooding-aggregation"
+    ],
+    "reserved_test_recording_groups": [
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "figshare-34021392"
+    ],
+    "test_images_in_training_export": 0,
+    "test_images_in_development_export": 0,
+    "test_recording_groups_in_training_groups": [],
+    "test_frames_decoded_during_training": 0,
+    "operating_points": "0.50 and 0.10 are the configured display and low-confidence thresholds",
+    "training_fingerprint": "121b19057f7bea14412bccbc1b9ac41a97f55d5367a35d5e5fbeda117796a2e6"
+  },
+  "contributions": {
+    "test_images_in_training": 0,
+    "test_images_in_checkpoint_selection": 0,
+    "thresholds_tuned_on_test": 0,
+    "camera_policy_informed_by_test": false,
+    "statement": "The two reserved test groups supplied no training image, no checkpoint-selection image, no threshold and no camera-mode choice. The fit reads only images/train; checkpoint selection reads only images/val; the operating points are the configured 0.50 and 0.10; and the camera policy was committed before the first reserved-test inference pass."
+  }
+}

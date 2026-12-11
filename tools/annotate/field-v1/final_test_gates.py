@@ -197,26 +197,28 @@ def split_reservation(prepared: Path, assets: list[Asset]) -> dict:
     for asset_id, (group, part, _) in split.items():
         parts[part].add(asset_id)
         groups[part].add(group)
-    train_export = {
-        path.stem.rsplit("-", 1)[0] for path in (prepared / "images/train").glob("*.jpg")
-    }
-    val_export = {path.stem.rsplit("-", 1)[0] for path in (prepared / "images/val").glob("*.jpg")}
+    train_images = {path.stem for path in (prepared / "images/train").glob("*.jpg")}
+    val_images = {path.stem for path in (prepared / "images/val").glob("*.jpg")}
+    train_export = {name.rsplit("-", 1)[0] for name in train_images}
+    val_export = {name.rsplit("-", 1)[0] for name in val_images}
     test = {asset.asset_id for asset in assets}
     if train_export != parts["train"] or val_export != parts["val"]:
         raise ValueError("the prepared exports are not the frozen train and development groups")
     if test != parts["test"] or groups["test"] & groups["train"]:
         raise ValueError("the reserved test groups overlap the training groups")
+    test_in_train = {name for name in train_images if name.rsplit("-", 1)[0] in test}
+    test_in_val = {name for name in val_images if name.rsplit("-", 1)[0] in test}
     return {
-        "training_images": len(train_export),
+        "training_images": len(train_images),
         "training_assets": sorted(train_export),
         "training_recording_groups": sorted(groups["train"]),
-        "development_images_for_checkpoint_selection": len(val_export),
+        "development_images_for_checkpoint_selection": len(val_images),
         "development_assets": sorted(val_export),
         "development_recording_groups": sorted(groups["val"]),
         "reserved_test_assets": sorted(test),
         "reserved_test_recording_groups": sorted(groups["test"]),
-        "test_images_in_training_export": len(train_export & test),
-        "test_images_in_development_export": len(val_export & test),
+        "test_images_in_training_export": len(test_in_train),
+        "test_images_in_development_export": len(test_in_val),
         "test_recording_groups_in_training_groups": sorted(groups["test"] & groups["train"]),
         "test_frames_decoded_during_training": 0,
         "operating_points": (

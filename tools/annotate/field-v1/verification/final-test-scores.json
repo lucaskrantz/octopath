@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "model": "rf-detr-nano",
+  "weights": "last",
+  "checkpoint_sha256": "c499c8184d405c3066bff84c528787a118f66b80c309f43a1b9c91cf316885b3",
+  "benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+  "split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+  "reviewed_rows_fingerprint": "0cc9234430e44202d6e2437882294f843e485487c518c2f35ad4e7266cdffb62",
+  "observations_sha256": "0fa55e8f23a0acd951fe6c0353c6c5e2f32611168f09542cc0cfc70145546217",
+  "small_max_area_fraction": 0.01,
+  "ignore_rule": "A detection whose best IoU with a reference box is below 0.50 and whose best IoU with an identity-ambiguous reference box is at least 0.50 is ignored: it counts as neither a match nor a false positive, mirroring the tracking instrument's ambiguous-ground-truth rule in docs/evaluation.md.",
+  "coverage": {
+    "decoded_frames": {
+      "field-v1-bait-camera": 139,
+      "field-v1-brooding-aggregation": 33
+    },
+    "reviewed_frames": 172,
+    "reviewed_frames_with_ambiguous_boxes": 33,
+    "reference_boxes": 443,
+    "ignored_ambiguous_boxes": 33,
+    "ignored_detections": {
+      "field-v1-bait-camera": 0,
+      "field-v1-brooding-aggregation": 22
+    },
+    "explicit_negative_frames": 0
+  },
+  "duplicate_check": {
+    "method": "exact decoded-pixel SHA-256 and 64-bit perceptual hash of every training image against every decoded test frame",
+    "training_images": 37,
+    "test_frames": 172,
+    "exact_duplicate_frames": 0,
+    "near_duplicates_at_five_bits": 0,
+    "minimum_cross_split_perceptual_distance": 22,
+    "perceptual_rejection_distance": 5,
+    "recording_group_overlap": 0,
+    "benchmark_cross_split_matches": 0
+  },
+  "rights_check": {
+    "field-v1-bait-camera": {
+      "recording_group_id": "figshare-34021392",
+      "source_id": "figshare-34021392",
+      "license": "Not stated by the publisher; used under the operator's any-licence approval",
+      "version": "figshare article published 2026-09-29",
+      "source_status": "verified",
+      "asset_license_status": "verified",
+      "permitted_uses": [
+        "annotation",
+        "demo",
+        "evaluation",
+        "training"
+      ],
+      "evaluation_permitted": true,
+      "annotation_status": "reviewed",
+      "media_sha256": "f7c0a3604f39fe609e0de08e31f4f7710065bb6cae5763268735e06a75304467"
+    },
+    "field-v1-brooding-aggregation": {
+      "recording_group_id": "commons-noaa-wk215-deep-sea-octopuses",
+      "source_id": "commons-noaa-deep-sea",
+      "license": "Public domain (US federal government work)",
+      "version": "retrieved 2026-12-05",
+      "source_status": "verified",
+      "asset_license_status": "verified",
+      "permitted_uses": [
+        "annotation",
+        "demo",
+        "evaluation",
+        "training"
+      ],
+      "evaluation_permitted": true,
+      "annotation_status": "reviewed",
+      "media_sha256": "73d187307fe9fed8ad41a3a3d2976460b4e813dd6fd74d4d2e3d405d9bff8993"
+    }
+  },
+  "quality": {
+    "ap50": 0.29657769086998664,
+    "ap50_95": 0.15478842068118823,
+    "reviewed_frames": 172,
+    "negative_frames": 0,
+    "reference_boxes": 443,
+    "reference_small_boxes": 28,
+    "reference_camouflage_boxes": 278,
+    "operating_points_iou50": [
+      {
+        "confidence": 0.5,
+        "precision": 0.5,
+        "recall": 0.045146726862302484,
+        "true_positives": 20,
+        "false_positives": 20,
+        "false_negatives": 423,
+        "negative_frames_with_false_positives": 0,
+        "false_positives_on_negative_frames": 0,
+        "matched_small_boxes": 0,
+        "matched_camouflage_boxes": 2,
+        "small_box_recall": 0.0,
+        "camouflage_recall": 0.007194244604316547
+      },
+      {
+        "confidence": 0.1,
+        "precision": 0.3618320610687023,
+        "recall": 0.5349887133182845,
+        "true_positives": 237,
+        "false_positives": 418,
+        "false_negatives": 206,
+        "negative_frames_with_false_positives": 0,
+        "false_positives_on_negative_frames": 0,
+        "matched_small_boxes": 0,
+        "matched_camouflage_boxes": 73,
+        "small_box_recall": 0.0,
+        "camouflage_recall": 0.26258992805755393
+      }
+    ]
+  },
+  "per_clip": {
+    "field-v1-bait-camera": {
+      "ap50": 0.11929107689594574,
+      "ap50_95": 0.054686301191457745,
+      "reviewed_frames": 139,
+      "negative_frames": 0,
+      "reference_boxes": 278,
+      "reference_small_boxes": 28,
+      "reference_camouflage_boxes": 278,
+      "operating_points_iou50": [
+        {
+          "confidence": 0.5,
+          "precision": 0.09090909090909091,
+          "recall": 0.007194244604316547,
+          "true_positives": 2,
+          "false_positives": 20,
+          "false_negatives": 276,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 2,
+          "small_box_recall": 0.0,
+          "camouflage_recall": 0.007194244604316547
+        },
+        {
+          "confidence": 0.1,
+          "precision": 0.17590361445783131,
+          "recall": 0.26258992805755393,
+          "true_positives": 73,
+          "false_positives": 342,
+          "false_negatives": 205,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 73,
+          "small_box_recall": 0.0,
+          "camouflage_recall": 0.26258992805755393
+        }
+      ]
+    },
+    "field-v1-brooding-aggregation": {
+      "ap50": 0.7780044704755871,
+      "ap50_95": 0.45708194321744927,
+      "reviewed_frames": 33,
+      "negative_frames": 0,
+      "reference_boxes": 165,
+      "reference_small_boxes": 0,
+      "reference_camouflage_boxes": 0,
+      "operating_points_iou50": [
+        {
+          "confidence": 0.5,
+          "precision": 1.0,
+          "recall": 0.10909090909090909,
+          "true_positives": 18,
+          "false_positives": 0,
+          "false_negatives": 147,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 0,
+          "small_box_recall": null,
+          "camouflage_recall": null
+        },
+        {
+          "confidence": 0.1,
+          "precision": 0.6833333333333333,
+          "recall": 0.9939393939393939,
+          "true_positives": 164,
+          "false_positives": 76,
+          "false_negatives": 1,
+          "negative_frames_with_false_positives": 0,
+          "false_positives_on_negative_frames": 0,
+          "matched_small_boxes": 0,
+          "matched_camouflage_boxes": 0,
+          "small_box_recall": null,
+          "camouflage_recall": null
+        }
+      ]
+    }
+  }
+}
