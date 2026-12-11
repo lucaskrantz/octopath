@@ -2,9 +2,9 @@
   "schema_version": 1,
   "ticket": "T-034",
   "benchmark_version": "field-v2",
-  "benchmark_fingerprint": "309f51ee9a99ad01cdef8fed9f0d799fa43f07da81a46b7426e2a518a32669df",
-  "split_fingerprint": "3679e2f1876d58147704193290512083be7fe49c4259cf044d63f3c5113d9b90",
-  "prepared_fingerprint": "43f1ef0a0b0664608bf9e77f2dc251d71c6adc431a6236f76cdffe23ecf87860",
+  "benchmark_fingerprint": "5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372",
+  "split_fingerprint": "2438d2ebe1c8a02e63187d4e79c2bb11955d26850eca051c89f094104764c9c2",
+  "prepared_fingerprint": "4f697064388d2b867db803b4b3bc98bba8083089a47083646984f6f8ff45d400",
   "reviewer": "agent:claude-t034-reviewer@6f4c1c5282e37abc",
   "prompt_sha256": "6f4c1c5282e37abc50125490a0901fa97f71615b786f6ec5c526494b8275786c",
   "method": {
@@ -146,6 +146,38 @@
       "adjudication_note": "Single animal judged present in all 16 frames on the one-to-one pixel crops at frames 960, 968 and 975. The blue-white suckers fix identity; the reddish mantle behind them is the least certain extent and is included because it moves with the arms. The dark upper-left tissue is the ledge and is excluded. No truncation flag applies: the visible arms and mantle sit inside the frame.",
       "labels_sha256": "f20b923deb19708537c7ccda5dbf081b6206f611b2a80bb14833da9ac23f6a0f",
       "review_record_sha256": "0320dd43d7b126cfa46e27044497cd3a46fcef92dd8c670591ec8fb09b01b7ac"
+    },
+    {
+      "clip": "den-macro",
+      "asset_id": "field-v2-den-macro",
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "split": "test",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "frames": 16,
+      "reviewed_boxes": 16,
+      "explicit_negatives": 0,
+      "unresolved_presence": 0,
+      "box_keyframes": [
+        600,
+        607,
+        615
+      ],
+      "tracks": 1,
+      "challenges": [
+        "camouflage",
+        "extreme_close_up",
+        "moving_camera",
+        "occlusion"
+      ],
+      "adjudication_note": "Single animal judged present in all 16 frames on the one-to-one pixel crops at frames 600 and 615, with the middle keyframe interpolated along the observed drift. The eye and mantle fix identity; the pale foreground ledge on the left is excluded as rock. The animal is truncated at the right frame edge throughout and partly occluded by the ledge.",
+      "labels_sha256": "d1b1fe8e4a2c48aab3b1542b7e2b60ef3c23c8b8cd7b243f556d8c33f85d5c5d",
+      "review_record_sha256": "439d62e673c5c5e231358b06a842fef44852c06cf2823b8b46ee31e0630647a0"
     }
   ],
   "candidate_audit": [
@@ -245,6 +277,32 @@
         "challenge_frames:moving_camera": 16,
         "challenge_frames:low_light": 16,
         "challenge_frames:occlusion": 16,
+        "challenge_frames:camouflage": 16
+      }
+    },
+    {
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "source_asset": "octopus-vulgaris-poulpe-commun",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "split": "test",
+      "decision": "accept",
+      "source_credit": "Ericsfr (CC BY-SA 4.0)",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:occlusion": 16,
+        "challenge_frames:extreme_close_up": 16,
         "challenge_frames:camouflage": 16
       }
     },
@@ -417,15 +475,10 @@
       "recording_group_id": "commons-saltwater-state-park-octopus",
       "decision": "reject",
       "reason": "visible extent not separable from the algae-covered tyre rim; diver hands enter later frames"
-    },
-    {
-      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun#den",
-      "decision": "reject",
-      "reason": "visible extent not separable from the overhanging ledge at the sampled frames"
     }
   ],
   "adjudication": {
-    "records": 4,
+    "records": 5,
     "rule": "source-frame presence state, corresponding track count or box IoU below 0.50",
     "notes": "each adjudication note states which frames were judged present, which extent was least certain and why occlusion or truncation applies"
   },
@@ -434,7 +487,7 @@
       "moving": 2
     },
     "test": {
-      "moving": 1,
+      "moving": 2,
       "static": 1
     },
     "train": {
@@ -448,7 +501,6 @@
       "warnings": [
         "train has 1 independent groups",
         "val has 2 independent groups",
-        "test has 2 independent groups",
         "no reviewed coverage of both positives and negatives"
       ]
     },
@@ -476,7 +528,7 @@
       }
     },
     "prior_export_membership": {
-      "subject_count": 6,
+      "subject_count": 9,
       "method": "recording group, asset ID and media SHA-256",
       "training_or_selection_exports": [],
       "no_training_or_selection_membership": true,
@@ -486,16 +538,16 @@
     "prior_export_control": "the same check rejects commons-caribbean-dwarf-octopus-260622, which is named in the T-017/T-018 hard-clip training arms and in the checkpoint-selection cohorts",
     "duplicate_audit": {
       "method": "exact decoded pixel SHA-256 plus 64-bit DCT perceptual hash, every decoded benchmark frame",
-      "frames": 791,
+      "frames": 807,
       "frame_count_by_split": {
-        "test": 28,
+        "test": 44,
         "train": 725,
         "val": 38
       },
       "cross_split_exact_matches": 0,
       "minimum_cross_split_perceptual_distance": [
         16,
-        20,
+        18,
         22
       ],
       "perceptual_rejection_distance": 5,
@@ -513,7 +565,7 @@
     }
   },
   "limits": [
-    "reserved split is 28 frames in two groups",
+    "reserved split is 44 frames in three groups",
     "no explicit negative frames",
     "every review subject is large in frame; no small-object stratum",
     "excerpts are under one second, so no complete two-second forecast window",

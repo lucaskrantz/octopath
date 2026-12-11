@@ -1,7 +1,7 @@
 # Octopath field benchmark v2
 
-Field benchmark v2 freezes four wild recording groups from the existing corpus on top of the
-frozen recipe's original training asset. Two groups are development and two are reserved test.
+Field benchmark v2 freezes five wild recording groups from the existing corpus on top of the
+frozen recipe's original training asset. Two groups are development and three are reserved test.
 It is a *new* reservation: field-v1's test split was scored by [T-027](../field-test-gates.md) and
 its forecast gate by [T-028](field-forecast-test-gates.md), so no honest held-out measurement is
 left in field-v1.
@@ -21,20 +21,21 @@ field-v2 test groups.**
 | Development | `blue-camouflage` | 780–795 | `moving` | One debris-covered octopus on bright sand, dark skin carrying shell and algal fragments, deep blue ambient light |
 | Final test | `brooding-macro` | 1500–1511 | `static` | Fixed-camera macro of a brooding female: only her arm web and sucker crowns are separable behind a curtain of egg capsules |
 | Final test | `ledge-den` | 960–975 | `moving` | One giant Pacific octopus under a rock ledge in dark torch-lit water, blue-white banded arms and a reddish mantle |
+| Final test | `den-macro` | 600–615 | `moving` | One mottled brown octopus in its den behind an out-of-focus pale ledge, large eye and mantle facing the camera, cut by the right frame edge |
 
 | Partition | Recording groups | Frames | Reviewed boxes | Explicit negatives | Unresolved presence | Camera modes | Complete forecast windows |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | Train (carried) | 1 | 725 | 725 | 0 | 0 | 1 `moving` | see field-v1 |
 | Development | 2 | 38 | 38 | 0 | 0 | 2 `moving`, 0 `static` | 0 |
-| Final test | 2 | 28 | 28 | 0 | 0 | 1 `moving`, 1 `static` | 0 |
+| Final test | 3 | 44 | 44 | 0 | 0 | 2 `moving`, 1 `static` | 0 |
 
-The benchmark has 791 decoded frames, 66 of them newly reviewed here. The train partition is the
+The benchmark has 807 decoded frames, 82 of them newly reviewed here. The train partition is the
 frozen recipe's original training asset, `furvus-eyebrow-01` in `furvus-tci-ethogram-pilot`,
 carried byte-for-byte from [the reviewed pilot](../reviewed) with its labels and agent evidence,
 exactly as field-v1 carries it. It is not new footage and it is not a candidate for the reserved
 split.
 
-## Why these four groups
+## Why these five groups
 
 The deployment failure T-027 measured is a fixed-camera, low-light, camouflaged domain at small
 object scale, with the bait camera at 11.93% AP50 against 77.80% for the deep-sea brooding clip.
@@ -46,6 +47,8 @@ field-v2's reserved groups are chosen for that domain, not for convenience:
 - `ledge-den` is a small partly hidden animal under a ledge in torch light, which is the closest
   untrained analogue of the bait camera in this corpus: the visible extent is two sucker-bearing
   arms and a mantle behind rock, not a full silhouette.
+- `den-macro` adds a second den scene in field light: the animal is boxable through its eye and
+  mantle while the foreground ledge stays out of the box.
 - `atlantic-walk` and `blue-camouflage` keep development label-reliable: single animals, clear
   visible extent, natural daylight, no burned-in overlay.
 
@@ -62,13 +65,13 @@ laboratory, and the wild pool has mostly been spent or trained on.
 | field-v1 groups | 6 | Four development groups and both reserved test groups are spent or already scored |
 | Already trained on | 4 | `commons-caribbean-dwarf-octopus-260622`, `commons-noaa-flapjack-octopus-seafloor`, `commons-noaa-graneledone-boreo-ifica-flees` (T-017/T-018 hard clips), `figshare-1558261` (T-020 empty-interval negatives) |
 | Burned-in overlays | 4 | `commons-noaa-graneledone-boreo-ca-seafloor`, `commons-noaa-new-octopus-speci-deep-waters`, `commons-noaa-very-deep-ghostli--moana-2016`, `figshare-4239260` (behaviour annotations) |
-| Visible extent not separable | 3 | `commons-hairy-octopus` (inside a sponge), `commons-saltwater-state-park-octopus` (algae-covered tyre rim, diver hands), `commons-octopus-vulgaris-poulpe-commun` (overhanging ledge) |
+| Visible extent not separable | 2 | `commons-hairy-octopus` (inside a sponge), `commons-saltwater-state-park-octopus` (algae-covered tyre rim, diver hands) |
 
 ## Duplicates, disjointness and rights
 
 The duplicate audit decodes every benchmark frame and compares exact pixel SHA-256 and a 64-bit
-DCT perceptual hash within and across partitions. It records 791 frames, zero cross-split exact
-matches and minimum cross-split perceptual distances of 16 (train/val), 20 (train/test) and 22
+DCT perceptual hash within and across partitions. It records 807 frames, zero cross-split exact
+matches and minimum cross-split perceptual distances of 16 (train/val), 18 (train/test) and 22
 (val/test) bits against the five-bit rejection threshold. No perceptual hash was degenerate.
 
 The freeze proves disjointness twice in `verification/benchmark.json`:
@@ -82,11 +85,11 @@ The freeze proves disjointness twice in `verification/benchmark.json`:
   the same check on `commons-caribbean-dwarf-octopus-260622`, which *is* in the hard-clip arms,
   fails as it should.
 
-All four clips are `CC BY`/`CC BY-SA` Wikimedia Commons uploads by four different photographers
-(`TropicLens`, `prilfish`, `Laura James`, `John`), each its own recording group, and each source
-carries `evaluation` in its permitted uses. field-v2's two test groups come from two different
-uploaders, which is what the installer checks now that the whole untrained wild pool sits inside
-one Commons source.
+All five clips are `CC BY`/`CC BY-SA` Wikimedia Commons uploads by five different photographers
+(`TropicLens`, `prilfish`, `Laura James`, `John`, `Ericsfr`), each its own recording group, and each
+source carries `evaluation` in its permitted uses. field-v2's three test groups come from three
+different uploaders, which is what the installer checks now that the whole untrained wild pool sits
+inside one Commons source.
 
 ## Review and its limits
 
@@ -109,7 +112,7 @@ A blind second pass before the reserved split is spent is the first proposed fol
 
 ## Limits of the measurement
 
-- The reserved split is 28 frames and 28 boxes in 2 groups. It is a small held-out read and its
+- The reserved split is 44 frames and 44 boxes in 3 groups. It is a small held-out read and its
   AP50 has wide uncertainty; report it with per-group counts.
 - The split contains no explicit negatives (`brooding-macro` is occluded or truncated throughout,
   `ledge-den` keeps the animal in frame), so the empty-frame false-positive rate stays a
@@ -152,9 +155,9 @@ benchmark version:
 
 | Item | Value |
 | --- | --- |
-| Benchmark fingerprint | `309f51ee…a32669df` |
-| Split fingerprint | `3679e2f1…113d9b90` |
-| Prepared-label fingerprint | `43f1ef0a…ecf87860` |
+| Benchmark fingerprint | `5c286a00…b17f372` |
+| Split fingerprint | `2438d2eb…764c9c2` |
+| Prepared-label fingerprint | `4f697064…f45d400` |
 | First-detector split fingerprint (carried) | `9ba6477f…25043efb6` |
 
 Use a fresh destination for each rebuild; the installer refuses an existing directory.

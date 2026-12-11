@@ -2,8 +2,8 @@
   "schema_version": 1,
   "benchmark_version": "field-v2",
   "first_detector_split_fingerprint": "9ba6477fee95e1d1698c50a6db923f89423d1ad2c302b840cffa14325043efb6",
-  "split_fingerprint": "3679e2f1876d58147704193290512083be7fe49c4259cf044d63f3c5113d9b90",
-  "prepared_fingerprint": "43f1ef0a0b0664608bf9e77f2dc251d71c6adc431a6236f76cdffe23ecf87860",
+  "split_fingerprint": "2438d2ebe1c8a02e63187d4e79c2bb11955d26850eca051c89f094104764c9c2",
+  "prepared_fingerprint": "4f697064388d2b867db803b4b3bc98bba8083089a47083646984f6f8ff45d400",
   "forecast_configuration": {
     "detector": {
       "model": "yolox-nano",
@@ -263,6 +263,51 @@
         "challenge_frames:occlusion": 16,
         "challenge_frames:camouflage": 16
       }
+    },
+    {
+      "id": "den-macro",
+      "source_asset": "octopus-vulgaris-poulpe-commun",
+      "split": "test",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "source_credit": "Ericsfr (CC BY-SA 4.0)",
+      "asset_id": "field-v2-den-macro",
+      "source_id": "commons-misc-octopus-clips",
+      "source_catalog_reference": "https://commons.wikimedia.org/wiki/Category:Videos_of_octopuses",
+      "source_version": "retrieved 2026-12-05",
+      "source_license": "Mixed Creative Commons and public domain, stated per clip below",
+      "source_attribution": "Each clip is credited to its Commons author under that clip's licence, listed in this source's notes.",
+      "source_permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "source_reference": "../data/staging/commons-misc-octopus-clips/octopus-vulgaris-poulpe-commun.webm",
+      "source_sha256": "99ea46b47a594f000a4adeae82d696ef1c349a842aa6f1beb0d001317788d605",
+      "media_sha256": "51cd7ee34b9788fa52af071ee6912a9ed4b0a6416f9dc599426dcf3a7239fc77",
+      "labels_sha256": "d1b1fe8e4a2c48aab3b1542b7e2b60ef3c23c8b8cd7b243f556d8c33f85d5c5d",
+      "review_record_sha256": "439d62e673c5c5e231358b06a842fef44852c06cf2823b8b46ee31e0630647a0",
+      "first_review_sha256": "45988721d67113c818750e0f3a55dfa6dbad3888eff5cd59fa9d84402ab765ff",
+      "review_independence": "single agent session; no blind second reviewer",
+      "camera_mode": "moving",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:occlusion": 16,
+        "challenge_frames:extreme_close_up": 16,
+        "challenge_frames:camouflage": 16
+      }
     }
   ],
   "partitions": {
@@ -288,25 +333,26 @@
     "test": {
       "recording_groups": [
         "commons-eggs-of-giant-pacific-octopus",
-        "commons-giant-pacific-octopus-in-washington"
+        "commons-giant-pacific-octopus-in-washington",
+        "commons-octopus-vulgaris-poulpe-commun"
       ],
       "camera_modes": {
-        "moving": 1,
+        "moving": 2,
         "static": 1
       },
       "counts": {
-        "frames": 28,
-        "positive_frames": 28,
+        "frames": 44,
+        "positive_frames": 44,
         "negative_frames": 0,
         "presence_uncertain_frames": 0,
         "complete_forecast_windows": 0,
         "moving_forecast_windows": 0,
         "challenge_frames:static_camera": 12,
-        "challenge_frames:occlusion": 28,
-        "challenge_frames:extreme_close_up": 12,
-        "challenge_frames:moving_camera": 16,
+        "challenge_frames:occlusion": 44,
+        "challenge_frames:extreme_close_up": 28,
+        "challenge_frames:moving_camera": 32,
         "challenge_frames:low_light": 16,
-        "challenge_frames:camouflage": 16
+        "challenge_frames:camouflage": 32
       }
     }
   },
@@ -343,7 +389,7 @@
     }
   },
   "prior_export_membership_check": {
-    "subject_count": 6,
+    "subject_count": 9,
     "method": "recording group, asset ID and media SHA-256",
     "training_or_selection_exports": [],
     "no_training_or_selection_membership": true,
@@ -352,16 +398,16 @@
   },
   "duplicate_check": {
     "method": "exact decoded pixel SHA-256 plus 64-bit DCT perceptual hash, every decoded benchmark frame",
-    "frames": 791,
+    "frames": 807,
     "frame_count_by_split": {
-      "test": 28,
+      "test": 44,
       "train": 725,
       "val": 38
     },
     "cross_split_exact_matches": 0,
     "minimum_cross_split_perceptual_distance": [
       16,
-      20,
+      18,
       22
     ],
     "perceptual_rejection_distance": 5,
@@ -378,5 +424,5 @@
     "spend_rule": "The field-v2 test groups may be scored exactly once, by one recorded run whose recipe, checkpoint, camera policy and operating points are fixed and committed before the run. After that run the split is spent and cannot select, tune, calibrate or re-read anything."
   },
   "agreement_rule": "source-frame presence state, corresponding track count or box IoU below 0.50",
-  "fingerprint": "309f51ee9a99ad01cdef8fed9f0d799fa43f07da81a46b7426e2a518a32669df"
+  "fingerprint": "5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372"
 }

@@ -39,7 +39,7 @@ selected against footage that has already been scored.
 | --- | ---: | ---: | --- |
 | Train (carried from the frozen recipe) | 1 | 725 | 1 `moving` |
 | Development | 2 | 38 | 2 `moving` |
-| Final test (reserved) | 2 | 28 | 1 `static`, 1 `moving` |
+| Final test (reserved) | 3 | 44 | 2 `moving`, 1 `static` |
 
 The reserved split deliberately carries a fixed-camera group, because the deployment failure is a
 static/BRUV domain: T-027 measured 11.93% AP50 on a fixed bait camera against 77.80% on a deep-sea
@@ -50,12 +50,13 @@ rejection list and the reason for each entry live in the
 
 ## What it can and cannot measure
 
-field-v2 can measure detection AP50 and AP50-95, per-group box behaviour in a fixed-camera den and
-in a torch-lit ledge den, and tracking identity and association on 28 reserved frames. It cannot
+field-v2 can measure detection AP50 and AP50-95, per-group box behaviour in a fixed-camera den, in
+a torch-lit ledge den and in a field den close-up, and tracking identity and association on 44
+reserved frames. It cannot
 measure the empty-frame false-positive rate (no explicit negatives in the split), the small-object
 stratum (the corpus's small-subject camouflage footage is already in the T-017/T-018 training
 arms), forecast supply (its excerpts are under one second) or generalisation across many recording
-groups (two test groups). Those limits are stated in the benchmark README and are the basis of the
+groups (three test groups). Those limits are stated in the benchmark README and are the basis of the
 proposed follow-ups in [T-034](../tickets/T-034-field-v2-benchmark.md).
 
 ## Disjointness

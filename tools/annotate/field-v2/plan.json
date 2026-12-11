@@ -50,6 +50,18 @@
         ]
       ],
       "source_credit": "John (CC BY 3.0)"
+    },
+    {
+      "id": "den-macro",
+      "source_asset": "octopus-vulgaris-poulpe-commun",
+      "split": "test",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "source_credit": "Ericsfr (CC BY-SA 4.0)"
     }
   ],
   "rejected_static_groups": {
@@ -88,7 +100,6 @@
     "commons-noaa-very-deep-ghostli--moana-2016": "burned-in broadcast overlay",
     "figshare-4239260": "burned-in behaviour annotations and torch-only illumination",
     "commons-hairy-octopus": "visible extent not separable from the enclosing sponge across the sampled frames",
-    "commons-saltwater-state-park-octopus": "visible extent not separable from the algae-covered tyre rim; diver hands enter later frames",
-    "commons-octopus-vulgaris-poulpe-commun#den": "visible extent not separable from the overhanging ledge at the sampled frames"
+    "commons-saltwater-state-park-octopus": "visible extent not separable from the algae-covered tyre rim; diver hands enter later frames"
   }
 }
