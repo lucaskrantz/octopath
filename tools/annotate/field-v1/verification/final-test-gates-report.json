@@ -259,7 +259,7 @@
       "reference_camouflage_boxes": 278
     },
     "per_recording": {
-      "field-v1-bait-camera": {
+      "bait-camera": {
         "ap50": 0.11929107689594574,
         "ap50_95": 0.054686301191457745,
         "operating_points_iou50": [
@@ -298,7 +298,7 @@
         "reference_small_boxes": 28,
         "reference_camouflage_boxes": 278
       },
-      "field-v1-brooding-aggregation": {
+      "brooding-aggregation": {
         "ap50": 0.7780044704755871,
         "ap50_95": 0.45708194321744927,
         "operating_points_iou50": [

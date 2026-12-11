@@ -628,7 +628,9 @@ def report(dataset: Path, output: Path) -> None:
             "reference_small_boxes": scores["reference_small_boxes"],
             "reference_camouflage_boxes": scores["reference_camouflage_boxes"],
         }
-        for clip, scores in test["per_clip"].items()
+        for clip, scores in (
+            (clip.removeprefix("field-v1-"), scores) for clip, scores in test["per_clip"].items()
+        )
     }
     verification = {
         "schema_version": 1,
