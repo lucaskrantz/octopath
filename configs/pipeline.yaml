@@ -1,6 +1,8 @@
 detector:
   model: yolox-nano
-  input_size: 416
+  # Left unset on purpose: each family resolves its published operating point (YOLOX-Nano 416,
+  # RF-DETR Nano 384). Set this key to pin one size for every family; the resolved value is
+  # written to each run's run.json and resolved-config.yaml.
   confidence: 0.1
   nms_iou: 0.45
   device: auto
