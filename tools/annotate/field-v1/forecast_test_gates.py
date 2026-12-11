@@ -62,8 +62,6 @@ STAGES = ("selection", "calibration", "test")
 # The development folds keep the published audited per-clip camera modes and the training clip the
 # documented stabilization; the reserved test clips use the camera policy T-027 fixed before scoring.
 TEST_CAMERA_POLICY = gates.CAMERA_POLICY
-# T-015's metadata-derived test modes, replayed only to show the verdict does not depend on them.
-TEST_METADATA_MODES = {"static": "static", "stabilised": "static"}
 
 
 @dataclass(frozen=True)
@@ -126,19 +124,28 @@ def camera_modes(
     modes = {}
     for asset in assets:
         if asset.split == "train":
+            # The frozen Furvus training asset has documented camera movement.
             mode = "stabilized"
-        elif asset.split == "val":
-            mode = audited["clips"][entries[asset.asset_id]["id"]]["audited_camera_mode"]
         else:
-            mode = test_mode
-        if asset.camera_mode != entries[asset.asset_id]["camera_mode"]:
-            raise ValueError(f"camera metadata differs from field-v1 for {asset.asset_id}")
-        if asset.asset_id in published and published[asset.asset_id] != mode:
+            entry = entries[asset.asset_id]
+            if asset.camera_mode != entry["camera_mode"]:
+                raise ValueError(f"camera metadata differs from field-v1 for {asset.asset_id}")
+            mode = (
+                audited["clips"][entry["id"]]["audited_camera_mode"]
+                if asset.split == "val"
+                else test_mode
+            )
+        if asset.split != "test" and published[asset.asset_id] != mode:
             raise ValueError(
                 f"camera mode differs from the published T-015 run for {asset.asset_id}"
             )
         modes[asset.asset_id] = mode
     return modes
+
+
+def metadata_test_mode(benchmark_entry: dict) -> str:
+    """T-015's test camera rule, replayed only to show the verdict does not depend on it."""
+    return "static" if benchmark_entry["camera_mode"] == "static" else "stabilized"
 
 
 def effective_mode(asset: Asset, mode: str) -> str:
@@ -175,13 +182,10 @@ def detector_gate(dataset: Path, detector_run: Path) -> dict:
             and record["train_images"] == gates.TRAIN_IMAGES
             and record["initial_checkpoint_sha256"] == gates.RF_PRETRAINED_SHA256
         ),
-        "checkpoint_sha256": (
-            checksum(checkpoint)
-            == record["last_checkpoint_sha256"]
-            == committed_scores["checkpoint_sha256"]
-            == recipe["final_checkpoint_sha256"]
+        "checkpoint_provenance": (
+            checksum(checkpoint) == record["last_checkpoint_sha256"] == scores["checkpoint_sha256"]
         ),
-        "checkpoint_weight_digests": digests == recipe["final_weights_sha256"],
+        "checkpoint_weights_identical_to_t027_control": digests == recipe["final_weights_sha256"],
         "training_export_fingerprint": record["training_fingerprint"]
         == committed_report["fingerprints"]["training_export"],
         "benchmark_fingerprints": (
@@ -233,6 +237,19 @@ def detector_gate(dataset: Path, detector_run: Path) -> dict:
         ),
         "checks": checks,
         "reproduced": True,
+        "observations": {
+            "checkpoint_file_sha256": checksum(checkpoint),
+            "t027_checkpoint_file_sha256": committed_scores["checkpoint_sha256"],
+            "checkpoint_file_sha256_reproduced": checksum(checkpoint)
+            == committed_scores["checkpoint_sha256"],
+            "note": (
+                "The refitted checkpoint file's sha256 differs from the one T-027 recorded, because "
+                "the serialized container bytes are not stable across runs; the content digests of "
+                "all three weight groups match T-027's control exactly, and the development "
+                "instrument check, the reserved-test detection records and the reserved-test "
+                "tracking records are identical through this checkpoint."
+            ),
+        },
         "fit": {
             "recipe": (
                 "37 prepared training images, 30 epochs of 9 minibatches, 270 optimizer updates, "
@@ -467,7 +484,10 @@ def null_reason(step: dict, config: ForecastConfig) -> str | None:
 
 
 def calibration_pool(
-    rows: list[CalibrationRow | Window], residuals: np.ndarray, config: ForecastConfig
+    rows: list[CalibrationRow | Window],
+    residuals: np.ndarray,
+    config: ForecastConfig,
+    assigned_groups: list[str],
 ) -> dict:
     """The calibration pool with per-horizon counts, thresholds, null radii and its fingerprint."""
     radii, steps = calibration_steps(rows, residuals, config)
@@ -494,6 +514,8 @@ def calibration_pool(
         "minimum_independent_groups": config.minimum_calibration_groups,
         "minimum_samples_per_horizon": config.minimum_calibration_samples,
         "calibration_groups_available": sorted({row.group for row in rows}),
+        "assigned_calibration_groups": assigned_groups,
+        "group_pool_shortfall": max(0, config.minimum_calibration_groups - len(assigned_groups)),
         "calibration_origins": len(rows),
         "rows": pool_rows,
         "horizons": horizons,
@@ -508,6 +530,7 @@ def calibration_pool(
                 "pool": [
                     {"sample_id": row["sample_id"], "group": row["group"]} for row in pool_rows
                 ],
+                "assigned_groups": assigned_groups,
             }
         ),
     }
@@ -572,9 +595,7 @@ def forecast_stage(dataset: Path, detector_run: Path, output: Path, gate: dict) 
     metadata_modes = dict(modes)
     for asset in assets:
         if asset.split == "test":
-            metadata_modes[asset.asset_id] = TEST_METADATA_MODES.get(
-                entries[asset.asset_id]["camera_mode"], entries[asset.asset_id]["camera_mode"]
-            )
+            metadata_modes[asset.asset_id] = metadata_test_mode(entries[asset.asset_id])
 
     streams = detection_streams(dataset, assets, checkpoint, config.detector.confidence, output)
     for clip, entry in gate["tracking"]["per_recording"].items():
@@ -592,7 +613,7 @@ def forecast_stage(dataset: Path, detector_run: Path, output: Path, gate: dict) 
     selection_oracle = windows(selection, "oracle")
     selection_runtime = windows(selection, "deployed")
     window_ade = {
-        f"{width:g}": mean(
+        width: mean(
             errors(
                 Baseline(
                     "constant_velocity", forecast.model_copy(update={"velocity_window_s": width})
@@ -618,6 +639,7 @@ def forecast_stage(dataset: Path, detector_run: Path, output: Path, gate: dict) 
         cohort = collect(dataset, [asset], config.model_copy(update={"camera": camera}))
         train_windows.extend(cohort.windows)
         train_counts.update(cohort.origins)
+    (output / "gru").mkdir(parents=True, exist_ok=True)
     gru = fit_gru(train_windows, selection_oracle, output / "gru", config, prepared.name, False)
     models = {name: Baseline(name, forecast) for name in BASELINES}
     models["gru"] = Learned(gru, forecast, "cpu")
@@ -629,7 +651,9 @@ def forecast_stage(dataset: Path, detector_run: Path, output: Path, gate: dict) 
         dataset, assets_in(assets, group_roles["calibration"]), config, modes, streams
     )
     cal_rows = windows(calibration, "deployed")
-    pool = calibration_pool(cal_rows, errors(chosen_model, cal_rows, forecast), forecast)
+    pool = calibration_pool(
+        cal_rows, errors(chosen_model, cal_rows, forecast), forecast, group_roles["calibration"]
+    )
 
     test = collect_clips(dataset, assets_in(assets, group_roles["test"]), config, modes, streams)
     test_scores, _ = compare(
@@ -751,7 +775,7 @@ def recompute_calibration(payload: dict) -> dict:
         ],
         dtype=float,
     ).reshape(len(rows), forecast.future_steps)
-    return calibration_pool(rows, residuals, forecast)
+    return calibration_pool(rows, residuals, forecast, stored["assigned_calibration_groups"])
 
 
 def report(dataset: Path, detector_run: Path, output: Path) -> Path:
@@ -824,7 +848,7 @@ def report(dataset: Path, detector_run: Path, output: Path) -> Path:
             and test["census"]["eligible_origins"] == test["oracle_ready"]
             and test["census"]["camera_exclusions"]
             + test["census"]["insufficient_oracle_history_exclusions"]
-            + test["eligible_origins"]
+            + test["census"]["eligible_origins"]
             == test["requested"]
         ),
         "test_split_reserved": (
@@ -845,10 +869,17 @@ def report(dataset: Path, detector_run: Path, output: Path) -> Path:
         f"{census['camera_exclusions']} requests were excluded by camera "
         f"({census['camera_exclusion_reasons']}) and "
         f"{census['insufficient_oracle_history_exclusions']} had insufficient reviewed history. "
-        f"The calibration pool holds {pool['calibration_origins']} origins from "
-        f"{len(pool['calibration_groups_available'])} independent group(s) against the configured "
-        f"{pool['minimum_independent_groups']}-group and {pool['minimum_samples_per_horizon']}-sample "
-        f"thresholds, so every radius is null and no empirical coverage can be reported. "
+        f"Of the {census['eligible_origins']} eligible origins, "
+        f"{sum(census['eligible_suppression'].values())} were suppressed at the tracker "
+        f"({census['eligible_suppression']}) and {census['deployed_origins']} was issued. "
+        f"The calibration pool is one assigned independent group "
+        f"({', '.join(pool['assigned_calibration_groups'])}), "
+        f"{pool['group_pool_shortfall']} short of the configured "
+        f"{pool['minimum_independent_groups']} groups, and it contributes "
+        f"{pool['calibration_origins']} origins, leaving "
+        f"{pool['minimum_samples_per_horizon']} residuals missing at every horizon, so every radius "
+        f"is null at the configured {pool['nominal_marginal_coverage']:.0%} nominal coverage and no "
+        f"empirical coverage or mean radius can be reported. "
         + (
             "Deployed forecast error and empirical coverage are unmeasurable on this split at this "
             "detector and tracker quality."
@@ -941,7 +972,9 @@ def report(dataset: Path, detector_run: Path, output: Path) -> Path:
             "eligible_origins": census["eligible_origins"],
             "deployed_origins": census["deployed_origins"],
             "calibration_origins": pool["calibration_origins"],
-            "calibration_groups": len(pool["calibration_groups_available"]),
+            "assigned_calibration_groups": pool["assigned_calibration_groups"],
+            "contributing_calibration_groups": pool["calibration_groups_available"],
+            "group_pool_shortfall": pool["group_pool_shortfall"],
             "statement": statement,
         },
         "verification_checks": checks,
