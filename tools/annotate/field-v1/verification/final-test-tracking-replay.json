@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "weights": "last",
+  "checkpoint_sha256": "c499c8184d405c3066bff84c528787a118f66b80c309f43a1b9c91cf316885b3",
+  "benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+  "split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+  "camera_policy": {
+    "rule": "auto",
+    "policy_sha256": "7e2c427a91f3eaededea7aef76ac89679a4cd1030c116d61a210e627746e00d4",
+    "fixed_before_scoring": true
+  },
+  "tracker": {
+    "backend": "bytetrack",
+    "high_confidence": 0.5,
+    "low_confidence": 0.1,
+    "high_match_iou": 0.25,
+    "low_match_iou": 0.3,
+    "minimum_confirmed_observations": 3,
+    "lost_seconds": 0.8,
+    "appearance_weight": 0.35
+  },
+  "clips": {
+    "bait-camera": {
+      "asset_id": "field-v1-bait-camera",
+      "recording_group": "figshare-34021392",
+      "decoded_frames": 139,
+      "reviewed_frames": 139,
+      "camera_policy": "auto",
+      "camera_state_counts": {
+        "unreliable": 3,
+        "static": 136
+      },
+      "camera_reference_changes": 0,
+      "detector_observations_fingerprint": "c40f377f49a61f7fa7d3956f19bc071e7135036644dcfd66e42eca3d9dacc9b3",
+      "metrics": {
+        "available": true,
+        "hota": 0.07516498812700734,
+        "deta": 0.055428358514612835,
+        "assa": 0.1020165883686434,
+        "idf1": 0.025157232704402517,
+        "mota": -0.11510791366906475,
+        "identity_switches": 0,
+        "fragmentations": 2,
+        "misses": 274,
+        "false_positives": 36,
+        "reviewed_frames": 139,
+        "ground_truth_instances": 278,
+        "ground_truth_tracks": 2,
+        "multi_instance_frames": 139
+      },
+      "forecast_history": {
+        "reference_instances": 278,
+        "matched_instances": 4,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 78,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {
+        "unconfirmed": 7,
+        "insufficient_history": 40,
+        "lost": 31
+      }
+    },
+    "brooding-aggregation": {
+      "asset_id": "field-v1-brooding-aggregation",
+      "recording_group": "commons-noaa-wk215-deep-sea-octopuses",
+      "decoded_frames": 33,
+      "reviewed_frames": 33,
+      "camera_policy": "auto",
+      "camera_state_counts": {
+        "unreliable": 3,
+        "stabilized": 30
+      },
+      "camera_reference_changes": 1,
+      "detector_observations_fingerprint": "754a4f4a47f29ce9bb2746634c274caad94a31a484565b00f49b9eb736c54439",
+      "metrics": {
+        "available": true,
+        "hota": 0.4026694536994073,
+        "deta": 0.18052350126653532,
+        "assa": 0.8985645933014357,
+        "idf1": 0.3163265306122449,
+        "mota": 0.18787878787878787,
+        "identity_switches": 0,
+        "fragmentations": 0,
+        "misses": 134,
+        "false_positives": 0,
+        "reviewed_frames": 33,
+        "ground_truth_instances": 165,
+        "ground_truth_tracks": 5,
+        "multi_instance_frames": 33
+      },
+      "forecast_history": {
+        "reference_instances": 165,
+        "matched_instances": 31,
+        "matched_history_ready": 0,
+        "reviewed_track_records": 33,
+        "history_ready_track_records": 0
+      },
+      "forecast_suppression_counts": {
+        "camera_unreliable": 3,
+        "insufficient_history": 30
+      }
+    }
+  },
+  "all_clips": {
+    "metrics": {
+      "available": true,
+      "hota": 0.2540496453666217,
+      "deta": 0.099034722407724,
+      "assa": 0.7102049695254526,
+      "idf1": 0.13618677042801555,
+      "mota": -0.002257336343115124,
+      "identity_switches": 0,
+      "fragmentations": 2,
+      "misses": 408,
+      "false_positives": 36,
+      "reviewed_frames": 172,
+      "ground_truth_instances": 443,
+      "ground_truth_tracks": 7,
+      "multi_instance_frames": 172
+    },
+    "forecast_history": {
+      "reference_instances": 443,
+      "matched_instances": 35,
+      "matched_history_ready": 0,
+      "reviewed_track_records": 111,
+      "history_ready_track_records": 0
+    },
+    "forecast_suppression_counts": {
+      "unconfirmed": 7,
+      "insufficient_history": 70,
+      "lost": 31,
+      "camera_unreliable": 3
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "field-v1-final-test-camera-policy-v1",
+  "fixed_before_test_scoring": true,
+  "rule": "auto",
+  "applies_to": [
+    "field-v1-brooding-aggregation",
+    "field-v1-bait-camera"
+  ],
+  "statement": "Every reserved field-v1 test clip is replayed under the pipeline's default camera mode `auto`. The rule is clip-independent and is not derived from any test observation, so no detection, tracking or threshold number on the reserved split can have informed it.",
+  "informed_by": [
+    "configs/pipeline.yaml camera.mode, which already ships `auto` as the pipeline default",
+    "docs/evaluation.md and docs/field-tracking.md, which fix the tracking instrument and the reviewed-frame protocol"
+  ],
+  "not_informed_by": [
+    "any detection score, AP, precision or recall computed on the reserved test frames",
+    "any tracking, HOTA or IDF1 score computed on the reserved test frames",
+    "the test clips' own recorded camera_mode metadata, which is not consulted",
+    "the four development recordings' audited per-clip camera modes, which were not extended to the test groups"
+  ],
+  "fixed_on": "2026-12-11",
+  "authority": "T-027 implementer, committed before the first reserved-test inference pass"
+}
