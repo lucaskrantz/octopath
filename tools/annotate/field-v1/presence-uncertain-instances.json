@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "set_version": "presence-uncertain-v1",
+  "reviewer": "agent:presence-uncertain-box-reviewer@t024",
+  "method": "One pass over every instance the replay produced inside a presence-uncertain interval. Each instance was cropped from its highest-confidence observed frame with a 35% margin on every side, upscaled four times with nearest-neighbour interpolation so film grain and box edges stay distinguishable, and inspected at full resolution together with its unboxed full frame. The crop hash recorded here is the hash of the reviewed crop pixels, and the runner refuses the report if a box, frame or crop hash no longer matches the replay.",
+  "rule": {
+    "no_tissue": "The whole box is visible at full resolution and no octopus tissue (mantle, arm, sucker, web) is inside it; the same content is substrate. Only this verdict counts as a false instance.",
+    "unresolved": "The box covers the burial site, the obstruction boundary, or any tissue-like object whose identity cannot be settled. It is not scored as a true positive and not scored as a false positive.",
+    "tissue_identifiable": "An animal is identifiable inside the box. Recorded because the frozen review abstained on presence for the frame, not because this review changes field-v1: the frame stays presence-uncertain there."
+  },
+  "instances": [
+    {
+      "interval_id": "figshare-1558261-burial-640-660",
+      "track_id": 2,
+      "best_frame": null,
+      "best_box": null,
+      "crop_sha256": null,
+      "verdict": "unresolved",
+      "note": "The track coasts through the interval without an observation: no detection in these frames passes the tracker's low gate, so there is no box to adjudicate and the instance is a prediction only."
+    },
+    {
+      "interval_id": "figshare-1558261-post-burial-661-919",
+      "track_id": 3,
+      "best_frame": 791,
+      "best_box": [248.131, 124.821, 471.69, 214.816],
+      "crop_sha256": "21dcf5f13c3faca84ad864375504985755dea03ef251d293fcc0cfdacd7dfc5c",
+      "verdict": "unresolved",
+      "note": "Frame 791, a single unconfirmed detection. The box sits on the sand and shell-rubble bed around the small pink object at the burial site that T-020 recorded as keeping presence unresolved. Tissue-like, not substrate, not identifiable."
+    },
+    {
+      "interval_id": "figshare-1558261-post-burial-661-919",
+      "track_id": 4,
+      "best_frame": 840,
+      "best_box": [219.519, 136.662, 444.38, 215.165],
+      "crop_sha256": "f206f425fe582ee15d3670979e3a57745f2e7afb345c3b8522e1179a99afb03a",
+      "verdict": "unresolved",
+      "note": "Frame 840, a single unconfirmed detection on the same pink burial-site object. The box covers the mound and the surrounding rubble."
+    },
+    {
+      "interval_id": "figshare-1558261-post-burial-661-919",
+      "track_id": 5,
+      "best_frame": 842,
+      "best_box": [219.453, 131.493, 448.483, 215.678],
+      "crop_sha256": "6a6b7fba66e2fb6ee77afc177732dffc0cf82a2a9bfebe142b17fa6cea048fcf",
+      "verdict": "unresolved",
+      "note": "Frame 842, a second detection two frames after track 4 on the same object, tracked under a new identity. Unresolved for the same reason."
+    },
+    {
+      "interval_id": "figshare-1558261-post-burial-661-919",
+      "track_id": 6,
+      "best_frame": 887,
+      "best_box": [235.847, 130.518, 470.852, 215.774],
+      "crop_sha256": "e0e7a5757261c48472d689eea55186ff9aecc650b0de7181f2ff41e73025a65a",
+      "verdict": "unresolved",
+      "note": "The only confirmed instance in this interval, observed on 47 frames from 858 to 919 at up to 0.598 confidence, still on the pink burial-site object seen at frames 791-842. The animal is not identifiable in it."
+    },
+    {
+      "interval_id": "figshare-1558261-second-disappearance-966-1271",
+      "track_id": 7,
+      "best_frame": 1271,
+      "best_box": [146.212, 31.858, 370.958, 198.952],
+      "crop_sha256": "7bf7e93e702ca5811263c2405169dcaabd3bda93b44984f361dc66e82c80e15f",
+      "verdict": "no_tissue",
+      "note": "The only detection above the high gate in 306 frames fires on the last frame before the cut. The box covers a pale sand patch inside the coarse-gravel bed, with no mantle, arm, sucker or web visible; the identical patch is reviewed empty from frame 1272 on. A false instance."
+    },
+    {
+      "interval_id": "observatory-kelp-emergence-6-7",
+      "track_id": 2,
+      "best_frame": 7,
+      "best_box": [310.796, 315.166, 962.537, 620.258],
+      "crop_sha256": "1bc86eead57c64816c0e94faf60e6b50b30bf53a5629ee1adf775e6448536445",
+      "verdict": "tissue_identifiable",
+      "note": "Excerpt frame 7 (source frame 89), the frame T-010 left presence-uncertain behind the housing. The box covers the animal: mantle and curled arms are identifiable against the sand at full resolution. The detection is correct here; the frozen review's abstention is conservative for this frame and is not changed."
+    }
+  ]
+}
