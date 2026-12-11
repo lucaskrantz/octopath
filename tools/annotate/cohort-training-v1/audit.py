@@ -29,7 +29,9 @@ def admitted_frames(record: dict) -> dict[str, list[dict]]:
     for row in record["judgments"]:
         if row["admitted"]:
             frames.setdefault(row["asset_id"], []).append(row)
-    return {asset: sorted(rows, key=lambda row: row["source_frame"]) for asset, rows in frames.items()}
+    return {
+        asset: sorted(rows, key=lambda row: row["source_frame"]) for asset, rows in frames.items()
+    }
 
 
 def rights_audit(source: Path, record: dict, frames: dict[str, list[dict]]) -> dict:
@@ -141,7 +143,11 @@ def duplicate_audit(source: Path, benchmark_root: Path, frames: dict[str, list[d
             best = min(benchmark_flat, key=lambda other: (phash ^ other[0]).bit_count())
             distance = (phash ^ best[0]).bit_count()
             exact += sum(1 for other in benchmark_flat if other[1] == digest)
-            near += sum(1 for other in benchmark_flat if (phash ^ other[0]).bit_count() <= NEAR_DUPLICATE_BITS)
+            near += sum(
+                1
+                for other in benchmark_flat
+                if (phash ^ other[0]).bit_count() <= NEAR_DUPLICATE_BITS
+            )
             rows.append(
                 {
                     "asset_id": asset_id,
@@ -154,7 +160,9 @@ def duplicate_audit(source: Path, benchmark_root: Path, frames: dict[str, list[d
                 }
             )
     if near or exact:
-        raise ValueError(f"{near} near duplicates and {exact} exact duplicates cross into the benchmark")
+        raise ValueError(
+            f"{near} near duplicates and {exact} exact duplicates cross into the benchmark"
+        )
     closest = min(rows, key=lambda row: row["min_distance_bits"])
     return {
         "method": (
@@ -186,8 +194,12 @@ def duplicate_audit(source: Path, benchmark_root: Path, frames: dict[str, list[d
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--benchmark", type=Path, required=True, help="installed field-v1 dataset root")
-    parser.add_argument("--update", action="store_true", help="write the audit blocks into the record")
+    parser.add_argument(
+        "--benchmark", type=Path, required=True, help="installed field-v1 dataset root"
+    )
+    parser.add_argument(
+        "--update", action="store_true", help="write the audit blocks into the record"
+    )
     args = parser.parse_args()
     record = read_json(RECORD)
     frames = admitted_frames(record)

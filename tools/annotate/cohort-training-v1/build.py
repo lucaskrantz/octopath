@@ -14,8 +14,15 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
-from octopus.datasets.convert import export, import_labels
-from octopus.datasets.manifest import Annotation, Asset, Labels, labels_path, load_manifest, save_rows
+from octopus.datasets.convert import export
+from octopus.datasets.manifest import (
+    Annotation,
+    Asset,
+    Labels,
+    labels_path,
+    load_manifest,
+    save_rows,
+)
 from octopus.datasets.validate import split_snapshot, validate
 from octopus.io import checksum, dataset_path, fingerprint, read_json, write_json
 
@@ -46,8 +53,13 @@ def reviewed_groups(record: dict) -> dict[str, dict]:
                 "source_id": judgment["source_id"],
                 "camera_mode": judgment["camera_mode"],
                 "media_type": judgment["media_type"],
-                "asset_ids": sorted({row["asset_id"] for row in record["judgments"]
-                                     if row["recording_group_id"] == judgment["recording_group_id"]}),
+                "asset_ids": sorted(
+                    {
+                        row["asset_id"]
+                        for row in record["judgments"]
+                        if row["recording_group_id"] == judgment["recording_group_id"]
+                    }
+                ),
             },
         )
         group.setdefault("media_types", set()).add(judgment["media_type"])
@@ -61,17 +73,23 @@ def judgements_by_asset(record: dict) -> dict[str, list[dict]]:
     rows: dict[str, list[dict]] = {}
     for judgment in record["judgments"]:
         rows.setdefault(judgment["asset_id"], []).append(judgment)
-    return {asset: sorted(values, key=lambda row: row["source_frame"]) for asset, values in rows.items()}
+    return {
+        asset: sorted(values, key=lambda row: row["source_frame"]) for asset, values in rows.items()
+    }
 
 
-def labels_for(asset: Asset, judgments: list[dict], record: dict, prompt_hash: str) -> tuple[Labels, dict]:
+def labels_for(
+    asset: Asset, judgments: list[dict], record: dict, prompt_hash: str
+) -> tuple[Labels, dict]:
     admitted = [row for row in judgments if row["admitted"]]
     annotations = []
     for row in admitted:
         for box in row["boxes_xyxy"]:
             x1, y1, x2, y2 = box
             if not (0 <= x1 < x2 <= asset.width and 0 <= y1 < y2 <= asset.height):
-                raise ValueError(f"{asset.asset_id} frame {row['source_frame']}: box outside the frame")
+                raise ValueError(
+                    f"{asset.asset_id} frame {row['source_frame']}: box outside the frame"
+                )
             annotations.append(
                 Annotation(
                     video_id=asset.video_id,
@@ -154,7 +172,9 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
             raise ValueError(f"{asset_id}: recording group differs from the review record")
         if checksum(dataset_path(source, original.relative_path)) != original.sha256:
             raise ValueError(f"{asset_id}: acquired media differs from its manifest SHA-256")
-        cohort_rows.append(original.model_copy(update={"split": "train", "annotation_status": "reviewed"}))
+        cohort_rows.append(
+            original.model_copy(update={"split": "train", "annotation_status": "reviewed"})
+        )
     cohort_ids = {row.asset_id for row in cohort_rows}
     if len({row.recording_group_id for row in cohort_rows}) != len(groups):
         raise ValueError("a recording group spans more than one reviewed asset set")
@@ -176,7 +196,9 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
             staging,
             "sources",
             [
-                row.model_copy(update={"assets": [a for a in row.assets if a.asset_id in cohort_ids]})
+                row.model_copy(
+                    update={"assets": [a for a in row.assets if a.asset_id in cohort_ids]}
+                )
                 for row in sources
                 if any(a.asset_id in cohort_ids for a in row.assets)
             ],
@@ -197,7 +219,10 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
         dataset_key = fingerprint(
             {
                 "freeze": freeze,
-                "labels": {asset.asset_id: checksum(labels_path(staging, asset.asset_id)) for asset in cohort_rows},
+                "labels": {
+                    asset.asset_id: checksum(labels_path(staging, asset.asset_id))
+                    for asset in cohort_rows
+                },
             }
         )
         prepared = staging / "processed" / dataset_key
@@ -211,7 +236,9 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
                 "split_fingerprint": freeze["fingerprint"],
             },
         )
-        manifest = cohort_manifest(record, cohort_rows, groups, freeze, dataset_key, prepared, reserved)
+        manifest = cohort_manifest(
+            record, cohort_rows, groups, freeze, dataset_key, prepared, reserved
+        )
         if COHORT.exists() and not rehearse:
             expected = read_json(COHORT)
             if manifest != expected:
@@ -259,8 +286,12 @@ def cohort_manifest(record, rows, groups, freeze, dataset_key, prepared, reserve
             "reviewed_frames": len(record["judgments"]),
             "admitted_frames": len(positives),
             "admitted_boxes": sum(len(row["boxes"]) for row in positives),
-            "abstained_frames": sum(1 for row in record["judgments"] if row["outcome"] == "abstain"),
-            "negative_frames": sum(1 for row in record["judgments"] if row["outcome"] == "negative"),
+            "abstained_frames": sum(
+                1 for row in record["judgments"] if row["outcome"] == "abstain"
+            ),
+            "negative_frames": sum(
+                1 for row in record["judgments"] if row["outcome"] == "negative"
+            ),
             "static_camera_groups": sum(1 for g in groups.values() if g["camera_mode"] == "static"),
             "video_groups": sum(1 for g in groups.values() if "video" in g["media_types"]),
             "still_groups": sum(1 for g in groups.values() if "image" in g["media_types"]),
