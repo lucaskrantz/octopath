@@ -12,7 +12,9 @@
       "quality.json": "c271aafb67c3a2dc5ff8bc41bda64b6c2c4502c0287f13ef89914adb136b32ac"
     },
     "prepared_manifest_sha256": "284a09fd5972a67296e0e5918fe787f22bf322aceb75efc8f3e01f6b1a02dc2a",
+    "label_fingerprints_verified": 6,
     "installed_manifests_identical_to_committed": true,
+    "installed_labels_identical_to_benchmark_record": true,
     "committed_files_unchanged_in_this_run": true
   },
   "adjudication_rule": {
@@ -899,9 +901,13 @@
       "figshare-1558261-beh-3313-supp-ary-video-2"
     ],
     "abstentions": 30,
-    "frames_in_field_v1_split": 0,
-    "frames_added_to_field_v1_labels": 0,
-    "field_v1_split_entries": 0
+    "field_v1_split_assets_referenced": [
+      "field-v1-mimic-reappearance",
+      "field-v1-observatory-kelp"
+    ],
+    "frames_inside_field_v1_excerpts": 5,
+    "field_v1_frames_inside_reviewed_ranges": 0,
+    "new_field_v1_split_entries": 0
   },
   "fingerprint": "8fb6392ffc06e5b6345fe1792ef7ace305106c0648a5f1d1c1c77f53d6076c2d"
 }

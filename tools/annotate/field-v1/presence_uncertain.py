@@ -31,7 +31,7 @@ from compare_detectors import (
 )
 
 from octopus.config import PipelineConfig, load_config
-from octopus.datasets.manifest import load_manifest
+from octopus.datasets.manifest import labels_path, load_manifest
 from octopus.forecasting.baselines import Baseline
 from octopus.io import checksum, dataset_path, fingerprint, read_json, write_json
 from octopus.pipeline import Pipeline
@@ -99,7 +99,9 @@ def digest_frame(frame) -> str:
 
 def set_fingerprint(intervals: list[dict]) -> str:
     """The set's identity: the frozen fields of its intervals, never the field-v1 content."""
-    return fingerprint([{field: interval[field] for field in FROZEN_FIELDS} for interval in intervals])
+    return fingerprint(
+        [{field: interval[field] for field in FROZEN_FIELDS} for interval in intervals]
+    )
 
 
 def field_v1_identity(dataset: Path) -> dict:
@@ -113,18 +115,30 @@ def field_v1_identity(dataset: Path) -> dict:
     benchmark = read_json(BENCHMARK)
     if benchmark["fingerprint"] != FIELD_V1_FINGERPRINT:
         raise ValueError("the committed field-v1 benchmark fingerprint changed")
-    if fingerprint({k: v for k, v in benchmark.items() if k != "fingerprint"}) != FIELD_V1_FINGERPRINT:
-        raise ValueError("the committed field-v1 benchmark does not hash to its recorded fingerprint")
+    if (
+        fingerprint({k: v for k, v in benchmark.items() if k != "fingerprint"})
+        != FIELD_V1_FINGERPRINT
+    ):
+        raise ValueError(
+            "the committed field-v1 benchmark does not hash to its recorded fingerprint"
+        )
     prepared = read_json(dataset / "manifests/prepared.json")
     if prepared["fingerprint"] != benchmark["prepared_fingerprint"]:
         raise ValueError("the installed field-v1 prepared export is not the frozen one")
+    # Every canonical label file still hashes to the value the frozen benchmark recorded for it,
+    # so the intervals this run reads did not enter a field-v1 label.
+    for clip in benchmark["clips"]:
+        if fingerprint(read_json(labels_path(dataset, clip["asset_id"]))) != clip["labels_sha256"]:
+            raise ValueError(f"the installed field-v1 labels for {clip['id']} changed")
     return {
         "benchmark_fingerprint": FIELD_V1_FINGERPRINT,
         "split_fingerprint": benchmark["split_fingerprint"],
         "prepared_fingerprint": benchmark["prepared_fingerprint"],
         "manifest_sha256": manifest_sha256,
         "prepared_manifest_sha256": checksum(dataset / "manifests/prepared.json"),
+        "label_fingerprints_verified": len(benchmark["clips"]),
         "installed_manifests_identical_to_committed": True,
+        "installed_labels_identical_to_benchmark_record": True,
         "committed_files_unchanged_in_this_run": True,
     }
 
@@ -195,7 +209,9 @@ def review_anchors(interval: dict, empty: dict, field_review: dict | None) -> di
         raise ValueError(f"{interval['interval_id']}: no review citation")
     first = interval["excerpt_first_source_frame"]
     uncertain = sorted(
-        index for start, end in field_review["presence_uncertain"] for index in range(start, end + 1)
+        index
+        for start, end in field_review["presence_uncertain"]
+        for index in range(start, end + 1)
     )
     if not set(interval["excerpt_frames"]) <= {index - first for index in uncertain}:
         raise ValueError(f"{interval['interval_id']}: field-v1 review does not mark these frames")
@@ -223,7 +239,10 @@ def freeze(dataset: Path, corpus: Path, output: Path) -> dict:
         if interval["source"] == "corpus":
             asset = corpus_by_id[interval["asset_id"]]
             media = dataset_path(corpus, asset.relative_path)
-            if asset.sha256 != interval["media_sha256"] or checksum(media) != interval["media_sha256"]:
+            if (
+                asset.sha256 != interval["media_sha256"]
+                or checksum(media) != interval["media_sha256"]
+            ):
                 raise ValueError(f"{interval['interval_id']}: corpus media hash changed")
             excerpt_first = 0
             field_review = None
@@ -280,6 +299,20 @@ def freeze(dataset: Path, corpus: Path, output: Path) -> dict:
             }
         )
     intervals.sort(key=lambda row: (row["source"], row["interval_id"]))
+    # The field-v1 frames this set uses must be exactly the frames its labels leave out: an
+    # interval frame inside a reviewed range would already carry a positive or negative target.
+    split_assets = read_json(SPLIT)["assets"]
+    reviewed_ranges = {
+        asset_id: read_json(labels_path(dataset, asset_id))["reviewed_ranges"]
+        for asset_id in split_assets
+    }
+    inside = sum(
+        1
+        for row in intervals
+        if row["source"] == "field_v1_asset"
+        for index in row["excerpt_frames"]
+        if any(first <= index <= last for first, last in reviewed_ranges[row["asset_id"]])
+    )
     record = {
         "schema_version": 1,
         "set_version": SET_VERSION,
@@ -301,12 +334,16 @@ def freeze(dataset: Path, corpus: Path, output: Path) -> dict:
             "corpus_clips": sorted(
                 {row["asset_id"] for row in intervals if row["source"] == "corpus"}
             ),
-            "abstentions": sum(
-                row["review_evidence"]["abstentions"] for row in intervals
+            "abstentions": sum(row["review_evidence"]["abstentions"] for row in intervals),
+            "field_v1_split_assets_referenced": sorted(
+                {row["asset_id"] for row in intervals if row["asset_id"] in split_assets}
             ),
-            "frames_in_field_v1_split": 0,
-            "frames_added_to_field_v1_labels": 0,
-            "field_v1_split_entries": 0,
+            "frames_inside_field_v1_excerpts": sum(
+                row["frame_count"] for row in intervals if row["asset_id"] in split_assets
+            ),
+            "field_v1_frames_inside_reviewed_ranges": inside,
+            "new_field_v1_split_entries": len(read_json(dataset / "manifests/split.json")["assets"])
+            - len(split_assets),
         },
     }
     record["fingerprint"] = set_fingerprint(record["intervals"])
@@ -388,7 +425,9 @@ def instrument_check(run: Path) -> dict:
         "reference_boxes": scores["quality"]["reference_boxes"],
     }
     if any(observed[key] != value for key, value in CONTROL_EXPECTED.items()):
-        raise ValueError(f"the control did not reproduce the published video-only metrics: {observed}")
+        raise ValueError(
+            f"the control did not reproduce the published video-only metrics: {observed}"
+        )
     if scores["quality"] != final["quality"] or scores["per_clip"] != final["per_clip"]:
         raise ValueError("the control's selected and final-epoch checkpoints scored differently")
     return {
@@ -487,6 +526,39 @@ def replay_clip(
     }
 
 
+def contiguous(values: list[int]) -> list[list[int]]:
+    """Group sorted frame numbers into inclusive runs."""
+    runs: list[list[int]] = []
+    for value in sorted(values):
+        if runs and runs[-1][1] == value - 1:
+            runs[-1][1] = value
+        else:
+            runs.append([value, value])
+    return runs
+
+
+def clip_context(clip: dict) -> dict:
+    """Where the same replay produced a confirmed instance outside the interval."""
+    confirmed = [
+        frame["frame_index"]
+        for frame in clip["frames"]
+        if any(track["status"] == "confirmed" and track["observed"] for track in frame["tracks"])
+    ]
+    return {
+        "replay_window": [clip["frames"][0]["frame_index"], clip["frames"][-1]["frame_index"]],
+        "confirmed_frame_ranges": contiguous(confirmed),
+        "confirmed_frames": len(confirmed),
+        "confirmed_track_ids": sorted(
+            {
+                track["track_id"]
+                for frame in clip["frames"]
+                for track in frame["tracks"]
+                if track["status"] == "confirmed" and track["observed"]
+            }
+        ),
+    }
+
+
 def interval_counts(interval: dict, clip: dict, config: PipelineConfig) -> dict:
     """Detection, track and forecast counts restricted to one interval's frames."""
     first, last = interval["excerpt_frames"]
@@ -510,6 +582,10 @@ def interval_counts(interval: dict, clip: dict, config: PipelineConfig) -> dict:
         any(detection["confidence"] >= high for detection in frame["detections"]) for frame in rows
     )
     detections["max_confidence"] = max(confidences) if confidences else None
+    clip_first_frame: dict[int, int] = {}
+    for frame in clip["frames"]:
+        for track in frame["tracks"]:
+            clip_first_frame.setdefault(track["track_id"], frame["frame_index"])
     instances: dict[int, dict] = {}
     per_frame_tracks = []
     statuses = Counter()
@@ -566,6 +642,8 @@ def interval_counts(interval: dict, clip: dict, config: PipelineConfig) -> dict:
                     )
     for entry in instances.values():
         entry["forecast_status_counts"] = dict(entry["forecast_status_counts"])
+        entry["first_frame_in_clip"] = clip_first_frame[entry["track_id"]]
+        entry["spawned_inside_interval"] = clip_first_frame[entry["track_id"]] >= first
     return {
         "interval_id": interval["interval_id"],
         "asset_id": interval["asset_id"],
@@ -580,6 +658,7 @@ def interval_counts(interval: dict, clip: dict, config: PipelineConfig) -> dict:
             Counter(row["camera_reason"] for row in rows if row["camera_reason"])
         ),
         "tracker_gates": {"high_confidence": high, "low_confidence": low},
+        "clip_context": clip_context(clip),
         "detections": detections,
         "tracks": {
             "distinct_ids": len(instances),
@@ -589,6 +668,11 @@ def interval_counts(interval: dict, clip: dict, config: PipelineConfig) -> dict:
             "confirmed_instance_frames": sum(per_frame_tracks),
             "frames_with_confirmed_instance": sum(count > 0 for count in per_frame_tracks),
             "max_simultaneous_confirmed": max(per_frame_tracks),
+            "ids_spawned_inside_interval": sorted(
+                entry["track_id"]
+                for entry in instances.values()
+                if entry["spawned_inside_interval"]
+            ),
             "confirmed_at_first_frame": per_frame_tracks[0],
             "confirmed_at_last_frame": per_frame_tracks[-1],
             "instances": sorted(instances.values(), key=lambda entry: entry["track_id"]),
@@ -741,8 +825,17 @@ def verdict(intervals: dict) -> dict:
         rows.append(
             {
                 "interval_id": interval_id,
-                "fires_above_high_gate": counts["detections"]["above_high_gate"] > 0,
+                "fires_above_high_gate": counts["detections"].get("above_high_gate", 0) > 0,
+                "detections_above_high_gate": counts["detections"].get("above_high_gate", 0),
+                "detections_between_gates": counts["detections"].get("between_gates", 0),
+                "max_confidence": counts["detections"]["max_confidence"],
                 "claims_two_instances": counts["tracks"]["max_simultaneous_confirmed"] > 1,
+                "ids_spawned_inside_interval": counts["tracks"]["ids_spawned_inside_interval"],
+                "spawned_ids_adjudicated_false": [
+                    entry["track_id"]
+                    for entry in instances
+                    if entry["spawned_inside_interval"] and entry["verdict"] == "no_tissue"
+                ],
                 "confirmed_instance_frames": counts["tracks"]["confirmed_instance_frames"],
                 "track_survives_the_interval": (
                     counts["tracks"]["confirmed_at_first_frame"] > 0
@@ -756,6 +849,7 @@ def verdict(intervals: dict) -> dict:
         )
     fired = [row["interval_id"] for row in rows if row["fires_above_high_gate"]]
     duplicated = [row["interval_id"] for row in rows if row["claims_two_instances"]]
+    spawned = {row["interval_id"]: row["ids_spawned_inside_interval"] for row in rows}
     available = sum(row["forecasts_available"] for row in rows)
     return {
         "intervals_firing_above_high_gate": fired,
@@ -764,9 +858,10 @@ def verdict(intervals: dict) -> dict:
             row["interval_id"] for row in rows if row["confirmed_instance_frames"]
         ],
         "forecasts_available": available,
+        "ids_spawned_inside_intervals": spawned,
         "rows": rows,
         "statements": {
-            "invents_extra_instances": bool(duplicated),
+            "claims_two_simultaneous_instances": bool(duplicated),
             "detector_fires_where_no_reference_exists": bool(fired),
             "forecast_gate_suppresses_every_track": available == 0,
         },
@@ -820,10 +915,15 @@ def report(dataset: Path, output: Path) -> dict:
                 row["detections"]["total"] for row in intervals["intervals"].values()
             ),
             "detections_above_high_gate": sum(
-                row["detections"]["above_high_gate"] for row in intervals["intervals"].values()
+                row["detections"].get("above_high_gate", 0)
+                for row in intervals["intervals"].values()
+            ),
+            "detections_between_gates": sum(
+                row["detections"].get("between_gates", 0) for row in intervals["intervals"].values()
             ),
             "confirmed_instance_frames": sum(
-                row["tracks"]["confirmed_instance_frames"] for row in intervals["intervals"].values()
+                row["tracks"]["confirmed_instance_frames"]
+                for row in intervals["intervals"].values()
             ),
             "instances_reviewed": sum(
                 len(row["tracks"]["instances"]) for row in intervals["intervals"].values()
@@ -839,8 +939,7 @@ def report(dataset: Path, output: Path) -> dict:
                 for row in intervals["intervals"].values()
             ),
             "forecasts_available": sum(
-                row["forecast"]["forecasts_available"]
-                for row in intervals["intervals"].values()
+                row["forecast"]["forecasts_available"] for row in intervals["intervals"].values()
             ),
             "track_records": sum(
                 row["forecast"]["track_records"] for row in intervals["intervals"].values()
