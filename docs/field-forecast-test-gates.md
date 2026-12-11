@@ -6,7 +6,8 @@ requests**, so deployed ADE, FDE, per-step coverage and mean radius are null at 
 The suppression census is complete and it is the result: **5 requests were excluded by camera
 (all `initial_frame`, all on brooding aggregation) and 50 by insufficient reviewed history**, and of
 the 28 eligible bait-camera origins **25 had no detection at IoU 0.50 above the 0.10 confidence
-floor, 2 had a detection without a confirmed match and 1 was still in identity warmup**. The calibration pool is one assigned independent group
+floor, 2 had a detection without a confirmed match and 1 was still in identity warmup**. The
+calibration pool is one assigned independent group
 (commons-mimic-octopus-video), four short of the configured five, and it contributed zero origins,
 so every radius is null at the configured 90% nominal coverage regardless of the origin count. The
 T-027 detector and tracker gate reproduces exactly before any forecast number is read: mAP@0.50
