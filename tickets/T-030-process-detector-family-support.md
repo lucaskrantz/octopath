@@ -1,6 +1,7 @@
 # T-030 — Make `octopus process` load field detector checkpoints
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M5
 **Priority:** high
 **Safe to build:** yes
