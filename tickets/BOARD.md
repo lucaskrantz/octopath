@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-37 tickets: 3 open, 0 doing, 1 owner, 0 blocked, 31 done, 1 obsolete, 1 superseded.
+38 tickets: 4 open, 0 doing, 1 owner, 0 blocked, 31 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -26,6 +26,7 @@ an agent.
 | --- | --- | --- | --- |
 | [`T-033`](T-033-static-camera-training-coverage.md) Add static-camera training coverage for the bait-camera failure | high | M2 | A matched-optimizer-update RF-DETR Nano comparison fits the frozen video-only recipe with and without reviewed static-camera training frames harvested from training-permitted recording groups disjoint from every field-v1 group, and reports whether per-clip AP50 on a held-out static-camera recording and the small-object stratum improve without losing development performance. |
 | [`T-035`](T-035-build-real-training-cohort.md) Build a real training cohort from the unused corpus | high | M2 | A versioned training cohort of at least 400 reviewed positive frames from at least 15 independent field recording groups, at least 6 of them static-camera, is frozen with its own fingerprint, per-group counts and a duplicate audit, and the cohort rebuilds byte for byte from its documented review record. |
+| [`T-038`](T-038-fix-field-v2-static-coverage.md) Fix or caveat field-v2's static test coverage | high | M1 | field-v2's reserved static test group is either replaced by a field recording whose presence and visible extent survive independent review, or the benchmark record and its doc state explicitly that the split's static coverage rests on a wholly occluded and truncated track and cannot support a static-camera conclusion, so T-036 cannot read it as one. |
 
 ## In progress
 

@@ -140,6 +140,10 @@
     "T-037": {
       "authority": "docs/runbook.md",
       "sha256": "a605607a6f693683847f6292184698fd84daafb8bfd92ea26fb3ceca98ef81a1"
+    },
+    "T-038": {
+      "authority": "docs/field-v2-benchmark.md",
+      "sha256": "f0a62383c92bc5457969bd3e84b9ec079a5f5ce08bab4fe68dd9acfeaa014956"
     }
   }
 }
