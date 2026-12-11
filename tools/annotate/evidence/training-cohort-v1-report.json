@@ -50,6 +50,20 @@
       "camera_mode": "moving",
       "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
     },
+    "figshare-1558261-beh-3313-supp-ary-video-2": {
+      "decoded_frames": 512,
+      "camera_states": {
+        "unreliable": 86,
+        "stabilized": 426
+      },
+      "static_share": 0.0,
+      "reviewed_frames": 31,
+      "median_step_px": 1.773,
+      "p90_step_px": 4.099,
+      "max_step_px": 8.304,
+      "camera_mode": "moving",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
     "flapjack-octopus-seafloor": {
       "decoded_frames": 1382,
       "camera_states": {
@@ -63,6 +77,227 @@
       "p90_step_px": 8.115,
       "max_step_px": 22.928,
       "camera_mode": "stabilised",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-103247756": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-154460470": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-206364082": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-208410117": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-260884370": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-261082790": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-311630583": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-313290130": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-313658372": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-363541887": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-363751729": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-363789197": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-365337477": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-417127924": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-417608438": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-48520280": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-51249418": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
       "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
     },
     "new-octopus-species-2016-hohonu-deep-waters": {
@@ -377,6 +612,71 @@
       ],
       "decision": "reject",
       "reason": "seven-second macro of a sucker arm with no scene"
+    },
+    {
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "asset_ids": [
+        "atlantic-white-spotted-octopus-vember-2026"
+      ],
+      "decision": "accept",
+      "reason": "field, slow pan over reef and rubble"
+    },
+    {
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "asset_ids": [
+        "caribbean-dwarf-octopus-260622"
+      ],
+      "decision": "accept",
+      "reason": "field, small camouflaged animal in a burrow on rubble"
+    },
+    {
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "asset_ids": [
+        "flapjack-octopus-seafloor"
+      ],
+      "decision": "accept",
+      "reason": "deep-sea ROV, small red animal on sediment"
+    },
+    {
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "asset_ids": [
+        "new-octopus-species-2016-hohonu-deep-waters"
+      ],
+      "decision": "accept",
+      "reason": "deep-sea ROV, pale animal on coarse sand"
+    },
+    {
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "asset_ids": [
+        "very-deep-ghostlike-incirrate-o--moana-2016"
+      ],
+      "decision": "accept",
+      "reason": "deep-sea ROV, pale animal on coarse sand"
+    },
+    {
+      "recording_group_id": "commons-octopus",
+      "asset_ids": [
+        "octopus"
+      ],
+      "decision": "accept",
+      "reason": "field, diver close-approach over reef"
+    },
+    {
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "asset_ids": [
+        "octopus-vulgaris-poulpe-commun"
+      ],
+      "decision": "accept",
+      "reason": "field, animal in and around its den"
+    },
+    {
+      "recording_group_id": "figshare-1558261",
+      "asset_ids": [
+        "figshare-1558261-beh-3313-supp-ary-video-1",
+        "figshare-1558261-beh-3313-supp-ary-video-2"
+      ],
+      "decision": "accept",
+      "reason": "field quadrat on sand, near-stationary camera"
     }
   ],
   "judgments": [
@@ -5432,6 +5732,1319 @@
         "small_specimen"
       ],
       "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "b1ffbb0ee994ac930003f3616b2ad42cd537d63d881b43d4e8036b3c03820559",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          0,
+          15,
+          625,
+          345
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 17,
+      "timestamp_s": 0.68,
+      "sha256": "4b8900af138147195b643e5736705d6cab910a30412c0a436bc80db2478238c5",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          0,
+          15,
+          626,
+          346
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 34,
+      "timestamp_s": 1.36,
+      "sha256": "57478d1871b8092fde9c7bebf0ddbdcf9b208c71b8b90dfa5702edc00ad13bed",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1,
+          16,
+          626,
+          346
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 51,
+      "timestamp_s": 2.04,
+      "sha256": "bae7442a8f1f3c7ee31783411d85eca1b77fd2ebd156e4fd98ac66037f472e5c",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1,
+          16,
+          627,
+          347
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 68,
+      "timestamp_s": 2.72,
+      "sha256": "b5e72cedc50500dc3e4605792c7d719622b7a0a3fc3635717d98e2e2a64baba7",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          1,
+          16,
+          628,
+          348
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 85,
+      "timestamp_s": 3.4,
+      "sha256": "cde91c9ba4c068b9294c9945cd18846da8d499dd72dfe8a94db78a5036dfc317",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          2,
+          17,
+          628,
+          348
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 102,
+      "timestamp_s": 4.08,
+      "sha256": "531a286c13a72dc252bec2c004ba905e5737b4cb0af5010e70c576ae12f2caea",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          2,
+          17,
+          629,
+          349
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 119,
+      "timestamp_s": 4.76,
+      "sha256": "5770fecc15b9f8e2afe3020a745dd8c59bed76183a8282f58076bba69d5a469e",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          2,
+          17,
+          630,
+          350
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 136,
+      "timestamp_s": 5.44,
+      "sha256": "474cdc417084d68432ad4415d813a9dcf64136275bf41d3bbc6533bdebec4757",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          3,
+          18,
+          630,
+          350
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 153,
+      "timestamp_s": 6.12,
+      "sha256": "7db93125542fba9fe040079fe79f8a620a1169fbfa1b4eae22705b087b009d1d",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          3,
+          18,
+          631,
+          351
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 170,
+      "timestamp_s": 6.8,
+      "sha256": "43f88bf697825155ac754d577efdc4b435ed12d825741956dcdd7143bf0719ec",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          3,
+          18,
+          632,
+          352
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 187,
+      "timestamp_s": 7.48,
+      "sha256": "10c995ec2af70163cb7ece5686bb6f610d655fc14a026e0e30200165cec09d0b",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          4,
+          19,
+          632,
+          352
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 204,
+      "timestamp_s": 8.16,
+      "sha256": "b368553fd9fc2fa29b72746f47114da114cfc7561989728ffcef6be2192adb4c",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          4,
+          19,
+          633,
+          353
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 221,
+      "timestamp_s": 8.84,
+      "sha256": "e25ed8e86afafd0ce7e5c8b06840c4e0290ec25546b0006b4bb87ded982906f9",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          4,
+          19,
+          634,
+          354
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 238,
+      "timestamp_s": 9.52,
+      "sha256": "8e3971602fa2c72c3230d0910f138c1a56aa329d7ed31d97d44f4a67046b7697",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          20,
+          634,
+          354
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 255,
+      "timestamp_s": 10.2,
+      "sha256": "17a33ab85e69f485ac59693eeaa0ee27b97119abe376595d5fb63347eff39f47",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          20,
+          635,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 272,
+      "timestamp_s": 10.88,
+      "sha256": "12229524a38dbbc7cb9b63f67c5bd54a5fef4d7649dec642e625b124bef8df86",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          30,
+          631,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 289,
+      "timestamp_s": 11.56,
+      "sha256": "204c607fcc6f6c1e240039c74853847c280a09b500d342bc371c38fede2611ac",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          40,
+          626,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 306,
+      "timestamp_s": 12.24,
+      "sha256": "1e958bed52fca5518874fc9cae27e9111ffa6e2b8c1a5a0dc3f674ff993e2786",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          50,
+          622,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 323,
+      "timestamp_s": 12.92,
+      "sha256": "6a7d257801730e027198676f3d0b37b820a5d9165d925de5905447d13c08556e",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          60,
+          618,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 340,
+      "timestamp_s": 13.6,
+      "sha256": "172ee7ad6c5746a7b57de168646d8244c9b9aeb59aaa49bcf5c79cde6ae5f874",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          70,
+          613,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 357,
+      "timestamp_s": 14.28,
+      "sha256": "09fdbf81ee439961c480f55a0b26247147bb719d3b6d20b1e1d59b3cc884df1e",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          80,
+          609,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 374,
+      "timestamp_s": 14.96,
+      "sha256": "bd84f9591d7411f320225d25b64a104b42074a6419b038350184b90975372fd9",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          90,
+          604,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 391,
+      "timestamp_s": 15.64,
+      "sha256": "313d2f104f464f9eb4020e2d1f368f95ba1eb3fcc8b4873675200679007e8a7f",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          5,
+          100,
+          600,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 408,
+      "timestamp_s": 16.32,
+      "sha256": "2d9a6f64f931a5e2d7c5b87e4296d9089e2b457ae01a6ada2882ca94701b0f9b",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          8,
+          101,
+          594,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 425,
+      "timestamp_s": 17.0,
+      "sha256": "55055f081c0394670f6487c9ecc1c5fb22b965cbc7dfe5f382c1d17264978e97",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          11,
+          101,
+          589,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 442,
+      "timestamp_s": 17.68,
+      "sha256": "d6b8d0bbfcd7ff39c08d6f22bab565add9132c500d79e12f0437951ff4820fb8",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          14,
+          102,
+          583,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 459,
+      "timestamp_s": 18.36,
+      "sha256": "8f0fdd4115dd72f505bbec86a8f4e57111df05aba1ca5e6a831ded1e5434286c",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          16,
+          103,
+          577,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 476,
+      "timestamp_s": 19.04,
+      "sha256": "04c0c90500be4a5e83f01372bb904a5521ce2156ca6f95676123873607339dcf",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          19,
+          104,
+          571,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 493,
+      "timestamp_s": 19.72,
+      "sha256": "b3452f11b0f947fa5718b7724beb74c3043b25aa189a897676c6fd5df34dec5e",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          22,
+          104,
+          566,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "media_type": "video",
+      "camera_mode": "moving",
+      "source_frame": 510,
+      "timestamp_s": 20.4,
+      "sha256": "e0b407fbc0c43dfc11c31a37542783472c638e7b88d55726a509ee946cd31f9e",
+      "width": 640,
+      "height": 360,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          25,
+          105,
+          560,
+          355
+        ]
+      ],
+      "admitted": true,
+      "motion": "crawling",
+      "challenges": [
+        "camouflage"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-311630583",
+      "recording_group_id": "inat-allyvumbaca-2021-01-17",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "92d5f1b6ea09f338d7fd13330d7901df25957af5ad4a97517fc30b9bb861dfa1",
+      "width": 576,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          95,
+          330,
+          530,
+          710
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-48520280",
+      "recording_group_id": "inat-andypearce-2013-09-11",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "ace6b609576ed36f625105d643a9fb311c984cb086e04997aebfd7c8bc66f105",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          185,
+          185,
+          700,
+          565
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-313290130",
+      "recording_group_id": "inat-cama6060-2025-08-14",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "657c24a0bc321536c58495b7b6302eb0aaefabae69a1f4f1c5183b0024654cc0",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          180,
+          60,
+          830,
+          660
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-51249418",
+      "recording_group_id": "inat-charlieb33-2020-06-28",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "c1df926dea5b2107ad09118f5cc45daa1f33379991ee842b555d9d66f9cfbd5e",
+      "width": 768,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          110,
+          150,
+          690,
+          690
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-260884370",
+      "recording_group_id": "inat-cr1970-2024-08-04",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "ee2f322cd2919c51b4c9b4d22bd62aef1028b3ab26660aa67773f77797e29390",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          280,
+          55,
+          880,
+          545
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-154460470",
+      "recording_group_id": "inat-donalddavesne-2023-04-08",
+      "source_id": "inat-octopoda-cc-by",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "1735bf14017a7adc0bcb09a1b7a4000c2fec93ce37d04658bb2bb4b779d629c8",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          315,
+          260,
+          840,
+          450
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-417608438",
+      "recording_group_id": "inat-ja-fields-2026-11-28",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "786ad28260030f7ca97af1a4b96ae774d403a190ed690868f2818dfdaea1352f",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          450,
+          155,
+          1015,
+          625
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-206364082",
+      "recording_group_id": "inat-lanasweet-2024-01-26",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "4133f7a3bad83af9cbf9f69ee815c8d4101d9ddaf7b7879d4dee9f0d9c7c65eb",
+      "width": 576,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          125,
+          295,
+          335,
+          545
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-363789197",
+      "recording_group_id": "inat-laspinne-2026-05-17",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "a7041227e0e06f699682b71417bb80da037492b76283883655161be942a9571d",
+      "width": 1024,
+      "height": 576,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          335,
+          55,
+          1024,
+          410
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-261082790",
+      "recording_group_id": "inat-leftcoaster-2025-02-06",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "1e2df3bf9a567e01ce9d6c5d69255954a3503bcde6a5e53d7301695f5de88c96",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          290,
+          255,
+          780,
+          645
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-103247756",
+      "recording_group_id": "inat-nijntje51-2021-11-24",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "4d3f308ed8647d9d270e70a80c6c907ba9436f0bea113bcc83923eceba41ba10",
+      "width": 578,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          15,
+          270,
+          570,
+          900
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-365337477",
+      "recording_group_id": "inat-paulleitner-2025-02-20",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "1fd0729eb7762981ad50c07b412533c0a2c3679519f70cd79d540a69df06fe26",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          245,
+          135,
+          845,
+          715
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-208410117",
+      "recording_group_id": "inat-quercus-lewis-2024-04-19",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "46adf9fec027a6c42ce145c6625a05ad7667380986105b299f989b66dec0e799",
+      "width": 768,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          95,
+          470,
+          705,
+          865
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-417127924",
+      "recording_group_id": "inat-underwaterpat-2026-11-23",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "af807ff67be54975ead3c8c0af49a5403bf2a3a4f488e4cb4e83178df7a7536b",
+      "width": 1024,
+      "height": 683,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          175,
+          190,
+          520,
+          515
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-363541887",
+      "recording_group_id": "inat-virginiamcalister-2026-05-19",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "f3208379cd2e6c7c31e9a68d8925559b30208e984ff2a343edde04764d605bcc",
+      "width": 1024,
+      "height": 768,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          155,
+          80,
+          760,
+          670
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-313658372",
+      "recording_group_id": "inat-vmoser-2025-07-18",
+      "source_id": "inat-octopoda-cc-by",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "7cb680bc98578f3fd1e6bbd747fa01adca6f3c60f48780c522d7be1e0b753842",
+      "width": 768,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          450,
+          165,
+          695,
+          455
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
+    },
+    {
+      "asset_id": "inat-363751729",
+      "recording_group_id": "inat-zimmwisdom-2026-05-18",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "media_type": "image",
+      "camera_mode": "static",
+      "source_frame": 0,
+      "timestamp_s": 0.0,
+      "sha256": "f3b06d569cc6368a8e6167d7749ee01478215d42557f015aa3b141fe30029a8c",
+      "width": 946,
+      "height": 1024,
+      "outcome": "boxed",
+      "boxes_xyxy": [
+        [
+          345,
+          295,
+          775,
+          725
+        ]
+      ],
+      "admitted": true,
+      "motion": "resting",
+      "challenges": [
+        "camouflage",
+        "small_specimen"
+      ],
+      "note": ""
     }
   ],
   "rights_audit": {
@@ -5477,6 +7090,23 @@
         "height": 1080
       },
       {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "source_id": "figshare-1558261",
+        "source_license": "CC BY 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation",
+          "demo"
+        ],
+        "license_status": "verified",
+        "media_sha256": "306c795fad80ac541ba8454229b88aa23a0d45fc6005c5f166a76edd10013eed",
+        "media_type": "video",
+        "width": 640,
+        "height": 360
+      },
+      {
         "asset_id": "flapjack-octopus-seafloor",
         "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
         "source_id": "commons-noaa-deep-sea",
@@ -5492,6 +7122,280 @@
         "media_type": "video",
         "width": 1280,
         "height": 720
+      },
+      {
+        "asset_id": "inat-103247756",
+        "recording_group_id": "inat-nijntje51-2021-11-24",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "4d3f308ed8647d9d270e70a80c6c907ba9436f0bea113bcc83923eceba41ba10",
+        "media_type": "image",
+        "width": 578,
+        "height": 1024
+      },
+      {
+        "asset_id": "inat-154460470",
+        "recording_group_id": "inat-donalddavesne-2023-04-08",
+        "source_id": "inat-octopoda-cc-by",
+        "source_license": "CC BY 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation",
+          "demo"
+        ],
+        "license_status": "verified",
+        "media_sha256": "1735bf14017a7adc0bcb09a1b7a4000c2fec93ce37d04658bb2bb4b779d629c8",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-206364082",
+        "recording_group_id": "inat-lanasweet-2024-01-26",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "4133f7a3bad83af9cbf9f69ee815c8d4101d9ddaf7b7879d4dee9f0d9c7c65eb",
+        "media_type": "image",
+        "width": 576,
+        "height": 1024
+      },
+      {
+        "asset_id": "inat-208410117",
+        "recording_group_id": "inat-quercus-lewis-2024-04-19",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "46adf9fec027a6c42ce145c6625a05ad7667380986105b299f989b66dec0e799",
+        "media_type": "image",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "asset_id": "inat-260884370",
+        "recording_group_id": "inat-cr1970-2024-08-04",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "ee2f322cd2919c51b4c9b4d22bd62aef1028b3ab26660aa67773f77797e29390",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-261082790",
+        "recording_group_id": "inat-leftcoaster-2025-02-06",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "1e2df3bf9a567e01ce9d6c5d69255954a3503bcde6a5e53d7301695f5de88c96",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-311630583",
+        "recording_group_id": "inat-allyvumbaca-2021-01-17",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "92d5f1b6ea09f338d7fd13330d7901df25957af5ad4a97517fc30b9bb861dfa1",
+        "media_type": "image",
+        "width": 576,
+        "height": 1024
+      },
+      {
+        "asset_id": "inat-313290130",
+        "recording_group_id": "inat-cama6060-2025-08-14",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "657c24a0bc321536c58495b7b6302eb0aaefabae69a1f4f1c5183b0024654cc0",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-313658372",
+        "recording_group_id": "inat-vmoser-2025-07-18",
+        "source_id": "inat-octopoda-cc-by",
+        "source_license": "CC BY 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation",
+          "demo"
+        ],
+        "license_status": "verified",
+        "media_sha256": "7cb680bc98578f3fd1e6bbd747fa01adca6f3c60f48780c522d7be1e0b753842",
+        "media_type": "image",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "asset_id": "inat-363541887",
+        "recording_group_id": "inat-virginiamcalister-2026-05-19",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "f3208379cd2e6c7c31e9a68d8925559b30208e984ff2a343edde04764d605bcc",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-363751729",
+        "recording_group_id": "inat-zimmwisdom-2026-05-18",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "f3b06d569cc6368a8e6167d7749ee01478215d42557f015aa3b141fe30029a8c",
+        "media_type": "image",
+        "width": 946,
+        "height": 1024
+      },
+      {
+        "asset_id": "inat-363789197",
+        "recording_group_id": "inat-laspinne-2026-05-17",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "a7041227e0e06f699682b71417bb80da037492b76283883655161be942a9571d",
+        "media_type": "image",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "asset_id": "inat-365337477",
+        "recording_group_id": "inat-paulleitner-2025-02-20",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "1fd0729eb7762981ad50c07b412533c0a2c3679519f70cd79d540a69df06fe26",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-417127924",
+        "recording_group_id": "inat-underwaterpat-2026-11-23",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "af807ff67be54975ead3c8c0af49a5403bf2a3a4f488e4cb4e83178df7a7536b",
+        "media_type": "image",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "asset_id": "inat-417608438",
+        "recording_group_id": "inat-ja-fields-2026-11-28",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "786ad28260030f7ca97af1a4b96ae774d403a190ed690868f2818dfdaea1352f",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-48520280",
+        "recording_group_id": "inat-andypearce-2013-09-11",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "ace6b609576ed36f625105d643a9fb311c984cb086e04997aebfd7c8bc66f105",
+        "media_type": "image",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "asset_id": "inat-51249418",
+        "recording_group_id": "inat-charlieb33-2020-06-28",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "source_license": "CC BY-NC 4.0",
+        "permitted_uses": [
+          "annotation",
+          "training",
+          "evaluation"
+        ],
+        "license_status": "verified",
+        "media_sha256": "c1df926dea5b2107ad09118f5cc45daa1f33379991ee842b555d9d66f9cfbd5e",
+        "media_type": "image",
+        "width": 768,
+        "height": 1024
       },
       {
         "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
@@ -5547,7 +7451,25 @@
       "commons-caribbean-dwarf-octopus-260622",
       "commons-noaa-flapjack-octopus-seafloor",
       "commons-noaa-new-octopus-speci-deep-waters",
-      "commons-noaa-very-deep-ghostli--moana-2016"
+      "commons-noaa-very-deep-ghostli--moana-2016",
+      "figshare-1558261",
+      "inat-allyvumbaca-2021-01-17",
+      "inat-andypearce-2013-09-11",
+      "inat-cama6060-2025-08-14",
+      "inat-charlieb33-2020-06-28",
+      "inat-cr1970-2024-08-04",
+      "inat-donalddavesne-2023-04-08",
+      "inat-ja-fields-2026-11-28",
+      "inat-lanasweet-2024-01-26",
+      "inat-laspinne-2026-05-17",
+      "inat-leftcoaster-2025-02-06",
+      "inat-nijntje51-2021-11-24",
+      "inat-paulleitner-2025-02-20",
+      "inat-quercus-lewis-2024-04-19",
+      "inat-underwaterpat-2026-11-23",
+      "inat-virginiamcalister-2026-05-19",
+      "inat-vmoser-2025-07-18",
+      "inat-zimmwisdom-2026-05-18"
     ],
     "overlapping_groups": [],
     "statement": "No cohort recording group appears in the frozen field-v1 benchmark or in the pilot recording group. field-v2 has not landed in this repository, so its reserved groups cannot be named; the reproduction path re-reads tools/annotate/field-v2 when present."
@@ -5555,7 +7477,7 @@
   "duplicate_audit": {
     "method": "64-bit DCT perceptual hash (octopus.datasets.acquire.image_perceptual_hash) of every admitted cohort frame compared with every decoded frame of all six field-v1 benchmark clips, plus exact decoded-pixel SHA-256 equality",
     "threshold_bits": 5,
-    "cohort_frames": 156,
+    "cohort_frames": 204,
     "benchmark_frames": 429,
     "benchmark_clips": [
       "field-v1-bait-camera",
@@ -5569,18 +7491,19 @@
     "near_duplicates": 0,
     "minimum_distance_bits": 14,
     "minimum_pair": {
-      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
-      "clip_id": "field-v1-brooding-aggregation",
-      "clip_frame": 7
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "frame_index": 0,
+      "clip_id": "field-v1-mimic-reappearance",
+      "clip_frame": 26
     },
     "minimum_distance_histogram": {
-      "14": 1,
-      "16": 11,
-      "18": 28,
-      "20": 51,
-      "22": 35,
-      "24": 20,
-      "26": 10
+      "14": 4,
+      "16": 13,
+      "18": 34,
+      "20": 65,
+      "22": 53,
+      "24": 24,
+      "26": 11
     },
     "frames": [
       {
@@ -6016,6 +7939,285 @@
         "nearest_clip_frame": 11
       },
       {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 0,
+        "perceptual_hash": "058d02dd40fcf0fb",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 17,
+        "perceptual_hash": "05df025964f24bad",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 34,
+        "perceptual_hash": "00d4105f45f7e3cb",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 51,
+        "perceptual_hash": "01d512de47ee464b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 22
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 68,
+        "perceptual_hash": "05d1145b69fcc4ce",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 85,
+        "perceptual_hash": "05f710574a6de4d4",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 102,
+        "perceptual_hash": "05f65253456dd493",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 39
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 119,
+        "perceptual_hash": "14f4524e647a43cf",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 23
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 136,
+        "perceptual_hash": "10fc4c662379c9e6",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 29
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 153,
+        "perceptual_hash": "11b9454c677f4546",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 24
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 170,
+        "perceptual_hash": "15cd4d6673190c73",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 28
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 187,
+        "perceptual_hash": "119e447770dd4635",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 2
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 204,
+        "perceptual_hash": "05954966647b5e66",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 6
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 221,
+        "perceptual_hash": "04b712cd64f6954d",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 36
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 238,
+        "perceptual_hash": "62a38c9c2437716f",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 17
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 255,
+        "perceptual_hash": "62a18cfc27b3b0c9",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 17
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 272,
+        "perceptual_hash": "71918ccc5723b1ba",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 289,
+        "perceptual_hash": "31918cce5363b1ba",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 306,
+        "perceptual_hash": "319984b720bd86e7",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 80
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 323,
+        "perceptual_hash": "31998cd721bd98c6",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 340,
+        "perceptual_hash": "218b8cf623b9cc47",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 31
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 357,
+        "perceptual_hash": "21938cde23b99c47",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 374,
+        "perceptual_hash": "21998cd723b998c7",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 391,
+        "perceptual_hash": "31918cce23f991e6",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 80
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 408,
+        "perceptual_hash": "30998ef731d886e2",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 56
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 425,
+        "perceptual_hash": "308d8ef231dc86e3",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 33
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 442,
+        "perceptual_hash": "31918cce333999ce",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 459,
+        "perceptual_hash": "309986e73138cccf",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 37
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 476,
+        "perceptual_hash": "309907c73139cce7",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 37
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 493,
+        "perceptual_hash": "31990cce333999ce",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 21
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 510,
+        "perceptual_hash": "31998cde233998c7",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
         "asset_id": "flapjack-octopus-seafloor",
         "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
         "frame_index": 480,
@@ -6221,6 +8423,159 @@
         "min_distance_bits": 24,
         "nearest_clip": "field-v1-mimic-reappearance",
         "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "inat-103247756",
+        "recording_group_id": "inat-nijntje51-2021-11-24",
+        "frame_index": 0,
+        "perceptual_hash": "387f36439e6c4922",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 35
+      },
+      {
+        "asset_id": "inat-154460470",
+        "recording_group_id": "inat-donalddavesne-2023-04-08",
+        "frame_index": 0,
+        "perceptual_hash": "3d548be50a25be52",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 56
+      },
+      {
+        "asset_id": "inat-206364082",
+        "recording_group_id": "inat-lanasweet-2024-01-26",
+        "frame_index": 0,
+        "perceptual_hash": "1ddd4725b570c8c1",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 0
+      },
+      {
+        "asset_id": "inat-208410117",
+        "recording_group_id": "inat-quercus-lewis-2024-04-19",
+        "frame_index": 0,
+        "perceptual_hash": "4b346ccd9295c9e1",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "inat-260884370",
+        "recording_group_id": "inat-cr1970-2024-08-04",
+        "frame_index": 0,
+        "perceptual_hash": "7005c35cae5a956b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 35
+      },
+      {
+        "asset_id": "inat-261082790",
+        "recording_group_id": "inat-leftcoaster-2025-02-06",
+        "frame_index": 0,
+        "perceptual_hash": "15761b77cc921625",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 39
+      },
+      {
+        "asset_id": "inat-311630583",
+        "recording_group_id": "inat-allyvumbaca-2021-01-17",
+        "frame_index": 0,
+        "perceptual_hash": "30b946c5c636ce33",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 22
+      },
+      {
+        "asset_id": "inat-313290130",
+        "recording_group_id": "inat-cama6060-2025-08-14",
+        "frame_index": 0,
+        "perceptual_hash": "3e952d60039bca6d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 71
+      },
+      {
+        "asset_id": "inat-313658372",
+        "recording_group_id": "inat-vmoser-2025-07-18",
+        "frame_index": 0,
+        "perceptual_hash": "2d6cd4947365b096",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 2
+      },
+      {
+        "asset_id": "inat-363541887",
+        "recording_group_id": "inat-virginiamcalister-2026-05-19",
+        "frame_index": 0,
+        "perceptual_hash": "78ff9225a65ca085",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 63
+      },
+      {
+        "asset_id": "inat-363751729",
+        "recording_group_id": "inat-zimmwisdom-2026-05-18",
+        "frame_index": 0,
+        "perceptual_hash": "05316e6f6a48e572",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "inat-363789197",
+        "recording_group_id": "inat-laspinne-2026-05-17",
+        "frame_index": 0,
+        "perceptual_hash": "30efc1998694672b",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "inat-365337477",
+        "recording_group_id": "inat-paulleitner-2025-02-20",
+        "frame_index": 0,
+        "perceptual_hash": "1898b396cdc2d9c9",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "inat-417127924",
+        "recording_group_id": "inat-underwaterpat-2026-11-23",
+        "frame_index": 0,
+        "perceptual_hash": "470e383942cf717a",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 12
+      },
+      {
+        "asset_id": "inat-417608438",
+        "recording_group_id": "inat-ja-fields-2026-11-28",
+        "frame_index": 0,
+        "perceptual_hash": "1dd56268ad52d625",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "inat-48520280",
+        "recording_group_id": "inat-andypearce-2013-09-11",
+        "frame_index": 0,
+        "perceptual_hash": "720660467bc1cf4f",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 86
+      },
+      {
+        "asset_id": "inat-51249418",
+        "recording_group_id": "inat-charlieb33-2020-06-28",
+        "frame_index": 0,
+        "perceptual_hash": "65615252676929be",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 17
       },
       {
         "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
@@ -6988,5 +9343,340 @@
         "nearest_clip_frame": 1
       }
     ]
+  },
+  "still_audit": {
+    "candidate_pool": "1600 training-permitted iNaturalist observations outside the reserved groups, one asset sampled per recording group (1343 groups), ordered by sha256('T-035-pick:'+asset_id); the first 36 were reviewed at native resolution",
+    "reviewed": 36,
+    "admitted": [
+      {
+        "asset_id": "inat-103247756",
+        "recording_group_id": "inat-nijntje51-2021-11-24",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-103247756.jpg",
+        "width": 578,
+        "height": 1024,
+        "sha256": "4d3f308ed8647d9d270e70a80c6c907ba9436f0bea113bcc83923eceba41ba10",
+        "boxes_xyxy": [
+          [
+            15,
+            270,
+            570,
+            900
+          ]
+        ],
+        "sha256_file": "4d3f308ed8647d9d270e70a80c6c907ba9436f0bea113bcc83923eceba41ba10"
+      },
+      {
+        "asset_id": "inat-154460470",
+        "recording_group_id": "inat-donalddavesne-2023-04-08",
+        "source_id": "inat-octopoda-cc-by",
+        "relative_path": "raw/inat-octopoda-cc-by/inat-154460470.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "1735bf14017a7adc0bcb09a1b7a4000c2fec93ce37d04658bb2bb4b779d629c8",
+        "boxes_xyxy": [
+          [
+            315,
+            260,
+            840,
+            450
+          ]
+        ],
+        "sha256_file": "1735bf14017a7adc0bcb09a1b7a4000c2fec93ce37d04658bb2bb4b779d629c8"
+      },
+      {
+        "asset_id": "inat-206364082",
+        "recording_group_id": "inat-lanasweet-2024-01-26",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-206364082.jpg",
+        "width": 576,
+        "height": 1024,
+        "sha256": "4133f7a3bad83af9cbf9f69ee815c8d4101d9ddaf7b7879d4dee9f0d9c7c65eb",
+        "boxes_xyxy": [
+          [
+            125,
+            295,
+            335,
+            545
+          ]
+        ],
+        "sha256_file": "4133f7a3bad83af9cbf9f69ee815c8d4101d9ddaf7b7879d4dee9f0d9c7c65eb"
+      },
+      {
+        "asset_id": "inat-208410117",
+        "recording_group_id": "inat-quercus-lewis-2024-04-19",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-208410117.jpg",
+        "width": 768,
+        "height": 1024,
+        "sha256": "46adf9fec027a6c42ce145c6625a05ad7667380986105b299f989b66dec0e799",
+        "boxes_xyxy": [
+          [
+            95,
+            470,
+            705,
+            865
+          ]
+        ],
+        "sha256_file": "46adf9fec027a6c42ce145c6625a05ad7667380986105b299f989b66dec0e799"
+      },
+      {
+        "asset_id": "inat-260884370",
+        "recording_group_id": "inat-cr1970-2024-08-04",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-260884370.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "ee2f322cd2919c51b4c9b4d22bd62aef1028b3ab26660aa67773f77797e29390",
+        "boxes_xyxy": [
+          [
+            280,
+            55,
+            880,
+            545
+          ]
+        ],
+        "sha256_file": "ee2f322cd2919c51b4c9b4d22bd62aef1028b3ab26660aa67773f77797e29390"
+      },
+      {
+        "asset_id": "inat-261082790",
+        "recording_group_id": "inat-leftcoaster-2025-02-06",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-261082790.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "1e2df3bf9a567e01ce9d6c5d69255954a3503bcde6a5e53d7301695f5de88c96",
+        "boxes_xyxy": [
+          [
+            290,
+            255,
+            780,
+            645
+          ]
+        ],
+        "sha256_file": "1e2df3bf9a567e01ce9d6c5d69255954a3503bcde6a5e53d7301695f5de88c96"
+      },
+      {
+        "asset_id": "inat-311630583",
+        "recording_group_id": "inat-allyvumbaca-2021-01-17",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-311630583.jpg",
+        "width": 576,
+        "height": 1024,
+        "sha256": "92d5f1b6ea09f338d7fd13330d7901df25957af5ad4a97517fc30b9bb861dfa1",
+        "boxes_xyxy": [
+          [
+            95,
+            330,
+            530,
+            710
+          ]
+        ],
+        "sha256_file": "92d5f1b6ea09f338d7fd13330d7901df25957af5ad4a97517fc30b9bb861dfa1"
+      },
+      {
+        "asset_id": "inat-313290130",
+        "recording_group_id": "inat-cama6060-2025-08-14",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-313290130.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "657c24a0bc321536c58495b7b6302eb0aaefabae69a1f4f1c5183b0024654cc0",
+        "boxes_xyxy": [
+          [
+            180,
+            60,
+            830,
+            660
+          ]
+        ],
+        "sha256_file": "657c24a0bc321536c58495b7b6302eb0aaefabae69a1f4f1c5183b0024654cc0"
+      },
+      {
+        "asset_id": "inat-313658372",
+        "recording_group_id": "inat-vmoser-2025-07-18",
+        "source_id": "inat-octopoda-cc-by",
+        "relative_path": "raw/inat-octopoda-cc-by/inat-313658372.jpg",
+        "width": 768,
+        "height": 1024,
+        "sha256": "7cb680bc98578f3fd1e6bbd747fa01adca6f3c60f48780c522d7be1e0b753842",
+        "boxes_xyxy": [
+          [
+            450,
+            165,
+            695,
+            455
+          ]
+        ],
+        "sha256_file": "7cb680bc98578f3fd1e6bbd747fa01adca6f3c60f48780c522d7be1e0b753842"
+      },
+      {
+        "asset_id": "inat-363541887",
+        "recording_group_id": "inat-virginiamcalister-2026-05-19",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-363541887.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "f3208379cd2e6c7c31e9a68d8925559b30208e984ff2a343edde04764d605bcc",
+        "boxes_xyxy": [
+          [
+            155,
+            80,
+            760,
+            670
+          ]
+        ],
+        "sha256_file": "f3208379cd2e6c7c31e9a68d8925559b30208e984ff2a343edde04764d605bcc"
+      },
+      {
+        "asset_id": "inat-363751729",
+        "recording_group_id": "inat-zimmwisdom-2026-05-18",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-363751729.jpg",
+        "width": 946,
+        "height": 1024,
+        "sha256": "f3b06d569cc6368a8e6167d7749ee01478215d42557f015aa3b141fe30029a8c",
+        "boxes_xyxy": [
+          [
+            345,
+            295,
+            775,
+            725
+          ]
+        ],
+        "sha256_file": "f3b06d569cc6368a8e6167d7749ee01478215d42557f015aa3b141fe30029a8c"
+      },
+      {
+        "asset_id": "inat-363789197",
+        "recording_group_id": "inat-laspinne-2026-05-17",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-363789197.jpg",
+        "width": 1024,
+        "height": 576,
+        "sha256": "a7041227e0e06f699682b71417bb80da037492b76283883655161be942a9571d",
+        "boxes_xyxy": [
+          [
+            335,
+            55,
+            1024,
+            410
+          ]
+        ],
+        "sha256_file": "a7041227e0e06f699682b71417bb80da037492b76283883655161be942a9571d"
+      },
+      {
+        "asset_id": "inat-365337477",
+        "recording_group_id": "inat-paulleitner-2025-02-20",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-365337477.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "1fd0729eb7762981ad50c07b412533c0a2c3679519f70cd79d540a69df06fe26",
+        "boxes_xyxy": [
+          [
+            245,
+            135,
+            845,
+            715
+          ]
+        ],
+        "sha256_file": "1fd0729eb7762981ad50c07b412533c0a2c3679519f70cd79d540a69df06fe26"
+      },
+      {
+        "asset_id": "inat-417127924",
+        "recording_group_id": "inat-underwaterpat-2026-11-23",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-417127924.jpg",
+        "width": 1024,
+        "height": 683,
+        "sha256": "af807ff67be54975ead3c8c0af49a5403bf2a3a4f488e4cb4e83178df7a7536b",
+        "boxes_xyxy": [
+          [
+            175,
+            190,
+            520,
+            515
+          ]
+        ],
+        "sha256_file": "af807ff67be54975ead3c8c0af49a5403bf2a3a4f488e4cb4e83178df7a7536b"
+      },
+      {
+        "asset_id": "inat-417608438",
+        "recording_group_id": "inat-ja-fields-2026-11-28",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-417608438.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "786ad28260030f7ca97af1a4b96ae774d403a190ed690868f2818dfdaea1352f",
+        "boxes_xyxy": [
+          [
+            450,
+            155,
+            1015,
+            625
+          ]
+        ],
+        "sha256_file": "786ad28260030f7ca97af1a4b96ae774d403a190ed690868f2818dfdaea1352f"
+      },
+      {
+        "asset_id": "inat-48520280",
+        "recording_group_id": "inat-andypearce-2013-09-11",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-48520280.jpg",
+        "width": 1024,
+        "height": 768,
+        "sha256": "ace6b609576ed36f625105d643a9fb311c984cb086e04997aebfd7c8bc66f105",
+        "boxes_xyxy": [
+          [
+            185,
+            185,
+            700,
+            565
+          ]
+        ],
+        "sha256_file": "ace6b609576ed36f625105d643a9fb311c984cb086e04997aebfd7c8bc66f105"
+      },
+      {
+        "asset_id": "inat-51249418",
+        "recording_group_id": "inat-charlieb33-2020-06-28",
+        "source_id": "inat-octopoda-cc-by-nc",
+        "relative_path": "raw/inat-octopoda-cc-by-nc/inat-51249418.jpg",
+        "width": 768,
+        "height": 1024,
+        "sha256": "c1df926dea5b2107ad09118f5cc45daa1f33379991ee842b555d9d66f9cfbd5e",
+        "boxes_xyxy": [
+          [
+            110,
+            150,
+            690,
+            690
+          ]
+        ],
+        "sha256_file": "c1df926dea5b2107ad09118f5cc45daa1f33379991ee842b555d9d66f9cfbd5e"
+      }
+    ],
+    "abstained": {
+      "inat-47249387": "dense reef wall; no octopus identifiable with confidence",
+      "inat-363804489": "animal under a frozen surface layer; visible extent not resolvable in the reviewed crop",
+      "inat-260607153": "den opening in rock; the animal inside is not identifiable",
+      "inat-260684887": "animal is cuttlefish-shaped; identity uncertain",
+      "inat-155237985": "dark substrate with an ambiguous pale mass; identity uncertain",
+      "inat-313856758": "extreme close-up of the eye and mantle; no bounding extent",
+      "inat-364986809": "crevice with an ambiguous pale shape; identity uncertain",
+      "inat-208391250": "reef crevice with an ambiguous pale shape; identity uncertain",
+      "inat-205196464": "reef wall and rubble with no identifiable animal",
+      "inat-365957991": "reef wall with fish; no octopus identifiable",
+      "inat-104568508": "the animal could not be located in the reviewed native region; not guessed",
+      "inat-154251239": "animal inside a pipe; only the head is visible so no visible extent to bound"
+    },
+    "rejected": {
+      "inat-365773349": "animal inside a plastic container: handling imagery, not field deployment",
+      "inat-48984098": "the frame shows a starfish; no octopus is visible",
+      "inat-312067965": "animal held in a hand",
+      "inat-363863778": "a shell held in a hand; no octopus",
+      "inat-153658988": "a shell held in a hand; no octopus",
+      "inat-260780545": "a shell on sand; no octopus",
+      "inat-103908458": "a shell held in a hand; no octopus"
+    }
   }
 }

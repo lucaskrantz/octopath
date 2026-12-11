@@ -1,0 +1,5593 @@
+{
+  "schema_version": 1,
+  "cohort_version": "cohort-training-v1",
+  "sampling_hz": 1.5,
+  "split_fingerprint": "091f0ad21363b86cad3d3dbe22c411b1f24053b9dd0ddda028329b1ec464fb8f",
+  "prepared_fingerprint": "cad63e4e13b53c4d2b1b7a5647ee823a1dd373c8b3cbb455ffb3509bff390d6b",
+  "review_record": "tools/annotate/evidence/training-cohort-v1-report.json",
+  "review_record_sha256": "fd1b23de6ffdc24539c9bba4539f55bbe579de1bb6016eb379644c26e81e174b",
+  "reviewer": "Claude (agent session, vision) \u2014 agent:claude-t035-reviewer",
+  "reviewed_on": "2026-12-11",
+  "camera_modes": {
+    "atlantic-white-spotted-octopus-vember-2026": {
+      "decoded_frames": 358,
+      "camera_states": {
+        "unreliable": 264,
+        "stabilized": 94
+      },
+      "static_share": 0.0,
+      "reviewed_frames": 18,
+      "median_step_px": 2.628,
+      "p90_step_px": 5.517,
+      "max_step_px": 9.068,
+      "camera_mode": "moving",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "caribbean-dwarf-octopus-260622": {
+      "decoded_frames": 582,
+      "camera_states": {
+        "unreliable": 6,
+        "stabilized": 576
+      },
+      "static_share": 0.0,
+      "reviewed_frames": 30,
+      "median_step_px": 1.424,
+      "p90_step_px": 2.28,
+      "max_step_px": 2.937,
+      "camera_mode": "moving",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "figshare-1558261-beh-3313-supp-ary-video-2": {
+      "decoded_frames": 512,
+      "camera_states": {
+        "unreliable": 86,
+        "stabilized": 426
+      },
+      "static_share": 0.0,
+      "reviewed_frames": 31,
+      "median_step_px": 1.773,
+      "p90_step_px": 4.099,
+      "max_step_px": 8.304,
+      "camera_mode": "moving",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "flapjack-octopus-seafloor": {
+      "decoded_frames": 1382,
+      "camera_states": {
+        "unreliable": 67,
+        "stabilized": 1222,
+        "static": 93
+      },
+      "static_share": 0.0673,
+      "reviewed_frames": 23,
+      "median_step_px": 0.325,
+      "p90_step_px": 8.115,
+      "max_step_px": 22.928,
+      "camera_mode": "stabilised",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-103247756": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-154460470": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-206364082": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-208410117": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-260884370": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-261082790": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-311630583": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-313290130": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-313658372": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-363541887": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-363751729": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-363789197": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-365337477": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-417127924": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-417608438": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-48520280": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "inat-51249418": {
+      "decoded_frames": 1,
+      "camera_states": {
+        "static": 1
+      },
+      "static_share": 1.0,
+      "reviewed_frames": 1,
+      "median_step_px": 0.0,
+      "p90_step_px": 0.0,
+      "max_step_px": 0.0,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "new-octopus-species-2016-hohonu-deep-waters": {
+      "decoded_frames": 922,
+      "camera_states": {
+        "unreliable": 3,
+        "static": 116,
+        "stabilized": 803
+      },
+      "static_share": 0.1258,
+      "reviewed_frames": 43,
+      "median_step_px": 0.027,
+      "p90_step_px": 0.129,
+      "max_step_px": 3.85,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    },
+    "very-deep-ghostlike-incirrate-o--moana-2016": {
+      "decoded_frames": 862,
+      "camera_states": {
+        "unreliable": 5,
+        "static": 35,
+        "stabilized": 822
+      },
+      "static_share": 0.0406,
+      "reviewed_frames": 42,
+      "median_step_px": 0.087,
+      "p90_step_px": 0.187,
+      "max_step_px": 5.454,
+      "camera_mode": "static",
+      "rule": "static when the measured median inter-frame background displacement is at most the pipeline's static_motion_px (1.0 px) and its 90th percentile is at most 2.0 px; otherwise stabilised when the camera estimator ever registers a static scene, else moving"
+    }
+  },
+  "group_isolation": {
+    "field_v2_present": false,
+    "reserved_benchmark_groups": {
+      "commons-an-octopus-is-visiting-00384-49520": "val",
+      "commons-kora27-red-sea": "val",
+      "commons-mimic-octopus-video": "val",
+      "commons-noaa-wk215-deep-sea-octopuses": "test",
+      "commons-octopus-vulgaris-5919": "val",
+      "figshare-34021392": "test"
+    },
+    "reserved_pilot_groups": [
+      "furvus-tci-ethogram-pilot"
+    ],
+    "cohort_groups": [
+      "commons-atlantic-white-spotted-vember-2026",
+      "commons-caribbean-dwarf-octopus-260622",
+      "commons-noaa-flapjack-octopus-seafloor",
+      "commons-noaa-new-octopus-speci-deep-waters",
+      "commons-noaa-very-deep-ghostli--moana-2016",
+      "figshare-1558261",
+      "inat-allyvumbaca-2021-01-17",
+      "inat-andypearce-2013-09-11",
+      "inat-cama6060-2025-08-14",
+      "inat-charlieb33-2020-06-28",
+      "inat-cr1970-2024-08-04",
+      "inat-donalddavesne-2023-04-08",
+      "inat-ja-fields-2026-11-28",
+      "inat-lanasweet-2024-01-26",
+      "inat-laspinne-2026-05-17",
+      "inat-leftcoaster-2025-02-06",
+      "inat-nijntje51-2021-11-24",
+      "inat-paulleitner-2025-02-20",
+      "inat-quercus-lewis-2024-04-19",
+      "inat-underwaterpat-2026-11-23",
+      "inat-virginiamcalister-2026-05-19",
+      "inat-vmoser-2025-07-18",
+      "inat-zimmwisdom-2026-05-18"
+    ],
+    "overlapping_groups": [],
+    "statement": "No cohort recording group appears in the frozen field-v1 benchmark or in the pilot recording group. field-v2 has not landed in this repository, so its reserved groups cannot be named; the reproduction path re-reads tools/annotate/field-v2 when present."
+  },
+  "duplicate_audit": {
+    "method": "64-bit DCT perceptual hash (octopus.datasets.acquire.image_perceptual_hash) of every admitted cohort frame compared with every decoded frame of all six field-v1 benchmark clips, plus exact decoded-pixel SHA-256 equality",
+    "threshold_bits": 5,
+    "cohort_frames": 204,
+    "benchmark_frames": 429,
+    "benchmark_clips": [
+      "field-v1-bait-camera",
+      "field-v1-brooding-aggregation",
+      "field-v1-mimic-reappearance",
+      "field-v1-observatory-kelp",
+      "field-v1-red-sea-camouflage",
+      "field-v1-reef-exit"
+    ],
+    "exact_matches": 0,
+    "near_duplicates": 0,
+    "minimum_distance_bits": 14,
+    "minimum_pair": {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "frame_index": 0,
+      "clip_id": "field-v1-mimic-reappearance",
+      "clip_frame": 26
+    },
+    "minimum_distance_histogram": {
+      "14": 4,
+      "16": 13,
+      "18": 34,
+      "20": 65,
+      "22": 53,
+      "24": 24,
+      "26": 11
+    },
+    "frames": [
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 0,
+        "perceptual_hash": "724c07710cb57ab6",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 3
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 20,
+        "perceptual_hash": "704e41386e157e3b",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 41,
+        "perceptual_hash": "7b655c0c2b1c7319",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 13
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 62,
+        "perceptual_hash": "61744e66355a70ad",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 83,
+        "perceptual_hash": "51774f3015ce5a85",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 12
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 104,
+        "perceptual_hash": "745b6731116f5886",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 93
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 125,
+        "perceptual_hash": "7659633f500f5886",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 41
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 146,
+        "perceptual_hash": "734d603d5f046e91",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 15
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 167,
+        "perceptual_hash": "7b467c215a0e25d5",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 116
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 188,
+        "perceptual_hash": "5d633e304a0767d8",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 105
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 209,
+        "perceptual_hash": "4079373e6d0172ec",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 61
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 230,
+        "perceptual_hash": "4c3c174be512e81f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-bait-camera",
+        "nearest_clip_frame": 0
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 251,
+        "perceptual_hash": "4c7e1365445be21e",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 23
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 272,
+        "perceptual_hash": "497619255669671d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 29
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 293,
+        "perceptual_hash": "6d36196017f8639c",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 314,
+        "perceptual_hash": "6c1b1d6017fe611c",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 13
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 335,
+        "perceptual_hash": "6c130f78477e611c",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 99
+      },
+      {
+        "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+        "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+        "frame_index": 356,
+        "perceptual_hash": "6c130c785367f907",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 88
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 0,
+        "perceptual_hash": "47359b8b7e24c10b",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 10
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 20,
+        "perceptual_hash": "5711bb837e64c00f",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 72
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 40,
+        "perceptual_hash": "47309b837665cb0b",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 19
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 60,
+        "perceptual_hash": "5732bc837665c90a",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 77
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 80,
+        "perceptual_hash": "57309c827667c31e",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 100,
+        "perceptual_hash": "76308e8274ebcb0e",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 0
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 120,
+        "perceptual_hash": "7632ba46704fc29c",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 72
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 140,
+        "perceptual_hash": "76309a0670cfdb98",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 73
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 160,
+        "perceptual_hash": "7e30af0670c3da98",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 71
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 180,
+        "perceptual_hash": "7e309c0678c7da98",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 87
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 200,
+        "perceptual_hash": "7e309a0670cf9ab8",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 73
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 220,
+        "perceptual_hash": "76209e0661cdd63d",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 72
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 240,
+        "perceptual_hash": "7e208c0672cf9eb1",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 19
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 260,
+        "perceptual_hash": "7c249e0761ce163b",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 11
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 280,
+        "perceptual_hash": "7f25844c638e9731",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 300,
+        "perceptual_hash": "7d258c2d638e9433",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 10
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 320,
+        "perceptual_hash": "75258c2f63c89633",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 10
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 340,
+        "perceptual_hash": "7925842f63d89533",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 13
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 360,
+        "perceptual_hash": "7d25892c63d81c73",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 380,
+        "perceptual_hash": "71258d3d67489c35",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 81
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 400,
+        "perceptual_hash": "7127843d674c9c17",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 33
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 420,
+        "perceptual_hash": "7127813d674e1c35",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 80
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 440,
+        "perceptual_hash": "720d8d396e4b9833",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 84
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 460,
+        "perceptual_hash": "73278c316a4f5934",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 16
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 480,
+        "perceptual_hash": "730f8c332ace5839",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 108
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 500,
+        "perceptual_hash": "730d8d233a4c593b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 520,
+        "perceptual_hash": "732e8d2b32cc48b9",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 108
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 540,
+        "perceptual_hash": "730e0c2333cc4ef9",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 108
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 560,
+        "perceptual_hash": "730f8c2332ce4cd9",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 108
+      },
+      {
+        "asset_id": "caribbean-dwarf-octopus-260622",
+        "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+        "frame_index": 580,
+        "perceptual_hash": "722e8c333bcc44d3",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 11
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 0,
+        "perceptual_hash": "058d02dd40fcf0fb",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 17,
+        "perceptual_hash": "05df025964f24bad",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 34,
+        "perceptual_hash": "00d4105f45f7e3cb",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 51,
+        "perceptual_hash": "01d512de47ee464b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 22
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 68,
+        "perceptual_hash": "05d1145b69fcc4ce",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 85,
+        "perceptual_hash": "05f710574a6de4d4",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 102,
+        "perceptual_hash": "05f65253456dd493",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 39
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 119,
+        "perceptual_hash": "14f4524e647a43cf",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 23
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 136,
+        "perceptual_hash": "10fc4c662379c9e6",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 29
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 153,
+        "perceptual_hash": "11b9454c677f4546",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 24
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 170,
+        "perceptual_hash": "15cd4d6673190c73",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 28
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 187,
+        "perceptual_hash": "119e447770dd4635",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 2
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 204,
+        "perceptual_hash": "05954966647b5e66",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 6
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 221,
+        "perceptual_hash": "04b712cd64f6954d",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 36
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 238,
+        "perceptual_hash": "62a38c9c2437716f",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 17
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 255,
+        "perceptual_hash": "62a18cfc27b3b0c9",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 17
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 272,
+        "perceptual_hash": "71918ccc5723b1ba",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 289,
+        "perceptual_hash": "31918cce5363b1ba",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 306,
+        "perceptual_hash": "319984b720bd86e7",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 80
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 323,
+        "perceptual_hash": "31998cd721bd98c6",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 340,
+        "perceptual_hash": "218b8cf623b9cc47",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 31
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 357,
+        "perceptual_hash": "21938cde23b99c47",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 374,
+        "perceptual_hash": "21998cd723b998c7",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 391,
+        "perceptual_hash": "31918cce23f991e6",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 80
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 408,
+        "perceptual_hash": "30998ef731d886e2",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 56
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 425,
+        "perceptual_hash": "308d8ef231dc86e3",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 33
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 442,
+        "perceptual_hash": "31918cce333999ce",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 459,
+        "perceptual_hash": "309986e73138cccf",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 37
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 476,
+        "perceptual_hash": "309907c73139cce7",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 37
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 493,
+        "perceptual_hash": "31990cce333999ce",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 21
+      },
+      {
+        "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+        "recording_group_id": "figshare-1558261",
+        "frame_index": 510,
+        "perceptual_hash": "31998cde233998c7",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 89
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 480,
+        "perceptual_hash": "609ab9946582e4f7",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 81
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 500,
+        "perceptual_hash": "608a9f8c658bce65",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 36
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 520,
+        "perceptual_hash": "619a998c778a87c3",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 2
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 540,
+        "perceptual_hash": "609a9d9f658287e1",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 25
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1020,
+        "perceptual_hash": "33c4cb25d933cc38",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 15
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1040,
+        "perceptual_hash": "33c08b2ddd37c03a",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1060,
+        "perceptual_hash": "37c20b641d67e82b",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 71
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1080,
+        "perceptual_hash": "35ca8b651933cc3a",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 20
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1100,
+        "perceptual_hash": "37c18b25d933c439",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1120,
+        "perceptual_hash": "35c08a2dd332cd79",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1140,
+        "perceptual_hash": "34c31b2d913ecd32",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 41
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1160,
+        "perceptual_hash": "32c3872db176cd30",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 17
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1180,
+        "perceptual_hash": "36c8470d32cc1af7",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 16
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1200,
+        "perceptual_hash": "3bc0d506f2575037",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 14
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1220,
+        "perceptual_hash": "3be8c515f117d00b",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-bait-camera",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1240,
+        "perceptual_hash": "3be4cd15f017c258",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1260,
+        "perceptual_hash": "33e1cf1dc11ec451",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-bait-camera",
+        "nearest_clip_frame": 76
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1280,
+        "perceptual_hash": "32e3c91dc138f4e1",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-bait-camera",
+        "nearest_clip_frame": 76
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1300,
+        "perceptual_hash": "32c5c9dd03a5d4e4",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 40
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1320,
+        "perceptual_hash": "33a1c99d2b24f8e2",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 83
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1340,
+        "perceptual_hash": "3325ccc93721c9f2",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 35
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1360,
+        "perceptual_hash": "3279c8c975249af4",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-bait-camera",
+        "nearest_clip_frame": 22
+      },
+      {
+        "asset_id": "flapjack-octopus-seafloor",
+        "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+        "frame_index": 1380,
+        "perceptual_hash": "37a9c8986729d0e6",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "inat-103247756",
+        "recording_group_id": "inat-nijntje51-2021-11-24",
+        "frame_index": 0,
+        "perceptual_hash": "387f36439e6c4922",
+        "min_distance_bits": 26,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 35
+      },
+      {
+        "asset_id": "inat-154460470",
+        "recording_group_id": "inat-donalddavesne-2023-04-08",
+        "frame_index": 0,
+        "perceptual_hash": "3d548be50a25be52",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 56
+      },
+      {
+        "asset_id": "inat-206364082",
+        "recording_group_id": "inat-lanasweet-2024-01-26",
+        "frame_index": 0,
+        "perceptual_hash": "1ddd4725b570c8c1",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 0
+      },
+      {
+        "asset_id": "inat-208410117",
+        "recording_group_id": "inat-quercus-lewis-2024-04-19",
+        "frame_index": 0,
+        "perceptual_hash": "4b346ccd9295c9e1",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "inat-260884370",
+        "recording_group_id": "inat-cr1970-2024-08-04",
+        "frame_index": 0,
+        "perceptual_hash": "7005c35cae5a956b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 35
+      },
+      {
+        "asset_id": "inat-261082790",
+        "recording_group_id": "inat-leftcoaster-2025-02-06",
+        "frame_index": 0,
+        "perceptual_hash": "15761b77cc921625",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 39
+      },
+      {
+        "asset_id": "inat-311630583",
+        "recording_group_id": "inat-allyvumbaca-2021-01-17",
+        "frame_index": 0,
+        "perceptual_hash": "30b946c5c636ce33",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 22
+      },
+      {
+        "asset_id": "inat-313290130",
+        "recording_group_id": "inat-cama6060-2025-08-14",
+        "frame_index": 0,
+        "perceptual_hash": "3e952d60039bca6d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 71
+      },
+      {
+        "asset_id": "inat-313658372",
+        "recording_group_id": "inat-vmoser-2025-07-18",
+        "frame_index": 0,
+        "perceptual_hash": "2d6cd4947365b096",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 2
+      },
+      {
+        "asset_id": "inat-363541887",
+        "recording_group_id": "inat-virginiamcalister-2026-05-19",
+        "frame_index": 0,
+        "perceptual_hash": "78ff9225a65ca085",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 63
+      },
+      {
+        "asset_id": "inat-363751729",
+        "recording_group_id": "inat-zimmwisdom-2026-05-18",
+        "frame_index": 0,
+        "perceptual_hash": "05316e6f6a48e572",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-red-sea-camouflage",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "inat-363789197",
+        "recording_group_id": "inat-laspinne-2026-05-17",
+        "frame_index": 0,
+        "perceptual_hash": "30efc1998694672b",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "inat-365337477",
+        "recording_group_id": "inat-paulleitner-2025-02-20",
+        "frame_index": 0,
+        "perceptual_hash": "1898b396cdc2d9c9",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 26
+      },
+      {
+        "asset_id": "inat-417127924",
+        "recording_group_id": "inat-underwaterpat-2026-11-23",
+        "frame_index": 0,
+        "perceptual_hash": "470e383942cf717a",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 12
+      },
+      {
+        "asset_id": "inat-417608438",
+        "recording_group_id": "inat-ja-fields-2026-11-28",
+        "frame_index": 0,
+        "perceptual_hash": "1dd56268ad52d625",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 9
+      },
+      {
+        "asset_id": "inat-48520280",
+        "recording_group_id": "inat-andypearce-2013-09-11",
+        "frame_index": 0,
+        "perceptual_hash": "720660467bc1cf4f",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 86
+      },
+      {
+        "asset_id": "inat-51249418",
+        "recording_group_id": "inat-charlieb33-2020-06-28",
+        "frame_index": 0,
+        "perceptual_hash": "65615252676929be",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-observatory-kelp",
+        "nearest_clip_frame": 17
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 80,
+        "perceptual_hash": "12386def4875928d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 62
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 100,
+        "perceptual_hash": "12286deb4b35968d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 120,
+        "perceptual_hash": "12286deb4975968d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 140,
+        "perceptual_hash": "12386dfb4974928d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 96
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 160,
+        "perceptual_hash": "12286deb4b35968d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 180,
+        "perceptual_hash": "52286deb4a35960f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 200,
+        "perceptual_hash": "523c6ce95a25960f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 220,
+        "perceptual_hash": "52346ded5a25920f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 86
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 240,
+        "perceptual_hash": "523c6cf95a25920f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 260,
+        "perceptual_hash": "52386cfb4a34928f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 280,
+        "perceptual_hash": "52386cfb4b34928d",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 300,
+        "perceptual_hash": "13386cfb4b34924d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 320,
+        "perceptual_hash": "12386cfb4b74924d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 86
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 340,
+        "perceptual_hash": "52386cfb4a24968f",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 360,
+        "perceptual_hash": "12346ddb5b35920d",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 380,
+        "perceptual_hash": "12306dfb0976968b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 400,
+        "perceptual_hash": "12316cfb0b35968b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 420,
+        "perceptual_hash": "12316df80b35b61b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 440,
+        "perceptual_hash": "12316df80a35b69b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 121
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 460,
+        "perceptual_hash": "52316de80b35369b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 480,
+        "perceptual_hash": "12316cf91b249e9b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 500,
+        "perceptual_hash": "12246df9137496b3",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 103
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 520,
+        "perceptual_hash": "12246dfb0e34929f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 119
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 540,
+        "perceptual_hash": "12246deb1e34929f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 560,
+        "perceptual_hash": "12246cfb1f30d21f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 580,
+        "perceptual_hash": "52246ceb1e34961f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 600,
+        "perceptual_hash": "12246deb1634939f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 129
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 620,
+        "perceptual_hash": "1a346de916348e9b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 640,
+        "perceptual_hash": "1a306df917348e93",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 660,
+        "perceptual_hash": "12316df90f34869b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 38
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 680,
+        "perceptual_hash": "52316cf90f35069b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 700,
+        "perceptual_hash": "52306ce95f35069b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 720,
+        "perceptual_hash": "12316de91f35069b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 8
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 740,
+        "perceptual_hash": "1a306de91f30969b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 8
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 760,
+        "perceptual_hash": "12326deb1f30861f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 780,
+        "perceptual_hash": "13226deb0f30961f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 800,
+        "perceptual_hash": "13326de90f30961f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 820,
+        "perceptual_hash": "12326de90f70869f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 119
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 840,
+        "perceptual_hash": "1a306de91f70869d",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 860,
+        "perceptual_hash": "1a326de91f708699",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 880,
+        "perceptual_hash": "12326deb0f708697",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 8
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 900,
+        "perceptual_hash": "12326deb0d72169b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 6
+      },
+      {
+        "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+        "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+        "frame_index": 920,
+        "perceptual_hash": "12b26c6f1974269b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 40,
+        "perceptual_hash": "52286ceb4975928f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 60,
+        "perceptual_hash": "162865eb5875928f",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 55
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 80,
+        "perceptual_hash": "52a86dcb4971968d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 100,
+        "perceptual_hash": "123b6dfb4930960d",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 96
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 120,
+        "perceptual_hash": "523b6dfb4830960d",
+        "min_distance_bits": 24,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 37
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 140,
+        "perceptual_hash": "12386deb4a3d9689",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 160,
+        "perceptual_hash": "52306ded5a25921f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 180,
+        "perceptual_hash": "12256dfb4925921f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 96
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 200,
+        "perceptual_hash": "523c6cf95924921f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 220,
+        "perceptual_hash": "52346ce94a3c968f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 86
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 240,
+        "perceptual_hash": "523864ff4b649a0d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 86
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 260,
+        "perceptual_hash": "52306dfa4b75920d",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 280,
+        "perceptual_hash": "52306cfa4b75924d",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 300,
+        "perceptual_hash": "52a864fb4b64928f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 320,
+        "perceptual_hash": "52246dbb5b35820f",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 340,
+        "perceptual_hash": "13306dd90976938f",
+        "min_distance_bits": 14,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 7
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 360,
+        "perceptual_hash": "52396ccb0a74369b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 380,
+        "perceptual_hash": "123365f90b25b29b",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 47
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 400,
+        "perceptual_hash": "127965f84b34b21b",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 38
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 420,
+        "perceptual_hash": "127165f90b25b29b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 47
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 440,
+        "perceptual_hash": "123964fd1b15ba98",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 47
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 460,
+        "perceptual_hash": "13346cf913249eb3",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 480,
+        "perceptual_hash": "52246dfb0670968f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 500,
+        "perceptual_hash": "122c6ceb1f30d21f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 520,
+        "perceptual_hash": "12276ceb1d30d21f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 540,
+        "perceptual_hash": "12266ceb1d30da1f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 34
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 560,
+        "perceptual_hash": "52246deb1e309a8f",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-mimic-reappearance",
+        "nearest_clip_frame": 4
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 580,
+        "perceptual_hash": "12346de91234cf9b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 103
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 600,
+        "perceptual_hash": "13346cf903349eb3",
+        "min_distance_bits": 22,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 95
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 620,
+        "perceptual_hash": "1a316cf9133416bb",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 640,
+        "perceptual_hash": "52316dca1f3506da",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 660,
+        "perceptual_hash": "52316ceb1f14269b",
+        "min_distance_bits": 16,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 680,
+        "perceptual_hash": "52316ce91f3506da",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 700,
+        "perceptual_hash": "1a306deb132896f9",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 56
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 720,
+        "perceptual_hash": "1a366de80f30865f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 118
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 740,
+        "perceptual_hash": "53326de90f30861f",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 760,
+        "perceptual_hash": "532a6ceb0f30865d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 780,
+        "perceptual_hash": "5a326de90f30869d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-reef-exit",
+        "nearest_clip_frame": 43
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 800,
+        "perceptual_hash": "1a306de91d78869d",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 2
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 820,
+        "perceptual_hash": "1b326ced1178869d",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 0
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 840,
+        "perceptual_hash": "1a326dea0f708697",
+        "min_distance_bits": 18,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      },
+      {
+        "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+        "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+        "frame_index": 860,
+        "perceptual_hash": "12326cff0934569b",
+        "min_distance_bits": 20,
+        "nearest_clip": "field-v1-brooding-aggregation",
+        "nearest_clip_frame": 1
+      }
+    ]
+  },
+  "reserved_groups": {
+    "commons-an-octopus-is-visiting-00384-49520": "val",
+    "commons-kora27-red-sea": "val",
+    "commons-mimic-octopus-video": "val",
+    "commons-noaa-wk215-deep-sea-octopuses": "test",
+    "commons-octopus-vulgaris-5919": "val",
+    "figshare-34021392": "test"
+  },
+  "groups": [
+    {
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "source_id": "commons-misc-octopus-clips",
+      "camera_mode": "moving",
+      "media_types": [
+        "video"
+      ],
+      "assets": [
+        "atlantic-white-spotted-octopus-vember-2026"
+      ],
+      "prepared_positive_frames": 18
+    },
+    {
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "source_id": "commons-misc-octopus-clips",
+      "camera_mode": "moving",
+      "media_types": [
+        "video"
+      ],
+      "assets": [
+        "caribbean-dwarf-octopus-260622"
+      ],
+      "prepared_positive_frames": 30
+    },
+    {
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "source_id": "commons-noaa-deep-sea",
+      "camera_mode": "stabilised",
+      "media_types": [
+        "video"
+      ],
+      "assets": [
+        "flapjack-octopus-seafloor"
+      ],
+      "prepared_positive_frames": 23
+    },
+    {
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "source_id": "commons-noaa-deep-sea",
+      "camera_mode": "static",
+      "media_types": [
+        "video"
+      ],
+      "assets": [
+        "new-octopus-species-2016-hohonu-deep-waters"
+      ],
+      "prepared_positive_frames": 43
+    },
+    {
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "source_id": "commons-noaa-deep-sea",
+      "camera_mode": "static",
+      "media_types": [
+        "video"
+      ],
+      "assets": [
+        "very-deep-ghostlike-incirrate-o--moana-2016"
+      ],
+      "prepared_positive_frames": 42
+    },
+    {
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "camera_mode": "moving",
+      "media_types": [
+        "video"
+      ],
+      "assets": [
+        "figshare-1558261-beh-3313-supp-ary-video-2"
+      ],
+      "prepared_positive_frames": 31
+    },
+    {
+      "recording_group_id": "inat-allyvumbaca-2021-01-17",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-311630583"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-andypearce-2013-09-11",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-48520280"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-cama6060-2025-08-14",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-313290130"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-charlieb33-2020-06-28",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-51249418"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-cr1970-2024-08-04",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-260884370"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-donalddavesne-2023-04-08",
+      "source_id": "inat-octopoda-cc-by",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-154460470"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-ja-fields-2026-11-28",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-417608438"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-lanasweet-2024-01-26",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-206364082"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-laspinne-2026-05-17",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-363789197"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-leftcoaster-2025-02-06",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-261082790"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-nijntje51-2021-11-24",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-103247756"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-paulleitner-2025-02-20",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-365337477"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-quercus-lewis-2024-04-19",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-208410117"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-underwaterpat-2026-11-23",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-417127924"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-virginiamcalister-2026-05-19",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-363541887"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-vmoser-2025-07-18",
+      "source_id": "inat-octopoda-cc-by",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-313658372"
+      ],
+      "prepared_positive_frames": 1
+    },
+    {
+      "recording_group_id": "inat-zimmwisdom-2026-05-18",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "camera_mode": "static",
+      "media_types": [
+        "image"
+      ],
+      "assets": [
+        "inat-363751729"
+      ],
+      "prepared_positive_frames": 1
+    }
+  ],
+  "counts": {
+    "recording_groups": 23,
+    "assets": 23,
+    "reviewed_frames": 238,
+    "admitted_frames": 204,
+    "admitted_boxes": 204,
+    "abstained_frames": 24,
+    "negative_frames": 10,
+    "static_camera_groups": 19,
+    "video_groups": 6,
+    "still_groups": 17
+  },
+  "frames": [
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000000.jpg",
+      "boxes": [
+        [
+          535.0,
+          370.0,
+          1310.0,
+          805.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 20,
+      "timestamp_s": 0.667,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000020.jpg",
+      "boxes": [
+        [
+          535.0,
+          363.0,
+          1304.0,
+          794.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 41,
+      "timestamp_s": 1.367,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000041.jpg",
+      "boxes": [
+        [
+          535.0,
+          356.0,
+          1298.0,
+          783.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 62,
+      "timestamp_s": 2.067,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000062.jpg",
+      "boxes": [
+        [
+          535.0,
+          349.0,
+          1292.0,
+          772.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 83,
+      "timestamp_s": 2.767,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000083.jpg",
+      "boxes": [
+        [
+          535.0,
+          341.0,
+          1286.0,
+          761.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 104,
+      "timestamp_s": 3.467,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000104.jpg",
+      "boxes": [
+        [
+          535.0,
+          334.0,
+          1280.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 125,
+      "timestamp_s": 4.167,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000125.jpg",
+      "boxes": [
+        [
+          535.0,
+          327.0,
+          1273.0,
+          739.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 146,
+      "timestamp_s": 4.867,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000146.jpg",
+      "boxes": [
+        [
+          535.0,
+          320.0,
+          1267.0,
+          727.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 167,
+      "timestamp_s": 5.567,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000167.jpg",
+      "boxes": [
+        [
+          535.0,
+          312.0,
+          1261.0,
+          716.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 188,
+      "timestamp_s": 6.267,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000188.jpg",
+      "boxes": [
+        [
+          535.0,
+          305.0,
+          1255.0,
+          705.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 209,
+      "timestamp_s": 6.967,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000209.jpg",
+      "boxes": [
+        [
+          472.0,
+          375.0,
+          1165.0,
+          768.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 230,
+      "timestamp_s": 7.667,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000230.jpg",
+      "boxes": [
+        [
+          408.0,
+          445.0,
+          1075.0,
+          832.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 251,
+      "timestamp_s": 8.367,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000251.jpg",
+      "boxes": [
+        [
+          345.0,
+          515.0,
+          985.0,
+          895.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 272,
+      "timestamp_s": 9.067,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000272.jpg",
+      "boxes": [
+        [
+          396.0,
+          479.0,
+          1010.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 293,
+      "timestamp_s": 9.767,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000293.jpg",
+      "boxes": [
+        [
+          447.0,
+          443.0,
+          1035.0,
+          835.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 314,
+      "timestamp_s": 10.467,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000314.jpg",
+      "boxes": [
+        [
+          498.0,
+          407.0,
+          1060.0,
+          805.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 335,
+      "timestamp_s": 11.167,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000335.jpg",
+      "boxes": [
+        [
+          549.0,
+          371.0,
+          1085.0,
+          775.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "atlantic-white-spotted-octopus-vember-2026",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "frame_index": 356,
+      "timestamp_s": 11.867,
+      "path": "images/train/atlantic-white-spotted-octopus-vember-2026-00000356.jpg",
+      "boxes": [
+        [
+          600.0,
+          335.0,
+          1110.0,
+          745.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 0,
+      "timestamp_s": 0.39563333333333334,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000000.jpg",
+      "boxes": [
+        [
+          660.0,
+          425.0,
+          1100.0,
+          675.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 20,
+      "timestamp_s": 1.0629666666666666,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000020.jpg",
+      "boxes": [
+        [
+          665.0,
+          429.0,
+          1095.0,
+          677.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 40,
+      "timestamp_s": 1.7303,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000040.jpg",
+      "boxes": [
+        [
+          670.0,
+          432.0,
+          1090.0,
+          679.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 60,
+      "timestamp_s": 2.3976333333333333,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000060.jpg",
+      "boxes": [
+        [
+          675.0,
+          436.0,
+          1085.0,
+          681.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 80,
+      "timestamp_s": 3.064966666666667,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000080.jpg",
+      "boxes": [
+        [
+          680.0,
+          440.0,
+          1080.0,
+          683.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 100,
+      "timestamp_s": 3.7323,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000100.jpg",
+      "boxes": [
+        [
+          685.0,
+          444.0,
+          1075.0,
+          685.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 120,
+      "timestamp_s": 4.399633333333333,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000120.jpg",
+      "boxes": [
+        [
+          690.0,
+          448.0,
+          1070.0,
+          688.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 140,
+      "timestamp_s": 5.066966666666667,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000140.jpg",
+      "boxes": [
+        [
+          695.0,
+          451.0,
+          1065.0,
+          690.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 160,
+      "timestamp_s": 5.7343,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000160.jpg",
+      "boxes": [
+        [
+          700.0,
+          455.0,
+          1060.0,
+          692.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 180,
+      "timestamp_s": 6.401633333333334,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000180.jpg",
+      "boxes": [
+        [
+          705.0,
+          459.0,
+          1055.0,
+          694.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 200,
+      "timestamp_s": 7.068966666666666,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000200.jpg",
+      "boxes": [
+        [
+          710.0,
+          462.0,
+          1050.0,
+          696.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 220,
+      "timestamp_s": 7.7363,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000220.jpg",
+      "boxes": [
+        [
+          715.0,
+          466.0,
+          1045.0,
+          698.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 240,
+      "timestamp_s": 8.403633333333334,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000240.jpg",
+      "boxes": [
+        [
+          720.0,
+          470.0,
+          1040.0,
+          700.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 260,
+      "timestamp_s": 9.070966666666667,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000260.jpg",
+      "boxes": [
+        [
+          714.0,
+          467.0,
+          1042.0,
+          702.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 280,
+      "timestamp_s": 9.7383,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000280.jpg",
+      "boxes": [
+        [
+          708.0,
+          464.0,
+          1045.0,
+          703.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 300,
+      "timestamp_s": 10.405633333333334,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000300.jpg",
+      "boxes": [
+        [
+          702.0,
+          461.0,
+          1048.0,
+          705.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 320,
+      "timestamp_s": 11.072966666666666,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000320.jpg",
+      "boxes": [
+        [
+          697.0,
+          458.0,
+          1050.0,
+          707.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 340,
+      "timestamp_s": 11.7403,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000340.jpg",
+      "boxes": [
+        [
+          691.0,
+          455.0,
+          1052.0,
+          708.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 360,
+      "timestamp_s": 12.407633333333333,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000360.jpg",
+      "boxes": [
+        [
+          685.0,
+          452.0,
+          1055.0,
+          710.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 380,
+      "timestamp_s": 13.074966666666667,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000380.jpg",
+      "boxes": [
+        [
+          679.0,
+          450.0,
+          1058.0,
+          712.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 400,
+      "timestamp_s": 13.7423,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000400.jpg",
+      "boxes": [
+        [
+          673.0,
+          447.0,
+          1060.0,
+          713.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 420,
+      "timestamp_s": 14.409633333333334,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000420.jpg",
+      "boxes": [
+        [
+          668.0,
+          444.0,
+          1062.0,
+          715.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 440,
+      "timestamp_s": 15.076966666666667,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000440.jpg",
+      "boxes": [
+        [
+          662.0,
+          441.0,
+          1065.0,
+          717.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 460,
+      "timestamp_s": 15.7443,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000460.jpg",
+      "boxes": [
+        [
+          656.0,
+          438.0,
+          1068.0,
+          718.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 480,
+      "timestamp_s": 16.411633333333334,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000480.jpg",
+      "boxes": [
+        [
+          650.0,
+          435.0,
+          1070.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 500,
+      "timestamp_s": 17.078966666666666,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000500.jpg",
+      "boxes": [
+        [
+          666.0,
+          401.0,
+          1076.0,
+          716.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 520,
+      "timestamp_s": 17.7463,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000520.jpg",
+      "boxes": [
+        [
+          682.0,
+          367.0,
+          1082.0,
+          712.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 540,
+      "timestamp_s": 18.413633333333333,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000540.jpg",
+      "boxes": [
+        [
+          698.0,
+          333.0,
+          1088.0,
+          708.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 560,
+      "timestamp_s": 19.080966666666665,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000560.jpg",
+      "boxes": [
+        [
+          714.0,
+          299.0,
+          1094.0,
+          704.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "caribbean-dwarf-octopus-260622",
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "frame_index": 580,
+      "timestamp_s": 19.7483,
+      "path": "images/train/caribbean-dwarf-octopus-260622-00000580.jpg",
+      "boxes": [
+        [
+          730.0,
+          265.0,
+          1100.0,
+          700.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 480,
+      "timestamp_s": 141040.599,
+      "path": "images/train/flapjack-octopus-seafloor-00000480.jpg",
+      "boxes": [
+        [
+          250.0,
+          15.0,
+          1261.0,
+          711.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 500,
+      "timestamp_s": 141041.267,
+      "path": "images/train/flapjack-octopus-seafloor-00000500.jpg",
+      "boxes": [
+        [
+          250.0,
+          5.0,
+          1261.0,
+          710.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 520,
+      "timestamp_s": 141041.934,
+      "path": "images/train/flapjack-octopus-seafloor-00000520.jpg",
+      "boxes": [
+        [
+          239.0,
+          11.0,
+          1258.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 540,
+      "timestamp_s": 141042.601,
+      "path": "images/train/flapjack-octopus-seafloor-00000540.jpg",
+      "boxes": [
+        [
+          234.0,
+          11.0,
+          1250.0,
+          716.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1020,
+      "timestamp_s": 141058.617,
+      "path": "images/train/flapjack-octopus-seafloor-00001020.jpg",
+      "boxes": [
+        [
+          78.0,
+          126.0,
+          874.0,
+          619.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1040,
+      "timestamp_s": 141059.285,
+      "path": "images/train/flapjack-octopus-seafloor-00001040.jpg",
+      "boxes": [
+        [
+          108.0,
+          150.0,
+          867.0,
+          647.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1060,
+      "timestamp_s": 141059.952,
+      "path": "images/train/flapjack-octopus-seafloor-00001060.jpg",
+      "boxes": [
+        [
+          103.0,
+          176.0,
+          861.0,
+          662.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1080,
+      "timestamp_s": 141060.619,
+      "path": "images/train/flapjack-octopus-seafloor-00001080.jpg",
+      "boxes": [
+        [
+          82.0,
+          174.0,
+          859.0,
+          636.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1100,
+      "timestamp_s": 141061.287,
+      "path": "images/train/flapjack-octopus-seafloor-00001100.jpg",
+      "boxes": [
+        [
+          92.0,
+          150.0,
+          882.0,
+          592.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1120,
+      "timestamp_s": 141061.954,
+      "path": "images/train/flapjack-octopus-seafloor-00001120.jpg",
+      "boxes": [
+        [
+          110.0,
+          155.0,
+          922.0,
+          555.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1140,
+      "timestamp_s": 141062.621,
+      "path": "images/train/flapjack-octopus-seafloor-00001140.jpg",
+      "boxes": [
+        [
+          121.0,
+          161.0,
+          954.0,
+          564.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1160,
+      "timestamp_s": 141063.289,
+      "path": "images/train/flapjack-octopus-seafloor-00001160.jpg",
+      "boxes": [
+        [
+          91.0,
+          182.0,
+          931.0,
+          588.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1180,
+      "timestamp_s": 141063.956,
+      "path": "images/train/flapjack-octopus-seafloor-00001180.jpg",
+      "boxes": [
+        [
+          110.0,
+          188.0,
+          889.0,
+          638.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1200,
+      "timestamp_s": 141064.623,
+      "path": "images/train/flapjack-octopus-seafloor-00001200.jpg",
+      "boxes": [
+        [
+          111.0,
+          183.0,
+          829.0,
+          674.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1220,
+      "timestamp_s": 141065.291,
+      "path": "images/train/flapjack-octopus-seafloor-00001220.jpg",
+      "boxes": [
+        [
+          50.0,
+          157.0,
+          770.0,
+          658.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1240,
+      "timestamp_s": 141065.958,
+      "path": "images/train/flapjack-octopus-seafloor-00001240.jpg",
+      "boxes": [
+        [
+          75.0,
+          131.0,
+          764.0,
+          629.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1260,
+      "timestamp_s": 141066.625,
+      "path": "images/train/flapjack-octopus-seafloor-00001260.jpg",
+      "boxes": [
+        [
+          166.0,
+          124.0,
+          795.0,
+          613.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1280,
+      "timestamp_s": 141067.293,
+      "path": "images/train/flapjack-octopus-seafloor-00001280.jpg",
+      "boxes": [
+        [
+          228.0,
+          113.0,
+          817.0,
+          579.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1300,
+      "timestamp_s": 141067.96,
+      "path": "images/train/flapjack-octopus-seafloor-00001300.jpg",
+      "boxes": [
+        [
+          260.0,
+          115.0,
+          815.0,
+          558.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1320,
+      "timestamp_s": 141068.627,
+      "path": "images/train/flapjack-octopus-seafloor-00001320.jpg",
+      "boxes": [
+        [
+          249.0,
+          111.0,
+          815.0,
+          538.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1340,
+      "timestamp_s": 141069.295,
+      "path": "images/train/flapjack-octopus-seafloor-00001340.jpg",
+      "boxes": [
+        [
+          242.0,
+          111.0,
+          823.0,
+          524.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1360,
+      "timestamp_s": 141069.962,
+      "path": "images/train/flapjack-octopus-seafloor-00001360.jpg",
+      "boxes": [
+        [
+          261.0,
+          103.0,
+          861.0,
+          513.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "frame_index": 1380,
+      "timestamp_s": 141070.629,
+      "path": "images/train/flapjack-octopus-seafloor-00001380.jpg",
+      "boxes": [
+        [
+          274.0,
+          106.0,
+          897.0,
+          521.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 80,
+      "timestamp_s": 2.672,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000080.jpg",
+      "boxes": [
+        [
+          267.0,
+          77.0,
+          531.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 100,
+      "timestamp_s": 3.34,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000100.jpg",
+      "boxes": [
+        [
+          261.0,
+          161.0,
+          529.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 120,
+      "timestamp_s": 4.007,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000120.jpg",
+      "boxes": [
+        [
+          261.0,
+          160.0,
+          526.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 140,
+      "timestamp_s": 4.674,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000140.jpg",
+      "boxes": [
+        [
+          260.0,
+          156.0,
+          528.0,
+          280.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 160,
+      "timestamp_s": 5.342,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000160.jpg",
+      "boxes": [
+        [
+          261.0,
+          152.0,
+          528.0,
+          280.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 180,
+      "timestamp_s": 6.009,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000180.jpg",
+      "boxes": [
+        [
+          261.0,
+          153.0,
+          528.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 200,
+      "timestamp_s": 6.676,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000200.jpg",
+      "boxes": [
+        [
+          257.0,
+          152.0,
+          531.0,
+          282.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 220,
+      "timestamp_s": 7.344,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000220.jpg",
+      "boxes": [
+        [
+          258.0,
+          140.0,
+          530.0,
+          283.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 240,
+      "timestamp_s": 8.011,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000240.jpg",
+      "boxes": [
+        [
+          258.0,
+          82.0,
+          530.0,
+          282.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 260,
+      "timestamp_s": 8.678,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000260.jpg",
+      "boxes": [
+        [
+          254.0,
+          86.0,
+          530.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 280,
+      "timestamp_s": 9.346,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000280.jpg",
+      "boxes": [
+        [
+          254.0,
+          156.0,
+          529.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 300,
+      "timestamp_s": 10.013,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000300.jpg",
+      "boxes": [
+        [
+          256.0,
+          78.0,
+          530.0,
+          280.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 320,
+      "timestamp_s": 10.68,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000320.jpg",
+      "boxes": [
+        [
+          248.0,
+          79.0,
+          532.0,
+          281.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 340,
+      "timestamp_s": 11.348,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000340.jpg",
+      "boxes": [
+        [
+          251.0,
+          78.0,
+          533.0,
+          282.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 360,
+      "timestamp_s": 12.015,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000360.jpg",
+      "boxes": [
+        [
+          251.0,
+          79.0,
+          533.0,
+          284.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 380,
+      "timestamp_s": 12.682,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000380.jpg",
+      "boxes": [
+        [
+          254.0,
+          81.0,
+          535.0,
+          286.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 400,
+      "timestamp_s": 13.35,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000400.jpg",
+      "boxes": [
+        [
+          257.0,
+          84.0,
+          535.0,
+          287.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 420,
+      "timestamp_s": 14.017,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000420.jpg",
+      "boxes": [
+        [
+          267.0,
+          158.0,
+          537.0,
+          286.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 440,
+      "timestamp_s": 14.684,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000440.jpg",
+      "boxes": [
+        [
+          262.0,
+          83.0,
+          537.0,
+          286.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 460,
+      "timestamp_s": 15.352,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000460.jpg",
+      "boxes": [
+        [
+          268.0,
+          159.0,
+          537.0,
+          286.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 480,
+      "timestamp_s": 16.019,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000480.jpg",
+      "boxes": [
+        [
+          262.0,
+          88.0,
+          540.0,
+          287.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 500,
+      "timestamp_s": 16.686,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000500.jpg",
+      "boxes": [
+        [
+          259.0,
+          89.0,
+          543.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 520,
+      "timestamp_s": 17.354,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000520.jpg",
+      "boxes": [
+        [
+          263.0,
+          120.0,
+          545.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 540,
+      "timestamp_s": 18.021,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000540.jpg",
+      "boxes": [
+        [
+          271.0,
+          87.0,
+          540.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 560,
+      "timestamp_s": 18.688,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000560.jpg",
+      "boxes": [
+        [
+          262.0,
+          87.0,
+          532.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 580,
+      "timestamp_s": 19.356,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000580.jpg",
+      "boxes": [
+        [
+          270.0,
+          87.0,
+          523.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 600,
+      "timestamp_s": 20.023,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000600.jpg",
+      "boxes": [
+        [
+          264.0,
+          86.0,
+          521.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 620,
+      "timestamp_s": 20.69,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000620.jpg",
+      "boxes": [
+        [
+          262.0,
+          84.0,
+          521.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 640,
+      "timestamp_s": 21.358,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000640.jpg",
+      "boxes": [
+        [
+          267.0,
+          103.0,
+          520.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 660,
+      "timestamp_s": 22.025,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000660.jpg",
+      "boxes": [
+        [
+          256.0,
+          102.0,
+          523.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 680,
+      "timestamp_s": 22.692,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000680.jpg",
+      "boxes": [
+        [
+          259.0,
+          100.0,
+          518.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 700,
+      "timestamp_s": 23.36,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000700.jpg",
+      "boxes": [
+        [
+          248.0,
+          98.0,
+          518.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 720,
+      "timestamp_s": 24.027,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000720.jpg",
+      "boxes": [
+        [
+          248.0,
+          75.0,
+          517.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 740,
+      "timestamp_s": 24.694,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000740.jpg",
+      "boxes": [
+        [
+          250.0,
+          74.0,
+          517.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 760,
+      "timestamp_s": 25.362,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000760.jpg",
+      "boxes": [
+        [
+          256.0,
+          99.0,
+          517.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 780,
+      "timestamp_s": 26.029,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000780.jpg",
+      "boxes": [
+        [
+          264.0,
+          163.0,
+          518.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 800,
+      "timestamp_s": 26.696,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000800.jpg",
+      "boxes": [
+        [
+          264.0,
+          72.0,
+          518.0,
+          289.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 820,
+      "timestamp_s": 27.364,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000820.jpg",
+      "boxes": [
+        [
+          263.0,
+          72.0,
+          521.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 840,
+      "timestamp_s": 28.031,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000840.jpg",
+      "boxes": [
+        [
+          250.0,
+          71.0,
+          540.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 860,
+      "timestamp_s": 28.698,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000860.jpg",
+      "boxes": [
+        [
+          253.0,
+          93.0,
+          544.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 880,
+      "timestamp_s": 29.366,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000880.jpg",
+      "boxes": [
+        [
+          255.0,
+          92.0,
+          536.0,
+          288.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 900,
+      "timestamp_s": 30.033,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000900.jpg",
+      "boxes": [
+        [
+          253.0,
+          64.0,
+          558.0,
+          291.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "frame_index": 920,
+      "timestamp_s": 30.7,
+      "path": "images/train/new-octopus-species-2016-hohonu-deep-waters-00000920.jpg",
+      "boxes": [
+        [
+          249.0,
+          81.0,
+          586.0,
+          297.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 40,
+      "timestamp_s": 1.338,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000040.jpg",
+      "boxes": [
+        [
+          832.0,
+          239.0,
+          1565.0,
+          812.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 60,
+      "timestamp_s": 2.005,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000060.jpg",
+      "boxes": [
+        [
+          726.0,
+          455.0,
+          1597.0,
+          819.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 80,
+      "timestamp_s": 2.672,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000080.jpg",
+      "boxes": [
+        [
+          811.0,
+          452.0,
+          1592.0,
+          817.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 100,
+      "timestamp_s": 3.34,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000100.jpg",
+      "boxes": [
+        [
+          807.0,
+          457.0,
+          1572.0,
+          814.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 120,
+      "timestamp_s": 4.007,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000120.jpg",
+      "boxes": [
+        [
+          806.0,
+          456.0,
+          1562.0,
+          815.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 140,
+      "timestamp_s": 4.674,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000140.jpg",
+      "boxes": [
+        [
+          746.0,
+          458.0,
+          1561.0,
+          817.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 160,
+      "timestamp_s": 5.342,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000160.jpg",
+      "boxes": [
+        [
+          760.0,
+          255.0,
+          1630.0,
+          817.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 180,
+      "timestamp_s": 6.009,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000180.jpg",
+      "boxes": [
+        [
+          722.0,
+          255.0,
+          1558.0,
+          820.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 200,
+      "timestamp_s": 6.676,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000200.jpg",
+      "boxes": [
+        [
+          729.0,
+          259.0,
+          1557.0,
+          821.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 220,
+      "timestamp_s": 7.344,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000220.jpg",
+      "boxes": [
+        [
+          732.0,
+          412.0,
+          1560.0,
+          816.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 240,
+      "timestamp_s": 8.011,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000240.jpg",
+      "boxes": [
+        [
+          735.0,
+          393.0,
+          1554.0,
+          812.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 260,
+      "timestamp_s": 8.678,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000260.jpg",
+      "boxes": [
+        [
+          794.0,
+          418.0,
+          1556.0,
+          811.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 280,
+      "timestamp_s": 9.346,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000280.jpg",
+      "boxes": [
+        [
+          766.0,
+          266.0,
+          1566.0,
+          811.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 300,
+      "timestamp_s": 10.013,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000300.jpg",
+      "boxes": [
+        [
+          767.0,
+          371.0,
+          1570.0,
+          816.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 320,
+      "timestamp_s": 10.68,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000320.jpg",
+      "boxes": [
+        [
+          772.0,
+          273.0,
+          1566.0,
+          828.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 340,
+      "timestamp_s": 11.348,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000340.jpg",
+      "boxes": [
+        [
+          791.0,
+          274.0,
+          1577.0,
+          822.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 360,
+      "timestamp_s": 12.015,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000360.jpg",
+      "boxes": [
+        [
+          791.0,
+          282.0,
+          1580.0,
+          830.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 380,
+      "timestamp_s": 12.682,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000380.jpg",
+      "boxes": [
+        [
+          820.0,
+          281.0,
+          1586.0,
+          829.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 400,
+      "timestamp_s": 13.35,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000400.jpg",
+      "boxes": [
+        [
+          834.0,
+          279.0,
+          1588.0,
+          827.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 420,
+      "timestamp_s": 14.017,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000420.jpg",
+      "boxes": [
+        [
+          779.0,
+          280.0,
+          1585.0,
+          829.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 440,
+      "timestamp_s": 14.684,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000440.jpg",
+      "boxes": [
+        [
+          801.0,
+          277.0,
+          1622.0,
+          831.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 460,
+      "timestamp_s": 15.352,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000460.jpg",
+      "boxes": [
+        [
+          792.0,
+          278.0,
+          1601.0,
+          834.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 480,
+      "timestamp_s": 16.019,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000480.jpg",
+      "boxes": [
+        [
+          776.0,
+          291.0,
+          1612.0,
+          833.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 500,
+      "timestamp_s": 16.686,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000500.jpg",
+      "boxes": [
+        [
+          769.0,
+          286.0,
+          1603.0,
+          835.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 520,
+      "timestamp_s": 17.354,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000520.jpg",
+      "boxes": [
+        [
+          743.0,
+          289.0,
+          1579.0,
+          837.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 540,
+      "timestamp_s": 18.021,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000540.jpg",
+      "boxes": [
+        [
+          738.0,
+          288.0,
+          1554.0,
+          837.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 560,
+      "timestamp_s": 18.688,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000560.jpg",
+      "boxes": [
+        [
+          735.0,
+          284.0,
+          1532.0,
+          835.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 580,
+      "timestamp_s": 19.356,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000580.jpg",
+      "boxes": [
+        [
+          759.0,
+          280.0,
+          1530.0,
+          846.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 600,
+      "timestamp_s": 20.023,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000600.jpg",
+      "boxes": [
+        [
+          761.0,
+          274.0,
+          1529.0,
+          845.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 620,
+      "timestamp_s": 20.69,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000620.jpg",
+      "boxes": [
+        [
+          772.0,
+          268.0,
+          1538.0,
+          835.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 640,
+      "timestamp_s": 21.358,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000640.jpg",
+      "boxes": [
+        [
+          783.0,
+          272.0,
+          1528.0,
+          829.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 660,
+      "timestamp_s": 22.025,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000660.jpg",
+      "boxes": [
+        [
+          778.0,
+          258.0,
+          1521.0,
+          832.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 680,
+      "timestamp_s": 22.692,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000680.jpg",
+      "boxes": [
+        [
+          762.0,
+          251.0,
+          1519.0,
+          829.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 700,
+      "timestamp_s": 23.36,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000700.jpg",
+      "boxes": [
+        [
+          785.0,
+          250.0,
+          1519.0,
+          837.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 720,
+      "timestamp_s": 24.027,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000720.jpg",
+      "boxes": [
+        [
+          770.0,
+          253.0,
+          1530.0,
+          834.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 740,
+      "timestamp_s": 24.694,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000740.jpg",
+      "boxes": [
+        [
+          780.0,
+          251.0,
+          1521.0,
+          835.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 760,
+      "timestamp_s": 25.362,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000760.jpg",
+      "boxes": [
+        [
+          783.0,
+          243.0,
+          1521.0,
+          839.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 780,
+      "timestamp_s": 26.029,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000780.jpg",
+      "boxes": [
+        [
+          786.0,
+          247.0,
+          1539.0,
+          838.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 800,
+      "timestamp_s": 26.696,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000800.jpg",
+      "boxes": [
+        [
+          776.0,
+          235.0,
+          1629.0,
+          835.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 820,
+      "timestamp_s": 27.364,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000820.jpg",
+      "boxes": [
+        [
+          775.0,
+          231.0,
+          1642.0,
+          844.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 840,
+      "timestamp_s": 28.031,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000840.jpg",
+      "boxes": [
+        [
+          751.0,
+          229.0,
+          1601.0,
+          837.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "frame_index": 860,
+      "timestamp_s": 28.698,
+      "path": "images/train/very-deep-ghostlike-incirrate-o--moana-2016-00000860.jpg",
+      "boxes": [
+        [
+          726.0,
+          220.0,
+          1659.0,
+          842.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000000.jpg",
+      "boxes": [
+        [
+          0.0,
+          15.0,
+          625.0,
+          345.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 17,
+      "timestamp_s": 0.68,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000017.jpg",
+      "boxes": [
+        [
+          0.0,
+          15.0,
+          626.0,
+          346.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 34,
+      "timestamp_s": 1.36,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000034.jpg",
+      "boxes": [
+        [
+          1.0,
+          16.0,
+          626.0,
+          346.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 51,
+      "timestamp_s": 2.04,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000051.jpg",
+      "boxes": [
+        [
+          1.0,
+          16.0,
+          627.0,
+          347.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 68,
+      "timestamp_s": 2.72,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000068.jpg",
+      "boxes": [
+        [
+          1.0,
+          16.0,
+          628.0,
+          348.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 85,
+      "timestamp_s": 3.4,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000085.jpg",
+      "boxes": [
+        [
+          2.0,
+          17.0,
+          628.0,
+          348.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 102,
+      "timestamp_s": 4.08,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000102.jpg",
+      "boxes": [
+        [
+          2.0,
+          17.0,
+          629.0,
+          349.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 119,
+      "timestamp_s": 4.76,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000119.jpg",
+      "boxes": [
+        [
+          2.0,
+          17.0,
+          630.0,
+          350.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 136,
+      "timestamp_s": 5.44,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000136.jpg",
+      "boxes": [
+        [
+          3.0,
+          18.0,
+          630.0,
+          350.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 153,
+      "timestamp_s": 6.12,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000153.jpg",
+      "boxes": [
+        [
+          3.0,
+          18.0,
+          631.0,
+          351.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 170,
+      "timestamp_s": 6.8,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000170.jpg",
+      "boxes": [
+        [
+          3.0,
+          18.0,
+          632.0,
+          352.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 187,
+      "timestamp_s": 7.48,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000187.jpg",
+      "boxes": [
+        [
+          4.0,
+          19.0,
+          632.0,
+          352.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 204,
+      "timestamp_s": 8.16,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000204.jpg",
+      "boxes": [
+        [
+          4.0,
+          19.0,
+          633.0,
+          353.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 221,
+      "timestamp_s": 8.84,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000221.jpg",
+      "boxes": [
+        [
+          4.0,
+          19.0,
+          634.0,
+          354.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 238,
+      "timestamp_s": 9.52,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000238.jpg",
+      "boxes": [
+        [
+          5.0,
+          20.0,
+          634.0,
+          354.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 255,
+      "timestamp_s": 10.2,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000255.jpg",
+      "boxes": [
+        [
+          5.0,
+          20.0,
+          635.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 272,
+      "timestamp_s": 10.88,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000272.jpg",
+      "boxes": [
+        [
+          5.0,
+          30.0,
+          631.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 289,
+      "timestamp_s": 11.56,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000289.jpg",
+      "boxes": [
+        [
+          5.0,
+          40.0,
+          626.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 306,
+      "timestamp_s": 12.24,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000306.jpg",
+      "boxes": [
+        [
+          5.0,
+          50.0,
+          622.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 323,
+      "timestamp_s": 12.92,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000323.jpg",
+      "boxes": [
+        [
+          5.0,
+          60.0,
+          618.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 340,
+      "timestamp_s": 13.6,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000340.jpg",
+      "boxes": [
+        [
+          5.0,
+          70.0,
+          613.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 357,
+      "timestamp_s": 14.28,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000357.jpg",
+      "boxes": [
+        [
+          5.0,
+          80.0,
+          609.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 374,
+      "timestamp_s": 14.96,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000374.jpg",
+      "boxes": [
+        [
+          5.0,
+          90.0,
+          604.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 391,
+      "timestamp_s": 15.64,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000391.jpg",
+      "boxes": [
+        [
+          5.0,
+          100.0,
+          600.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 408,
+      "timestamp_s": 16.32,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000408.jpg",
+      "boxes": [
+        [
+          8.0,
+          101.0,
+          594.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 425,
+      "timestamp_s": 17.0,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000425.jpg",
+      "boxes": [
+        [
+          11.0,
+          101.0,
+          589.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 442,
+      "timestamp_s": 17.68,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000442.jpg",
+      "boxes": [
+        [
+          14.0,
+          102.0,
+          583.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 459,
+      "timestamp_s": 18.36,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000459.jpg",
+      "boxes": [
+        [
+          16.0,
+          103.0,
+          577.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 476,
+      "timestamp_s": 19.04,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000476.jpg",
+      "boxes": [
+        [
+          19.0,
+          104.0,
+          571.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 493,
+      "timestamp_s": 19.72,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000493.jpg",
+      "boxes": [
+        [
+          22.0,
+          104.0,
+          566.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 510,
+      "timestamp_s": 20.4,
+      "path": "images/train/figshare-1558261-beh-3313-supp-ary-video-2-00000510.jpg",
+      "boxes": [
+        [
+          25.0,
+          105.0,
+          560.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-311630583",
+      "recording_group_id": "inat-allyvumbaca-2021-01-17",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-311630583-00000000.jpg",
+      "boxes": [
+        [
+          95.0,
+          330.0,
+          530.0,
+          710.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-48520280",
+      "recording_group_id": "inat-andypearce-2013-09-11",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-48520280-00000000.jpg",
+      "boxes": [
+        [
+          185.0,
+          185.0,
+          700.0,
+          565.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-313290130",
+      "recording_group_id": "inat-cama6060-2025-08-14",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-313290130-00000000.jpg",
+      "boxes": [
+        [
+          180.0,
+          60.0,
+          830.0,
+          660.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-51249418",
+      "recording_group_id": "inat-charlieb33-2020-06-28",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-51249418-00000000.jpg",
+      "boxes": [
+        [
+          110.0,
+          150.0,
+          690.0,
+          690.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-260884370",
+      "recording_group_id": "inat-cr1970-2024-08-04",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-260884370-00000000.jpg",
+      "boxes": [
+        [
+          280.0,
+          55.0,
+          880.0,
+          545.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-154460470",
+      "recording_group_id": "inat-donalddavesne-2023-04-08",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-154460470-00000000.jpg",
+      "boxes": [
+        [
+          315.0,
+          260.0,
+          840.0,
+          450.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-417608438",
+      "recording_group_id": "inat-ja-fields-2026-11-28",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-417608438-00000000.jpg",
+      "boxes": [
+        [
+          450.0,
+          155.0,
+          1015.0,
+          625.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-206364082",
+      "recording_group_id": "inat-lanasweet-2024-01-26",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-206364082-00000000.jpg",
+      "boxes": [
+        [
+          125.0,
+          295.0,
+          335.0,
+          545.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-363789197",
+      "recording_group_id": "inat-laspinne-2026-05-17",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-363789197-00000000.jpg",
+      "boxes": [
+        [
+          335.0,
+          55.0,
+          1024.0,
+          410.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-261082790",
+      "recording_group_id": "inat-leftcoaster-2025-02-06",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-261082790-00000000.jpg",
+      "boxes": [
+        [
+          290.0,
+          255.0,
+          780.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-103247756",
+      "recording_group_id": "inat-nijntje51-2021-11-24",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-103247756-00000000.jpg",
+      "boxes": [
+        [
+          15.0,
+          270.0,
+          570.0,
+          900.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-365337477",
+      "recording_group_id": "inat-paulleitner-2025-02-20",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-365337477-00000000.jpg",
+      "boxes": [
+        [
+          245.0,
+          135.0,
+          845.0,
+          715.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-208410117",
+      "recording_group_id": "inat-quercus-lewis-2024-04-19",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-208410117-00000000.jpg",
+      "boxes": [
+        [
+          95.0,
+          470.0,
+          705.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-417127924",
+      "recording_group_id": "inat-underwaterpat-2026-11-23",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-417127924-00000000.jpg",
+      "boxes": [
+        [
+          175.0,
+          190.0,
+          520.0,
+          515.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-363541887",
+      "recording_group_id": "inat-virginiamcalister-2026-05-19",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-363541887-00000000.jpg",
+      "boxes": [
+        [
+          155.0,
+          80.0,
+          760.0,
+          670.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-313658372",
+      "recording_group_id": "inat-vmoser-2025-07-18",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-313658372-00000000.jpg",
+      "boxes": [
+        [
+          450.0,
+          165.0,
+          695.0,
+          455.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "inat-363751729",
+      "recording_group_id": "inat-zimmwisdom-2026-05-18",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/inat-363751729-00000000.jpg",
+      "boxes": [
+        [
+          345.0,
+          295.0,
+          775.0,
+          725.0
+        ]
+      ]
+    }
+  ],
+  "fingerprint": "e1219a83d6d1180e548d15a32bdf6c4eb37f4657f2ebb0f51f714e09aafc1eca"
+}

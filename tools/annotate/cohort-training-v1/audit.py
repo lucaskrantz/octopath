@@ -8,6 +8,8 @@ import argparse
 from hashlib import sha256
 from pathlib import Path
 
+import cv2
+
 from octopus.datasets.acquire import image_perceptual_hash
 from octopus.datasets.manifest import load_manifest
 from octopus.io import checksum, dataset_path, read_json, write_json
@@ -88,69 +90,72 @@ def group_isolation(record: dict, benchmark: dict) -> dict:
 def duplicate_audit(source: Path, benchmark_root: Path, frames: dict[str, list[dict]]) -> dict:
     """Perceptual-hash every admitted frame against every decoded field-v1 benchmark frame."""
     benchmark = read_json(BENCHMARK_MANIFEST)
-    benchmark_hashes: dict[str, list[tuple[int, str, int]]] = {}
+    benchmark_flat: list[tuple[int, str, str, int]] = []
     for clip in benchmark["clips"]:
-        media = benchmark_root / clip["relative_path"] if False else None
-        for name in (clip["asset_id"],):
-            directory = benchmark_root
-            candidates = [
-                path
-                for path in directory.glob(f"raw/*/{name}.*")
-                if path.suffix in {".nut", ".mp4", ".webm", ".mkv"}
-            ]
-            if not candidates:
-                raise ValueError(f"benchmark media for {name} not found under {directory}")
-            entries = []
-            for frame in Decoder(candidates[0]):
-                entries.append(
-                    (
-                        image_perceptual_hash(frame.image),
-                        sha256(frame.image.tobytes()).hexdigest(),
-                        frame.index,
-                    )
+        name = clip["asset_id"]
+        candidates = [
+            path
+            for path in benchmark_root.glob(f"raw/*/{name}.*")
+            if path.suffix in {".nut", ".mp4", ".webm", ".mkv"}
+        ]
+        if not candidates:
+            raise ValueError(f"benchmark media for {name} not found under {benchmark_root}")
+        for frame in Decoder(candidates[0]):
+            benchmark_flat.append(
+                (
+                    image_perceptual_hash(frame.image),
+                    sha256(frame.image.tobytes()).hexdigest(),
+                    name,
+                    frame.index,
                 )
-            benchmark_hashes[name] = entries
+            )
     rows = []
-    closest = None
     exact = 0
     near = 0
     _, media = load_manifest(source)
     media_by_id = {asset.asset_id: asset for asset in media}
     for asset_id, entries in sorted(frames.items()):
         wanted = {row["source_frame"]: row for row in entries}
-        for frame in Decoder(dataset_path(source, media_by_id[asset_id].relative_path)):
-            if frame.index not in wanted:
-                continue
-            row = wanted[frame.index]
-            digest = sha256(frame.image.tobytes()).hexdigest()
-            if digest != row["sha256"]:
-                raise ValueError(f"{asset_id} frame {frame.index}: decoded hash differs from the record")
-            phash = image_perceptual_hash(frame.image)
-            best = None
-            for clip_id, hashes in benchmark_hashes.items():
-                for other, other_sha, index in hashes:
-                    distance = (phash ^ other).bit_count()
-                    if digest == other_sha:
-                        exact += 1
-                    if distance <= NEAR_DUPLICATE_BITS:
-                        near += 1
-                    if best is None or distance < best[0]:
-                        best = (distance, clip_id, index)
-            if closest is None or best[0] < closest[0]:
-                closest = best
+        asset = media_by_id[asset_id]
+        path = dataset_path(source, asset.relative_path)
+        decoded: list[tuple[int, str, int]] = []
+        if asset.media_type == "image":
+            row = wanted[0]
+            if checksum(path) != row["sha256"]:
+                raise ValueError(f"{asset_id}: image digest differs from the record")
+            image = cv2.imread(str(path))
+            if image is None or image.shape[:2] != (asset.height, asset.width):
+                raise ValueError(f"{asset_id}: image does not decode to its manifest shape")
+            decoded.append((0, row["sha256"], image_perceptual_hash(image)))
+        else:
+            for frame in Decoder(path):
+                if frame.index not in wanted:
+                    continue
+                digest = sha256(frame.image.tobytes()).hexdigest()
+                if digest != wanted[frame.index]["sha256"]:
+                    raise ValueError(
+                        f"{asset_id} frame {frame.index}: decoded hash differs from the record"
+                    )
+                decoded.append((frame.index, digest, image_perceptual_hash(frame.image)))
+        for index, digest, phash in decoded:
+            best = min(benchmark_flat, key=lambda other: (phash ^ other[0]).bit_count())
+            distance = (phash ^ best[0]).bit_count()
+            exact += sum(1 for other in benchmark_flat if other[1] == digest)
+            near += sum(1 for other in benchmark_flat if (phash ^ other[0]).bit_count() <= NEAR_DUPLICATE_BITS)
             rows.append(
                 {
                     "asset_id": asset_id,
-                    "recording_group_id": row["recording_group_id"],
-                    "frame_index": frame.index,
+                    "recording_group_id": wanted[index]["recording_group_id"],
+                    "frame_index": index,
                     "perceptual_hash": f"{phash:016x}",
-                    "min_distance_bits": best[0],
-                    "nearest_clip": best[1],
-                    "nearest_clip_frame": best[2],
+                    "min_distance_bits": distance,
+                    "nearest_clip": best[2],
+                    "nearest_clip_frame": best[3],
                 }
             )
     if near or exact:
         raise ValueError(f"{near} near duplicates and {exact} exact duplicates cross into the benchmark")
+    closest = min(rows, key=lambda row: row["min_distance_bits"])
     return {
         "method": (
             "64-bit DCT perceptual hash (octopus.datasets.acquire.image_perceptual_hash) of every "
@@ -159,13 +164,17 @@ def duplicate_audit(source: Path, benchmark_root: Path, frames: dict[str, list[d
         ),
         "threshold_bits": NEAR_DUPLICATE_BITS,
         "cohort_frames": len(rows),
-        "benchmark_frames": sum(len(entries) for entries in benchmark_hashes.values()),
-        "benchmark_clips": sorted(benchmark_hashes),
+        "benchmark_frames": len(benchmark_flat),
+        "benchmark_clips": sorted({entry[2] for entry in benchmark_flat}),
         "exact_matches": exact,
         "near_duplicates": near,
-        "minimum_distance_bits": closest[0],
-        "minimum_pair": {"asset_id": min(rows, key=lambda row: row["min_distance_bits"])["asset_id"],
-                         "clip_id": closest[1], "clip_frame": closest[2]},
+        "minimum_distance_bits": closest["min_distance_bits"],
+        "minimum_pair": {
+            "asset_id": closest["asset_id"],
+            "frame_index": closest["frame_index"],
+            "clip_id": closest["nearest_clip"],
+            "clip_frame": closest["nearest_clip_frame"],
+        },
         "minimum_distance_histogram": {
             str(bits): sum(1 for row in rows if row["min_distance_bits"] == bits)
             for bits in sorted({row["min_distance_bits"] for row in rows})

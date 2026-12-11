@@ -41,6 +41,23 @@
       "height": 1080
     },
     {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "source_id": "figshare-1558261",
+      "source_license": "CC BY 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "license_status": "verified",
+      "media_sha256": "306c795fad80ac541ba8454229b88aa23a0d45fc6005c5f166a76edd10013eed",
+      "media_type": "video",
+      "width": 640,
+      "height": 360
+    },
+    {
       "asset_id": "flapjack-octopus-seafloor",
       "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
       "source_id": "commons-noaa-deep-sea",
@@ -56,6 +73,280 @@
       "media_type": "video",
       "width": 1280,
       "height": 720
+    },
+    {
+      "asset_id": "inat-103247756",
+      "recording_group_id": "inat-nijntje51-2021-11-24",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "4d3f308ed8647d9d270e70a80c6c907ba9436f0bea113bcc83923eceba41ba10",
+      "media_type": "image",
+      "width": 578,
+      "height": 1024
+    },
+    {
+      "asset_id": "inat-154460470",
+      "recording_group_id": "inat-donalddavesne-2023-04-08",
+      "source_id": "inat-octopoda-cc-by",
+      "source_license": "CC BY 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "license_status": "verified",
+      "media_sha256": "1735bf14017a7adc0bcb09a1b7a4000c2fec93ce37d04658bb2bb4b779d629c8",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-206364082",
+      "recording_group_id": "inat-lanasweet-2024-01-26",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "4133f7a3bad83af9cbf9f69ee815c8d4101d9ddaf7b7879d4dee9f0d9c7c65eb",
+      "media_type": "image",
+      "width": 576,
+      "height": 1024
+    },
+    {
+      "asset_id": "inat-208410117",
+      "recording_group_id": "inat-quercus-lewis-2024-04-19",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "46adf9fec027a6c42ce145c6625a05ad7667380986105b299f989b66dec0e799",
+      "media_type": "image",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "asset_id": "inat-260884370",
+      "recording_group_id": "inat-cr1970-2024-08-04",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "ee2f322cd2919c51b4c9b4d22bd62aef1028b3ab26660aa67773f77797e29390",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-261082790",
+      "recording_group_id": "inat-leftcoaster-2025-02-06",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "1e2df3bf9a567e01ce9d6c5d69255954a3503bcde6a5e53d7301695f5de88c96",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-311630583",
+      "recording_group_id": "inat-allyvumbaca-2021-01-17",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "92d5f1b6ea09f338d7fd13330d7901df25957af5ad4a97517fc30b9bb861dfa1",
+      "media_type": "image",
+      "width": 576,
+      "height": 1024
+    },
+    {
+      "asset_id": "inat-313290130",
+      "recording_group_id": "inat-cama6060-2025-08-14",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "657c24a0bc321536c58495b7b6302eb0aaefabae69a1f4f1c5183b0024654cc0",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-313658372",
+      "recording_group_id": "inat-vmoser-2025-07-18",
+      "source_id": "inat-octopoda-cc-by",
+      "source_license": "CC BY 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "license_status": "verified",
+      "media_sha256": "7cb680bc98578f3fd1e6bbd747fa01adca6f3c60f48780c522d7be1e0b753842",
+      "media_type": "image",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "asset_id": "inat-363541887",
+      "recording_group_id": "inat-virginiamcalister-2026-05-19",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "f3208379cd2e6c7c31e9a68d8925559b30208e984ff2a343edde04764d605bcc",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-363751729",
+      "recording_group_id": "inat-zimmwisdom-2026-05-18",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "f3b06d569cc6368a8e6167d7749ee01478215d42557f015aa3b141fe30029a8c",
+      "media_type": "image",
+      "width": 946,
+      "height": 1024
+    },
+    {
+      "asset_id": "inat-363789197",
+      "recording_group_id": "inat-laspinne-2026-05-17",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "a7041227e0e06f699682b71417bb80da037492b76283883655161be942a9571d",
+      "media_type": "image",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "asset_id": "inat-365337477",
+      "recording_group_id": "inat-paulleitner-2025-02-20",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "1fd0729eb7762981ad50c07b412533c0a2c3679519f70cd79d540a69df06fe26",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-417127924",
+      "recording_group_id": "inat-underwaterpat-2026-11-23",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "af807ff67be54975ead3c8c0af49a5403bf2a3a4f488e4cb4e83178df7a7536b",
+      "media_type": "image",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "asset_id": "inat-417608438",
+      "recording_group_id": "inat-ja-fields-2026-11-28",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "786ad28260030f7ca97af1a4b96ae774d403a190ed690868f2818dfdaea1352f",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-48520280",
+      "recording_group_id": "inat-andypearce-2013-09-11",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "ace6b609576ed36f625105d643a9fb311c984cb086e04997aebfd7c8bc66f105",
+      "media_type": "image",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "asset_id": "inat-51249418",
+      "recording_group_id": "inat-charlieb33-2020-06-28",
+      "source_id": "inat-octopoda-cc-by-nc",
+      "source_license": "CC BY-NC 4.0",
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation"
+      ],
+      "license_status": "verified",
+      "media_sha256": "c1df926dea5b2107ad09118f5cc45daa1f33379991ee842b555d9d66f9cfbd5e",
+      "media_type": "image",
+      "width": 768,
+      "height": 1024
     },
     {
       "asset_id": "new-octopus-species-2016-hohonu-deep-waters",

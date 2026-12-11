@@ -1,7 +1,7 @@
 {
   "method": "64-bit DCT perceptual hash (octopus.datasets.acquire.image_perceptual_hash) of every admitted cohort frame compared with every decoded frame of all six field-v1 benchmark clips, plus exact decoded-pixel SHA-256 equality",
   "threshold_bits": 5,
-  "cohort_frames": 156,
+  "cohort_frames": 204,
   "benchmark_frames": 429,
   "benchmark_clips": [
     "field-v1-bait-camera",
@@ -15,18 +15,19 @@
   "near_duplicates": 0,
   "minimum_distance_bits": 14,
   "minimum_pair": {
-    "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
-    "clip_id": "field-v1-brooding-aggregation",
-    "clip_frame": 7
+    "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+    "frame_index": 0,
+    "clip_id": "field-v1-mimic-reappearance",
+    "clip_frame": 26
   },
   "minimum_distance_histogram": {
-    "14": 1,
-    "16": 11,
-    "18": 28,
-    "20": 51,
-    "22": 35,
-    "24": 20,
-    "26": 10
+    "14": 4,
+    "16": 13,
+    "18": 34,
+    "20": 65,
+    "22": 53,
+    "24": 24,
+    "26": 11
   },
   "frames": [
     {
@@ -462,6 +463,285 @@
       "nearest_clip_frame": 11
     },
     {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 0,
+      "perceptual_hash": "058d02dd40fcf0fb",
+      "min_distance_bits": 14,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 26
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 17,
+      "perceptual_hash": "05df025964f24bad",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 14
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 34,
+      "perceptual_hash": "00d4105f45f7e3cb",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 26
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 51,
+      "perceptual_hash": "01d512de47ee464b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 22
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 68,
+      "perceptual_hash": "05d1145b69fcc4ce",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 85,
+      "perceptual_hash": "05f710574a6de4d4",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 9
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 102,
+      "perceptual_hash": "05f65253456dd493",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 39
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 119,
+      "perceptual_hash": "14f4524e647a43cf",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 23
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 136,
+      "perceptual_hash": "10fc4c662379c9e6",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 29
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 153,
+      "perceptual_hash": "11b9454c677f4546",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 24
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 170,
+      "perceptual_hash": "15cd4d6673190c73",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 28
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 187,
+      "perceptual_hash": "119e447770dd4635",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 2
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 204,
+      "perceptual_hash": "05954966647b5e66",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 6
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 221,
+      "perceptual_hash": "04b712cd64f6954d",
+      "min_distance_bits": 14,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 36
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 238,
+      "perceptual_hash": "62a38c9c2437716f",
+      "min_distance_bits": 14,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 17
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 255,
+      "perceptual_hash": "62a18cfc27b3b0c9",
+      "min_distance_bits": 16,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 17
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 272,
+      "perceptual_hash": "71918ccc5723b1ba",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 289,
+      "perceptual_hash": "31918cce5363b1ba",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-brooding-aggregation",
+      "nearest_clip_frame": 4
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 306,
+      "perceptual_hash": "319984b720bd86e7",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 80
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 323,
+      "perceptual_hash": "31998cd721bd98c6",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 89
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 340,
+      "perceptual_hash": "218b8cf623b9cc47",
+      "min_distance_bits": 18,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 31
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 357,
+      "perceptual_hash": "21938cde23b99c47",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 89
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 374,
+      "perceptual_hash": "21998cd723b998c7",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 89
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 391,
+      "perceptual_hash": "31918cce23f991e6",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 80
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 408,
+      "perceptual_hash": "30998ef731d886e2",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 56
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 425,
+      "perceptual_hash": "308d8ef231dc86e3",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 33
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 442,
+      "perceptual_hash": "31918cce333999ce",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 89
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 459,
+      "perceptual_hash": "309986e73138cccf",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 37
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 476,
+      "perceptual_hash": "309907c73139cce7",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 37
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 493,
+      "perceptual_hash": "31990cce333999ce",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 21
+    },
+    {
+      "asset_id": "figshare-1558261-beh-3313-supp-ary-video-2",
+      "recording_group_id": "figshare-1558261",
+      "frame_index": 510,
+      "perceptual_hash": "31998cde233998c7",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 89
+    },
+    {
       "asset_id": "flapjack-octopus-seafloor",
       "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
       "frame_index": 480,
@@ -667,6 +947,159 @@
       "min_distance_bits": 24,
       "nearest_clip": "field-v1-mimic-reappearance",
       "nearest_clip_frame": 1
+    },
+    {
+      "asset_id": "inat-103247756",
+      "recording_group_id": "inat-nijntje51-2021-11-24",
+      "frame_index": 0,
+      "perceptual_hash": "387f36439e6c4922",
+      "min_distance_bits": 26,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 35
+    },
+    {
+      "asset_id": "inat-154460470",
+      "recording_group_id": "inat-donalddavesne-2023-04-08",
+      "frame_index": 0,
+      "perceptual_hash": "3d548be50a25be52",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 56
+    },
+    {
+      "asset_id": "inat-206364082",
+      "recording_group_id": "inat-lanasweet-2024-01-26",
+      "frame_index": 0,
+      "perceptual_hash": "1ddd4725b570c8c1",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 0
+    },
+    {
+      "asset_id": "inat-208410117",
+      "recording_group_id": "inat-quercus-lewis-2024-04-19",
+      "frame_index": 0,
+      "perceptual_hash": "4b346ccd9295c9e1",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 9
+    },
+    {
+      "asset_id": "inat-260884370",
+      "recording_group_id": "inat-cr1970-2024-08-04",
+      "frame_index": 0,
+      "perceptual_hash": "7005c35cae5a956b",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 35
+    },
+    {
+      "asset_id": "inat-261082790",
+      "recording_group_id": "inat-leftcoaster-2025-02-06",
+      "frame_index": 0,
+      "perceptual_hash": "15761b77cc921625",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 39
+    },
+    {
+      "asset_id": "inat-311630583",
+      "recording_group_id": "inat-allyvumbaca-2021-01-17",
+      "frame_index": 0,
+      "perceptual_hash": "30b946c5c636ce33",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 22
+    },
+    {
+      "asset_id": "inat-313290130",
+      "recording_group_id": "inat-cama6060-2025-08-14",
+      "frame_index": 0,
+      "perceptual_hash": "3e952d60039bca6d",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 71
+    },
+    {
+      "asset_id": "inat-313658372",
+      "recording_group_id": "inat-vmoser-2025-07-18",
+      "frame_index": 0,
+      "perceptual_hash": "2d6cd4947365b096",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 2
+    },
+    {
+      "asset_id": "inat-363541887",
+      "recording_group_id": "inat-virginiamcalister-2026-05-19",
+      "frame_index": 0,
+      "perceptual_hash": "78ff9225a65ca085",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 63
+    },
+    {
+      "asset_id": "inat-363751729",
+      "recording_group_id": "inat-zimmwisdom-2026-05-18",
+      "frame_index": 0,
+      "perceptual_hash": "05316e6f6a48e572",
+      "min_distance_bits": 20,
+      "nearest_clip": "field-v1-red-sea-camouflage",
+      "nearest_clip_frame": 26
+    },
+    {
+      "asset_id": "inat-363789197",
+      "recording_group_id": "inat-laspinne-2026-05-17",
+      "frame_index": 0,
+      "perceptual_hash": "30efc1998694672b",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 26
+    },
+    {
+      "asset_id": "inat-365337477",
+      "recording_group_id": "inat-paulleitner-2025-02-20",
+      "frame_index": 0,
+      "perceptual_hash": "1898b396cdc2d9c9",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-mimic-reappearance",
+      "nearest_clip_frame": 26
+    },
+    {
+      "asset_id": "inat-417127924",
+      "recording_group_id": "inat-underwaterpat-2026-11-23",
+      "frame_index": 0,
+      "perceptual_hash": "470e383942cf717a",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 12
+    },
+    {
+      "asset_id": "inat-417608438",
+      "recording_group_id": "inat-ja-fields-2026-11-28",
+      "frame_index": 0,
+      "perceptual_hash": "1dd56268ad52d625",
+      "min_distance_bits": 22,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 9
+    },
+    {
+      "asset_id": "inat-48520280",
+      "recording_group_id": "inat-andypearce-2013-09-11",
+      "frame_index": 0,
+      "perceptual_hash": "720660467bc1cf4f",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-reef-exit",
+      "nearest_clip_frame": 86
+    },
+    {
+      "asset_id": "inat-51249418",
+      "recording_group_id": "inat-charlieb33-2020-06-28",
+      "frame_index": 0,
+      "perceptual_hash": "65615252676929be",
+      "min_distance_bits": 24,
+      "nearest_clip": "field-v1-observatory-kelp",
+      "nearest_clip_frame": 17
     },
     {
       "asset_id": "new-octopus-species-2016-hohonu-deep-waters",
