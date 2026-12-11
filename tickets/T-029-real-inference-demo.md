@@ -1,6 +1,7 @@
 # T-029 — Produce a licensed real-inference demo artifact
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M7
 **Priority:** normal
 **Safe to build:** yes
