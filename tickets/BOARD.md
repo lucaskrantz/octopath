@@ -9,21 +9,22 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-25 tickets: 3 open, 0 doing, 0 owner, 0 blocked, 21 done, 0 obsolete, 1 superseded.
+26 tickets: 2 open, 0 doing, 1 owner, 0 blocked, 21 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
 Each states the question and the decision it unblocks. Nothing below can be closed by
 an agent.
 
-_Empty._
+| Ticket | Question |
+| --- | --- |
+| [`T-026`](T-026-acquire-remaining-empty-interval-scenes.md) Acquire the remaining empty-interval negatives for the 20-scene pool | Which additional sources may Octopath license for empty underwater interval negatives, and from where? T-023 audited 27 candidate clips across 23 recording groups and swept 578 figshare habitat articles (14 with video), and reached 6 independent scenes across 3 disjoint training-permitted groups. The reachable licensed pools supply no further admissible material: institutional underwater uploads burn in logos, campaign titles or timestamps, and the remaining clips show the animal in every frame. Fourteen more independent scenes are needed. |
 
 ## Ready to build — open, safe, unblocked, premise current
 
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
 | [`T-022`](T-022-bound-seed-variance-overlay-free-arm.md) Bound seed variance on the overlay-free hard-clip arm | normal | M2 | The overlay-free hard-clip arm and its video-only control are each fitted under at least three process seeds from the schedule T-021 resolves, and the report states whether the residual confidence-0.50 recall gap, the confidence-0.10 camouflage gain and the ByteTrack forecast-ready history count survive the seed change, with the spread of each measure. |
-| [`T-023`](T-023-acquire-broader-empty-interval-pool.md) Acquire a broader empty-interval negative pool | normal | M1 | At least twenty independent empty underwater scenes across at least three recording groups with verified training rights and no broadcast overlay are acquired, registered and reviewed under the T-020 abstention rules, and the cohort is frozen with its fingerprint and duplicate audit. |
 | [`T-024`](T-024-presence-uncertain-interval-set.md) Add a presence-uncertain interval set without changing field-v1 | normal | M6 | A supplementary adjudication set of presence-uncertain intervals — including the `figshare-1558261` burial at frames 640–660 — is frozen with its own fingerprint, never merged into field-v1, and a report states detection behaviour on it: confirmed tracks, false instances and forecast suppression reasons per interval. |
 
 ## In progress
@@ -71,4 +72,5 @@ noise to delete.
 
 | Ticket | Status | Why |
 | --- | --- | --- |
+| [`T-023`](T-023-acquire-broader-empty-interval-pool.md) Acquire a broader empty-interval negative pool | obsolete | The 20-scene target cannot be met from reachable licensed sources. The audit admitted 6 independent scenes across 3 disjoint training-permitted groups after inspecting 27 candidate clips in 23 recording groups and sweeping 578 figshare habitat articles, and every remaining pool rejects on burned-in overlay, non-training permission or an identifiable animal in every frame. The achievable pool is frozen and registered, and the unmet target plus the licensing decision it needs are carried by T-026. |
 | [`T-001`](T-001-review-pilot-annotations.md) Review and import annotations for the three pilot clips | superseded | replaced by T-005 |

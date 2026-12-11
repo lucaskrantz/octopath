@@ -93,6 +93,10 @@
       "authority": "docs/field-hard-clip-seed-variance.md",
       "sha256": "8d93ed1f7f3dcd4ad1826b4cbf9e4bc4547dd74943fabad93c319bd688491e04"
     },
+    "T-026": {
+      "authority": "docs/field-empty-intervals.md",
+      "sha256": "ef646bae101db669fa6428f76a70625bf78a0c9876fb4963578d869488575359"
+    },
     "T-027": {
       "authority": "docs/evaluation.md",
       "sha256": "56f8336336ba42c7ccb222ff2b1b6da8779601b47cfc7d6c6b1c87b54ceba09f"
