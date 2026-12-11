@@ -1,6 +1,7 @@
 # T-027 — Measure final-test detection and tracking metrics on the reserved test groups
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M6
 **Priority:** high
 **Safe to build:** yes
