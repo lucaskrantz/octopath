@@ -1,6 +1,7 @@
 # T-031 — Make the RF-DETR detector an installable option
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-11
 **Milestone:** M5
 **Priority:** normal
 **Safe to build:** yes
