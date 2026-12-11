@@ -17,7 +17,7 @@ class Config(BaseModel):
 
 
 class DetectorConfig(Config):
-    model: Literal["yolox-nano"] = "yolox-nano"
+    model: Literal["yolox-nano", "rfdetr-nano"] = "yolox-nano"
     num_classes: Literal[1] = 1
     class_names: tuple[Literal["octopus"]] = ("octopus",)
     input_size: int = Field(416, ge=128, le=1280, multiple_of=32)

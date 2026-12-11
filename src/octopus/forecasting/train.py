@@ -7,7 +7,8 @@ from octopus.config import ForecastConfig, PipelineConfig
 from octopus.datasets.manifest import Asset, load_manifest
 from octopus.datasets.trajectories import Window, collect
 from octopus.datasets.validate import require_ready
-from octopus.detection.yolo import YoloDetector, resolve_device
+from octopus.detection.family import build_detector
+from octopus.detection.yolo import resolve_device
 from octopus.evaluation.forecasting import errors, forecast_metrics, mean
 from octopus.evaluation.tracking import mot_metrics
 from octopus.forecasting.baselines import Baseline, features
@@ -257,7 +258,7 @@ def train_forecaster(
         raise ValueError(
             "insufficient reviewed sequential windows with future targets in train and selection validation"
         )
-    detector = YoloDetector(checkpoint, cfg.detector)
+    detector = build_detector(checkpoint, cfg.detector)
     tracker_reports = {}
     deployed = {}
     tracker_configs = {}

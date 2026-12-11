@@ -30,6 +30,8 @@ uv run --no-sync octopus benchmark --input specimen.mp4 --config configs/pipelin
 
 Use `--render-preset diagnostic` with `process` or `benchmark` for timestamp, track count, camera status and latency. Set `--preserve-audio` only when permitted by the source. If selected forecast files are missing, pass `--baseline-fallback constant_velocity` and omit `--calibration` to process with an uncalibrated baseline. An incompatible checkpoint, changed camera policy with calibration, or invalid forecast horizon exits with an error.
 
+`detector.model` selects the detector family, and every command that loads a detector reads it: `yolox-nano` is the default, and an RF-DETR checkpoint needs `--detector-model rfdetr-nano` on `process` and `benchmark` or `detector.model: rfdetr-nano` in the pipeline config. A checkpoint trained with another family exits with the trained family, the configured kind and the setting to change rather than a loader error; RF-DETR also needs `transformers==5.4.0` installed in the environment because the locked install omits it.
+
 ## Run the optional real-video test
 
 Once you have licensed footage and a trained detector, point the opt-in test at both files.
