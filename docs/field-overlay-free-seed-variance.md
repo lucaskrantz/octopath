@@ -6,9 +6,9 @@ and is larger than the single fit suggested: 48.56%, 47.60% and 38.94% (101, 99 
 boxes) against 52.88%, 55.29% and 54.81% (110, 115 and 114), so the deficit is 9, 16 and 33
 matched boxes with a 24-box range. The confidence-0.10 camouflage gain does **not** survive: it
 is absent at every seed under this rule, 0 matched camouflage boxes against 1, 2 and 1 for the
-control, and zero in all six supplemented fits of this study. The ByteTrack forecast-ready history shortfall
-survives in direction but not in size, 66 histories against 71, 68 and 66, so the arm never
-exceeds the control and ties it once. The 540-update advantage T-021 reported **does not survive
+control, and zero in all six supplemented fits of this study. The ByteTrack forecast-ready history
+shortfall survives in direction but not in size, 66 histories against 71, 68 and 66, so the arm
+never exceeds the control and ties it once. The 540-update advantage T-021 reported **does not survive
 the seed change**: at seed 42 the doubled budget reaches 115 boxes and 72 histories against the
 same seed's 110 and 71, but at seeds 7 and 2024 it reaches 97 and 104 boxes against 115 and 114,
 and 66 and 66 histories against 68 and 66.
@@ -223,9 +223,9 @@ supplemented fits.
 The confidence-0.50 recall gap survives the seed change and is wider than the published fit. The
 supplemented arm matches fewer boxes than its own control in all three seeds, 101 against 110, 99
 against 115 and 81 against 114, a 24-box range with a median of −16, and it is worse on AP50,
-AP50–95 and on both confidence-0.10 counted fields in every seed. T-021's −9 boxes is therefore a
-lower bound on the deficit, not an estimate of it. The support for the recipe decision is
-strengthened: these 37 frames cost boxes at the matched budget under every seed measured, and the
+AP50–95, confidence-0.10 precision and confidence-0.10 empty-frame false positives in every
+seed. T-021's −9 boxes is therefore a lower bound on the deficit, not an estimate of it. The support
+for the recipe decision is strengthened: these 37 frames cost boxes at the matched budget under every seed measured, and the
 cost is largest exactly where the supplement is supposed to help, since the arm ends at or below
 the control in every recording and matches fewer mimic-reappearance boxes in every seed.
 
