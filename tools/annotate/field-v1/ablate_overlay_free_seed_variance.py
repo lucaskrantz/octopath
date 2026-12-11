@@ -53,6 +53,7 @@ EQUAL_UPDATES = 540
 STUDY_SEEDS = (42, 7, 2024)
 T021_CONTROL_FIT = f"{CONTROL}-matched-30"
 T021_SUPPLEMENT_FIT = "video-plus-hard-clips-matched-15"
+T021_EQUAL_FIT = "video-plus-hard-clips-equal-30"
 # The confidence-0.50 and confidence-0.10 operating points, in the order CONFIDENCE_LEVELS sets.
 HIGH, LOW = 0.50, 0.10
 VARIED_SEED_FIELD = "seed"
@@ -383,10 +384,13 @@ def report(dataset: Path, output: Path, equal_seeds: tuple[int, ...]) -> None:
     # reproduce T-021 at metric level and at observation level.
     t021 = read_json(T021_REPORT)
     instrument = {}
-    for name, t021_fit in (
+    reproduced = [
         (fit_name(CONTROL, STUDY_SEEDS[0]), T021_CONTROL_FIT),
         (fit_name(SUPPLEMENT, STUDY_SEEDS[0]), T021_SUPPLEMENT_FIT),
-    ):
+    ]
+    if STUDY_SEEDS[0] in equal_seeds:
+        reproduced.append((equal_fit_name(STUDY_SEEDS[0]), T021_EQUAL_FIT))
+    for name, t021_fit in reproduced:
         ours = read_json(output / "fits" / name / SCORE_DIRS[PRIMARY_RULE] / "scores.json")
         published = t021["development"][t021_fit][PRIMARY_RULE]
         if (
