@@ -15,6 +15,10 @@ def resolve_rfdetr_device(requested: str) -> str:
 
 
 class RFDETRDetector:
+    # Filled by octopus.detection.family.build_detector from the checkpoint's own record; None
+    # when the checkpoint records no trained image size.
+    checkpoint_input_size: int | None = None
+
     def __init__(self, path: Path, config: DetectorConfig):
         checkpoint = path.resolve(strict=True)
         self.device = resolve_rfdetr_device(config.device)

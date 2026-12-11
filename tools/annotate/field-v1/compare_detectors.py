@@ -17,7 +17,7 @@ import cv2
 import numpy as np
 import yaml
 
-from octopus.config import DetectorConfig, load_config
+from octopus.config import DEFAULT_INPUT_SIZES, DetectorConfig, load_config
 from octopus.datasets.manifest import Annotation, load_manifest, read_labels, reviewed
 from octopus.datasets.split import prepared_path
 from octopus.detection.yolo import YoloDetector
@@ -28,7 +28,9 @@ from octopus.video.decode import Decoder
 
 REVIEW = Path(__file__).resolve().parent
 RF_PRETRAINED_SHA256 = "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
-RF_INPUT_SIZE = 384
+# The tables this adapter writes are scored at the resolution DetectorConfig resolves for RF-DETR,
+# so the CLI and these reports cannot drift apart without this line changing.
+RF_INPUT_SIZE = DEFAULT_INPUT_SIZES["rfdetr-nano"]
 CPU_THREADS = 4
 SCORE_FLOOR = 0.01
 CONFIDENCE_LEVELS = (0.50, 0.10)
