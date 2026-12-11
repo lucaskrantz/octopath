@@ -8,6 +8,7 @@
 **Done when:** `docker build --platform linux/amd64 -t octopath .` succeeds on Linux x86-64, the resulting image runs `octopus doctor` cleanly, and a container runs the pipeline end to end on a synthetic clip to produce `frames.jsonl`, `trajectories.parquet`, `summary.json` and an H.264 `annotated.mp4`, with the image's detector coverage — including whether the field RF-DETR model can load — documented and either working or explicitly refused with an actionable message.
 **Verify:** Record the base image digests, the build log, the image size, the `octopus doctor` output, the container's resolved package set, and the four artifact hashes from the end-to-end run on a generated synthetic clip. Add a CI job that builds the image so the claim stops being unverifiable, and confirm `make check` passes. Confirm the image does not require the corpus and that no dataset is baked into a layer.
 **Depends on:** T-031
+**Reviewed:** 2026-12-11 — new ticket from T-031. The image build has never been run, the Dockerfile predates the rfdetr extra, and no CI job covers it.
 
 ## Context
 
