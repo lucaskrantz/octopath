@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "ticket": "T-034",
+  "benchmark_version": "field-v2",
+  "benchmark_fingerprint": "5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372",
+  "split_fingerprint": "2438d2ebe1c8a02e63187d4e79c2bb11955d26850eca051c89f094104764c9c2",
+  "prepared_fingerprint": "4f697064388d2b867db803b4b3bc98bba8083089a47083646984f6f8ff45d400",
+  "reviewer": "agent:claude-t034-reviewer@6f4c1c5282e37abc",
+  "prompt_sha256": "6f4c1c5282e37abc50125490a0901fa97f71615b786f6ec5c526494b8275786c",
+  "method": {
+    "candidate_audit": "every acquired video group outside field-v1 was either selected, or recorded with a rejection reason in plan.json; a candidate had to survive the overlay, rights, prior-membership, camera-mode and labelability checks",
+    "presence": "every excerpt frame inspected as a full-frame thumbnail in consecutive order",
+    "boxes": "every keyframe read off a one-to-one pixel crop with a labelled coordinate border; frames between keyframes interpolate linearly between them",
+    "abstention": "a frame whose presence or visible extent cannot be defended stays outside the canonical reviewed ranges as unresolved presence and contributes no negative target",
+    "signing": "labels are signed with the reviewer ID above; the frozen evidence files store the prompt, the raw review response and the SHA-256 of every decoded excerpt frame",
+    "coordinates": "reviews are stored in normalised 0-1000 units and converted to source pixels by the installer"
+  },
+  "independence": {
+    "blind_second_pass": false,
+    "second_reviewer": null,
+    "reason": "the review was produced in one agent session; field-v1 paired its first pass with a separate blind session, field-v2 did not",
+    "reviewer_disagreement_frames": null,
+    "consequence": "no disagreement count exists for this benchmark; an independent reviewer can re-derive every judgement from the recorded ranges, keyframes and per-frame hashes, and a blind second pass is proposed before the reserved split is spent"
+  },
+  "reviewed_groups": [
+    {
+      "clip": "atlantic-walk",
+      "asset_id": "field-v2-atlantic-walk",
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "split": "val",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          150,
+          171
+        ]
+      ],
+      "frames": 22,
+      "reviewed_boxes": 22,
+      "explicit_negatives": 0,
+      "unresolved_presence": 0,
+      "box_keyframes": [
+        150,
+        158,
+        166,
+        171
+      ],
+      "tracks": 1,
+      "challenges": [
+        "camouflage",
+        "moving_camera"
+      ],
+      "adjudication_note": "Single animal judged present in all 22 frames. Boxes read off one-to-one pixel crops at frames 150, 158, 166 and 171; the left arm tip is the least certain edge because the arm trails along the substrate, and it is estimated within 60 px. No occlusion or truncation flag applies.",
+      "labels_sha256": "87753c023b1a3eeaa545de1244b25542daee66fb4b492ff4fff2ee302810860c",
+      "review_record_sha256": "eb0813a3e999b0fe2c5214e90e9d315484c33588c8f44b687bd0f30237bce75b"
+    },
+    {
+      "clip": "blue-camouflage",
+      "asset_id": "field-v2-blue-camouflage",
+      "recording_group_id": "commons-octopus",
+      "split": "val",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          780,
+          795
+        ]
+      ],
+      "frames": 16,
+      "reviewed_boxes": 16,
+      "explicit_negatives": 0,
+      "unresolved_presence": 0,
+      "box_keyframes": [
+        780,
+        785,
+        790,
+        795
+      ],
+      "tracks": 1,
+      "challenges": [
+        "camouflage",
+        "moving_camera"
+      ],
+      "adjudication_note": "Single animal judged present in all 16 frames. Boxes read off one-to-one pixel crops at frames 780 and 795 with the intermediate values interpolated along the observed drift. The animal covers most of the frame, so the box is dominated by the visible arm fan rather than the mantle alone.",
+      "labels_sha256": "fb1a29ad53cc4f82f23e55a571b3c142e2334dc55437c2eb1987a23e2fe69a6f",
+      "review_record_sha256": "507da8b0b583a28e9f6580f2e97123ce71bc4b7e98cde6752cc49b158b199002"
+    },
+    {
+      "clip": "brooding-macro",
+      "asset_id": "field-v2-brooding-macro",
+      "recording_group_id": "commons-eggs-of-giant-pacific-octopus",
+      "split": "test",
+      "camera_mode": "static",
+      "source_ranges": [
+        [
+          1500,
+          1511
+        ]
+      ],
+      "frames": 12,
+      "reviewed_boxes": 12,
+      "explicit_negatives": 0,
+      "unresolved_presence": 0,
+      "box_keyframes": [
+        1500,
+        1511
+      ],
+      "tracks": 1,
+      "challenges": [
+        "extreme_close_up",
+        "occlusion",
+        "static_camera"
+      ],
+      "adjudication_note": "Single animal judged present in all 12 frames on the two 1,920 x 1,080 one-to-one pixel crops at frames 1500 and 1510. The visible extent is the arm web with its sucker crowns; it is occluded by egg strands throughout and truncated at the left and bottom frame edges. The excerpt stops at frame 1511 because later frames fill the whole frame with the arm web, which cannot be boxed tightly.",
+      "labels_sha256": "2851d5be4c2e43ba1788b33bb5f899fa461dc626244efc13482e25ea8e1b4a8e",
+      "review_record_sha256": "5ff06bd8ac94a1e3617b819232387a9c3b6442273cf9a28dea5631c7a986703d"
+    },
+    {
+      "clip": "ledge-den",
+      "asset_id": "field-v2-ledge-den",
+      "recording_group_id": "commons-giant-pacific-octopus-in-washington",
+      "split": "test",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          960,
+          975
+        ]
+      ],
+      "frames": 16,
+      "reviewed_boxes": 16,
+      "explicit_negatives": 0,
+      "unresolved_presence": 0,
+      "box_keyframes": [
+        960,
+        968,
+        975
+      ],
+      "tracks": 1,
+      "challenges": [
+        "camouflage",
+        "low_light",
+        "moving_camera",
+        "occlusion"
+      ],
+      "adjudication_note": "Single animal judged present in all 16 frames on the one-to-one pixel crops at frames 960, 968 and 975. The blue-white suckers fix identity; the reddish mantle behind them is the least certain extent and is included because it moves with the arms. The dark upper-left tissue is the ledge and is excluded. No truncation flag applies: the visible arms and mantle sit inside the frame.",
+      "labels_sha256": "f20b923deb19708537c7ccda5dbf081b6206f611b2a80bb14833da9ac23f6a0f",
+      "review_record_sha256": "0320dd43d7b126cfa46e27044497cd3a46fcef92dd8c670591ec8fb09b01b7ac"
+    },
+    {
+      "clip": "den-macro",
+      "asset_id": "field-v2-den-macro",
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "split": "test",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "frames": 16,
+      "reviewed_boxes": 16,
+      "explicit_negatives": 0,
+      "unresolved_presence": 0,
+      "box_keyframes": [
+        600,
+        607,
+        615
+      ],
+      "tracks": 1,
+      "challenges": [
+        "camouflage",
+        "extreme_close_up",
+        "moving_camera",
+        "occlusion"
+      ],
+      "adjudication_note": "Single animal judged present in all 16 frames on the one-to-one pixel crops at frames 600 and 615, with the middle keyframe interpolated along the observed drift. The eye and mantle fix identity; the pale foreground ledge on the left is excluded as rock. The animal is truncated at the right frame edge throughout and partly occluded by the ledge.",
+      "labels_sha256": "d1b1fe8e4a2c48aab3b1542b7e2b60ef3c23c8b8cd7b243f556d8c33f85d5c5d",
+      "review_record_sha256": "439d62e673c5c5e231358b06a842fef44852c06cf2823b8b46ee31e0630647a0"
+    }
+  ],
+  "candidate_audit": [
+    {
+      "recording_group_id": "commons-atlantic-white-spotted-vember-2026",
+      "source_asset": "atlantic-white-spotted-octopus-vember-2026",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          150,
+          171
+        ]
+      ],
+      "split": "val",
+      "decision": "accept",
+      "source_credit": "TropicLens (CC BY-SA 4.0)",
+      "counts": {
+        "frames": 22,
+        "positive_frames": 22,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 22,
+        "challenge_frames:camouflage": 22
+      }
+    },
+    {
+      "recording_group_id": "commons-octopus",
+      "source_asset": "octopus",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          780,
+          795
+        ]
+      ],
+      "split": "val",
+      "decision": "accept",
+      "source_credit": "prilfish / Silke Baron (CC BY 2.0)",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:camouflage": 16
+      }
+    },
+    {
+      "recording_group_id": "commons-eggs-of-giant-pacific-octopus",
+      "source_asset": "eggs-of-giant-pacific-octopus",
+      "camera_mode": "static",
+      "source_ranges": [
+        [
+          1500,
+          1511
+        ]
+      ],
+      "split": "test",
+      "decision": "accept",
+      "source_credit": "Laura James (CC BY 3.0)",
+      "counts": {
+        "frames": 12,
+        "positive_frames": 12,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:static_camera": 12,
+        "challenge_frames:occlusion": 12,
+        "challenge_frames:extreme_close_up": 12
+      }
+    },
+    {
+      "recording_group_id": "commons-giant-pacific-octopus-in-washington",
+      "source_asset": "giant-pacific-octopus-in-washington",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          960,
+          975
+        ]
+      ],
+      "split": "test",
+      "decision": "accept",
+      "source_credit": "John (CC BY 3.0)",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:low_light": 16,
+        "challenge_frames:occlusion": 16,
+        "challenge_frames:camouflage": 16
+      }
+    },
+    {
+      "recording_group_id": "commons-octopus-vulgaris-poulpe-commun",
+      "source_asset": "octopus-vulgaris-poulpe-commun",
+      "camera_mode": "moving",
+      "source_ranges": [
+        [
+          600,
+          615
+        ]
+      ],
+      "split": "test",
+      "decision": "accept",
+      "source_credit": "Ericsfr (CC BY-SA 4.0)",
+      "counts": {
+        "frames": 16,
+        "positive_frames": 16,
+        "negative_frames": 0,
+        "presence_uncertain_frames": 0,
+        "complete_forecast_windows": 0,
+        "moving_forecast_windows": 0,
+        "challenge_frames:moving_camera": 16,
+        "challenge_frames:occlusion": 16,
+        "challenge_frames:extreme_close_up": 16,
+        "challenge_frames:camouflage": 16
+      }
+    },
+    {
+      "recording_group_id": "commons-octopus-in-aquarium",
+      "decision": "reject",
+      "reason": "aquarium exhibit footage (public information film)"
+    },
+    {
+      "recording_group_id": "commons-plos-0134152-striped-octopus",
+      "decision": "reject",
+      "reason": "laboratory tank, PVC shelter and tank rim visible"
+    },
+    {
+      "recording_group_id": "commons-plos-0152048-puzzle",
+      "decision": "reject",
+      "reason": "laboratory tank puzzle apparatus"
+    },
+    {
+      "recording_group_id": "commons-plos-0065074-suckers",
+      "decision": "reject",
+      "reason": "ultrasound arm-adhesion footage, no free-swimming animal"
+    },
+    {
+      "recording_group_id": "commons-arm-kinematics",
+      "decision": "reject",
+      "reason": "laboratory tank with handlers, and already the reviewed pilot test split"
+    },
+    {
+      "recording_group_id": "figshare-5951587",
+      "decision": "reject",
+      "reason": "laboratory tank with projected stimuli"
+    },
+    {
+      "recording_group_id": "figshare-5951590",
+      "decision": "reject",
+      "reason": "laboratory trials separated by title slides"
+    },
+    {
+      "recording_group_id": "figshare-5951593",
+      "decision": "reject",
+      "reason": "laboratory tray trials"
+    },
+    {
+      "recording_group_id": "figshare-5951596",
+      "decision": "reject",
+      "reason": "laboratory tank with projected stimuli"
+    },
+    {
+      "recording_group_id": "figshare-5951599",
+      "decision": "reject",
+      "reason": "laboratory tray trials"
+    },
+    {
+      "recording_group_id": "figshare-8052482",
+      "decision": "reject",
+      "reason": "laboratory circular tank with inset stimulus"
+    },
+    {
+      "recording_group_id": "figshare-20725027",
+      "decision": "reject",
+      "reason": "laboratory mirror-recognition tank"
+    },
+    {
+      "recording_group_id": "figshare-20725036",
+      "decision": "reject",
+      "reason": "laboratory mirror-recognition tank"
+    },
+    {
+      "recording_group_id": "figshare-20725039",
+      "decision": "reject",
+      "reason": "laboratory mirror-recognition tank"
+    },
+    {
+      "recording_group_id": "figshare-20725042",
+      "decision": "reject",
+      "reason": "laboratory mirror-recognition tank"
+    },
+    {
+      "recording_group_id": "figshare-23574264",
+      "decision": "reject",
+      "reason": "laboratory feeding containers under fixed illumination"
+    },
+    {
+      "recording_group_id": "figshare-29494452",
+      "decision": "reject",
+      "reason": "laboratory tank with clay shelter"
+    },
+    {
+      "recording_group_id": "commons-eggs-of-giant-pacific-octopus#0-1479",
+      "decision": "reject",
+      "reason": "same static field group; earlier frames show only the egg curtain with no separable octopus tissue"
+    },
+    {
+      "recording_group_id": "commons-kora27-red-sea",
+      "decision": "reject",
+      "reason": "field-v1 development group"
+    },
+    {
+      "recording_group_id": "commons-mimic-octopus-video",
+      "decision": "reject",
+      "reason": "field-v1 development group"
+    },
+    {
+      "recording_group_id": "commons-an-octopus-is-visiting-00384-49520",
+      "decision": "reject",
+      "reason": "field-v1 development group"
+    },
+    {
+      "recording_group_id": "commons-octopus-vulgaris-5919",
+      "decision": "reject",
+      "reason": "field-v1 development group"
+    },
+    {
+      "recording_group_id": "commons-noaa-wk215-deep-sea-octopuses",
+      "decision": "reject",
+      "reason": "field-v1 reserved test group, already spent"
+    },
+    {
+      "recording_group_id": "figshare-34021392",
+      "decision": "reject",
+      "reason": "field-v1 reserved test group, already spent"
+    },
+    {
+      "recording_group_id": "commons-caribbean-dwarf-octopus-260622",
+      "decision": "reject",
+      "reason": "trained on as a T-017/T-018 hard clip; not admissible as a frozen test group"
+    },
+    {
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "decision": "reject",
+      "reason": "trained on as a T-017/T-018 hard clip; burned-in broadcast overlay"
+    },
+    {
+      "recording_group_id": "commons-noaa-graneledone-boreo-ifica-flees",
+      "decision": "reject",
+      "reason": "trained on as a T-017/T-018 hard clip; burned-in broadcast overlay"
+    },
+    {
+      "recording_group_id": "figshare-1558261",
+      "decision": "reject",
+      "reason": "supplied the T-020 empty-interval training negatives"
+    },
+    {
+      "recording_group_id": "commons-noaa-graneledone-boreo-ca-seafloor",
+      "decision": "reject",
+      "reason": "burned-in species and depth overlay across the sampled frames"
+    },
+    {
+      "recording_group_id": "commons-noaa-new-octopus-speci-deep-waters",
+      "decision": "reject",
+      "reason": "burned-in timecode and dive overlay"
+    },
+    {
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "decision": "reject",
+      "reason": "burned-in broadcast overlay"
+    },
+    {
+      "recording_group_id": "figshare-4239260",
+      "decision": "reject",
+      "reason": "burned-in behaviour annotations and torch-only illumination"
+    },
+    {
+      "recording_group_id": "commons-hairy-octopus",
+      "decision": "reject",
+      "reason": "visible extent not separable from the enclosing sponge across the sampled frames"
+    },
+    {
+      "recording_group_id": "commons-saltwater-state-park-octopus",
+      "decision": "reject",
+      "reason": "visible extent not separable from the algae-covered tyre rim; diver hands enter later frames"
+    }
+  ],
+  "adjudication": {
+    "records": 5,
+    "rule": "source-frame presence state, corresponding track count or box IoU below 0.50",
+    "notes": "each adjudication note states which frames were judged present, which extent was least certain and why occlusion or truncation applies"
+  },
+  "camera_mode_composition": {
+    "val": {
+      "moving": 2
+    },
+    "test": {
+      "moving": 2,
+      "static": 1
+    },
+    "train": {
+      "moving": 1
+    }
+  },
+  "checks": {
+    "dataset_validation": {
+      "command": "octopus data validate --dataset <field-v2> --require-splits",
+      "errors": [],
+      "warnings": [
+        "train has 1 independent groups",
+        "val has 2 independent groups",
+        "no reviewed coverage of both positives and negatives"
+      ]
+    },
+    "disjoint_from_field_v1": {
+      "field_v1_recording_groups": [
+        "commons-an-octopus-is-visiting-00384-49520",
+        "commons-kora27-red-sea",
+        "commons-mimic-octopus-video",
+        "commons-noaa-wk215-deep-sea-octopuses",
+        "commons-octopus-vulgaris-5919",
+        "figshare-34021392"
+      ],
+      "field_v1_assets": [
+        "an-octopus-is-visiting-the-emso-00384-49520",
+        "figshare-34021392-a-mototi-supp-material",
+        "krake-octopus-vulgaris-im-roten-en-dscf1592",
+        "mimic-octopus-video",
+        "octopus-vulgaris-5919",
+        "wk215-deep-sea-octopuses"
+      ],
+      "overlap": {
+        "recording_groups": [],
+        "assets": [],
+        "media_sha256": []
+      }
+    },
+    "prior_export_membership": {
+      "subject_count": 9,
+      "method": "recording group, asset ID and media SHA-256",
+      "training_or_selection_exports": [],
+      "no_training_or_selection_membership": true,
+      "demo_exports": [],
+      "scanned": 12
+    },
+    "prior_export_control": "the same check rejects commons-caribbean-dwarf-octopus-260622, which is named in the T-017/T-018 hard-clip training arms and in the checkpoint-selection cohorts",
+    "duplicate_audit": {
+      "method": "exact decoded pixel SHA-256 plus 64-bit DCT perceptual hash, every decoded benchmark frame",
+      "frames": 807,
+      "frame_count_by_split": {
+        "test": 44,
+        "train": 725,
+        "val": 38
+      },
+      "cross_split_exact_matches": 0,
+      "minimum_cross_split_perceptual_distance": [
+        16,
+        18,
+        22
+      ],
+      "perceptual_rejection_distance": 5,
+      "degenerate_perceptual_hashes": {},
+      "pairs": [
+        "train/val",
+        "train/test",
+        "val/test"
+      ]
+    },
+    "reserved_split": {
+      "split": "test",
+      "spent": false,
+      "spend_rule": "The field-v2 test groups may be scored exactly once, by one recorded run whose recipe, checkpoint, camera policy and operating points are fixed and committed before the run. After that run the split is spent and cannot select, tune, calibrate or re-read anything."
+    }
+  },
+  "limits": [
+    "reserved split is 44 frames in three groups",
+    "no explicit negative frames",
+    "every review subject is large in frame; no small-object stratum",
+    "excerpts are under one second, so no complete two-second forecast window",
+    "brooding-macro boxes are large and truncated by design",
+    "single agent review without a blind second pass"
+  ],
+  "no_detector_scored": "No detector, tracker or forecast model was run on any field-v2 frame in this ticket. Freezing is the deliverable; scoring is a separate ticket."
+}
