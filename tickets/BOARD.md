@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-38 tickets: 2 open, 0 doing, 1 owner, 0 blocked, 33 done, 1 obsolete, 1 superseded.
+39 tickets: 3 open, 0 doing, 1 owner, 0 blocked, 33 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -25,6 +25,7 @@ an agent.
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
 | [`T-038`](T-038-fix-field-v2-static-coverage.md) Fix or caveat field-v2's static test coverage | high | M1 | field-v2's reserved static test group is either replaced by a field recording whose presence and visible extent survive independent review, or the benchmark record and its doc state explicitly that the split's static coverage rests on a wholly occluded and truncated track and cannot support a static-camera conclusion, so T-036 cannot read it as one. |
+| [`T-039`](T-039-acquire-bruv-training-domain.md) Acquire the Tasman Fracture BRUV set and rebuild the training domain | high | M2 | The Tasman Fracture BRUV octopus clips and the NOAA Ocean Exploration octopus videos are acquired, registered with their published attribution and the operator's blanket authorization ruling recorded per source, reviewed into a versioned cohort of at least 300 positive frames from at least 12 independent deployment sites, and a held-out split keeps at least 4 whole sites out of training, with the cohort rebuilding byte for byte. |
 
 ## In progress
 

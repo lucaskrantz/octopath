@@ -144,6 +144,10 @@
     "T-038": {
       "authority": "docs/field-v2-benchmark.md",
       "sha256": "f0a62383c92bc5457969bd3e84b9ec079a5f5ce08bab4fe68dd9acfeaa014956"
+    },
+    "T-039": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
     }
   }
 }
