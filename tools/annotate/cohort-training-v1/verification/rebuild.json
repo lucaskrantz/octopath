@@ -1,0 +1,49 @@
+{
+ "schema_version": 1,
+ "cohort_version": "cohort-training-v1",
+ "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+ "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+ "split_fingerprint": "3ed7ac73eeabbb194d689d06bb5e210b56a6b719c63aa220ae1498b02c9c0bdc",
+ "review_record_sha256": "f4a177aec3059e752e4bb1ddfaa75f0db92feb0a3c48a26fb3ebe18d5ae64424",
+ "builds": [
+  {
+   "command": "python tools/annotate/cohort-training-v1/build.py --source data --output artifacts/cohort",
+   "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+   "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+   "files": 553
+  },
+  {
+   "command": "python tools/annotate/cohort-training-v1/build.py --source data --output artifacts/cohort-2",
+   "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+   "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+   "files": 553
+  },
+  {
+   "command": "python tools/annotate/cohort-training-v1/build.py --source data --output artifacts/cohort-3 (against the committed manifest)",
+   "cohort_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+   "prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+   "files": 553
+  }
+ ],
+ "byte_identical": {
+  "method": "SHA-256 of every file under both build roots, compared path by path",
+  "files_compared": 553,
+  "differing_files": [],
+  "identical": true,
+  "note": "Both builds re-encoded the two painted clips independently with FFV1 at bitexact settings; the painted media files themselves are byte-identical, so the overlay rule is deterministic as well as the labels and the prepared JPEGs."
+ },
+ "counts": {
+  "recording_groups": 22,
+  "video_recording_groups": 5,
+  "still_observations": 17,
+  "static_video_groups": 1,
+  "assets": 23,
+  "reviewed_frames": 326,
+  "admitted_frames": 230,
+  "admitted_video_frames": 213,
+  "admitted_still_observations": 17,
+  "admitted_boxes": 230,
+  "abstained_frames": 78,
+  "negative_frames": 10
+ }
+}
