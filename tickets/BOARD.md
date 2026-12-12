@@ -24,7 +24,6 @@ an agent.
 
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
-| [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | high | M6 | A matched-optimizer-update RF-DETR Nano run trained on the T-035 cohort reports whether AP50 on the field-v2 reserved test groups improves over the 37-frame single-clip recipe, at a single pre-registered operating point, with both arms fitted and scored under the same rule. |
 | [`T-038`](T-038-fix-field-v2-static-coverage.md) Fix or caveat field-v2's static test coverage | high | M1 | field-v2's reserved static test group is either replaced by a field recording whose presence and visible extent survive independent review, or the benchmark record and its doc state explicitly that the split's static coverage rests on a wholly occluded and truncated track and cannot support a static-camera conclusion, so T-036 cannot read it as one. |
 
 ## In progress
@@ -37,7 +36,9 @@ _None._
 
 ## Open but waiting on another ticket
 
-_None._
+| Ticket | Depends on | Safe to build |
+| --- | --- | --- |
+| [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | T-034, T-035, T-038 | yes |
 
 ## Done
 
