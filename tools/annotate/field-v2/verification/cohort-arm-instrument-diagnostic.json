@@ -17,6 +17,7 @@
   "decision": {
     "reserved_field_v2_split_spent": false,
     "field_v2_frames_decoded_or_inferred_by_either_arm": 0,
+    "development_side_read_taken": true,
     "reason": "The pre-registered instrument check failed: the video-only control fitted on this host scores AP50 71.86% and 119 of 208 boxes at confidence 0.50 against the published 71.08% and 110, so the reserved split was not read. Scoring the test groups under a failed instrument would spend the single allowed read on a run that cannot be tied to the published control.",
     "handed_to": "owner",
     "owner_question": "Spend the reserved field-v2 split on a host whose control matches the recipe but not the published development instrument, or repeat the run on the freezing Apple M3 host where the committed datasets install byte for byte and the published control reproduces?"
@@ -402,5 +403,208 @@
       "measure_cohort.py ... report"
     ],
     "note": "the runner refuses to fit unless the pre-registration matches, and the score and replay commands refuse to run unless the pre-registration file is present. The control fit raises before writing run.json when the instrument fails, so the test-scoring commands are unreachable after a failed instrument check."
+  },
+  "development_side_read": {
+    "what": "both pre-registered arms scored on the field-v1 development split, the same 252 reviewed frames and 44 explicit negatives the instrument check uses. This is the only split the frozen recipe may still be compared on without spending field-v2; it was taken after the decision and the owner question were committed in 7c37504, and it does not change either",
+    "not_the_gate": true,
+    "field_v2_frames_involved": 0,
+    "arms": {
+      "video-only": {
+        "schedule": {
+          "images": 37,
+          "minibatches": 9,
+          "epochs": 30,
+          "updates": 270
+        },
+        "ap50": 0.7185878412717752,
+        "ap50_95": 0.513691177542994,
+        "precision_at_0_50": 0.9596774193548387,
+        "recall_at_0_50": 0.5721153846153846,
+        "true_positives_at_0_50": 119,
+        "false_positives_at_0_50": 5,
+        "reference_boxes": 208,
+        "false_positives_on_negative_frames_at_0_50": 1,
+        "precision_at_0_10": 0.3802469135802469,
+        "recall_at_0_10": 0.7403846153846154,
+        "true_positives_at_0_10": 154,
+        "false_positives_on_negative_frames_at_0_10": 55,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 1
+      },
+      "video-plus-cohort": {
+        "schedule": {
+          "images": 216,
+          "minibatches": 54,
+          "epochs": 5,
+          "updates": 270,
+          "derivation": "216 // 4 = 54 minibatches per epoch and 270 / 54 = 5 epochs, so the treatment arm spends exactly the control's 270 optimizer updates; the largest image count at most 213 cohort video frames + 37 control images that satisfies images // 4 | 270 is 216 (219 would also give 54 minibatches but spend three images per epoch that the loader drops)"
+        },
+        "completed_epochs": 5,
+        "best_epoch_by_own_validation": 3,
+        "elapsed_seconds": 1801.2304861489974,
+        "last_weights_sha256": {
+          "model": "76d90662e9b86af4fe4fa703b25fee1d583f24852a93ebf2b438cf6715398321",
+          "train_model": "22914fd5e30108661aceb09e95a2cd36498d215f5ea081ae331f2ac64bacbc5a",
+          "ema": "76d90662e9b86af4fe4fa703b25fee1d583f24852a93ebf2b438cf6715398321"
+        },
+        "ap50": 0.6534645158960587,
+        "ap50_95": 0.47665135398539793,
+        "precision_at_0_50": 0.978021978021978,
+        "recall_at_0_50": 0.42788461538461536,
+        "true_positives_at_0_50": 89,
+        "false_positives_at_0_50": 2,
+        "reference_boxes": 208,
+        "false_positives_on_negative_frames_at_0_50": 1,
+        "precision_at_0_10": 0.15904761904761905,
+        "recall_at_0_10": 0.8028846153846154,
+        "true_positives_at_0_10": 167,
+        "false_positives_on_negative_frames_at_0_10": 152,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 9
+      }
+    },
+    "delta_treatment_minus_control": {
+      "ap50": -0.06512332537571652,
+      "ap50_95": -0.03703982355759605,
+      "true_positives_at_0_50": -30,
+      "precision_at_0_50": 0.018344558667139244,
+      "recall_at_0_10": 0.0625,
+      "precision_at_0_10": -0.22119929453262788
+    },
+    "per_clip": {
+      "measured": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9432010885215187,
+          "ap50_95": 0.733709896111128,
+          "precision_at_0_50": 1.0,
+          "recall_at_0_50": 0.671875,
+          "true_positives_at_0_50": 86,
+          "false_positives_at_0_50": 0,
+          "reference_boxes": 128,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.34540389972144847,
+          "recall_at_0_10": 0.96875,
+          "true_positives_at_0_10": 124,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.10470617336536939,
+          "ap50_95": 0.04053611245792142,
+          "precision_at_0_50": 0.0,
+          "recall_at_0_50": 0.0,
+          "true_positives_at_0_50": 0,
+          "false_positives_at_0_50": 1,
+          "reference_boxes": 15,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.03765690376569038,
+          "recall_at_0_10": 0.6,
+          "true_positives_at_0_10": 9,
+          "false_positives_on_negative_frames_at_0_10": 83,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.07106014420791318,
+          "ap50_95": 0.02359037754708098,
+          "precision_at_0_50": null,
+          "recall_at_0_50": 0.0,
+          "true_positives_at_0_50": 0,
+          "false_positives_at_0_50": 0,
+          "reference_boxes": 38,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.07633587786259542,
+          "recall_at_0_10": 0.5263157894736842,
+          "true_positives_at_0_10": 20,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 9
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.31397832014805843,
+          "ap50_95": 0.16960865034233427,
+          "precision_at_0_50": 0.75,
+          "recall_at_0_50": 0.1111111111111111,
+          "true_positives_at_0_50": 3,
+          "false_positives_at_0_50": 1,
+          "reference_boxes": 27,
+          "false_positives_on_negative_frames_at_0_50": 1,
+          "precision_at_0_10": 0.07368421052631578,
+          "recall_at_0_10": 0.5185185185185185,
+          "true_positives_at_0_10": 14,
+          "false_positives_on_negative_frames_at_0_10": 69,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        }
+      },
+      "control": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9658774276323686,
+          "ap50_95": 0.7357622187726345,
+          "precision_at_0_50": 0.9910714285714286,
+          "recall_at_0_50": 0.8671875,
+          "true_positives_at_0_50": 111,
+          "false_positives_at_0_50": 1,
+          "reference_boxes": 128,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.8551724137931035,
+          "recall_at_0_10": 0.96875,
+          "true_positives_at_0_10": 124,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.23310503280032677,
+          "ap50_95": 0.11971068821786446,
+          "precision_at_0_50": 0.3333333333333333,
+          "recall_at_0_50": 0.06666666666666667,
+          "true_positives_at_0_50": 1,
+          "false_positives_at_0_50": 2,
+          "reference_boxes": 15,
+          "false_positives_on_negative_frames_at_0_50": 1,
+          "precision_at_0_10": 0.09090909090909091,
+          "recall_at_0_10": 0.7333333333333333,
+          "true_positives_at_0_10": 11,
+          "false_positives_on_negative_frames_at_0_10": 48,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.056745425822111874,
+          "ap50_95": 0.022091276714352404,
+          "precision_at_0_50": 0.0,
+          "recall_at_0_50": 0.0,
+          "true_positives_at_0_50": 0,
+          "false_positives_at_0_50": 2,
+          "reference_boxes": 38,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.037383177570093455,
+          "recall_at_0_10": 0.10526315789473684,
+          "true_positives_at_0_10": 4,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 1
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.4679917753004879,
+          "ap50_95": 0.2498837564922945,
+          "precision_at_0_50": 1.0,
+          "recall_at_0_50": 0.25925925925925924,
+          "true_positives_at_0_50": 7,
+          "false_positives_at_0_50": 0,
+          "reference_boxes": 27,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.46875,
+          "recall_at_0_10": 0.5555555555555556,
+          "true_positives_at_0_10": 15,
+          "false_positives_on_negative_frames_at_0_10": 7,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        }
+      }
+    },
+    "reading": "at the matched 270 updates the cohort arm is worse at confidence 0.50 on the field-v1 development groups (89 against 119 matches, AP50 65.35% against 71.86%) and better only at confidence 0.10 recall (167 against 154) at a large precision and empty-frame cost (883 false positives and 55 to 152 negative-frame false positives). It is a development read, not a field-v2 answer, and it is directionally consistent with the T-021 convergence finding: the larger per-epoch cohort converges more slowly under a fixed 270-update budget."
   }
 }

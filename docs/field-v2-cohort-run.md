@@ -112,6 +112,43 @@ than spend the split off-instrument.
 No field-v2 frame has been decoded by either arm: the control fit read only the field-v1 prepared
 export, and no treatment fit was started.
 
+## A development side-read, taken after the decision
+
+Once the decision above was committed (`7c37504`), the treatment arm was fitted too so the owner
+would have a development data point. Both arms were fitted on this host under the pre-registered
+rule and scored on the field-v1 development split — the same 252 reviewed frames and 44 explicit
+negatives the instrument check uses. This is a development read, not the field-v2 gate; no
+field-v2 frame was involved, and it does not change the Done-when or the owner question.
+
+| Metric | Video only, 270 updates | Video + cohort, 270 updates |
+| --- | ---: | ---: |
+| AP50 | 71.86% | 65.35% |
+| AP50–95 | 51.37% | 47.67% |
+| Precision at 0.50 | 95.97% | 97.80% |
+| Recall at 0.50 | 57.21% (119/208) | 42.79% (89/208) |
+| False positives on 44 empty frames at 0.50 | 1 | 1 |
+| Precision at 0.10 | 38.02% | 15.90% |
+| Recall at 0.10 | 74.04% (154/208) | 80.29% (167/208) |
+| False positives on 44 empty frames at 0.10 | 55 | 152 |
+| Camouflage boxes matched at 0.10 | 1/22 | 9/22 |
+| Small boxes matched at 0.50 | 0/3 | 0/3 |
+| Per-clip AP50 reef-exit | 96.59% | 94.32% |
+| Per-clip AP50 observatory-kelp | 23.31% | 10.47% |
+| Per-clip AP50 red-sea-camouflage | 5.67% | 7.11% |
+| Per-clip AP50 mimic-reappearance | 46.80% | 31.40% |
+| Epoch its own validation selected | 20 of 30 | 3 of 5 |
+| Fit wall time | 1,782 s | 1,801 s |
+
+At the matched 270 optimizer updates the cohort arm is **behind** at the configured 0.50 operating
+point: 89 matches against 119, AP50 65.35% against 71.86%, and it loses 25 boxes in `reef-exit`.
+It is ahead only at the 0.10 confidence threshold's recall, 167 against 154, at a large precision
+cost (15.90% against 38.02%) and more empty-frame false positives (152 against 55); it also finds
+nine camouflage boxes at 0.10 against one. That is the same pattern T-021 measured for the earlier
+supplements: a larger per-epoch cohort converges more slowly under a fixed update budget, so the
+matched-update rule charges it for the size. It is a development-only read and does not generalise
+to the reserved groups, but it does mean the owner's decision is not one where a null result is
+surprising: nothing measured here suggests the cohort lifts the configured operating point.
+
 ## How to complete the measurement
 
 Run the same pre-registration on a host that installs the frozen field-v1, field-v2 and

@@ -45,6 +45,20 @@ unreachable; the reserved split was not spent, and no field-v2 frame was decoded
 ([diagnostic](../tools/annotate/field-v2/verification/cohort-arm-instrument-diagnostic.json),
 [attempt record](../docs/field-v2-cohort-run.md)).
 
+## Development side-read after the decision
+
+Once the owner question was committed, the treatment arm was fitted too, so the owner has a
+development data point. Both arms ran the pre-registered rule on this host and were scored on the
+field-v1 development split (252 reviewed frames, 44 explicit negatives), which is development data
+and not the field-v2 gate. At the matched 270 updates the cohort arm reaches AP50 65.35% and 89
+confidence-0.50 matches against the control's 71.86% and 119, with 25 fewer boxes in `reef-exit`;
+it leads only at confidence 0.10 recall (167 against 154) at 15.90% precision against 38.02% and
+152 empty-frame false positives against 55, and matches nine camouflage boxes at 0.10 against one.
+The fit took 1,801 s and its own validation selected epoch 3 of 5. This matches T-021's convergence
+finding — a larger per-epoch cohort converges more slowly under a fixed update budget — so nothing
+measured here suggests the cohort lifts the configured operating point, and it does not change the
+owner question or the unspent split ([numbers](../tools/annotate/field-v2/verification/cohort-arm-instrument-diagnostic.json)).
+
 ## Follow-ups
 
 Proposed, not filed.
@@ -65,14 +79,14 @@ Proposed, not filed.
   manifests separate platform-independent structure from a host-stamped pixel-derivation record and
   the installer validates that separation. Verify: the `cmp` results or the new manifest fields, the
   unchanged benchmark and split fingerprints, and the field-v1 development rows fingerprint
-  `dc31f86b…`. Depends on: T-034, T-035. [Evidence](field-v2-cohort-run.md)
+  `dc31f86b…`. Depends on: T-034, T-035. [Evidence](../docs/field-v2-cohort-run.md)
 - **Pre-register the instrument check as an envelope, not exact counts.** The frozen recipe is
   bit-reproducible on the host that froze it but not across hosts, and the project's own three-seed
   study spans AP50 69.08-71.88% and 110-118 matches for the video-only control, so an exact-count
   gate can only pass on bit-identical hardware. Done when: the next scoring ticket states a
   pre-registered tolerance tied to the published seed envelope before fitting, and applies it
   unchanged. Verify: the rule text, the published seed values it cites, and the control fit record.
-  Depends on: T-019, T-021, T-036. [Evidence](field-v2-cohort-run.md)
+  Depends on: T-019, T-021, T-036. [Evidence](../docs/field-v2-cohort-run.md)
 
 ## Context
 
