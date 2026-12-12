@@ -1,6 +1,6 @@
 # T-026 — Acquire the remaining empty-interval negatives for the 20-scene pool
 
-**Status:** owner
+**Status:** open
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
@@ -8,9 +8,7 @@
 **Done when:** At least twenty independent empty underwater scenes across at least three recording groups with verified training rights and no broadcast overlay are acquired, registered and reviewed under the T-020 abstention rules, and the cohort is frozen with its fingerprint and duplicate audit.
 **Verify:** Record the acquisition manifest entries with source, licence and version; prove recording-group isolation from every field-v1 train, development and test group and from `commons-kora27-red-sea`; record the overlay audit, per-frame hashes and timestamps, the admitted and abstained counts with reasons, and a perceptual-hash duplicate check against every decoded field-v1 frame.
 **Depends on:** T-020
-**Reviewed:** 2026-12-10 — new ticket from T-020. The frozen pool reaches 6 of 20 required scenes and no further admissible material is reachable under current licensing, so the target needs an owner decision rather than more auditing.
-**Question:** Which additional sources may Octopath license for empty underwater interval negatives, and from where? T-023 audited 27 candidate clips across 23 recording groups and swept 578 figshare habitat articles (14 with video), and reached 6 independent scenes across 3 disjoint training-permitted groups. The reachable licensed pools supply no further admissible material: institutional underwater uploads burn in logos, campaign titles or timestamps, and the remaining clips show the animal in every frame. Fourteen more independent scenes are needed.
-**Owner action:** Name the sources or licences that may be used for training-permitted underwater footage — a specific repository, an institutional contact, or an acquisition budget — or approve lowering the target to the evidenced ceiling of 3 groups and 6 scenes. Reply with the source list and this ticket resumes acquisition; nothing else blocks it.
+**Reviewed:** 2026-12-11 — reopened. The operator has authorized use of any content regardless of licence, so the licensing question that parked this ticket is answered: no source needs a licence review to proceed, only a published citation and the recorded authorization.
 
 ## Context
 
