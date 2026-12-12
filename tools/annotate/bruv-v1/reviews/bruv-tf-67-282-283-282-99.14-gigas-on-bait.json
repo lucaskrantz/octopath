@@ -1,0 +1,144 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
+ "recording_group_id": "bruv-tasfracture-site-67",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-11",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "camouflage",
+  "low_light",
+  "occlusion"
+ ],
+ "note": "Bait-station clip: one large octopus works around the bait arm. It is confidently bounded in the first four sampled frames; from frame 80 it lies in the shadow of the bait arm and inside the gear silhouette, so its visible extent cannot be separated from the arm and the shadow behind it.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     960,
+     415,
+     1215,
+     800
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "mantle and arms bounded at 1:1 over a 25-pixel grid"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1225,
+     535,
+     1440,
+     840
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": ""
+  },
+  {
+   "frame_index": 40,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     845,
+     720,
+     1245,
+     985
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "animal stretched toward the bait plate, arms pale over sediment"
+  },
+  {
+   "frame_index": 60,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1395,
+     675,
+     1625,
+     1015
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": ""
+  },
+  {
+   "frame_index": 80,
+   "outcome": "abstain",
+   "reason": "animal in the bait-arm shadow beside the gear; visible extent not separable from the arm"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "animal in the bait-arm shadow beside the gear; visible extent not separable from the arm"
+  },
+  {
+   "frame_index": 120,
+   "outcome": "abstain",
+   "reason": "animal inside the gear silhouette; only a dark mass visible"
+  },
+  {
+   "frame_index": 140,
+   "outcome": "abstain",
+   "reason": "animal inside the gear silhouette; only a dark mass visible"
+  },
+  {
+   "frame_index": 160,
+   "outcome": "abstain",
+   "reason": "dark mass below the bait arm, identity not confidently octopus"
+  },
+  {
+   "frame_index": 180,
+   "outcome": "abstain",
+   "reason": "dark mass below the bait arm, identity not confidently octopus"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "reason": "dark mass below the bait arm, identity not confidently octopus"
+  },
+  {
+   "frame_index": 220,
+   "outcome": "abstain",
+   "reason": "dark mass below the bait arm, identity not confidently octopus"
+  },
+  {
+   "frame_index": 240,
+   "outcome": "abstain",
+   "reason": "animal upright against the bait bag; silhouette merges with the bag and the arm"
+  },
+  {
+   "frame_index": 260,
+   "outcome": "abstain",
+   "reason": "animal upright against the bait bag; silhouette merges with the bag and the arm"
+  },
+  {
+   "frame_index": 280,
+   "outcome": "abstain",
+   "reason": "animal pressed against the gear arm in shadow; no separable extent"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "animal pressed against the gear arm in shadow; no separable extent"
+  },
+  {
+   "frame_index": 320,
+   "outcome": "abstain",
+   "reason": "animal pressed against the gear arm in shadow; no separable extent"
+  },
+  {
+   "frame_index": 340,
+   "outcome": "abstain",
+   "reason": "animal partly outside the frame edge in shadow; extent not bounded"
+  }
+ ]
+}

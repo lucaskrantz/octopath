@@ -1,0 +1,662 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+ "recording_group_id": "bruv-tasfracture-site-89",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-11",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "camouflage",
+  "small_specimen",
+  "low_light"
+ ],
+ "note": "One small octopus sits on the sediment mound beside the bait for the whole clip, changing posture and extending arms to the right. Its visible extent is bounded in every sampled frame at native resolution.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1075,
+     680,
+     1195,
+     810
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1075,
+     680,
+     1200,
+     810
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 40,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1070,
+     680,
+     1220,
+     820
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 60,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1070,
+     680,
+     1235,
+     825
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 80,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1075,
+     680,
+     1190,
+     810
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1075,
+     680,
+     1200,
+     810
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 120,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1070,
+     680,
+     1240,
+     825
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 140,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1070,
+     680,
+     1260,
+     830
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 160,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 180,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 220,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 240,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 260,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 280,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 320,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 340,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 360,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 380,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 400,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 420,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 440,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 460,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1015,
+     710,
+     1175,
+     865
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 480,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 500,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 520,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 540,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 560,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 580,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 600,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 620,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 640,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 660,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 680,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 700,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 720,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 740,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 760,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 780,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 800,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 820,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 840,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 860,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 880,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  },
+  {
+   "frame_index": 900,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1020,
+     715,
+     1165,
+     860
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "small pale-green octopus with a cyan mantle patch, arms on the sediment"
+  }
+ ]
+}

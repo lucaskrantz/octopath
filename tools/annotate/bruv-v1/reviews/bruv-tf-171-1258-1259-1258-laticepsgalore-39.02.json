@@ -1,0 +1,192 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+ "recording_group_id": "bruv-tasfracture-site-171",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-11",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "camouflage",
+  "occlusion",
+  "truncated"
+ ],
+ "note": "The octopus appears from behind the bait cage in the second half of the clip as a large blue-grey limb among the corals. Frames where the limb merges with the cage shadow or the coral abstain.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 40,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 60,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 80,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 120,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 140,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 160,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 180,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 220,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 240,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 260,
+   "outcome": "abstain",
+   "reason": "octopus arm behind the bait cage in its shadow; visible extent not separable from the cage"
+  },
+  {
+   "frame_index": 280,
+   "outcome": "abstain",
+   "reason": "octopus arm inside the coral silhouette; extent ambiguous"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1095,
+     745,
+     1185,
+     1080
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 320,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1120,
+     750,
+     1215,
+     1010
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 340,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1140,
+     760,
+     1247,
+     978
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 360,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1165,
+     757,
+     1290,
+     995
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 380,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1175,
+     755,
+     1310,
+     1002
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 400,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1185,
+     755,
+     1330,
+     1012
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 420,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1215,
+     745,
+     1365,
+     1000
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  },
+  {
+   "frame_index": 440,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1240,
+     740,
+     1400,
+     985
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "large grey-blue octopus limb beside the coral, clipped at the lower frame edge"
+  }
+ ]
+}

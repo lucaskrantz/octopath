@@ -70,7 +70,7 @@ def acquire(specification: Path, root: Path) -> dict:
     quarantine, acquired = [], []
     camera_modes_changed = False
     for source in entries:
-        if source.status != "verified" or source.access == "manual":
+        if source.status not in {"verified", "operator-authorized"} or source.access == "manual":
             quarantine.append({"source_id": source.source_id, "reason": source.notes})
             continue
         if not (
@@ -82,6 +82,10 @@ def acquire(specification: Path, root: Path) -> dict:
         ):
             raise ValueError(
                 f"source {source.source_id} lacks verified license, version, attribution or permitted use"
+            )
+        if source.status == "operator-authorized" and source.operator_authorization is None:
+            raise ValueError(
+                f"source {source.source_id} is operator-authorized without a recorded authorization"
             )
         for entry in source.assets:
             existing = assets.get(entry.asset_id)
@@ -162,7 +166,7 @@ def acquire(specification: Path, root: Path) -> dict:
                     size_bytes=size,
                     media_type=entry.media_type,
                     split=entry.split,
-                    license_status="verified",
+                    license_status=source.status,
                     camera_mode=entry.camera_mode,
                     **info,
                 )

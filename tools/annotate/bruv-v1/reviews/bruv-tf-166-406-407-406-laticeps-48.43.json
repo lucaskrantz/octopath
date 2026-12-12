@@ -1,0 +1,191 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+ "recording_group_id": "bruv-tasfracture-site-166",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-11",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "camouflage",
+  "occlusion",
+  "low_light"
+ ],
+ "note": "One pale octopus works over the bait armature for the first half of the clip and is gone from frame 136 on. Three frames where it sweeps across the armature abstain because the arm hides its extent.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1180,
+     620,
+     1420,
+     1000
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "pale mottled octopus on the bait armature"
+  },
+  {
+   "frame_index": 17,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1240,
+     600,
+     1460,
+     1000
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "pale mottled octopus on the bait armature"
+  },
+  {
+   "frame_index": 34,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1205,
+     585,
+     1425,
+     1000
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "pale mottled octopus on the bait armature"
+  },
+  {
+   "frame_index": 51,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1385,
+     378,
+     1525,
+     1000
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "pale mottled octopus on the bait armature"
+  },
+  {
+   "frame_index": 68,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     1150,
+     555,
+     1520,
+     1000
+    ]
+   ],
+   "provenance": "wide-crop-native-grid",
+   "note": "pale mottled octopus on the bait armature"
+  },
+  {
+   "frame_index": 85,
+   "outcome": "abstain",
+   "reason": "large pale animal sweeping across the bait armature; visible extent merges with the arm and the lower frame edge"
+  },
+  {
+   "frame_index": 102,
+   "outcome": "abstain",
+   "reason": "animal overlaps the armature bar; extent not separable"
+  },
+  {
+   "frame_index": 119,
+   "outcome": "abstain",
+   "reason": "animal partly beyond the crop edge behind the armature"
+  },
+  {
+   "frame_index": 136,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 153,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 170,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 187,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 204,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 221,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 238,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 255,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 272,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 289,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 306,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 323,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 340,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 357,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 374,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 391,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 408,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 425,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 442,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 459,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 476,
+   "outcome": "negative"
+  },
+  {
+   "frame_index": 493,
+   "outcome": "negative"
+  }
+ ]
+}
