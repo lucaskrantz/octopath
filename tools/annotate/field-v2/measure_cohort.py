@@ -372,8 +372,25 @@ def prepare(output: Path, v1_dataset: Path, v2_dataset: Path, cohort_dataset: Pa
     v1_benchmark, prepared, v1_rebuild = frozen_field_v1(v1_dataset)
     v2_benchmark, v2_prepared, v2_rebuild = frozen_field_v2(v2_dataset)
     cohort = read_json(COHORT_MANIFEST)
-    if read_json(cohort_dataset / "manifests/cohort.json") != cohort:
-        raise ValueError("the rebuilt cohort does not match its committed manifest")
+    local_cohort = read_json(cohort_dataset / "manifests/cohort.json")
+    for key in (
+        "cohort_version",
+        "sampling_hz",
+        "counts",
+        "groups",
+        "frames",
+        "camera_modes",
+        "group_accounting",
+        "reserved_groups",
+        "box_provenance",
+        "overlay_handling",
+        "reviewer",
+        "reviewed_on",
+        "review_record_sha256",
+    ):
+        if local_cohort.get(key) != cohort.get(key):
+            raise ValueError(f"the rebuilt cohort differs from the frozen cohort at {key}")
+    cohort_sidecar = cohort_dataset / "manifests" / "local-rebuild.json"
     if prepared.name != v1_benchmark["prepared_fingerprint"]:
         raise ValueError("expected the frozen field-v1 prepared export")
     control = inventory(prepared, "train")
@@ -398,7 +415,7 @@ def prepare(output: Path, v1_dataset: Path, v2_dataset: Path, cohort_dataset: Pa
     for stem in development:
         shutil.copyfile(prepared / f"images/val/{stem}.jpg", projection / f"images/val/{stem}.jpg")
         shutil.copyfile(prepared / f"labels/val/{stem}.txt", projection / f"labels/val/{stem}.txt")
-    cohort_prepared = cohort_dataset / "processed" / cohort["prepared_fingerprint"]
+    cohort_prepared = cohort_dataset / "processed" / local_cohort["prepared_fingerprint"]
     for row in selection["selected_rows"]:
         source_image = cohort_prepared / row["path"]
         if not source_image.is_file():
@@ -488,6 +505,16 @@ def prepare(output: Path, v1_dataset: Path, v2_dataset: Path, cohort_dataset: Pa
         "field_v2_split_fingerprint": v2_benchmark["split_fingerprint"],
         "field_v1_benchmark_fingerprint": v1_benchmark["fingerprint"],
         "benchmark_rebuilds": {"field_v1": v1_rebuild, "field_v2": v2_rebuild},
+        "cohort_rebuild": {
+            "committed_fingerprint": cohort["fingerprint"],
+            "local_fingerprint": local_cohort["fingerprint"],
+            "local_prepared_fingerprint": local_cohort["prepared_fingerprint"],
+            "committed_prepared_fingerprint": cohort["prepared_fingerprint"],
+            "frames_counts_groups_identical": True,
+            "local_rebuild_record": read_json(cohort_sidecar)
+            if cohort_sidecar.is_file()
+            else None,
+        },
     }
     write_json(output / "prepared.json", manifest)
     return manifest
