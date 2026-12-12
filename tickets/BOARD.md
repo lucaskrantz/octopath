@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-40 tickets: 3 open, 0 doing, 1 owner, 0 blocked, 34 done, 1 obsolete, 1 superseded.
+41 tickets: 3 open, 0 doing, 1 owner, 0 blocked, 35 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -26,6 +26,7 @@ an agent.
 | --- | --- | --- | --- |
 | [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | high | M6 | A matched-optimizer-update RF-DETR Nano run trained on the T-035 cohort reports whether AP50 on the field-v2 reserved test groups improves over the 37-frame single-clip recipe, at a single pre-registered operating point, with both arms fitted and scored under the same rule. |
 | [`T-039`](T-039-acquire-bruv-training-domain.md) Acquire the Tasman Fracture BRUV set and rebuild the training domain | high | M2 | The Tasman Fracture BRUV octopus clips and the NOAA Ocean Exploration octopus videos are acquired, registered with their published attribution and the operator's blanket authorization ruling recorded per source, reviewed into a versioned cohort of at least 300 positive frames from at least 12 independent deployment sites, and a held-out split keeps at least 4 whole sites out of training, with the cohort rebuilding byte for byte. |
+| [`T-041`](T-041-harvest-video-sources.md) Harvest downloadable video sources into a scene-audited training pool | high | M2 | A scene-segmented, overlay-audited catalogue of downloadable video sources is frozen: every probed source has a per-scene classification with its reason, at least 300 admitted positive frames come from at least 20 distinct scenes drawn from at least 3 distinct sources, no scene appears in more than one split, and the cohort rebuilds byte for byte with its fingerprint, per-scene counts and duplicate audit. |
 
 ## In progress
 
