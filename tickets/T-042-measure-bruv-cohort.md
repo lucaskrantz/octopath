@@ -1,6 +1,7 @@
 # T-042 — Measure the BRUV cohort against its own held-out deployment
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-12
 **Milestone:** M6
 **Priority:** high
 **Safe to build:** yes
