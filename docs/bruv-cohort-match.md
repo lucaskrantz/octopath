@@ -105,7 +105,7 @@ AP50 on the development recordings.
 ## Field-v1 development recordings
 
 Every number is on the same 252 reviewed frames, including 44 explicit negatives. Per-clip and
-aggregate rows are below; the control reproduces T-021/T-022's host control and the treatment is
+aggregate rows are below; the control reproduces T-036's Linux-host control and the treatment is
 the matched-update arm at its final epoch.
 
 | Recording | Arm | AP50 | AP50–95 | P@0.30 | R@0.30 | P@0.50 | R@0.50 | P@0.10 | R@0.10 |
