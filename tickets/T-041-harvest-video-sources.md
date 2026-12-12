@@ -1,7 +1,10 @@
 # T-041 — Harvest downloadable video sources into a scene-audited training pool
 
-**Status:** doing — claimed in a ticket worktree.
+**Status:** done
 **Claimed:** 2026-12-12
+**Completed:** 2026-12-12
+**Evidence:** The frozen [cohort-video-v1 manifest](../tools/annotate/video-v1/verification/cohort.json) holds **300 admitted frames, one box each, from 24 distinct scenes in 4 distinct sources** (11 NatGeo Social Life scenes, 11 Inside the Brain of an Octopus scenes, 1 MBARI Octopus Garden scene and 1 NOAA nursery scene); cohort fingerprint `1d6207ca54937510ac0bf26700dd85ea3b2a0fca6550653be3cf818e0cfcf63d`, prepared-dataset fingerprint `80e20e900c049d3d8f710a6677e9a929c54021c3ab25b30d5bb80b6bd28a8545`. The [review record](../tools/annotate/video-v1/review.json) carries all 741 segmented scenes with classification and reason, the cut boundaries and every admitted frame's timestamp, decoded SHA-256 and box; the [probe log](../tools/annotate/video-v1/verification/probe-log.json) records all nine probed sources (four admitted, five rejected or metadata-only) with URL, title, duration, uploader and probe result. The NatGeo channel logo and MBARI bug are painted out with T-018's mirrored-band rule; a frame whose box would cross a painted rectangle is excluded. Two independent builds into fresh directories produced the same 605 files byte for byte and the same fingerprint. The [duplicate audit](../tools/annotate/video-v1/verification/duplicate-audit.json) compares every admitted painted frame against all 1,961 decoded field-v1 and field-v2 frames and every cohort scene against every other: 0 exact matches, 0 matches within five perceptual-hash bits, minimum distance 12 bits, no cross-scene near duplicates. The pool is `train` only, so no scene or frame crosses a split and no documentary frame enters a reserved benchmark. `make check` passed (87 tests, 1 deselected) and `tickets check --topic` reported 41 valid tickets. Full method and limits are in the [cohort report](../docs/video-cohort-v1.md).
+**Follow-up:** None filed. The pool meets the floor and is frozen for a later fitting ticket; the worker instructions for this ticket forbid creating follow-up ticket files. A future fitting ticket should use this training-only pool without adding any of its frames to a reserved benchmark.
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes

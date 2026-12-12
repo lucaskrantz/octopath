@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "probed_on": "2026-12-12",
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=p0RLERl3TmU",
+      "title": "Octopus Social Life (Full Episode) | Secrets of the Octopus | National Geographic",
+      "duration_s": 2584.456875,
+      "uploader": "National Geographic",
+      "media_filename": "natgeo-social-1080.mp4",
+      "media_sha256": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+      "resolution": "1920x1080",
+      "scene_count": 339,
+      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 338 cuts at scene threshold 0.28, 339 scenes; 9 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out with the T-018 mirrored-band rule."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ujH1VmhDQQQ",
+      "title": "Inside the Brain of an Octopus (Full Episode) | Secrets of the Octopus | Nat Geo Animals",
+      "duration_s": 2549.922375,
+      "uploader": "Nat Geo Animals",
+      "media_filename": "natgeo-brain-1080.mp4",
+      "media_sha256": "09e776e19c4286f63ddd26a014d6a22c6bab6b06fb48347dfb547a0cbb7694c3",
+      "resolution": "1920x1080",
+      "scene_count": 381,
+      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 380 cuts at scene threshold 0.28, 381 scenes; 12 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aZ1RrgtCa4E",
+      "title": "Sit back and enjoy 10 relaxing minutes at the Octopus Garden",
+      "duration_s": 601.4008,
+      "uploader": "MBARI (Monterey Bay Aquarium Research Institute)",
+      "media_filename": "mbari-garden.mp4",
+      "media_sha256": "f4c2f45834c22e7c407e8b86e753a9c663537de1aa1c3ff6a252711e175394ad",
+      "resolution": "1280x720",
+      "scene_count": 1,
+      "probe_result": "No cuts at threshold 0.28; one continuous scene. Permanent MBARI bug top right; painted out. Admitted 15 frames of one central octopus."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=RHR70lVy79Y",
+      "title": "Massive Aggregations of Octopus Brooding Near Shimmering Seeps | Nautilus Live",
+      "duration_s": 246.379,
+      "uploader": "EVNautilus",
+      "media_filename": "evn-brooding.mp4",
+      "media_sha256": "8dcd9b02e2ea17e3f8e43d2fb174fbd8ee44db1b023199e8dc08a59b607d3358",
+      "resolution": "1920x1080",
+      "scene_count": 4,
+      "probe_result": "3 cuts at threshold 0.28, 4 scenes. Real underwater field footage, but wide brooding aggregation: individual animals are too small to bound confidently, so no scene admitted. Rejected to keep precision."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qdNIdMUxWyI",
+      "title": "An Octopus Nursery",
+      "duration_s": 99.6996,
+      "uploader": "NOAA Ocean Exploration",
+      "media_filename": "noaa-nursery.mp4",
+      "media_sha256": "1e11ae11c9e97919eba5245dc27fa532f43a690e4932f89526a1e2a8d900bcdf",
+      "resolution": "1920x1080",
+      "scene_count": 16,
+      "probe_result": "15 cuts at threshold 0.28, 16 scenes. s006 admitted (close brooding octopus with eggs, 15 frames). s015 rejected: OCEANEXPLORER.NOAA.GOV watermark crosses the animal and the rest is title cards."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3GB-7qwwIp0",
+      "title": "Secrets of the Octopus: the Ocean's Masterminds | MEGA EPISODE | Nat Geo Animals",
+      "duration_s": 7419,
+      "uploader": "Nat Geo Animals",
+      "media_filename": null,
+      "media_sha256": null,
+      "resolution": null,
+      "scene_count": null,
+      "probe_result": "Probed by metadata only. Not downloaded: 2h03m compilation likely repeats the two NatGeo episodes already harvested; no new scene identity."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=e96whpcFXx4",
+      "title": "The Giant Pacific Octopus: An Intelligence Unlike Anything Else | Full Documentary",
+      "duration_s": 3055,
+      "uploader": "Get.nature",
+      "media_filename": null,
+      "media_sha256": null,
+      "resolution": null,
+      "scene_count": null,
+      "probe_result": "Probed by metadata only. Not downloaded: third-party compilation; the two NatGeo episodes already cover the giant Pacific footage and the budget was better spent boxing admitted scenes."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sAYkjkHNCAU",
+      "title": "Squids & Octopuses - Mysterious Hunters of the Deep Sea | Free Documentary Nature",
+      "duration_s": 3115,
+      "uploader": "Free Documentary - Nature",
+      "media_filename": null,
+      "media_sha256": "67773f722704b24dd97dab0d17b7c763d72ad36a2c226c69be0adf6baa1b3ad8",
+      "resolution": null,
+      "scene_count": null,
+      "probe_result": "480p downloaded for a quick probe but not segmented: mixed squid/cuttlefish subject matter, the confusion class the ticket warns against, and the three admitted sources already cleared the scene floor."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xzkNu1PMK_0",
+      "title": "4K Octopus \u2013 2 Hours of Wild Octopus Footage From British Columbia #octopus #ocean #scubadiving",
+      "duration_s": 7233,
+      "uploader": "ScubaBC",
+      "media_filename": null,
+      "media_sha256": null,
+      "resolution": null,
+      "scene_count": null,
+      "probe_result": "Probed by metadata only. Not downloaded: 2h of likely repeated dive footage; the scene floor was already met without spending the download budget."
+    }
+  ]
+}
