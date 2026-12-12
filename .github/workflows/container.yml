@@ -1,0 +1,40 @@
+name: Container image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - pyproject.toml
+      - uv.lock
+      - src/**
+      - configs/**
+      - .github/workflows/container.yml
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - pyproject.toml
+      - uv.lock
+      - src/**
+      - configs/**
+      - .github/workflows/container.yml
+  workflow_dispatch:
+
+jobs:
+  image:
+    name: Build and run the image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0 # v6.0.3
+      - name: Build
+        run: docker build --platform linux/amd64 -t octopath:ci .
+      - name: Run the shipped entrypoint
+        run: docker run --rm octopath:ci doctor
+      - name: Confirm the field detector extras are importable
+        run: |
+          docker run --rm --entrypoint python octopath:ci -c \
+            "import transformers, libreyolo; print('transformers', transformers.__version__)"
+      - name: Report the image size
+        run: docker image inspect octopath:ci --format '{{.Size}} bytes'
