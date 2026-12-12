@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "arm": "video-plus-static-coverage",
+  "seed": 42,
+  "recording_groups": [
+    "commons-noaa-flapjack-octopus-seafloor"
+  ],
+  "checkpoint_sha256": "5d429ef2aef5045693f1b73b8b09528271276d5e68d5b2198623aaef04069e96",
+  "reviewed_rows_fingerprint": "7014c2953b34e7863e7acf6b54ba4835466c213fc733ca894b6ea218a52c1881",
+  "input_size": 384,
+  "confidence_floor": 0.01,
+  "quality": {
+    "ap50": 0.003413364975859873,
+    "ap50_95": 0.0006112698245493705,
+    "reviewed_frames": 9,
+    "negative_frames": 0,
+    "reference_boxes": 9,
+    "reference_small_boxes": 0,
+    "reference_camouflage_boxes": 0,
+    "operating_points_iou50": [
+      {
+        "confidence": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 9,
+        "negative_frames_with_false_positives": 0,
+        "false_positives_on_negative_frames": 0,
+        "matched_small_boxes": 0,
+        "matched_camouflage_boxes": 0,
+        "small_box_recall": null,
+        "camouflage_recall": null
+      },
+      {
+        "confidence": 0.1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0,
+        "false_positives": 34,
+        "false_negatives": 9,
+        "negative_frames_with_false_positives": 0,
+        "false_positives_on_negative_frames": 0,
+        "matched_small_boxes": 0,
+        "matched_camouflage_boxes": 0,
+        "small_box_recall": null,
+        "camouflage_recall": null
+      }
+    ]
+  }
+}

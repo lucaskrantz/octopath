@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "version": "field-v1-t033-static-coverage-v1",
+  "field_benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+  "field_split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+  "field_prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+  "video_exports": {
+    "train": {
+      "furvus-eyebrow-01-00000000": {
+        "image_sha256": "bae44b7aac614930aed9e73be7041197e82af26493a265113fe9fdf3c1248536",
+        "label_sha256": "a7916d02730780ff1fec890e42d73058fbe1e72c1b6565838775ccab0c2637d0"
+      },
+      "furvus-eyebrow-01-00000021": {
+        "image_sha256": "13952c12578955b65e97204985859cf871e3a23bc8ac491187521c3c350dbbc2",
+        "label_sha256": "aba5985dffd0fd9c6a9d08941187156c1a7f9e0bafd74f09a2fd19e67e0269e0"
+      },
+      "furvus-eyebrow-01-00000041": {
+        "image_sha256": "a04bfda680d90ac1f9453a215069fdd7501056e916b0517bedd04b25a680872c",
+        "label_sha256": "f1feb509852df83ea94390071f8bb8f86e2a8532698a5f6bd0f648bd77bb6d6d"
+      },
+      "furvus-eyebrow-01-00000061": {
+        "image_sha256": "e84837f698ded6b90d5ec33096dfc65876120a1dc77f4b96ba445c7ef530b511",
+        "label_sha256": "d92bb43660fe93db95db020465f8d36f25df5afe13fe847800e65bbbcfdd1e73"
+      },
+      "furvus-eyebrow-01-00000081": {
+        "image_sha256": "f1c573b7cf2b92637dd4eb951388cdd42dc5f3dc378dd49366c13453d690d821",
+        "label_sha256": "131222c5994f0e1a5b8fb6091e4a47233ca273c353eb8f277c1bcc51affa5713"
+      },
+      "furvus-eyebrow-01-00000101": {
+        "image_sha256": "1cfe545a75ba6e2d7ed945c1e3843dc8905f7d6aa5fd35fa3243feb6d749ddc3",
+        "label_sha256": "2ce8fd95a966fec7d95c55a9bb0a62b0f654153e19543aedf8cf25be314ced8e"
+      },
+      "furvus-eyebrow-01-00000121": {
+        "image_sha256": "1fe54801431626266d5bec8678dd8d0f4fa4b0a18e520ca0db330dac3241ac62",
+        "label_sha256": "5d84c875a4e76a6947e7434df67475e4f3552fa3a4ebae9dec71a94ddbfea4f5"
+      },
+      "furvus-eyebrow-01-00000141": {
+        "image_sha256": "caa088f5fe3ade2131d0f36f895827407f21cc74c9bbf50fea3da08cfc3f03a8",
+        "label_sha256": "e934399414fe165aba82a54078f9a9366d97f7ea4d819707f60d2d86c5ba65cd"
+      },
+      "furvus-eyebrow-01-00000161": {
+        "image_sha256": "ee466837881d7279ad98161366a0ed2f7bd20bd66e4de7c1b712c29343069aeb",
+        "label_sha256": "6ed94ca6314b246ab2a15fd0e7759ca2fdb60c999e701c321a151cd859895355"
+      },
+      "furvus-eyebrow-01-00000181": {
+        "image_sha256": "8a3c67871ff4b280141f684a4706a2974bf97dc884d3a2f91709b787263bb963",
+        "label_sha256": "863f2c53a3052ad670daadb9a68a436a0b5f755c8ca7e0e234b389270a93919f"
+      },
+      "furvus-eyebrow-01-00000201": {
+        "image_sha256": "d407927532e34ec1ba877713caf27f8f66776f5ca9c7f8f38bda71c637e712b1",
+        "label_sha256": "cdb3a3940b5a28335667d04efaab4ef44e9ae70fef19e33cbfe3670644bd3e23"
+      },
+      "furvus-eyebrow-01-00000221": {
+        "image_sha256": "e0ca4a7274a6fbbfae7c0b0d9c296e391f10d71a0aaf4f15a3d2d37932c35340",
+        "label_sha256": "61bf263fa08219f29c7f95c4abbf24460b5088b1cf474649479258404d01f121"
+      },
+      "furvus-eyebrow-01-00000241": {
+        "image_sha256": "6555917bffa635c55c753a96cfa3dbec3c853c70a2a2fc2f9b45e96b034434ce",
+        "label_sha256": "f47249f4ba6f400d5c3f943081d384f942b6274e4482ff8cc684706d6019c7f7"
+      },
+      "furvus-eyebrow-01-00000261": {
+        "image_sha256": "e851f267af79bd949a254ae44e328aec4b1a6247fba5d5b1b76365dfd3edd993",
+        "label_sha256": "ce98c68c4b83df66a08a539e8a4383bca986c86b6ace7023ed5106e3a6c6d679"
+      },
+      "furvus-eyebrow-01-00000281": {
+        "image_sha256": "ab9a4a72099676940b58a770ad3c36a94aeea53ff7fea016970d2816ca9bfa64",
+        "label_sha256": "9120b9501ca99b5708a2cc34dc9196ea5eda4dcc80d38b1b414b1e6bb19b68a4"
+      },
+      "furvus-eyebrow-01-00000301": {
+        "image_sha256": "bc1e2ede27cd8905f1fc3d6ff86677cb24101218a53947c6f04330563fff77ea",
+        "label_sha256": "1f920dfdd1c26bd641e5f039e7bd8c0f888f7a9f702f2342f411a46c3894c851"
+      },
+      "furvus-eyebrow-01-00000321": {
+        "image_sha256": "17441e30444038ba99e2dd44f6eb82d6e5736f9e9b3d44b0ffff4374463409a7",
+        "label_sha256": "90f96c5c3ec3cc521b3f164708620931014b0b3214d31aba72eef39d903b73d5"
+      },
+      "furvus-eyebrow-01-00000341": {
+        "image_sha256": "6d4e38e1756e02fcdaec39b02b7a498224c2840f46d9b9201aa101a6c4a460b3",
+        "label_sha256": "815a8424c5cb7ab17580bc2231a02fcd44aedc54f94dfe626d8dc3b4d68241ab"
+      },
+      "furvus-eyebrow-01-00000361": {
+        "image_sha256": "69b023c20fe538e9759a0b20f3e15451933274d34e1bc1c95b54da8fa597cb41",
+        "label_sha256": "f1cf2e3d8ed67ace0a58d2e669c9f3fbdff6531b3035845f88c02d4a9905ae27"
+      },
+      "furvus-eyebrow-01-00000381": {
+        "image_sha256": "882025a3c7a88cbd0d295474fd6589618644d15c6451007cc73e72dacf8dd0bb",
+        "label_sha256": "8c329af984507c250642df30ebd1a29cebf01f003811a823b97a9e21a9af8287"
+      },
+      "furvus-eyebrow-01-00000401": {
+        "image_sha256": "c0d3de538d29383d62beba2827bc8024421d2c7a4520f091cc6e29e70b193f13",
+        "label_sha256": "8d48274e9514897e725ab6a02e8effd95c4fc76e7fefd8e50c70a0c6c47bf0eb"
+      },
+      "furvus-eyebrow-01-00000421": {
+        "image_sha256": "b02cad0530ba704ec57f5c0930a729b0e3d646ed507065fa76def366628873f2",
+        "label_sha256": "f3dd8fc9b1eaaa5f3f42e7709a49950c83cf19cd1360b74c24cf26a1c882b217"
+      },
+      "furvus-eyebrow-01-00000441": {
+        "image_sha256": "bb5688fed659f51df96676dc79c37c31cb7887b2f1b64a2d05825449b329b4cd",
+        "label_sha256": "29119b00f207e232a71f4c4687bd80af52d1887f88bc65ac0a90002e73ee1485"
+      },
+      "furvus-eyebrow-01-00000461": {
+        "image_sha256": "de71b7f0d0dad4ed5d627f41c2f1e08478dfe7d496833916e99a2196c0f5fb0a",
+        "label_sha256": "008c3dd8d1fa722900ec3b03b294d63712783e29767a1e9bf9779807cddb856a"
+      },
+      "furvus-eyebrow-01-00000481": {
+        "image_sha256": "7e4883a8acd23d6d96f4483c453de0fbf97e1364cb0c0be2814a0e7262509eed",
+        "label_sha256": "d22fbf2616ffbb41e84da18b0baae971c767aec96dd18e1102a609fc2bbb8fce"
+      },
+      "furvus-eyebrow-01-00000501": {
+        "image_sha256": "997430bdcd07c0f8bc790871d64eae51f2e55a3ff2c9c6fa4a9ae2ad3deb754e",
+        "label_sha256": "7c62c484e070196e7560ab05c265ccc740e3769a6aabb80c9f2cd3ae1624bed8"
+      },
+      "furvus-eyebrow-01-00000521": {
+        "image_sha256": "e902a1fcd703d8223535ee72823f017a8e8b989a19eb66d18745157f8c1d89a4",
+        "label_sha256": "d9d1a41a41ddd39123049e21d565b919370d7958d5afabf4ab84495e4fc79600"
+      },
+      "furvus-eyebrow-01-00000541": {
+        "image_sha256": "a4c4997c2c6a0278eb704c24d737604eb25963e225609edf32401aa62299a85c",
+        "label_sha256": "85b32e07c7d55a146e789856b25b911bd760105744c45ad3b732208fa637e9ae"
+      },
+      "furvus-eyebrow-01-00000561": {
+        "image_sha256": "f0e39255bfdf0972af85a03efbe1ca7f62f79765948dbe8fdde2002617f312c7",
+        "label_sha256": "19d246e8ddca965d334d17c95ddb3acad9f6b34f61ba2193858243c6330ad06a"
+      },
+      "furvus-eyebrow-01-00000581": {
+        "image_sha256": "d194a29f3b129ada0ec48efe3afc68139117e6ad701de585c3f12eb31de65f80",
+        "label_sha256": "dbee7fd25069492755f4e8966a7b7e6cbac8709791241be273f01fce1bf35e46"
+      },
+      "furvus-eyebrow-01-00000601": {
+        "image_sha256": "935b18805801ab3387e11cc57b1a3b757e2fe28b8f01a6114c155687a06e409b",
+        "label_sha256": "630a1f656c2e6fb5de0d30c11505ff691a19bc305c51b4d2c019bce4b5988aed"
+      },
+      "furvus-eyebrow-01-00000621": {
+        "image_sha256": "2deabd565bbb9e7bc3254f01a60915647a7748611d42b83158675b6254651416",
+        "label_sha256": "ab5d60d2633bb64fe694fd5d655057ce8028376e71381117e0f4e54f2d4a4d45"
+      },
+      "furvus-eyebrow-01-00000641": {
+        "image_sha256": "ee94106fb1bd487bb926dcb97fe2146aaa546b2bad7929d26150693dc96eefba",
+        "label_sha256": "f2e145e91afbb3aca08980ca1f932617b9ff3d603b5b54913e17c545d56b2ca3"
+      },
+      "furvus-eyebrow-01-00000661": {
+        "image_sha256": "ef54ffda7ffb7a76d0d94e3c6f10814637a196a36f7e24068e841f7a8a505f06",
+        "label_sha256": "635bf2804fa40b022c1dd9aa35319527861aaab94945a2b1b10e3b014c7d46a5"
+      },
+      "furvus-eyebrow-01-00000681": {
+        "image_sha256": "057e1bba4a109ab79416917ff996f2f1f0d4921d2867cc8508bf23b6a3f6d297",
+        "label_sha256": "f27d24fd90ce5b5695990084e02ef8909078692a82044bf15919baed1e962e9d"
+      },
+      "furvus-eyebrow-01-00000701": {
+        "image_sha256": "a54aca8a5b44004992fb823055fa2879c04dbae3892b5f971df223634f39991f",
+        "label_sha256": "7d3f0a4df301aa65b746fcf5a64b0078051ac3a54dca73defb7b1ca84d3b5070"
+      },
+      "furvus-eyebrow-01-00000721": {
+        "image_sha256": "9279532af2add0a3541c60cb2b5e4eba291fa3853fbf0add208c7e9d4f727163",
+        "label_sha256": "e76e97368a9dec38fb18bc6ebe9ee9b0062d0cc56f47439dda6f1056382b1222"
+      }
+    },
+    "val": {
+      "field-v1-mimic-reappearance-00000000": {
+        "image_sha256": "bd417867fbfa5eedda9a6147f51661870a961f0c9d8567ba87c6e95f9b748602",
+        "label_sha256": "7ad0ced613dcd3bf499298fb756956aa5f0c1456daada6d3bf0ebd7ffaa178d3"
+      },
+      "field-v1-mimic-reappearance-00000010": {
+        "image_sha256": "44634fb7e5d0fe9b7dfca467d68956180d9c6c6912b2503f6cc98b99f927d875",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-mimic-reappearance-00000021": {
+        "image_sha256": "7019a4a2ff264fd68c520a9bf44a3c3fbef5ccd7f1ef179f3c2dce18573c730b",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-mimic-reappearance-00000031": {
+        "image_sha256": "eb4869096f3d888d7ebd23d4494a729507b5e4b6a85d2f8091a24decc383c06c",
+        "label_sha256": "b76960ce1b8ad58a5ee79e633122a03c966e67ed318a47939f57fb95ddb73f85"
+      },
+      "field-v1-observatory-kelp-00000000": {
+        "image_sha256": "6ea0b3d135988dd9dc0ed237f6848dfc300abe801c716fdbcf6fa48c23004ca4",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-observatory-kelp-00000003": {
+        "image_sha256": "c3c1a6863effaa91fcf702a142edb1ee6b7e528f611cd836240823081fd727dc",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-observatory-kelp-00000008": {
+        "image_sha256": "a87ee91247f14619becd0f80c1d4099d75f5bf38bcd5817e72f2c293ca4f780f",
+        "label_sha256": "efdda67f55779e624b42f409a5c977541925af367dcba5029c5385c814d9af2c"
+      },
+      "field-v1-observatory-kelp-00000011": {
+        "image_sha256": "e8b4f7593677b9937627c13229a14f3ead10c005770c1e81d2cab82c6a75911b",
+        "label_sha256": "0eb7699a6c9c05141b1ec94d1e4aa04a658856ba08285bded61f8082836e83ec"
+      },
+      "field-v1-observatory-kelp-00000014": {
+        "image_sha256": "97862943fd064c9a90c22fd0ffa6e7fc190c3ffd2b1223fe131357877b76de82",
+        "label_sha256": "8dfbf48008b8284d38fa87f2c9e0a7d70624ad8c045992f6bddedd30a9f47316"
+      },
+      "field-v1-observatory-kelp-00000017": {
+        "image_sha256": "79bd8939b42763307645a6b6106f6f46b32abb4e9e0aafb616875b17216d517f",
+        "label_sha256": "ebefb5eff1dc78287cdd6076e7ac00779280bd329e7b5c22891a9e7597a86b19"
+      },
+      "field-v1-observatory-kelp-00000020": {
+        "image_sha256": "ed29d4b7dff7821eeb781e92fcb096cb417e408ea9f368c70392a050ae930c79",
+        "label_sha256": "1fc44c5dd8f07f6e7984ecfeb8a7769c82f531b067160fb796ff97701b22f12d"
+      },
+      "field-v1-observatory-kelp-00000024": {
+        "image_sha256": "f3c5ecca3c21ee9e5348a0e9403467e701ac0f0d15ee702f786dbdf1cc93b73f",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "field-v1-red-sea-camouflage-00000000": {
+        "image_sha256": "113baeb71a7b8183a9aa49a06d98698fafac7cfa66293a092e4ccd4db3ca2ca2",
+        "label_sha256": "24b5daaf6d75f131497a7ea0706a62f40d60eaae1764f9d7cd9819dce35ef3ab"
+      },
+      "field-v1-red-sea-camouflage-00000020": {
+        "image_sha256": "05e779cb0b6dd9d1db730462515c4f019bfd4b552e732cf9528e8d298d1e62b0",
+        "label_sha256": "f83b14d0491ec5a4030134bae071ad78cfe3fae7b6a00aed6b0ca00781ca901d"
+      },
+      "field-v1-reef-exit-00000000": {
+        "image_sha256": "e262f44e73a4312b7eccc60d1e40d0368595e53cbdd5deabc0fb084d56b89839",
+        "label_sha256": "6261e4c46df53b7cd09bfb712dc5d8dc1119d7c81cb9120d9b59408cd92fe1cd"
+      },
+      "field-v1-reef-exit-00000017": {
+        "image_sha256": "f499afab9ab68c4dafb6d8c2ffbd5890753cebe7d17e6d075208b9bfc2972ed8",
+        "label_sha256": "2e841233376b62a6ea514aa4a21629a6240b933e514878ec27a78c5613d6437f"
+      },
+      "field-v1-reef-exit-00000034": {
+        "image_sha256": "e0c222e6986b56db37bf8b8fc2b8311e66a0c0d0a067d2e542dffe44ec9f6062",
+        "label_sha256": "eb62605ec96e748315a6ac007874ad0d81aec66ae6a8b7d8e14f0c3585f42509"
+      },
+      "field-v1-reef-exit-00000051": {
+        "image_sha256": "7a85ce2c8f8292a2ea22221e84ed948601d97a1aff9de55a0adcc7fed1096ea8",
+        "label_sha256": "b938dd4d4a3337680c35e35f745155a80b46aabc1963228a0f015763455b937d"
+      },
+      "field-v1-reef-exit-00000068": {
+        "image_sha256": "a936cf4f84aa7498063bcb88458d30aadbb559ac1696201fff6d3d1c6e7e813b",
+        "label_sha256": "f98cc9fc4f10240ce97ce741a023c1180c12796e20097bcffa6c40324905e21f"
+      },
+      "field-v1-reef-exit-00000085": {
+        "image_sha256": "3b56c519c15e24cad8a31120f6a9835297bb9cacff092b605e7d0f8b33908faa",
+        "label_sha256": "424dd4aa325b2ee171bb41d65ecc30c12eff11ba2bdfe9faeeeff526e8b96d5a"
+      },
+      "field-v1-reef-exit-00000102": {
+        "image_sha256": "d78eb766b9f31b8e6a0ac0dcbb78a8a3d43ded3ea26c07d900517b9bf71f7cca",
+        "label_sha256": "1c949bbef38bf0e63a4fbeb114b5ad3110321260504d0749062563a6d2577c3b"
+      },
+      "field-v1-reef-exit-00000119": {
+        "image_sha256": "ca6c6088fbfe1cb701dc25f15f428ca069b7db40cf35cd3c5efae82a34b4e396",
+        "label_sha256": "4f61b10b8900f16d1603181b6f91dc58e7dcaeb8ea9938d6319db38bdfb6d7d5"
+      },
+      "field-v1-reef-exit-00000136": {
+        "image_sha256": "fdc3f3a943c1703f02ab792652a63440572bf6aa6a7683ced3a5acb773d0d61c",
+        "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test": {
+      "field-v1-bait-camera-00000000": {
+        "image_sha256": "f2d694f7d7cae82d744b94ae26efc25e7a2dd3f73258602a5a9b510b5b628c16",
+        "label_sha256": "e1d753e55b502d0103fccaf036ecea29ad6f3ead1ff8f196527910a65c1c8659"
+      },
+      "field-v1-bait-camera-00000020": {
+        "image_sha256": "28e4e3a0d0d5ed6ae547b936c57acc32deede2ec7e473ec06b01af6fc2236b59",
+        "label_sha256": "211f76b6c488aaf2b27f07df7a2d2e3a24afa79872fd024b91bd64759b48571e"
+      },
+      "field-v1-bait-camera-00000040": {
+        "image_sha256": "76b865990adac54e7543b3255868deb83ff0742cf0f4046395a7f40b2bbd3459",
+        "label_sha256": "18b816301d1c7affc2a677ded192a1b594fea5442e0a54ff2fd9749a6abd7064"
+      },
+      "field-v1-bait-camera-00000060": {
+        "image_sha256": "456f34e947054d147eb96d20425119277cbb777cf302191363412b42c63f36d2",
+        "label_sha256": "c95f9c3b9d2327cc464b548e31522f6094c7e639b275e665076f98b2f069be8a"
+      },
+      "field-v1-bait-camera-00000080": {
+        "image_sha256": "bd93e9059b366fe6ef7db472d779545506eed0d41384ddaf1393414098c2d950",
+        "label_sha256": "7836db0173d65386b0619715acf96832cbc864d06a1c259abb80d6fcecfd848e"
+      },
+      "field-v1-bait-camera-00000100": {
+        "image_sha256": "de852038854c962543c3f48fe3f3d2e60e70f4fc341e76d7dd8e77f61d4e9cd6",
+        "label_sha256": "28f53daf5abbb28222582e21b98e118e67f9b0d6f5a669bb48e30fd65dc49b89"
+      },
+      "field-v1-bait-camera-00000120": {
+        "image_sha256": "ba041b908a7be82ac1472ba0b8b43b19fc2c37a2c78f26bba859a39f9d41faf7",
+        "label_sha256": "3531de8fec63d263141be421d15a4a274f202d9ff7c8f42592bc4b1294834682"
+      },
+      "field-v1-brooding-aggregation-00000000": {
+        "image_sha256": "cac6d4b2f0dd575ffa6ac6bf5762ae2a8afe04489c4cd260fecc1f072b4a4af9",
+        "label_sha256": "3af69dc4aeb15a3028974c0ed8c731ac6adf420140abea67775d9c7102905c0b"
+      },
+      "field-v1-brooding-aggregation-00000016": {
+        "image_sha256": "00389efc8f01c10f3c7ea5cd96aad37852178ad35361e2279eac4f0da7441114",
+        "label_sha256": "1dd0e40378c44c4aef5acb08abc12e4538263487323c100880f277dfbce9fd4e"
+      },
+      "field-v1-brooding-aggregation-00000032": {
+        "image_sha256": "a4db12e792318d9c9144624df9f9194299ccb0346043051144d6b81ba6ab4072",
+        "label_sha256": "b74ffd67e6e776a354e036417e4587732bf1821d1ea34bd57f04d4313b994e0d"
+      }
+    }
+  },
+  "training_arms": {
+    "video-only": {
+      "furvus-eyebrow-01-00000000": {
+        "image_sha256": "bae44b7aac614930aed9e73be7041197e82af26493a265113fe9fdf3c1248536",
+        "label_sha256": "a7916d02730780ff1fec890e42d73058fbe1e72c1b6565838775ccab0c2637d0"
+      },
+      "furvus-eyebrow-01-00000021": {
+        "image_sha256": "13952c12578955b65e97204985859cf871e3a23bc8ac491187521c3c350dbbc2",
+        "label_sha256": "aba5985dffd0fd9c6a9d08941187156c1a7f9e0bafd74f09a2fd19e67e0269e0"
+      },
+      "furvus-eyebrow-01-00000041": {
+        "image_sha256": "a04bfda680d90ac1f9453a215069fdd7501056e916b0517bedd04b25a680872c",
+        "label_sha256": "f1feb509852df83ea94390071f8bb8f86e2a8532698a5f6bd0f648bd77bb6d6d"
+      },
+      "furvus-eyebrow-01-00000061": {
+        "image_sha256": "e84837f698ded6b90d5ec33096dfc65876120a1dc77f4b96ba445c7ef530b511",
+        "label_sha256": "d92bb43660fe93db95db020465f8d36f25df5afe13fe847800e65bbbcfdd1e73"
+      },
+      "furvus-eyebrow-01-00000081": {
+        "image_sha256": "f1c573b7cf2b92637dd4eb951388cdd42dc5f3dc378dd49366c13453d690d821",
+        "label_sha256": "131222c5994f0e1a5b8fb6091e4a47233ca273c353eb8f277c1bcc51affa5713"
+      },
+      "furvus-eyebrow-01-00000101": {
+        "image_sha256": "1cfe545a75ba6e2d7ed945c1e3843dc8905f7d6aa5fd35fa3243feb6d749ddc3",
+        "label_sha256": "2ce8fd95a966fec7d95c55a9bb0a62b0f654153e19543aedf8cf25be314ced8e"
+      },
+      "furvus-eyebrow-01-00000121": {
+        "image_sha256": "1fe54801431626266d5bec8678dd8d0f4fa4b0a18e520ca0db330dac3241ac62",
+        "label_sha256": "5d84c875a4e76a6947e7434df67475e4f3552fa3a4ebae9dec71a94ddbfea4f5"
+      },
+      "furvus-eyebrow-01-00000141": {
+        "image_sha256": "caa088f5fe3ade2131d0f36f895827407f21cc74c9bbf50fea3da08cfc3f03a8",
+        "label_sha256": "e934399414fe165aba82a54078f9a9366d97f7ea4d819707f60d2d86c5ba65cd"
+      },
+      "furvus-eyebrow-01-00000161": {
+        "image_sha256": "ee466837881d7279ad98161366a0ed2f7bd20bd66e4de7c1b712c29343069aeb",
+        "label_sha256": "6ed94ca6314b246ab2a15fd0e7759ca2fdb60c999e701c321a151cd859895355"
+      },
+      "furvus-eyebrow-01-00000181": {
+        "image_sha256": "8a3c67871ff4b280141f684a4706a2974bf97dc884d3a2f91709b787263bb963",
+        "label_sha256": "863f2c53a3052ad670daadb9a68a436a0b5f755c8ca7e0e234b389270a93919f"
+      },
+      "furvus-eyebrow-01-00000201": {
+        "image_sha256": "d407927532e34ec1ba877713caf27f8f66776f5ca9c7f8f38bda71c637e712b1",
+        "label_sha256": "cdb3a3940b5a28335667d04efaab4ef44e9ae70fef19e33cbfe3670644bd3e23"
+      },
+      "furvus-eyebrow-01-00000221": {
+        "image_sha256": "e0ca4a7274a6fbbfae7c0b0d9c296e391f10d71a0aaf4f15a3d2d37932c35340",
+        "label_sha256": "61bf263fa08219f29c7f95c4abbf24460b5088b1cf474649479258404d01f121"
+      },
+      "furvus-eyebrow-01-00000241": {
+        "image_sha256": "6555917bffa635c55c753a96cfa3dbec3c853c70a2a2fc2f9b45e96b034434ce",
+        "label_sha256": "f47249f4ba6f400d5c3f943081d384f942b6274e4482ff8cc684706d6019c7f7"
+      },
+      "furvus-eyebrow-01-00000261": {
+        "image_sha256": "e851f267af79bd949a254ae44e328aec4b1a6247fba5d5b1b76365dfd3edd993",
+        "label_sha256": "ce98c68c4b83df66a08a539e8a4383bca986c86b6ace7023ed5106e3a6c6d679"
+      },
+      "furvus-eyebrow-01-00000281": {
+        "image_sha256": "ab9a4a72099676940b58a770ad3c36a94aeea53ff7fea016970d2816ca9bfa64",
+        "label_sha256": "9120b9501ca99b5708a2cc34dc9196ea5eda4dcc80d38b1b414b1e6bb19b68a4"
+      },
+      "furvus-eyebrow-01-00000301": {
+        "image_sha256": "bc1e2ede27cd8905f1fc3d6ff86677cb24101218a53947c6f04330563fff77ea",
+        "label_sha256": "1f920dfdd1c26bd641e5f039e7bd8c0f888f7a9f702f2342f411a46c3894c851"
+      },
+      "furvus-eyebrow-01-00000321": {
+        "image_sha256": "17441e30444038ba99e2dd44f6eb82d6e5736f9e9b3d44b0ffff4374463409a7",
+        "label_sha256": "90f96c5c3ec3cc521b3f164708620931014b0b3214d31aba72eef39d903b73d5"
+      },
+      "furvus-eyebrow-01-00000341": {
+        "image_sha256": "6d4e38e1756e02fcdaec39b02b7a498224c2840f46d9b9201aa101a6c4a460b3",
+        "label_sha256": "815a8424c5cb7ab17580bc2231a02fcd44aedc54f94dfe626d8dc3b4d68241ab"
+      },
+      "furvus-eyebrow-01-00000361": {
+        "image_sha256": "69b023c20fe538e9759a0b20f3e15451933274d34e1bc1c95b54da8fa597cb41",
+        "label_sha256": "f1cf2e3d8ed67ace0a58d2e669c9f3fbdff6531b3035845f88c02d4a9905ae27"
+      },
+      "furvus-eyebrow-01-00000381": {
+        "image_sha256": "882025a3c7a88cbd0d295474fd6589618644d15c6451007cc73e72dacf8dd0bb",
+        "label_sha256": "8c329af984507c250642df30ebd1a29cebf01f003811a823b97a9e21a9af8287"
+      },
+      "furvus-eyebrow-01-00000401": {
+        "image_sha256": "c0d3de538d29383d62beba2827bc8024421d2c7a4520f091cc6e29e70b193f13",
+        "label_sha256": "8d48274e9514897e725ab6a02e8effd95c4fc76e7fefd8e50c70a0c6c47bf0eb"
+      },
+      "furvus-eyebrow-01-00000421": {
+        "image_sha256": "b02cad0530ba704ec57f5c0930a729b0e3d646ed507065fa76def366628873f2",
+        "label_sha256": "f3dd8fc9b1eaaa5f3f42e7709a49950c83cf19cd1360b74c24cf26a1c882b217"
+      },
+      "furvus-eyebrow-01-00000441": {
+        "image_sha256": "bb5688fed659f51df96676dc79c37c31cb7887b2f1b64a2d05825449b329b4cd",
+        "label_sha256": "29119b00f207e232a71f4c4687bd80af52d1887f88bc65ac0a90002e73ee1485"
+      },
+      "furvus-eyebrow-01-00000461": {
+        "image_sha256": "de71b7f0d0dad4ed5d627f41c2f1e08478dfe7d496833916e99a2196c0f5fb0a",
+        "label_sha256": "008c3dd8d1fa722900ec3b03b294d63712783e29767a1e9bf9779807cddb856a"
+      },
+      "furvus-eyebrow-01-00000481": {
+        "image_sha256": "7e4883a8acd23d6d96f4483c453de0fbf97e1364cb0c0be2814a0e7262509eed",
+        "label_sha256": "d22fbf2616ffbb41e84da18b0baae971c767aec96dd18e1102a609fc2bbb8fce"
+      },
+      "furvus-eyebrow-01-00000501": {
+        "image_sha256": "997430bdcd07c0f8bc790871d64eae51f2e55a3ff2c9c6fa4a9ae2ad3deb754e",
+        "label_sha256": "7c62c484e070196e7560ab05c265ccc740e3769a6aabb80c9f2cd3ae1624bed8"
+      },
+      "furvus-eyebrow-01-00000521": {
+        "image_sha256": "e902a1fcd703d8223535ee72823f017a8e8b989a19eb66d18745157f8c1d89a4",
+        "label_sha256": "d9d1a41a41ddd39123049e21d565b919370d7958d5afabf4ab84495e4fc79600"
+      },
+      "furvus-eyebrow-01-00000541": {
+        "image_sha256": "a4c4997c2c6a0278eb704c24d737604eb25963e225609edf32401aa62299a85c",
+        "label_sha256": "85b32e07c7d55a146e789856b25b911bd760105744c45ad3b732208fa637e9ae"
+      },
+      "furvus-eyebrow-01-00000561": {
+        "image_sha256": "f0e39255bfdf0972af85a03efbe1ca7f62f79765948dbe8fdde2002617f312c7",
+        "label_sha256": "19d246e8ddca965d334d17c95ddb3acad9f6b34f61ba2193858243c6330ad06a"
+      },
+      "furvus-eyebrow-01-00000581": {
+        "image_sha256": "d194a29f3b129ada0ec48efe3afc68139117e6ad701de585c3f12eb31de65f80",
+        "label_sha256": "dbee7fd25069492755f4e8966a7b7e6cbac8709791241be273f01fce1bf35e46"
+      },
+      "furvus-eyebrow-01-00000601": {
+        "image_sha256": "935b18805801ab3387e11cc57b1a3b757e2fe28b8f01a6114c155687a06e409b",
+        "label_sha256": "630a1f656c2e6fb5de0d30c11505ff691a19bc305c51b4d2c019bce4b5988aed"
+      },
+      "furvus-eyebrow-01-00000621": {
+        "image_sha256": "2deabd565bbb9e7bc3254f01a60915647a7748611d42b83158675b6254651416",
+        "label_sha256": "ab5d60d2633bb64fe694fd5d655057ce8028376e71381117e0f4e54f2d4a4d45"
+      },
+      "furvus-eyebrow-01-00000641": {
+        "image_sha256": "ee94106fb1bd487bb926dcb97fe2146aaa546b2bad7929d26150693dc96eefba",
+        "label_sha256": "f2e145e91afbb3aca08980ca1f932617b9ff3d603b5b54913e17c545d56b2ca3"
+      },
+      "furvus-eyebrow-01-00000661": {
+        "image_sha256": "ef54ffda7ffb7a76d0d94e3c6f10814637a196a36f7e24068e841f7a8a505f06",
+        "label_sha256": "635bf2804fa40b022c1dd9aa35319527861aaab94945a2b1b10e3b014c7d46a5"
+      },
+      "furvus-eyebrow-01-00000681": {
+        "image_sha256": "057e1bba4a109ab79416917ff996f2f1f0d4921d2867cc8508bf23b6a3f6d297",
+        "label_sha256": "f27d24fd90ce5b5695990084e02ef8909078692a82044bf15919baed1e962e9d"
+      },
+      "furvus-eyebrow-01-00000701": {
+        "image_sha256": "a54aca8a5b44004992fb823055fa2879c04dbae3892b5f971df223634f39991f",
+        "label_sha256": "7d3f0a4df301aa65b746fcf5a64b0078051ac3a54dca73defb7b1ca84d3b5070"
+      },
+      "furvus-eyebrow-01-00000721": {
+        "image_sha256": "9279532af2add0a3541c60cb2b5e4eba291fa3853fbf0add208c7e9d4f727163",
+        "label_sha256": "e76e97368a9dec38fb18bc6ebe9ee9b0062d0cc56f47439dda6f1056382b1222"
+      }
+    },
+    "video-plus-static-coverage": {
+      "furvus-eyebrow-01-00000000": {
+        "image_sha256": "bae44b7aac614930aed9e73be7041197e82af26493a265113fe9fdf3c1248536",
+        "label_sha256": "a7916d02730780ff1fec890e42d73058fbe1e72c1b6565838775ccab0c2637d0"
+      },
+      "furvus-eyebrow-01-00000021": {
+        "image_sha256": "13952c12578955b65e97204985859cf871e3a23bc8ac491187521c3c350dbbc2",
+        "label_sha256": "aba5985dffd0fd9c6a9d08941187156c1a7f9e0bafd74f09a2fd19e67e0269e0"
+      },
+      "furvus-eyebrow-01-00000041": {
+        "image_sha256": "a04bfda680d90ac1f9453a215069fdd7501056e916b0517bedd04b25a680872c",
+        "label_sha256": "f1feb509852df83ea94390071f8bb8f86e2a8532698a5f6bd0f648bd77bb6d6d"
+      },
+      "furvus-eyebrow-01-00000061": {
+        "image_sha256": "e84837f698ded6b90d5ec33096dfc65876120a1dc77f4b96ba445c7ef530b511",
+        "label_sha256": "d92bb43660fe93db95db020465f8d36f25df5afe13fe847800e65bbbcfdd1e73"
+      },
+      "furvus-eyebrow-01-00000081": {
+        "image_sha256": "f1c573b7cf2b92637dd4eb951388cdd42dc5f3dc378dd49366c13453d690d821",
+        "label_sha256": "131222c5994f0e1a5b8fb6091e4a47233ca273c353eb8f277c1bcc51affa5713"
+      },
+      "furvus-eyebrow-01-00000101": {
+        "image_sha256": "1cfe545a75ba6e2d7ed945c1e3843dc8905f7d6aa5fd35fa3243feb6d749ddc3",
+        "label_sha256": "2ce8fd95a966fec7d95c55a9bb0a62b0f654153e19543aedf8cf25be314ced8e"
+      },
+      "furvus-eyebrow-01-00000121": {
+        "image_sha256": "1fe54801431626266d5bec8678dd8d0f4fa4b0a18e520ca0db330dac3241ac62",
+        "label_sha256": "5d84c875a4e76a6947e7434df67475e4f3552fa3a4ebae9dec71a94ddbfea4f5"
+      },
+      "furvus-eyebrow-01-00000141": {
+        "image_sha256": "caa088f5fe3ade2131d0f36f895827407f21cc74c9bbf50fea3da08cfc3f03a8",
+        "label_sha256": "e934399414fe165aba82a54078f9a9366d97f7ea4d819707f60d2d86c5ba65cd"
+      },
+      "furvus-eyebrow-01-00000161": {
+        "image_sha256": "ee466837881d7279ad98161366a0ed2f7bd20bd66e4de7c1b712c29343069aeb",
+        "label_sha256": "6ed94ca6314b246ab2a15fd0e7759ca2fdb60c999e701c321a151cd859895355"
+      },
+      "furvus-eyebrow-01-00000181": {
+        "image_sha256": "8a3c67871ff4b280141f684a4706a2974bf97dc884d3a2f91709b787263bb963",
+        "label_sha256": "863f2c53a3052ad670daadb9a68a436a0b5f755c8ca7e0e234b389270a93919f"
+      },
+      "furvus-eyebrow-01-00000201": {
+        "image_sha256": "d407927532e34ec1ba877713caf27f8f66776f5ca9c7f8f38bda71c637e712b1",
+        "label_sha256": "cdb3a3940b5a28335667d04efaab4ef44e9ae70fef19e33cbfe3670644bd3e23"
+      },
+      "furvus-eyebrow-01-00000221": {
+        "image_sha256": "e0ca4a7274a6fbbfae7c0b0d9c296e391f10d71a0aaf4f15a3d2d37932c35340",
+        "label_sha256": "61bf263fa08219f29c7f95c4abbf24460b5088b1cf474649479258404d01f121"
+      },
+      "furvus-eyebrow-01-00000241": {
+        "image_sha256": "6555917bffa635c55c753a96cfa3dbec3c853c70a2a2fc2f9b45e96b034434ce",
+        "label_sha256": "f47249f4ba6f400d5c3f943081d384f942b6274e4482ff8cc684706d6019c7f7"
+      },
+      "furvus-eyebrow-01-00000261": {
+        "image_sha256": "e851f267af79bd949a254ae44e328aec4b1a6247fba5d5b1b76365dfd3edd993",
+        "label_sha256": "ce98c68c4b83df66a08a539e8a4383bca986c86b6ace7023ed5106e3a6c6d679"
+      },
+      "furvus-eyebrow-01-00000281": {
+        "image_sha256": "ab9a4a72099676940b58a770ad3c36a94aeea53ff7fea016970d2816ca9bfa64",
+        "label_sha256": "9120b9501ca99b5708a2cc34dc9196ea5eda4dcc80d38b1b414b1e6bb19b68a4"
+      },
+      "furvus-eyebrow-01-00000301": {
+        "image_sha256": "bc1e2ede27cd8905f1fc3d6ff86677cb24101218a53947c6f04330563fff77ea",
+        "label_sha256": "1f920dfdd1c26bd641e5f039e7bd8c0f888f7a9f702f2342f411a46c3894c851"
+      },
+      "furvus-eyebrow-01-00000321": {
+        "image_sha256": "17441e30444038ba99e2dd44f6eb82d6e5736f9e9b3d44b0ffff4374463409a7",
+        "label_sha256": "90f96c5c3ec3cc521b3f164708620931014b0b3214d31aba72eef39d903b73d5"
+      },
+      "furvus-eyebrow-01-00000341": {
+        "image_sha256": "6d4e38e1756e02fcdaec39b02b7a498224c2840f46d9b9201aa101a6c4a460b3",
+        "label_sha256": "815a8424c5cb7ab17580bc2231a02fcd44aedc54f94dfe626d8dc3b4d68241ab"
+      },
+      "furvus-eyebrow-01-00000361": {
+        "image_sha256": "69b023c20fe538e9759a0b20f3e15451933274d34e1bc1c95b54da8fa597cb41",
+        "label_sha256": "f1cf2e3d8ed67ace0a58d2e669c9f3fbdff6531b3035845f88c02d4a9905ae27"
+      },
+      "furvus-eyebrow-01-00000381": {
+        "image_sha256": "882025a3c7a88cbd0d295474fd6589618644d15c6451007cc73e72dacf8dd0bb",
+        "label_sha256": "8c329af984507c250642df30ebd1a29cebf01f003811a823b97a9e21a9af8287"
+      },
+      "furvus-eyebrow-01-00000401": {
+        "image_sha256": "c0d3de538d29383d62beba2827bc8024421d2c7a4520f091cc6e29e70b193f13",
+        "label_sha256": "8d48274e9514897e725ab6a02e8effd95c4fc76e7fefd8e50c70a0c6c47bf0eb"
+      },
+      "furvus-eyebrow-01-00000421": {
+        "image_sha256": "b02cad0530ba704ec57f5c0930a729b0e3d646ed507065fa76def366628873f2",
+        "label_sha256": "f3dd8fc9b1eaaa5f3f42e7709a49950c83cf19cd1360b74c24cf26a1c882b217"
+      },
+      "furvus-eyebrow-01-00000441": {
+        "image_sha256": "bb5688fed659f51df96676dc79c37c31cb7887b2f1b64a2d05825449b329b4cd",
+        "label_sha256": "29119b00f207e232a71f4c4687bd80af52d1887f88bc65ac0a90002e73ee1485"
+      },
+      "furvus-eyebrow-01-00000461": {
+        "image_sha256": "de71b7f0d0dad4ed5d627f41c2f1e08478dfe7d496833916e99a2196c0f5fb0a",
+        "label_sha256": "008c3dd8d1fa722900ec3b03b294d63712783e29767a1e9bf9779807cddb856a"
+      },
+      "furvus-eyebrow-01-00000481": {
+        "image_sha256": "7e4883a8acd23d6d96f4483c453de0fbf97e1364cb0c0be2814a0e7262509eed",
+        "label_sha256": "d22fbf2616ffbb41e84da18b0baae971c767aec96dd18e1102a609fc2bbb8fce"
+      },
+      "furvus-eyebrow-01-00000501": {
+        "image_sha256": "997430bdcd07c0f8bc790871d64eae51f2e55a3ff2c9c6fa4a9ae2ad3deb754e",
+        "label_sha256": "7c62c484e070196e7560ab05c265ccc740e3769a6aabb80c9f2cd3ae1624bed8"
+      },
+      "furvus-eyebrow-01-00000521": {
+        "image_sha256": "e902a1fcd703d8223535ee72823f017a8e8b989a19eb66d18745157f8c1d89a4",
+        "label_sha256": "d9d1a41a41ddd39123049e21d565b919370d7958d5afabf4ab84495e4fc79600"
+      },
+      "furvus-eyebrow-01-00000541": {
+        "image_sha256": "a4c4997c2c6a0278eb704c24d737604eb25963e225609edf32401aa62299a85c",
+        "label_sha256": "85b32e07c7d55a146e789856b25b911bd760105744c45ad3b732208fa637e9ae"
+      },
+      "furvus-eyebrow-01-00000561": {
+        "image_sha256": "f0e39255bfdf0972af85a03efbe1ca7f62f79765948dbe8fdde2002617f312c7",
+        "label_sha256": "19d246e8ddca965d334d17c95ddb3acad9f6b34f61ba2193858243c6330ad06a"
+      },
+      "furvus-eyebrow-01-00000581": {
+        "image_sha256": "d194a29f3b129ada0ec48efe3afc68139117e6ad701de585c3f12eb31de65f80",
+        "label_sha256": "dbee7fd25069492755f4e8966a7b7e6cbac8709791241be273f01fce1bf35e46"
+      },
+      "furvus-eyebrow-01-00000601": {
+        "image_sha256": "935b18805801ab3387e11cc57b1a3b757e2fe28b8f01a6114c155687a06e409b",
+        "label_sha256": "630a1f656c2e6fb5de0d30c11505ff691a19bc305c51b4d2c019bce4b5988aed"
+      },
+      "furvus-eyebrow-01-00000621": {
+        "image_sha256": "2deabd565bbb9e7bc3254f01a60915647a7748611d42b83158675b6254651416",
+        "label_sha256": "ab5d60d2633bb64fe694fd5d655057ce8028376e71381117e0f4e54f2d4a4d45"
+      },
+      "furvus-eyebrow-01-00000641": {
+        "image_sha256": "ee94106fb1bd487bb926dcb97fe2146aaa546b2bad7929d26150693dc96eefba",
+        "label_sha256": "f2e145e91afbb3aca08980ca1f932617b9ff3d603b5b54913e17c545d56b2ca3"
+      },
+      "furvus-eyebrow-01-00000661": {
+        "image_sha256": "ef54ffda7ffb7a76d0d94e3c6f10814637a196a36f7e24068e841f7a8a505f06",
+        "label_sha256": "635bf2804fa40b022c1dd9aa35319527861aaab94945a2b1b10e3b014c7d46a5"
+      },
+      "furvus-eyebrow-01-00000681": {
+        "image_sha256": "057e1bba4a109ab79416917ff996f2f1f0d4921d2867cc8508bf23b6a3f6d297",
+        "label_sha256": "f27d24fd90ce5b5695990084e02ef8909078692a82044bf15919baed1e962e9d"
+      },
+      "furvus-eyebrow-01-00000701": {
+        "image_sha256": "a54aca8a5b44004992fb823055fa2879c04dbae3892b5f971df223634f39991f",
+        "label_sha256": "7d3f0a4df301aa65b746fcf5a64b0078051ac3a54dca73defb7b1ca84d3b5070"
+      },
+      "furvus-eyebrow-01-00000721": {
+        "image_sha256": "9279532af2add0a3541c60cb2b5e4eba291fa3853fbf0add208c7e9d4f727163",
+        "label_sha256": "e76e97368a9dec38fb18bc6ebe9ee9b0062d0cc56f47439dda6f1056382b1222"
+      },
+      "graneledone-boreopacifica-seafloor-00000000": {
+        "image_sha256": "291594e5640b254c8ec6efb6b98f4c45421b27d0c4d1b4db60d1993aff257568",
+        "label_sha256": "81960abdb8ccf3f9befed28f2c456eec5c817fc0128dbebd29aceb1f46ae1755"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000020": {
+        "image_sha256": "41dad5c8c982ff492d949b33cca2c1706d0d90b43eaaae7655b0b09f7e74b32e",
+        "label_sha256": "8798e5892e0bcba1095d5ca08cd874fe8512b5ae0fb9707ea83379d7d42031c1"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000040": {
+        "image_sha256": "b68baf47c7537ef7cf2c8a44c671eee6ababc5503577aa51ece1f6a117b42071",
+        "label_sha256": "63a273d98429a1aaa5cc13db86bc9a2fe46b3444bc44af9bdb6cd8b8c08c62b0"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000060": {
+        "image_sha256": "5ffd633816cfd78e18d24f4db9c31773bde4783eb5a298426ff8175948c65241",
+        "label_sha256": "2d543a34d3a1dfd2291e2ff597718f846ecdc661eb326bdc3e68466fba2a58f5"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000080": {
+        "image_sha256": "16f29f9bb63459fb1456766d7d8fb7b6c205f1a4dda5659fd71973e4a3f90a0b",
+        "label_sha256": "d902e50a3c40102f43e056dbb5ec561cf910ad2d3f9dc02eb3f5bb4a225dc9d0"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000100": {
+        "image_sha256": "01da92763dd21daa42a4fc71b9409acbee885bc7707940cb1b260c4078b1e84c",
+        "label_sha256": "cc6eb48f37d0eb7d5c8290eff77cd818c5fe825b4b9ee2a50d6bda8bb3ab9adf"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000140": {
+        "image_sha256": "2fa1ff6601aee58e4f339a6edc2c9b8ac606e53d95ba39540eced59609c587a2",
+        "label_sha256": "cb7c2459078b6d6dd88dd4bc00fa3953aed6a2e5498be678ed6abdb87bb377e4"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000160": {
+        "image_sha256": "9e5e96261677e997d07e49c73fbdb4b8f7b408797389a35b949d0ad494da53f7",
+        "label_sha256": "133ab843b3cfa9251ac4056980f414b9c18fda82b6bf64b7e309410e01a7769b"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000180": {
+        "image_sha256": "3c617b149b3517e31a476e8bc1c02153f8d47529c57211c37ab94add5d2a4a1e",
+        "label_sha256": "c0529e81210c60888bffd9baacb8107917812429d3e776266eef5b0e2268d683"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000200": {
+        "image_sha256": "a0a46034f39a64f68213ebe2dccdf900eacc0e0b1422a3d16b7be84429b5583b",
+        "label_sha256": "e40b2967a432bca9be58783ee80412bfe957392b4dcc45f0180cb31cff9f1250"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000220": {
+        "image_sha256": "bd1625ddf7f2182d75253918391156fe2be72ddaa3779c5b33584f56b8cdbdaa",
+        "label_sha256": "cf353d1a13d7d1c62dd0b11939fa4071eb68bda62ddfc6776298f211c2936b73"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000240": {
+        "image_sha256": "77a6508a12cc0d10643463e881cffb9d711b7855f8d42a37204a89fdf37731cc",
+        "label_sha256": "51826eb387f2502548539d3a6183e120ea94546eb6386ab0db146cdffdd534aa"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000260": {
+        "image_sha256": "674ea5b3173134b519e50329d849626774d3248fb20fe60a7f070ff5f225122b",
+        "label_sha256": "a2c15e58cc2c8b0ff518f879adaaef5bce5a283fe2c5f5b9301f54e1c8bb6aa8"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000280": {
+        "image_sha256": "606f822600d375c67cb403462f7eae79b92290e3be3b9841808b3e855f164771",
+        "label_sha256": "8e70215bdb35ee7cf8f5388e2859865c20a6a17933d78d11b7d3b8fa63f46dc8"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000300": {
+        "image_sha256": "474479619ebbd11d74aac0b710e68220dd41714c88df219644b7dfd2faec08c8",
+        "label_sha256": "d7d394abae9fe830ad2ec192ba243ae524e226e9375ac61e221f4a8667f3ab35"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000340": {
+        "image_sha256": "7c2c68396dbce0a5a7d6f9c2ee72b82336fbcd86513a8e0ee50d868aa90feedd",
+        "label_sha256": "f956ae908d2f37f4ee6e473b9fbc0d8a82bf4ead41d159b9d15665b64ea245c4"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000420": {
+        "image_sha256": "779a709c5bacbdc39e92ba59c47451cca3fa35ba3bf0e2ed007ba3341288b94c",
+        "label_sha256": "3474aafe932432bdea89365eeda5a1acd0ee7bdfb52f4dbe33012e363822429c"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000500": {
+        "image_sha256": "6e0208caf9e3ea582dec7af10762b9ded74998d3b4b2aeed7411ad32efc9ec38",
+        "label_sha256": "9ddc3d9256cc958f79f29ab08aada650c319fa879e019b408b6d42dd7f2c31c1"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000580": {
+        "image_sha256": "56a01268ee4b0259c4b59577048b60ddd04358449469fadf237046a828b8c095",
+        "label_sha256": "6bcf0e90205ea012772300e2defaad02e52d464e48547fd2b80fc0d27acb34de"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000660": {
+        "image_sha256": "f464dc66d361a1dd897653254ef2f402806290e6e80ec3d0f3c1e7480b21a27e",
+        "label_sha256": "e45571efac2b704ca8382dfc4c56e4f6f8125aadeb4dff6ef2e83924024ce127"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000740": {
+        "image_sha256": "7e798f79695b6a86488061926ad1b5038ab77e4eccf5260e0d051748a80261c2",
+        "label_sha256": "2ace16575387453990fc81354f8f9c75082bc2a128dd3dab64c1d3ca9adc0f6e"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000820": {
+        "image_sha256": "3629a39fe3cc291170889f65a838f670b62a34eb4ef271051c590dd698e12fe3",
+        "label_sha256": "9c7f5e503404ab6ffc4569ee8035750b42a270b8e51fd9a95c5ee94a1edfa8de"
+      },
+      "very-deep-ghostlike-incirrate-o--moana-2016-00000900": {
+        "image_sha256": "e3bd4e8584ba9a5e6616f95921a04ee65d88060affd3b53b18fbd0f01dd3e0c2",
+        "label_sha256": "b7b34c1d3f577b55b06675786821a596dbefe1fb4b4e4c184b34dcc8f3bc6923"
+      }
+    }
+  },
+  "training_fingerprints": {
+    "video-only": "121b19057f7bea14412bccbc1b9ac41a97f55d5367a35d5e5fbeda117796a2e6",
+    "video-plus-static-coverage": "7ab1ef5438ded8a6234b405496fd2228e0638d94a6804d424ebeff866a2f66a7"
+  },
+  "review_evidence_sha256": "3c33e603ae38c9e19185665bd89aa6a77635093b55ab976e6404a24120e48370",
+  "reviewed_sample_metrics": {
+    "candidate_groups": 18,
+    "candidate_assets": 27,
+    "admitted_training_frames": 23,
+    "admitted_training_groups": 2,
+    "heldout_frames": 9,
+    "heldout_groups": 1,
+    "training_box_area_fraction": {
+      "min": 0.062,
+      "median": 0.185,
+      "max": 0.292
+    },
+    "heldout_box_area_fraction": {
+      "min": 0.013,
+      "median": 0.049,
+      "max": 0.375
+    }
+  },
+  "selection_rule": "Fit the frozen video-only export with and without 23 reviewed field frames from two NOAA ROV recording groups that hold a fixed seabed view disjoint from every field-v1 group. The control runs 30 epochs of 9 minibatches (37 // 4) and the supplemented arm runs 18 epochs of 15 minibatches (60 // 4), so both spend 270 optimizer updates.",
+  "epochs": {
+    "video-only": 30,
+    "video-plus-static-coverage": 18
+  },
+  "minibatches_per_epoch": {
+    "video-only": 9,
+    "video-plus-static-coverage": 15
+  },
+  "matched_optimizer_updates": 270,
+  "training_images": {
+    "video-only": 37,
+    "video-plus-static-coverage": 60
+  },
+  "training_box_area_fraction": {
+    "min": 0.056712962962962965,
+    "median": 0.1384548611111111,
+    "max": 0.21846064814814814,
+    "at_or_below_small_threshold": 0
+  },
+  "heldout_box_area_fraction": {
+    "min": 0.013020833333333334,
+    "median": 0.0700954861111111,
+    "max": 0.439453125,
+    "at_or_below_small_threshold": 0
+  },
+  "rights_check": {
+    "recording_groups": [
+      "commons-noaa-flapjack-octopus-seafloor",
+      "commons-noaa-graneledone-boreo-ca-seafloor",
+      "commons-noaa-very-deep-ghostli--moana-2016"
+    ],
+    "frames": 32,
+    "license_verified_frames": 32,
+    "frames_in_field_v1_split": 0
+  },
+  "heldout_rights_check": {
+    "recording_groups": [
+      "commons-noaa-flapjack-octopus-seafloor"
+    ],
+    "frames": 9,
+    "license_verified_frames": 9,
+    "frames_in_field_v1_split": 0
+  },
+  "group_isolation": {
+    "field_v1_groups": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-mimic-octopus-video",
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "commons-octopus-vulgaris-5919",
+      "figshare-34021392",
+      "furvus-tci-ethogram-pilot"
+    ],
+    "training_groups": [
+      "commons-noaa-graneledone-boreo-ca-seafloor",
+      "commons-noaa-very-deep-ghostli--moana-2016"
+    ],
+    "heldout_groups": [
+      "commons-noaa-flapjack-octopus-seafloor"
+    ],
+    "overlap_with_field_v1": 0
+  },
+  "overlay_audit": {
+    "clip_overlays": {
+      "very-deep-ghostlike-incirrate-o--moana-2016": [
+        {
+          "name": "ocean-exploration-watermark",
+          "rect_xyxy": [
+            26,
+            18,
+            870,
+            122
+          ],
+          "applies_to_frames": "all",
+          "note": "Publisher logo plus the OCEANOS EXPLORER 2016 wordmark across the top-left of every frame. Measured from the decoded frames."
+        }
+      ],
+      "graneledone-boreopacifica-seafloor": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            26,
+            18,
+            400,
+            126
+          ],
+          "applies_to_frames": "all",
+          "note": "The publisher logo measured in the T-018 overlay review for the same series."
+        }
+      ],
+      "flapjack-octopus-seafloor": [
+        {
+          "name": "ocean-exploration-logo",
+          "rect_xyxy": [
+            18,
+            10,
+            274,
+            89
+          ],
+          "applies_to_frames": "all",
+          "note": "The publisher logo measured in the T-018 overlay review. Evaluation frames are scored unmodified, so both arms see it."
+        }
+      ]
+    },
+    "boxes_meeting_an_overlay": 0,
+    "painted_frames": 0,
+    "note": "No reviewed frame is painted. Every box was kept clear of the recorded overlay rectangles instead, which this build re-checks frame by frame, so the training cohort carries the publisher watermark outside its labels."
+  },
+  "training_frames": [
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 20,
+      "boxes_xyxy": [
+        [
+          350,
+          122,
+          800,
+          760
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "415d16ab0020cfebe0c6ff523ee94a15a8e83ee80661f82551a249c39808670c",
+      "phash": "52b06dfb0965920f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 40,
+      "boxes_xyxy": [
+        [
+          1300,
+          250,
+          1750,
+          700
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "c9bcb731e725c24479a3448ffbf22365cb646d45c0c7ef49fd172b4e074d2c8d",
+      "phash": "52286ceb4975928f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 60,
+      "boxes_xyxy": [
+        [
+          1290,
+          95,
+          1810,
+          800
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "302cb227fb1362ff181efc3fed4e86360e2aa4cd87b34ba55ddf98e5d12b9f4d",
+      "phash": "162865eb5875928f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 80,
+      "boxes_xyxy": [
+        [
+          460,
+          340,
+          900,
+          820
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "c2107c14bc5b14d368086da6f93db73c20af386959520c5469b66418eaabbe7a",
+      "phash": "52a86dcb4971968d"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 100,
+      "boxes_xyxy": [
+        [
+          330,
+          600,
+          850,
+          880
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ed7b5622b4985bc92cbe5d950ac9f40b6fbac727224405d64c83980f3949d4e2",
+      "phash": "123b6dfb4930960d"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 140,
+      "boxes_xyxy": [
+        [
+          1300,
+          280,
+          1740,
+          780
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e578e0e84de048d89d05b103bfd68fd3f566f600538cffc02007962b0c959bc3",
+      "phash": "12386deb4a3d9689"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 160,
+      "boxes_xyxy": [
+        [
+          1290,
+          600,
+          1780,
+          890
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "ccacc67d8d28a782254e936ca2f5b424720ae5cdbbe1a063579b0978b8fa476b",
+      "phash": "52306ded5a25921f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 180,
+      "boxes_xyxy": [
+        [
+          340,
+          122,
+          820,
+          800
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "7d0108bb533541e98ec4539d1daa66f26c6203e72a2680f3548ca268b6cc1c6c",
+      "phash": "12256dfb4925921f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 200,
+      "boxes_xyxy": [
+        [
+          360,
+          135,
+          865,
+          775
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "28baa792a05907aca8cb7d3539e9165173cc71bdcede57edf267046776750613",
+      "phash": "523c6cf95924921f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 220,
+      "boxes_xyxy": [
+        [
+          1280,
+          95,
+          1750,
+          800
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f24666bdb63dbdb633c47bf936d63737744d5ba22a963a6d1108525046c8dc00",
+      "phash": "52346ce94a3c968f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 240,
+      "boxes_xyxy": [
+        [
+          340,
+          570,
+          810,
+          880
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "83b4d095a4256a3ad2e62c858348b3eed63b25f463af885ac9b6457e4c74c8ca",
+      "phash": "523864ff4b649a0d"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 260,
+      "boxes_xyxy": [
+        [
+          1280,
+          570,
+          1760,
+          890
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "04e2549711b58c2bf9d9b5db28582a5e670c9df39ab2819b04aa538e3e4de352",
+      "phash": "52306dfa4b75920d"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 280,
+      "boxes_xyxy": [
+        [
+          1345,
+          140,
+          1820,
+          760
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "0beb187ea5a6696e643089ff9cd53b411b7b2cd47d02930c8ef19266f406176f",
+      "phash": "52306cfa4b75924d"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 300,
+      "boxes_xyxy": [
+        [
+          370,
+          640,
+          860,
+          880
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4ba0545b46b8ba79faede6909e089b1797d2b0c020726411e169d7665b272971",
+      "phash": "52a864fb4b64928f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 340,
+      "boxes_xyxy": [
+        [
+          360,
+          170,
+          820,
+          790
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5bc93c7e73ea57f99cdfdab6aef827525bb5034045cc340fc5c66b0c99999b45",
+      "phash": "13306dd90976938f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 420,
+      "boxes_xyxy": [
+        [
+          1440,
+          170,
+          1900,
+          790
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "de03189fd890488ec7fc6015152fda14f875781399599403daab833a0b051bf3",
+      "phash": "127165f90b25b29b"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 500,
+      "boxes_xyxy": [
+        [
+          340,
+          150,
+          800,
+          780
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d3b91787493e250f6fe27fe96c9d3f0c443c67ad1c23a5a3ddc89533d561351b",
+      "phash": "122c6ceb1f30d21f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 580,
+      "boxes_xyxy": [
+        [
+          1310,
+          145,
+          1795,
+          800
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f71731aea1bdf2a21b965374c1f7764d59b9883e88f0291869b89864c042b97d",
+      "phash": "12346de91234cf9b"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 660,
+      "boxes_xyxy": [
+        [
+          300,
+          190,
+          830,
+          830
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "508b6766cd400a48702f1b6a4205c246fae071afff9aedd2ac785516ab4cb57b",
+      "phash": "52316ceb1f14269b"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 740,
+      "boxes_xyxy": [
+        [
+          1310,
+          200,
+          1830,
+          800
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "66e19c22854267bd8b57ad3a0cce3d995391cc5966dcb1247e70708913c11b23",
+      "phash": "53326de90f30861f"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 820,
+      "boxes_xyxy": [
+        [
+          330,
+          122,
+          830,
+          800
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "17406c4e2d4d1b1cab4239bee1891fd5ab31e3da60bc36bed8ffdff6d7ab6d76",
+      "phash": "1b326ced1178869d"
+    },
+    {
+      "asset_id": "very-deep-ghostlike-incirrate-o--moana-2016",
+      "source_frame": 900,
+      "boxes_xyxy": [
+        [
+          1250,
+          75,
+          1850,
+          830
+        ]
+      ],
+      "recording_group_id": "commons-noaa-very-deep-ghostli--moana-2016",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "574bd28732b3b8b4449d300f48e74fb2d1211b56fda2387ff6f169b0780dbc3a",
+      "phash": "12306c6fdd3144bb"
+    },
+    {
+      "asset_id": "graneledone-boreopacifica-seafloor",
+      "source_frame": 0,
+      "boxes_xyxy": [
+        [
+          175,
+          260,
+          620,
+          880
+        ]
+      ],
+      "recording_group_id": "commons-noaa-graneledone-boreo-ca-seafloor",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1a7818ee451691c9611ff295c7ea072daf3168897754528550d215632c1d1d03",
+      "phash": "33c7c03ccfe33111"
+    }
+  ],
+  "heldout_frames": [
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 100,
+      "boxes_xyxy": [
+        [
+          500,
+          250,
+          620,
+          350
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "015add6c63608234963f1ddbe48f0b15907be8ef457f8bfb0589778910b897f4",
+      "phash": "75c2250fd340ceb9"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 300,
+      "boxes_xyxy": [
+        [
+          920,
+          120,
+          1090,
+          265
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f062570650c642461766c886ff16651c39898fa36e769d088889536296e33cab",
+      "phash": "51660d77166ef04a"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 500,
+      "boxes_xyxy": [
+        [
+          140,
+          470,
+          1040,
+          700
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6df6650110f0619a4755cad2cb31aadec835b4b1ebbb4a0b38ff65aad1a1dfb7",
+      "phash": "608a9f8c658bce65"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 1100,
+      "boxes_xyxy": [
+        [
+          530,
+          195,
+          1020,
+          375
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "522c2da3b91e21e252353f9c8a0f92232983f967d4fcdee8d2234155b59497ab",
+      "phash": "37c18b25d933c439"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 1300,
+      "boxes_xyxy": [
+        [
+          110,
+          470,
+          450,
+          660
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "686252c6cf0656d57af00e041ded83250af63d732459f07d46b8ccd8b1b2236c",
+      "phash": "32c5c9dd03a5d4e4"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 1500,
+      "boxes_xyxy": [
+        [
+          900,
+          515,
+          1200,
+          665
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "8b7d6f1b789cc34ba1eed824390ecdcc7b22987ea2570503f4f6b18179fb557c",
+      "phash": "37c90626aae8aaec"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 1700,
+      "boxes_xyxy": [
+        [
+          300,
+          215,
+          490,
+          330
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b0d4762ba04dc6ae756fc1678ad64c99503aa47659babddd0a20ee615f1a3978",
+      "phash": "11ae9be160d21e3e"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 1900,
+      "boxes_xyxy": [
+        [
+          470,
+          30,
+          1280,
+          530
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e419884f671f03a50f81ce7b14f0fed9ae2bc7905aba005f85aa1c0f7ed5e1a0",
+      "phash": "719a835ab76ce142"
+    },
+    {
+      "asset_id": "flapjack-octopus-seafloor",
+      "source_frame": 2100,
+      "boxes_xyxy": [
+        [
+          0,
+          480,
+          1050,
+          720
+        ]
+      ],
+      "recording_group_id": "commons-noaa-flapjack-octopus-seafloor",
+      "width": 1280,
+      "height": 720,
+      "sha256": "518d0c7b0af54585104d3fba1cd745397799ab2bde13d28f2e92fd6c820eafde",
+      "phash": "2ad62409c76e99ae"
+    }
+  ],
+  "duplicate_check": {
+    "video_frames_checked": {
+      "train": 725,
+      "val": 257,
+      "test": 172
+    },
+    "including_video_test_integrity_only": true,
+    "minimum_cross_clip_perceptual_distance": 14,
+    "minimum_within_clip_perceptual_distance": 2,
+    "minimum_frame_stride_within_clip": {
+      "graneledone-boreopacifica-seafloor": null,
+      "very-deep-ghostlike-incirrate-o--moana-2016": 20
+    },
+    "perceptual_rejection_distance": 5,
+    "recording_group_overlaps": 0,
+    "exact_duplicates": 0,
+    "near_duplicates_at_threshold": 0
+  }
+}
