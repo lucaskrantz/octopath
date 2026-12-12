@@ -3,10 +3,10 @@
   "cohort_version": "cohort-bruv-v1",
   "sampling_hz": 1.5,
   "split_fingerprint": "2cc7f4fc033ca15dd618c823fcf0b16f2b8e65145e4dba3b38c4e4dfea096d37",
-  "prepared_fingerprint": "354d864d17b72dd0661194e9e1b61e7b5256a08cdc46a8f9e6e99315e306f954",
+  "prepared_fingerprint": "ad4d826242a8b03659b47e505dbe203502758760f88e4c40382e49e39ddd2f6e",
   "review_record": "tools/annotate/evidence/bruv-v1-report.json",
-  "review_record_sha256": "204aaf0092ccd1a261e1733457ce3201383a068f06729c544b13572f35d34901",
-  "review_record_fingerprint": "5b29ded5a9ba08cfb3a0580a8c589f045c9292de97bd6ff8576b87062da8fc47",
+  "review_record_sha256": "0f825c5924285aa8237a41a358d5dcf25034ad5dd3b495488e94ebe179edf7ea",
+  "review_record_fingerprint": "239368c0fe6566c7a4b647a89148bc28c8707f4eb377c669ec4e5fab11398287",
   "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
   "reviewed_on": "2026-12-12",
   "licensing": {
@@ -32,16 +32,15 @@
     "recording_groups": 8,
     "clips": 8,
     "reviewed_frames": 535,
-    "positive_frames": 152,
-    "abstained_frames": 348,
+    "positive_frames": 160,
+    "abstained_frames": 340,
     "negative_frames": 35,
     "records_with_positives": 8
   },
   "abstentions": {
-    "total": 348,
+    "total": 340,
     "by_reason": {
-      "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal": 141,
-      "outside the reviewed window; not re-inspected with its box drawn": 123,
+      "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal": 256,
       "fade, dive title card, burned-in caption band or watermark crosses the animal, or frame not re-inspected with its box drawn": 26,
       "outside the reviewed window": 20,
       "ROV close-up fills the frame; the visible extent is not a bounded animal": 19,
@@ -208,7 +207,7 @@
         "latitude": null,
         "longitude": null
       },
-      "prepared_positive_frames": 11
+      "prepared_positive_frames": 19
     },
     {
       "recording_group_id": "noaa-ex2306-octopus-nursery",
@@ -233,14 +232,14 @@
     "recording_groups": 8,
     "clips": 8,
     "reviewed_frames": 535,
-    "reviewed_positive_frames": 152,
-    "admitted_frames": 152,
-    "admitted_boxes": 161,
-    "abstained_frames": 348,
+    "reviewed_positive_frames": 160,
+    "admitted_frames": 160,
+    "admitted_boxes": 169,
+    "abstained_frames": 340,
     "negative_frames": 35,
     "train_groups": 7,
     "test_groups": 1,
-    "train_frames": 106,
+    "train_frames": 114,
     "test_frames": 46
   },
   "frames": [
@@ -1357,10 +1356,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001360.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1373,10 +1372,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001380.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1389,10 +1388,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001400.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1405,10 +1404,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001420.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1421,10 +1420,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001440.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1437,10 +1436,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001460.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1453,10 +1452,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001480.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1469,10 +1468,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001500.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1485,10 +1484,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001520.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1501,10 +1500,10 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001540.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
         ]
       ]
     },
@@ -1517,10 +1516,138 @@
       "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001560.jpg",
       "boxes": [
         [
-          240.0,
-          110.0,
-          840.0,
-          470.0
+          235.0,
+          100.0,
+          380.0,
+          245.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1680,
+      "timestamp_s": 56.056,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001680.jpg",
+      "boxes": [
+        [
+          232.0,
+          128.0,
+          378.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1700,
+      "timestamp_s": 56.723333333333336,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001700.jpg",
+      "boxes": [
+        [
+          232.0,
+          128.0,
+          378.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1720,
+      "timestamp_s": 57.39066666666667,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001720.jpg",
+      "boxes": [
+        [
+          232.0,
+          128.0,
+          378.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1740,
+      "timestamp_s": 58.058,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001740.jpg",
+      "boxes": [
+        [
+          232.0,
+          128.0,
+          378.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1840,
+      "timestamp_s": 61.394666666666666,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001840.jpg",
+      "boxes": [
+        [
+          85.0,
+          22.0,
+          435.0,
+          325.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1860,
+      "timestamp_s": 62.062,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001860.jpg",
+      "boxes": [
+        [
+          85.0,
+          22.0,
+          435.0,
+          325.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1880,
+      "timestamp_s": 62.72933333333334,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001880.jpg",
+      "boxes": [
+        [
+          85.0,
+          22.0,
+          435.0,
+          325.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1900,
+      "timestamp_s": 63.39666666666667,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001900.jpg",
+      "boxes": [
+        [
+          85.0,
+          22.0,
+          435.0,
+          325.0
         ]
       ]
     },
@@ -3046,5 +3173,5 @@
       ]
     }
   ],
-  "fingerprint": "f7fe2460c3d9743322ef072a69b25e485be1e742f1cf1034cc72fbcd4549304a"
+  "fingerprint": "4bcf26e77fa8f4d827cb208484ef92670e2947426b7bfe7b0acfc0dc8c688225"
 }

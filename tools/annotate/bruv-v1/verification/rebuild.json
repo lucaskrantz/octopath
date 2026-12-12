@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "cohort_version": "cohort-bruv-v1",
+  "builds": 2,
+  "cohort_fingerprints": [
+    "4bcf26e77fa8f4d827cb208484ef92670e2947426b7bfe7b0acfc0dc8c688225"
+  ],
+  "identical_fingerprints": true,
+  "files_per_build": 441,
+  "byte_identical_files": 441,
+  "differing_files": [],
+  "byte_identical": true,
+  "tree_sha256": "1e42490e8f324fe04faeea9a1a20a60545119119c24868e456b61755c8e0bbcb"
+}
