@@ -7,7 +7,7 @@ its forecast gate by [T-028](../../../docs/field-forecast-test-gates.md), so no 
 left in field-v1.
 
 The reserved split must be spent exactly once, under the rule in
-[the benchmark doc](../../../docs/field-v2-benchmark.md). **No detector has been scored on the two
+[the benchmark doc](../../../docs/field-v2-benchmark.md). **No detector has been scored on the three
 field-v2 test groups.**
 
 [Source frame ranges and rejected candidates](plan.json) ·
@@ -19,7 +19,7 @@ field-v2 test groups.**
 | --- | --- | --- | --- | --- |
 | Development | `atlantic-walk` | 150–171 | `moving` | One white-spotted octopus crossing pale sand and shell rubble in blue natural light while the diver drifts left |
 | Development | `blue-camouflage` | 780–795 | `moving` | One debris-covered octopus on bright sand, dark skin carrying shell and algal fragments, deep blue ambient light |
-| Final test | `brooding-macro` | 1500–1511 | `static` | Fixed-camera macro of a brooding female: only her arm web and sucker crowns are separable behind a curtain of egg capsules |
+| Final test | `brooding-macro` | 1500–1511 | `static` | Fixed-camera macro of a brooding female: only her arm web and sucker crowns are separable behind a curtain of egg capsules, occluded and truncated on all 12 frames |
 | Final test | `ledge-den` | 960–975 | `moving` | One giant Pacific octopus under a rock ledge in dark torch-lit water, blue-white banded arms and a reddish mantle |
 | Final test | `den-macro` | 600–615 | `moving` | One mottled brown octopus in its den behind an out-of-focus pale ledge, large eye and mantle facing the camera, cut by the right frame edge |
 
@@ -35,6 +35,13 @@ carried byte-for-byte from [the reviewed pilot](../reviewed) with its labels and
 exactly as field-v1 carries it. It is not new footage and it is not a candidate for the reserved
 split.
 
+**The one `static` group is not static-camera evidence.** `brooding-macro`'s whole track is occluded
+and truncated (12 of 12 frames), its box covers 20.34%–23.59% of the frame (median 22.10%) and runs
+to the bottom edge on every frame, so the split's static coverage rests on one wholly occluded and
+truncated macro track and cannot support a static-camera conclusion; T-036 must not read it as one.
+The [static group caveat](../../../docs/field-v2-benchmark.md) states the measured facts, and
+`plan.json`'s `static_test_group_caveat` records the same conclusion in machine-readable form.
+
 ## Why these five groups
 
 The deployment failure T-027 measured is a fixed-camera, low-light, camouflaged domain at small
@@ -43,7 +50,9 @@ field-v2's reserved groups are chosen for that domain, not for convenience:
 
 - `brooding-macro` is the only recording group outside field-v1 that is both wild footage and
   classified `static` by the [camera-mode audit](../../../docs/camera-modes.md). It puts a fixed
-  observer and a den in the reserved split.
+  observer in the reserved split, but it does not put deployment-like static coverage there: all 12
+  frames are occluded and truncated, so the group cannot support a static-camera conclusion (see
+  [Limits of the measurement](#limits-of-the-measurement)).
 - `ledge-den` is a small partly hidden animal under a ledge in torch light, which is the closest
   untrained analogue of the bait camera in this corpus: the visible extent is two sucker-bearing
   arms and a mantle behind rock, not a full silhouette.
@@ -125,9 +134,14 @@ A blind second pass before the reserved split is spent is the first proposed fol
   A small-object read needs new footage.
 - Excerpts are under one second, so no complete two-second forecast window exists and field-v2
   cannot score forecasts.
-- `brooding-macro`'s boxes are large and truncated by design: the animal's visible arm web fills a
-  third to half of the frame. That group measures fixed-camera presence and box-extent behaviour,
-  not tight-extent detection at deployment scale.
+- `brooding-macro`'s boxes are large and truncated by design: the box fills 20.34%–23.59% of the
+  frame (median 22.10%), reaches the bottom edge on all 12 frames and the left edge on one, and the
+  track is occluded in all 12. That group therefore measures whether a large box lands on the lower
+  half of a fixed-camera macro view on one animal, and **it cannot support a static-camera
+  conclusion**: it has no empty frame, no deployment-scale subject, no unoccluded outline and no
+  second static group, so T-036 must report its per-group AP as a fixed-camera presence read and
+  must not cite it as static-camera or BRUV evidence
+  ([static group caveat](../../../docs/field-v2-benchmark.md)).
 
 ## Reproduce
 
