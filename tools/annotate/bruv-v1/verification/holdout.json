@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "cohort_version": "cohort-bruv-v1",
+  "registered_on": "2026-12-11",
+  "rule": "Hold out the four Tasman Fracture deployment sites whose SHA-256 of 'bruv-holdout-v1:<recording_group_id>' sorts first, computed over the acquisition catalogue before any frame was reviewed. The rule is content-blind: it reads group identifiers only, never a frame, a label, a detector score or a clip duration, so it cannot select sites for how well or how badly a model performs on them.",
+  "why_four": "The ticket floors the hold-out at four whole sites. Four of 23 BRUV sites leaves 19 sites (24 clips) for training, which is the split that keeps a multi-site training domain while still reserving a whole-site measurement.",
+  "stratification": "Only the BRUV deployment sites are eligible. The five NOAA Ocean Exploration dives are ROV transects, not baited deployments, and are kept in training so that the reserved measurement stays on the deployment domain this cohort exists for.",
+  "held_out_recording_groups": [
+    "bruv-tasfracture-site-90",
+    "bruv-tasfracture-site-89",
+    "bruv-tasfracture-site-62",
+    "bruv-tasfracture-site-205"
+  ],
+  "held_out_rank": {
+    "bruv-tasfracture-site-90": 1,
+    "bruv-tasfracture-site-89": 2,
+    "bruv-tasfracture-site-62": 3,
+    "bruv-tasfracture-site-205": 4
+  },
+  "ranked_groups": [
+    "bruv-tasfracture-site-90",
+    "bruv-tasfracture-site-89",
+    "bruv-tasfracture-site-62",
+    "bruv-tasfracture-site-205",
+    "bruv-tasfracture-site-210",
+    "bruv-tasfracture-site-214",
+    "bruv-tasfracture-site-217",
+    "bruv-tasfracture-site-166",
+    "bruv-tasfracture-site-212",
+    "bruv-tasfracture-site-211",
+    "bruv-tasfracture-site-207",
+    "bruv-tasfracture-site-215",
+    "bruv-tasfracture-site-67",
+    "bruv-tasfracture-site-70",
+    "bruv-tasfracture-site-161",
+    "bruv-tasfracture-site-218",
+    "bruv-tasfracture-site-170",
+    "bruv-tasfracture-site-208",
+    "bruv-tasfracture-site-83",
+    "bruv-tasfracture-site-206",
+    "bruv-tasfracture-site-182",
+    "bruv-tasfracture-site-171",
+    "bruv-tasfracture-site-143"
+  ],
+  "rule_sha256": "f22bb740bce9ef2f720b32723bd782d434fd9af0e33675af962f91c3f062ba9b",
+  "site_clips": {
+    "bruv-tasfracture-site-90": [
+      "TF_90_1258_1259_1258_1_5.44_octopi_galore.mp4"
+    ],
+    "bruv-tasfracture-site-89": [
+      "TF_89_406_407_406_34.02_octopus.mp4"
+    ],
+    "bruv-tasfracture-site-62": [
+      "TF_62_1258_1259_1258_2_6.46_whitleyi.mp4"
+    ],
+    "bruv-tasfracture-site-205": [
+      "TF_205_1260_1261_1260_antarcticus_37.33.mp4",
+      "TF_205_1260_1261_1260_laticeps_48.31.mp4"
+    ]
+  },
+  "noaa_groups_kept_in_training": [
+    "noaa-ex2306-octopus-nursery",
+    "noaa-ex2301-flapjack-octopus",
+    "noaa-ex1603-casper-octopus",
+    "noaa-16arctic-dumbo-octopus",
+    "noaa-ex2103-octopus-greetings"
+  ],
+  "chosen_before": "Any detector fit, any frame review and any measurement. This record was committed before the first review sheet was rendered.",
+  "use": "The held-out sites carry reviewed labels and are assigned the reserved test split. They must not be used for model selection, early stopping, threshold choice or any other tuning decision; a model measured on them has to arrive already frozen.",
+  "selection_sha256": "c910b747cd6ae7d5b94cbdd2ef6dcba594262a5751095212edb8c712a835492d"
+}
