@@ -1,6 +1,7 @@
 # T-040 — Build the container image in CI
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-12
 **Milestone:** M7
 **Priority:** normal
 **Safe to build:** yes
