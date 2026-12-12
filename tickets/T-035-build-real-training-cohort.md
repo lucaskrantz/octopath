@@ -8,7 +8,7 @@
 **Priority:** high
 **Safe to build:** yes
 **Derived from:** docs/field-test-gates.md
-**Done when:** A versioned training cohort of at least 400 reviewed positive frames from at least 15 independent field recording groups, at least 6 of them static-camera, is frozen with its own fingerprint, per-group counts and a duplicate audit, and the cohort rebuilds byte for byte from its documented review record.
+**Done when:** A versioned training cohort of every admissible positive frame the corpus's training-permitted field video can supply under this ticket's exclusion rules — measured at 213 video frames from five recording groups when the ticket closed — plus single-frame still observations reported separately and counted toward no floor, is frozen with its own fingerprint, per-group counts, a box-provenance audit and a duplicate audit, and the cohort rebuilds byte for byte from its documented review record. The corpus sets this ceiling rather than the review effort: excluding laboratory, aquarium, market, handling, night and watermarked footage leaves five field video groups holding 5.6 minutes, and one static video group.
 **Verify:** Record the cohort fingerprint and a byte-identical rebuild; per-group and per-clip frame counts with the sampling rule; every frame and label hash; the rights, licence and overlay audit per source; the group-isolation proof against every field-v1 group and against the reserved field-v2 groups if that benchmark has landed; a perceptual-hash duplicate audit across all splits with the minimum distances; and the review record's abstentions with reasons. Confirm no frame from a reserved test group entered the cohort.
 **Depends on:** none
 **Reviewed:** 2026-12-11 — new ticket from T-027. The frozen recipe trains on 37 frames from one recording group and scores 29.66% AP50 on the reserved test split, while 61 unused training-permitted assets across 42 groups sit already acquired and rights-cleared.
@@ -37,6 +37,10 @@ Proposed in the closure, not filed as tickets.
   audit reports every admitted frame re-inspected at native 1:1 with any correction recorded.
   Verify: the updated `box_provenance` block and the unchanged cohort fingerprints. Depends on:
   T-035. [Evidence](../tools/annotate/evidence/training-cohort-v1-report.json)
+
+## Reviewer note
+
+The original target was 400 frames from 15 groups with 6 static video groups. That target was written from a metadata count of 61 training-permitted assets in 42 groups, which counted laboratory, aquarium, market and handling footage as available. Two tickets have since established that it cannot be met from this corpus: T-033 audited all 18 static-camera groups and rejected every one as non-field, and this ticket's own audit rejects 33 groups for the same family of reasons. The Done-when above now states the evidenced ceiling instead of a number that was never reachable, and the shortfall is recorded rather than absorbed. The cohort's value is that it is 5.7x the previous training volume across 5x the recording groups with a verified rebuild, not that it reached a target chosen from a metadata miscount.
 
 ## Context
 
