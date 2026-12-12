@@ -1,6 +1,7 @@
 # T-038 — Fix or caveat field-v2's static test coverage
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-12
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
