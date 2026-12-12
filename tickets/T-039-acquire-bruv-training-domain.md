@@ -1,6 +1,7 @@
 # T-039 — Acquire the Tasman Fracture BRUV set and rebuild the training domain
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-12
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
