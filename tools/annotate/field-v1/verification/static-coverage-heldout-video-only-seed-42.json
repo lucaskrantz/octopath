@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "arm": "video-only",
+  "seed": 42,
+  "recording_groups": [
+    "commons-noaa-flapjack-octopus-seafloor"
+  ],
+  "checkpoint_sha256": "32f16003b7f84fc527d3b4ef2ef7b51deb764b62f9a90d09a79fc12cfdcaf562",
+  "reviewed_rows_fingerprint": "7014c2953b34e7863e7acf6b54ba4835466c213fc733ca894b6ea218a52c1881",
+  "input_size": 384,
+  "confidence_floor": 0.01,
+  "quality": {
+    "ap50": 0.011881188118811883,
+    "ap50_95": 0.0023762376237623766,
+    "reviewed_frames": 9,
+    "negative_frames": 0,
+    "reference_boxes": 9,
+    "reference_small_boxes": 0,
+    "reference_camouflage_boxes": 0,
+    "operating_points_iou50": [
+      {
+        "confidence": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_positives": 0,
+        "false_positives": 7,
+        "false_negatives": 9,
+        "negative_frames_with_false_positives": 0,
+        "false_positives_on_negative_frames": 0,
+        "matched_small_boxes": 0,
+        "matched_camouflage_boxes": 0,
+        "small_box_recall": null,
+        "camouflage_recall": null
+      },
+      {
+        "confidence": 0.1,
+        "precision": 0.07692307692307693,
+        "recall": 0.1111111111111111,
+        "true_positives": 1,
+        "false_positives": 12,
+        "false_negatives": 8,
+        "negative_frames_with_false_positives": 0,
+        "false_positives_on_negative_frames": 0,
+        "matched_small_boxes": 0,
+        "matched_camouflage_boxes": 0,
+        "small_box_recall": null,
+        "camouflage_recall": null
+      }
+    ]
+  }
+}
