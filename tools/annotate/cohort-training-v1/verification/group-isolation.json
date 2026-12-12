@@ -1,0 +1,40 @@
+{
+  "field_v2_present": false,
+  "reserved_benchmark_groups": {
+    "commons-an-octopus-is-visiting-00384-49520": "val",
+    "commons-kora27-red-sea": "val",
+    "commons-mimic-octopus-video": "val",
+    "commons-noaa-wk215-deep-sea-octopuses": "test",
+    "commons-octopus-vulgaris-5919": "val",
+    "figshare-34021392": "test"
+  },
+  "reserved_pilot_groups": [
+    "furvus-tci-ethogram-pilot"
+  ],
+  "cohort_groups": [
+    "commons-atlantic-white-spotted-vember-2026",
+    "commons-caribbean-dwarf-octopus-260622",
+    "commons-noaa-flapjack-octopus-seafloor",
+    "commons-noaa-very-deep-ghostli--moana-2016",
+    "figshare-1558261",
+    "inat-allyvumbaca-2021-01-17",
+    "inat-andypearce-2013-09-11",
+    "inat-cama6060-2025-08-14",
+    "inat-charlieb33-2020-06-28",
+    "inat-cr1970-2024-08-04",
+    "inat-donalddavesne-2023-04-08",
+    "inat-ja-fields-2026-11-28",
+    "inat-lanasweet-2024-01-26",
+    "inat-laspinne-2026-05-17",
+    "inat-leftcoaster-2025-02-06",
+    "inat-nijntje51-2021-11-24",
+    "inat-paulleitner-2025-02-20",
+    "inat-quercus-lewis-2024-04-19",
+    "inat-underwaterpat-2026-11-23",
+    "inat-virginiamcalister-2026-05-19",
+    "inat-vmoser-2025-07-18",
+    "inat-zimmwisdom-2026-05-18"
+  ],
+  "overlapping_groups": [],
+  "statement": "No cohort recording group appears in the frozen field-v1 benchmark or in the pilot recording group. field-v2 has not landed in this repository, so its reserved groups cannot be named; the reproduction path re-reads tools/annotate/field-v2 when present."
+}
