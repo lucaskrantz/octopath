@@ -999,7 +999,8 @@ def score(output: Path, name: str, split: str, field_dataset: Path, bruv_dataset
         scores = score_site89(bruv_dataset, checkpoint, run / "site-89")
     else:
         raise ValueError(f"unknown split {split}")
-    print(run / (("field-v1-development" if split == "development" else "site-89") / "scores.json"))
+    directory = "field-v1-development" if split == "development" else "site-89"
+    print(run / directory / "scores.json")
     if split == "development" and name == CONTROL:
         check = instrument_check(scores, record)
         print(
