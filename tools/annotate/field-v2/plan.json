@@ -2,6 +2,25 @@
   "schema_version": 1,
   "benchmark_version": "field-v2",
   "reviewed_by": "agent:claude-t034-reviewer@field-v2-first-pass",
+  "static_test_group_caveat": {
+    "recorded_by": "T-038",
+    "clip": "brooding-macro",
+    "recording_group_id": "commons-eggs-of-giant-pacific-octopus",
+    "role": "the reserved split's only static_camera group",
+    "frames": 12,
+    "occluded_frames": 12,
+    "truncated_frames": 12,
+    "identity_ambiguous_frames": 0,
+    "box_area_fraction": {
+      "min": 0.2034,
+      "median": 0.221,
+      "max": 0.2359
+    },
+    "box_pixel_extent": "x1 0-55 px, y1 565-575 px, x2 890-950 px, y2 1080 px of the 1920x1080 frame; reaches the bottom edge on all 12 frames and the left edge on 1",
+    "conclusion": "The reserved split's static coverage rests on this single wholly occluded and truncated macro track and cannot support a static-camera conclusion. T-036 and any later scoring ticket must report the group's per-group AP as a fixed-camera presence read and must not cite it as static-camera, BRUV or deployment-view evidence.",
+    "reason": "T-033 rejected the same recording group as deployment coverage ('macro close-up of an egg cluster ... no separable octopus outline'), T-035 excluded it for labelability among its 33 excluded groups, and T-034's own review marks every frame occluded and truncated with only arm web and sucker crowns separable. Every other static-camera group in the corpus is laboratory, aquarium or market footage, and the corpus's field held views are NOAA ROV stations already in the T-017/T-018/T-033 cohorts or in field-v1's spent split, so no replacement static group exists.",
+    "manifests_unchanged": "This caveat is interpretation added to the plan record; it changes no clip, range, label or split assignment, so verification/benchmark.json and verification/split.json stay byte-identical with unchanged fingerprints"
+  },
   "clips": [
     {
       "id": "atlantic-walk",
