@@ -8,7 +8,8 @@ WORKDIR /work
 COPY pyproject.toml uv.lock README.md ./
 COPY src src
 COPY configs configs
-RUN uv sync --locked --no-dev --extra ml --extra evaluation --python /usr/local/bin/python
+RUN uv sync --locked --no-dev --extra ml --extra rfdetr --extra evaluation --python /usr/local/bin/python
 ENV PATH="/work/.venv/bin:$PATH"
+ENV OCTOPATH_DETECTOR_EXTRAS="ml rfdetr evaluation"
 ENTRYPOINT ["octopus"]
 CMD ["doctor"]

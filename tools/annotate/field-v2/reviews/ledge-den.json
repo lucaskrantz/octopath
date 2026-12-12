@@ -1,0 +1,68 @@
+{
+  "note": "A giant Pacific octopus shelters under a rock ledge in dark torch-lit water. The parts that read clearly are two blue-white banded arms with suckers in the lower centre of the frame and the reddish mantle behind them. Blown highlights on the lit rock and a moving torch spot make the substrate noisy. One animal, no cut.",
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            960,
+            359.38,
+            550.93,
+            606.77,
+            703.7
+          ],
+          [
+            968,
+            361.98,
+            550.93,
+            583.33,
+            703.7
+          ],
+          [
+            975,
+            364.58,
+            550.93,
+            565.1,
+            703.7
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          960,
+          975
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "moving_camera": [
+      [
+        960,
+        975
+      ]
+    ],
+    "low_light": [
+      [
+        960,
+        975
+      ]
+    ],
+    "occlusion": [
+      [
+        960,
+        975
+      ]
+    ],
+    "camouflage": [
+      [
+        960,
+        975
+      ]
+    ]
+  },
+  "adjudication": "Single animal judged present in all 16 frames on the one-to-one pixel crops at frames 960, 968 and 975. The blue-white suckers fix identity; the reddish mantle behind them is the least certain extent and is included because it moves with the arms. The dark upper-left tissue is the ledge and is excluded. No truncation flag applies: the visible arms and mantle sit inside the frame."
+}

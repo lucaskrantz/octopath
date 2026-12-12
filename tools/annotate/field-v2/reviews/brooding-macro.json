@@ -1,0 +1,61 @@
+{
+  "note": "A brooding female fills the lower half of a fixed-camera macro view. Only her arm web and sucker crowns are separable behind a curtain of pale egg capsules; the rest of the animal is hidden or outside the frame. The camera does not move. The egg mass itself is not the octopus and is not boxed.",
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            1500,
+            28.65,
+            532.41,
+            463.54,
+            1000.0
+          ],
+          [
+            1511,
+            0.0,
+            523.15,
+            494.79,
+            1000.0
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          1500,
+          1511
+        ]
+      ],
+      "truncated": [
+        [
+          1500,
+          1511
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "static_camera": [
+      [
+        1500,
+        1511
+      ]
+    ],
+    "occlusion": [
+      [
+        1500,
+        1511
+      ]
+    ],
+    "extreme_close_up": [
+      [
+        1500,
+        1511
+      ]
+    ]
+  },
+  "adjudication": "Single animal judged present in all 12 frames on the two 1,920 x 1,080 one-to-one pixel crops at frames 1500 and 1510. The visible extent is the arm web with its sucker crowns; it is occluded by egg strands throughout and truncated at the left and bottom frame edges. The excerpt stops at frame 1511 because later frames fill the whole frame with the arm web, which cannot be boxed tightly."
+}

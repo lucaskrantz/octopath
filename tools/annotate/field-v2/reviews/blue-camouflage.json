@@ -1,0 +1,57 @@
+{
+  "note": "One debris-covered octopus sits on bright sand in deep blue natural light, its dark skin carrying shell and algal fragments. The mantle is compact and the arms fan to the left and right. The camera drifts a little, and a pale rock edge frames the right side. One animal, no cut.",
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            780,
+            98.96,
+            159.72,
+            734.38,
+            965.28
+          ],
+          [
+            785,
+            114.58,
+            159.72,
+            739.58,
+            972.22
+          ],
+          [
+            790,
+            135.42,
+            166.67,
+            744.79,
+            972.22
+          ],
+          [
+            795,
+            156.25,
+            173.61,
+            750.0,
+            972.22
+          ]
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "moving_camera": [
+      [
+        780,
+        795
+      ]
+    ],
+    "camouflage": [
+      [
+        780,
+        795
+      ]
+    ]
+  },
+  "adjudication": "Single animal judged present in all 16 frames. Boxes read off one-to-one pixel crops at frames 780 and 795 with the intermediate values interpolated along the observed drift. The animal covers most of the frame, so the box is dominated by the visible arm fan rather than the mantle alone."
+}

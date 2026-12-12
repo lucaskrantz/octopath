@@ -1,0 +1,76 @@
+{
+  "reviewed_by": "agent:claude-t034-reviewer@field-v2-first-pass",
+  "coordinate_system": "normalised 0-1000 over the excerpt frame",
+  "frames_inspected": "every excerpt frame as a full-frame thumbnail in consecutive order; one-to-one pixel crops at the recorded keyframes",
+  "negative": [],
+  "presence_uncertain": [],
+  "tracks": [
+    {
+      "id": 0,
+      "segments": [
+        [
+          [
+            600,
+            664.06,
+            416.67,
+            1000.0,
+            972.22
+          ],
+          [
+            607,
+            640.63,
+            416.67,
+            1000.0,
+            944.44
+          ],
+          [
+            615,
+            609.38,
+            416.67,
+            1000.0,
+            916.67
+          ]
+        ]
+      ],
+      "occluded": [
+        [
+          600,
+          615
+        ]
+      ],
+      "truncated": [
+        [
+          600,
+          615
+        ]
+      ]
+    }
+  ],
+  "challenges": {
+    "moving_camera": [
+      [
+        600,
+        615
+      ]
+    ],
+    "occlusion": [
+      [
+        600,
+        615
+      ]
+    ],
+    "extreme_close_up": [
+      [
+        600,
+        615
+      ]
+    ],
+    "camouflage": [
+      [
+        600,
+        615
+      ]
+    ]
+  },
+  "primary_note": "One mottled brown octopus lies in its den behind an out-of-focus pale ledge, its large eye and mantle facing the camera as the diver drifts. The foreground rock is not the animal. The animal is cut by the right frame edge and one arm sits behind the ledge."
+}
