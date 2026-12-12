@@ -102,7 +102,9 @@ def test_verified_source_cannot_claim_the_operator_authorization(tmp_path):
     assets[0].license_status = "operator-authorized"
     save_rows(root, "sources", sources)
     save_rows(root, "media", assets)
-    assert any("differently licensed" in error or "differs" in error for error in validate(root)["errors"])
+    assert any(
+        "differently licensed" in error or "differs" in error for error in validate(root)["errors"]
+    )
 
 
 def test_unrecorded_status_stays_inadmissible(tmp_path):
