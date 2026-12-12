@@ -1,6 +1,7 @@
 # T-036 — Measure whether the larger training cohort lifts the final-test gates
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-12
 **Milestone:** M6
 **Priority:** high
 **Safe to build:** yes
