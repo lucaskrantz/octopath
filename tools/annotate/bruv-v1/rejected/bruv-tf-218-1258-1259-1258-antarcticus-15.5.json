@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-218-1258-1259-1258-antarcticus-15.5",
+ "recording_group_id": "bruv-tasfracture-site-218",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "unknown",
+ "challenges": [
+  "low_light"
+ ],
+ "note": "A pale animal works over the bait armature for part of the clip, but at native resolution it is a benthic fish with a fin and an eye, not an octopus; the rest of the frames are empty sand and blur.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 280,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 520,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 740,
+   "outcome": "abstain",
+   "reason": "the pale animal on the armature is a benthic fish; the rest is empty sand"
+  }
+ ]
+}

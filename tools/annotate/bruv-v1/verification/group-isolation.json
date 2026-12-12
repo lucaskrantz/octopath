@@ -1,0 +1,45 @@
+{
+  "cohort_groups": [
+    "bruv-tasfracture-site-166",
+    "bruv-tasfracture-site-171",
+    "bruv-tasfracture-site-67",
+    "bruv-tasfracture-site-89",
+    "noaa-ex1603-casper-octopus",
+    "noaa-ex2103-octopus-greetings",
+    "noaa-ex2301-flapjack-octopus",
+    "noaa-ex2306-octopus-nursery"
+  ],
+  "held_out_groups": [
+    "bruv-tasfracture-site-205",
+    "bruv-tasfracture-site-62",
+    "bruv-tasfracture-site-89",
+    "bruv-tasfracture-site-90"
+  ],
+  "train_groups": [
+    "bruv-tasfracture-site-166",
+    "bruv-tasfracture-site-171",
+    "bruv-tasfracture-site-67",
+    "noaa-ex1603-casper-octopus",
+    "noaa-ex2103-octopus-greetings",
+    "noaa-ex2301-flapjack-octopus",
+    "noaa-ex2306-octopus-nursery"
+  ],
+  "reserved_benchmark_groups": {
+    "commons-an-octopus-is-visiting-00384-49520": "field-v1/val",
+    "commons-atlantic-white-spotted-vember-2026": "field-v2/val",
+    "commons-eggs-of-giant-pacific-octopus": "field-v2/test",
+    "commons-giant-pacific-octopus-in-washington": "field-v2/test",
+    "commons-kora27-red-sea": "field-v1/val",
+    "commons-mimic-octopus-video": "field-v1/val",
+    "commons-noaa-wk215-deep-sea-octopuses": "field-v1/test",
+    "commons-octopus": "field-v2/val",
+    "commons-octopus-vulgaris-5919": "field-v1/val",
+    "commons-octopus-vulgaris-poulpe-commun": "field-v2/test",
+    "figshare-34021392": "field-v1/test"
+  },
+  "overlap_with_reserved": [],
+  "pilot_group": "furvus-tci-ethogram-pilot",
+  "overlap_with_pilot": false,
+  "held_out_selection_sha256": "41513b6f39ad6ae4b255c71f6f72b5c5d6b369c668d12f4f89b6ee795743c747",
+  "held_out_selector": "Hold out the four Tasman Fracture deployment sites whose SHA-256 of 'bruv-holdout-v1:<recording_group_id>' sorts first, computed over the acquisition catalogue before any frame was reviewed. The rule is content-blind: it reads group identifiers only, never a frame, a label, a detector score or a clip duration, so it cannot select sites for how well or how badly a model performs on them."
+}

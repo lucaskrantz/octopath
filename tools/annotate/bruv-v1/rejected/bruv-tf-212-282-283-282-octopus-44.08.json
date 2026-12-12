@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-212-282-283-282-octopus-44.08",
+ "recording_group_id": "bruv-tasfracture-site-212",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "occlusion",
+  "low_light"
+ ],
+ "note": "A spiny lobster works the bait bag for the whole 25 s; the temporal-variance map of all 37 sampled frames puts every moving pixel at that lobster and the bait armature. The dark mass beneath the bag is the bag itself, and no octopus is confidently separable.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "bait bag and spiny lobster; no separable octopus extent"
+  },
+  {
+   "frame_index": 119,
+   "outcome": "abstain",
+   "reason": "bait bag and spiny lobster; no separable octopus extent"
+  },
+  {
+   "frame_index": 238,
+   "outcome": "abstain",
+   "reason": "bait bag and spiny lobster; no separable octopus extent"
+  },
+  {
+   "frame_index": 357,
+   "outcome": "abstain",
+   "reason": "bait bag and spiny lobster; no separable octopus extent"
+  },
+  {
+   "frame_index": 476,
+   "outcome": "abstain",
+   "reason": "bait bag and spiny lobster; no separable octopus extent"
+  },
+  {
+   "frame_index": 595,
+   "outcome": "abstain",
+   "reason": "bait bag and spiny lobster; no separable octopus extent"
+  }
+ ]
+}

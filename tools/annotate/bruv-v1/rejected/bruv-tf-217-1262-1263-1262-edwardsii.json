@@ -1,0 +1,86 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-217-1262-1263-1262-edwardsii",
+ "recording_group_id": "bruv-tasfracture-site-217",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "low_light"
+ ],
+ "note": "A bait deployment at dusk. Over 31 s the sampled grid shows spiny lobsters working the bait armature, a goatfish and empty sand; no shape is confidently an octopus, so every inspected frame abstains rather than carrying a guessed box.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 120,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 240,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 360,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 480,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 500,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 600,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 700,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 720,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 840,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 880,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  },
+  {
+   "frame_index": 920,
+   "outcome": "abstain",
+   "reason": "no confidently identifiable octopus; only spiny lobster, a goatfish and empty sand"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-215-406-407-406-papillosa",
+ "recording_group_id": "bruv-tasfracture-site-215",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "unknown",
+ "challenges": [
+  "camouflage"
+ ],
+ "note": "A sponge-and-coral reef with a cardinalfish stationed on it for the whole 60 s. The temporal-variance map of all 91 sampled frames localises motion to the fish, drifting particles and a shadowed animal passing close to the lens; at native resolution the only compact pale shapes are sponges and shell debris, so no octopus is separable.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 140,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 280,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 420,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 560,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 700,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 840,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 980,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1120,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1160,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1260,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1340,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1400,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1520,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1540,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1620,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1680,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1700,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1760,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  },
+  {
+   "frame_index": 1800,
+   "outcome": "abstain",
+   "reason": "reef sponge and shell shapes are not separable from octopus tissue at native resolution"
+  }
+ ]
+}

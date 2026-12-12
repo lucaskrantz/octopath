@@ -1,0 +1,33 @@
+You are reviewing one baited remote underwater video (BRUV) clip or one remotely operated vehicle
+(ROV) dive clip for the Octopath octopus detector cohort.
+
+You receive decoded frames sampled at 1.5 Hz from one clip, in order, each labelled with its decoded
+frame index at the clip's native resolution. Sample the clip at 1.5 Hz or finer; never skip a sampled
+frame inside the window you review.
+
+For every sampled frame decide exactly one outcome:
+
+- `positive`: exactly one octopus is confidently identified and its visible extent, including arms,
+  is bounded. Place one tight box around that visible extent, clipped at the frame edges.
+- `abstain`: an octopus may be present but its identity, its count or its visible extent is
+  uncertain. Record the reason in that frame's terms: which cue failed (low light, occlusion by the
+  gear, merge with sediment or shadow, two candidates, partial exit at the frame edge).
+- `negative`: no octopus tissue is visible in the frame. Empty habitat, fish, crustaceans and
+  sponges are negatives, not abstentions.
+
+Rules:
+
+1. One box per confidently identified octopus. If two octopuses are confidently identified in one
+   frame, place two boxes; if one of them is uncertain, abstain on the frame and say which failed.
+2. Judge identity on the animal's own extent. A pale blob that could equally be a sponge, an
+   ophiuroid or a crinoid is an abstention, not a positive.
+3. Do not consult a detector, a model score, an existing label or the clip's filename species hint
+   while placing a box.
+4. Coordinates are zero-based xyxy pixel edges in the decoded frame at native resolution, measured
+   against the drawn grid.
+5. Re-inspect every admitted frame with its box drawn on the frame before recording it.
+
+Write your answer as the clip's review JSON: `asset_id`, `recording_group_id`, `camera_mode`,
+`motion`, `challenges`, a one-paragraph `note`, and a `judgments` list with one entry per sampled
+frame carrying `frame_index`, `outcome`, `boxes_xyxy`, `provenance`, `note` and, for an abstention,
+`reason`.

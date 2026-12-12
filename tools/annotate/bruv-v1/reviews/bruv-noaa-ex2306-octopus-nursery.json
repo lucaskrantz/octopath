@@ -1,0 +1,1056 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+ "recording_group_id": "noaa-ex2306-octopus-nursery",
+ "source_id": "bruv-noaa-ocean-exploration",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "moving",
+ "motion": "brooding",
+ "challenges": [
+  "moving_camera",
+  "occlusion",
+  "small_specimen"
+ ],
+ "note": "An octopus nursery on a rocky outcrop: two brooding animals with eggs beside an orange anemone. Reviewed window covers both animals; the rest of the dive is empty sediment or a full-frame close-up.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 20,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 40,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 60,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 80,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 120,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 140,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 160,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 180,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 220,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 240,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 260,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 280,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 320,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 340,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 360,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 380,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 400,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 420,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 440,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 460,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 480,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 500,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 520,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses on the nursery rock",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 540,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses on the nursery rock",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 560,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     390,
+     395,
+     525,
+     785
+    ],
+    [
+     1075,
+     415,
+     1305,
+     865
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 580,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     385,
+     395,
+     520,
+     785
+    ],
+    [
+     1075,
+     410,
+     1305,
+     870
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 600,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     380,
+     395,
+     520,
+     790
+    ],
+    [
+     1070,
+     410,
+     1310,
+     875
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 620,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     380,
+     400,
+     520,
+     790
+    ],
+    [
+     1070,
+     410,
+     1310,
+     875
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 640,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     375,
+     400,
+     515,
+     790
+    ],
+    [
+     1065,
+     410,
+     1310,
+     880
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 660,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     370,
+     400,
+     515,
+     790
+    ],
+    [
+     1065,
+     405,
+     1315,
+     880
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 680,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     365,
+     400,
+     510,
+     790
+    ],
+    [
+     1060,
+     405,
+     1315,
+     885
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 700,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     360,
+     400,
+     510,
+     790
+    ],
+    [
+     1055,
+     405,
+     1320,
+     890
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 720,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     340,
+     395,
+     505,
+     790
+    ],
+    [
+     1045,
+     400,
+     1320,
+     890
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses with egg masses on the nursery rock; one box each"
+  },
+  {
+   "frame_index": 740,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses on the nursery rock",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 760,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses on the nursery rock",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 780,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses on the nursery rock",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 800,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "two brooding octopuses on the nursery rock",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 820,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 840,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 860,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 880,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 900,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 920,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 940,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 960,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 980,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1000,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1020,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1040,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1060,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1080,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1100,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1120,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1140,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1160,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1180,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1200,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1220,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1240,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1260,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1280,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1300,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1320,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1340,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1360,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1380,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1400,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1420,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1440,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1460,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1480,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1500,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1520,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1540,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1560,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1580,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1600,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1620,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1640,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1660,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1680,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1700,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1720,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1740,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1760,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1780,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1800,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1820,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1840,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1860,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1880,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1900,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1920,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1940,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1960,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 1980,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2000,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2020,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2040,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2060,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2080,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2100,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2120,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2140,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2160,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2180,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2200,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2220,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2240,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2260,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2280,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2300,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2320,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2340,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2360,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2380,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2400,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2420,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2440,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2460,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2480,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2500,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2520,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2540,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2560,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2580,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2600,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2620,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2640,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2660,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2680,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2700,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2720,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2740,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2760,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2780,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2800,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2820,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2840,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2860,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2880,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2900,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2920,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2940,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2960,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  },
+  {
+   "frame_index": 2980,
+   "outcome": "abstain",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal",
+   "boxes_xyxy": []
+  }
+ ]
+}
