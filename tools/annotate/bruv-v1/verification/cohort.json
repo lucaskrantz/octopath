@@ -1,0 +1,3050 @@
+{
+  "schema_version": 1,
+  "cohort_version": "cohort-bruv-v1",
+  "sampling_hz": 1.5,
+  "split_fingerprint": "2cc7f4fc033ca15dd618c823fcf0b16f2b8e65145e4dba3b38c4e4dfea096d37",
+  "prepared_fingerprint": "354d864d17b72dd0661194e9e1b61e7b5256a08cdc46a8f9e6e99315e306f954",
+  "review_record": "tools/annotate/evidence/bruv-v1-report.json",
+  "review_record_sha256": "204aaf0092ccd1a261e1733457ce3201383a068f06729c544b13572f35d34901",
+  "review_record_fingerprint": "5b29ded5a9ba08cfb3a0580a8c589f045c9292de97bd6ff8576b87062da8fc47",
+  "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+  "reviewed_on": "2026-12-12",
+  "licensing": {
+    "bruv-noaa-ocean-exploration": {
+      "status": "verified",
+      "license": "NOAA Ocean Exploration Data Access, Ocean Exploration Video Portal (https://oceanexplorer.noaa.gov/data/access/access.html): 'All video on the portal is in the public domain.' NOAA Ocean Exploration website editorial policy (https://archive.oceanexplorer.noaa.gov/backmatter/siteinfo.html): 'Information presented on this website is considered public information and may be distributed freely. If you elect to use materials from this site, please cite NOAA as the source and include the appropriate URL of the page(s) from which the materials were taken.'",
+      "operator_authorization": null,
+      "consequence": "Model weights derived from footage in this cohort inherit the operator's authorization, not the publisher's licence."
+    },
+    "bruv-tasfracture": {
+      "status": "operator-authorized",
+      "license": "No licence statement is published at the distribution point (https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/): the directory contains no licence file and neither the index nor TasFractureAMP_highlight_videos.csv names a licence. The IMAS Data Portal landing page (https://data.imas.utas.edu.au/) describes the portal as 'Open Access to Marine Data'.",
+      "operator_authorization": {
+        "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
+        "dated": "2026-12-11",
+        "scope": "any content, regardless of licence",
+        "statement": "The operator has authorized use of any content regardless of licence. Model weights derived from footage acquired under this ruling inherit the operator's authorization, not the publisher's licence."
+      },
+      "consequence": "Model weights derived from footage in this cohort inherit the operator's authorization, not the publisher's licence."
+    }
+  },
+  "group_accounting": {
+    "recording_groups": 8,
+    "clips": 8,
+    "reviewed_frames": 535,
+    "positive_frames": 152,
+    "abstained_frames": 348,
+    "negative_frames": 35,
+    "records_with_positives": 8
+  },
+  "abstentions": {
+    "total": 348,
+    "by_reason": {
+      "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal": 141,
+      "outside the reviewed window; not re-inspected with its box drawn": 123,
+      "fade, dive title card, burned-in caption band or watermark crosses the animal, or frame not re-inspected with its box drawn": 26,
+      "outside the reviewed window": 20,
+      "ROV close-up fills the frame; the visible extent is not a bounded animal": 19,
+      "dark mass below the bait arm, identity not confidently octopus": 4,
+      "animal pressed against the gear arm in shadow; no separable extent": 3,
+      "animal in the bait-arm shadow beside the gear; visible extent not separable from the arm": 2,
+      "animal inside the gear silhouette; only a dark mass visible": 2,
+      "animal upright against the bait bag; silhouette merges with the bag and the arm": 2,
+      "animal overlaps the armature bar; extent not separable": 1,
+      "animal partly beyond the crop edge behind the armature": 1,
+      "animal partly outside the frame edge in shadow; extent not bounded": 1,
+      "large pale animal sweeping across the bait armature; visible extent merges with the arm and the lower frame edge": 1,
+      "octopus arm behind the bait cage in its shadow; visible extent not separable from the cage": 1,
+      "octopus arm inside the coral silhouette; extent ambiguous": 1
+    }
+  },
+  "reserved_benchmark_groups": {
+    "commons-an-octopus-is-visiting-00384-49520": "field-v1/val",
+    "commons-atlantic-white-spotted-vember-2026": "field-v2/val",
+    "commons-eggs-of-giant-pacific-octopus": "field-v2/test",
+    "commons-giant-pacific-octopus-in-washington": "field-v2/test",
+    "commons-kora27-red-sea": "field-v1/val",
+    "commons-mimic-octopus-video": "field-v1/val",
+    "commons-noaa-wk215-deep-sea-octopuses": "field-v1/test",
+    "commons-octopus": "field-v2/val",
+    "commons-octopus-vulgaris-5919": "field-v1/val",
+    "commons-octopus-vulgaris-poulpe-commun": "field-v2/test",
+    "figshare-34021392": "field-v1/test"
+  },
+  "held_out_groups": [
+    "bruv-tasfracture-site-90",
+    "bruv-tasfracture-site-89",
+    "bruv-tasfracture-site-62",
+    "bruv-tasfracture-site-205"
+  ],
+  "held_out_groups_without_reviewed_clip": [
+    "bruv-tasfracture-site-205",
+    "bruv-tasfracture-site-62",
+    "bruv-tasfracture-site-90"
+  ],
+  "holdout_selection": "41513b6f39ad6ae4b255c71f6f72b5c5d6b369c668d12f4f89b6ee795743c747",
+  "groups": [
+    {
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "source_id": "bruv-tasfracture",
+      "split": "train",
+      "camera_mode": "static",
+      "clips": [
+        "bruv-tf-166-406-407-406-laticeps-48.43"
+      ],
+      "site": {
+        "site": "166",
+        "date": "20/03/2021",
+        "time_on": "14:40",
+        "depth_m": "-111.74",
+        "latitude": "-43.71952114",
+        "longitude": "146.2709474"
+      },
+      "prepared_positive_frames": 5
+    },
+    {
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "source_id": "bruv-tasfracture",
+      "split": "train",
+      "camera_mode": "static",
+      "clips": [
+        "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02"
+      ],
+      "site": {
+        "site": "171",
+        "date": "21/03/2021",
+        "time_on": "16:39",
+        "depth_m": "-115.258003",
+        "latitude": "-43.72069716",
+        "longitude": "146.2733366"
+      },
+      "prepared_positive_frames": 8
+    },
+    {
+      "recording_group_id": "bruv-tasfracture-site-67",
+      "source_id": "bruv-tasfracture",
+      "split": "train",
+      "camera_mode": "static",
+      "clips": [
+        "bruv-tf-67-282-283-282-99.14-gigas-on-bait"
+      ],
+      "site": {
+        "site": "67",
+        "date": "18/03/2021",
+        "time_on": "18:12",
+        "depth_m": "-93.68",
+        "latitude": "-43.75312194",
+        "longitude": "146.3063949"
+      },
+      "prepared_positive_frames": 4
+    },
+    {
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "source_id": "bruv-tasfracture",
+      "split": "test",
+      "camera_mode": "static",
+      "clips": [
+        "bruv-tf-89-406-407-406-34.02-octopus"
+      ],
+      "site": {
+        "site": "89",
+        "date": "19/03/2021",
+        "time_on": "17:34",
+        "depth_m": "-133.87",
+        "latitude": "-43.7422721",
+        "longitude": "146.2892651"
+      },
+      "prepared_positive_frames": 46
+    },
+    {
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "split": "train",
+      "camera_mode": "moving",
+      "clips": [
+        "bruv-noaa-ex1603-casper-octopus"
+      ],
+      "site": {
+        "site": null,
+        "date": null,
+        "time_on": null,
+        "depth_m": null,
+        "latitude": null,
+        "longitude": null
+      },
+      "prepared_positive_frames": 27
+    },
+    {
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "split": "train",
+      "camera_mode": "moving",
+      "clips": [
+        "bruv-noaa-ex2103-octopus-greetings"
+      ],
+      "site": {
+        "site": null,
+        "date": null,
+        "time_on": null,
+        "depth_m": null,
+        "latitude": null,
+        "longitude": null
+      },
+      "prepared_positive_frames": 42
+    },
+    {
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "split": "train",
+      "camera_mode": "moving",
+      "clips": [
+        "bruv-noaa-ex2301-flapjack-octopus"
+      ],
+      "site": {
+        "site": null,
+        "date": null,
+        "time_on": null,
+        "depth_m": null,
+        "latitude": null,
+        "longitude": null
+      },
+      "prepared_positive_frames": 11
+    },
+    {
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "split": "train",
+      "camera_mode": "moving",
+      "clips": [
+        "bruv-noaa-ex2306-octopus-nursery"
+      ],
+      "site": {
+        "site": null,
+        "date": null,
+        "time_on": null,
+        "depth_m": null,
+        "latitude": null,
+        "longitude": null
+      },
+      "prepared_positive_frames": 9
+    }
+  ],
+  "counts": {
+    "recording_groups": 8,
+    "clips": 8,
+    "reviewed_frames": 535,
+    "reviewed_positive_frames": 152,
+    "admitted_frames": 152,
+    "admitted_boxes": 161,
+    "abstained_frames": 348,
+    "negative_frames": 35,
+    "train_groups": 7,
+    "test_groups": 1,
+    "train_frames": 106,
+    "test_frames": 46
+  },
+  "frames": [
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 400,
+      "timestamp_s": 13.346666666666666,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000400.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 420,
+      "timestamp_s": 14.014,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000420.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 440,
+      "timestamp_s": 14.681333333333333,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000440.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 460,
+      "timestamp_s": 15.348666666666666,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000460.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 480,
+      "timestamp_s": 16.016,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000480.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 500,
+      "timestamp_s": 16.683333333333334,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000500.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 520,
+      "timestamp_s": 17.350666666666665,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000520.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 540,
+      "timestamp_s": 18.018,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000540.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 560,
+      "timestamp_s": 18.685333333333332,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000560.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 580,
+      "timestamp_s": 19.352666666666668,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000580.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 600,
+      "timestamp_s": 20.02,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000600.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 620,
+      "timestamp_s": 20.687333333333335,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000620.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 640,
+      "timestamp_s": 21.354666666666667,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000640.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 660,
+      "timestamp_s": 22.022,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000660.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 680,
+      "timestamp_s": 22.689333333333334,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000680.jpg",
+      "boxes": [
+        [
+          595.0,
+          130.0,
+          1250.0,
+          650.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 700,
+      "timestamp_s": 23.356666666666666,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000700.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 720,
+      "timestamp_s": 24.024,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000720.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 740,
+      "timestamp_s": 24.691333333333333,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000740.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 760,
+      "timestamp_s": 25.358666666666668,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000760.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 780,
+      "timestamp_s": 26.026,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000780.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 800,
+      "timestamp_s": 26.69333333333333,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000800.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 820,
+      "timestamp_s": 27.360666666666667,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000820.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 840,
+      "timestamp_s": 28.028,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000840.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 860,
+      "timestamp_s": 28.695333333333334,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000860.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 880,
+      "timestamp_s": 29.362666666666666,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000880.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 900,
+      "timestamp_s": 30.03,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000900.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "recording_group_id": "noaa-ex1603-casper-octopus",
+      "split": "train",
+      "frame_index": 920,
+      "timestamp_s": 30.697333333333333,
+      "path": "images/train/bruv-noaa-ex1603-casper-octopus-00000920.jpg",
+      "boxes": [
+        [
+          590.0,
+          120.0,
+          1190.0,
+          645.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 80,
+      "timestamp_s": 2.6693333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000080.jpg",
+      "boxes": [
+        [
+          245.0,
+          393.0,
+          447.0,
+          622.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 100,
+      "timestamp_s": 3.3366666666666664,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000100.jpg",
+      "boxes": [
+        [
+          245.0,
+          393.0,
+          447.0,
+          622.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 120,
+      "timestamp_s": 4.004,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000120.jpg",
+      "boxes": [
+        [
+          245.0,
+          393.0,
+          447.0,
+          622.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 140,
+      "timestamp_s": 4.671333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000140.jpg",
+      "boxes": [
+        [
+          245.0,
+          393.0,
+          447.0,
+          622.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 160,
+      "timestamp_s": 5.338666666666667,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000160.jpg",
+      "boxes": [
+        [
+          170.0,
+          395.0,
+          435.0,
+          620.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 180,
+      "timestamp_s": 6.006,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000180.jpg",
+      "boxes": [
+        [
+          170.0,
+          395.0,
+          435.0,
+          620.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 200,
+      "timestamp_s": 6.673333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000200.jpg",
+      "boxes": [
+        [
+          170.0,
+          395.0,
+          435.0,
+          620.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 220,
+      "timestamp_s": 7.3406666666666665,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000220.jpg",
+      "boxes": [
+        [
+          170.0,
+          395.0,
+          435.0,
+          620.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 240,
+      "timestamp_s": 8.008,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000240.jpg",
+      "boxes": [
+        [
+          155.0,
+          160.0,
+          470.0,
+          660.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 260,
+      "timestamp_s": 8.675333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000260.jpg",
+      "boxes": [
+        [
+          155.0,
+          160.0,
+          470.0,
+          660.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 280,
+      "timestamp_s": 9.342666666666666,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000280.jpg",
+      "boxes": [
+        [
+          155.0,
+          160.0,
+          470.0,
+          660.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 300,
+      "timestamp_s": 10.01,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000300.jpg",
+      "boxes": [
+        [
+          155.0,
+          160.0,
+          470.0,
+          660.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 320,
+      "timestamp_s": 10.677333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000320.jpg",
+      "boxes": [
+        [
+          165.0,
+          55.0,
+          505.0,
+          625.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 340,
+      "timestamp_s": 11.344666666666667,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000340.jpg",
+      "boxes": [
+        [
+          165.0,
+          55.0,
+          505.0,
+          625.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 360,
+      "timestamp_s": 12.012,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000360.jpg",
+      "boxes": [
+        [
+          165.0,
+          55.0,
+          505.0,
+          625.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 380,
+      "timestamp_s": 12.679333333333334,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000380.jpg",
+      "boxes": [
+        [
+          165.0,
+          55.0,
+          505.0,
+          625.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 400,
+      "timestamp_s": 13.346666666666666,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000400.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 420,
+      "timestamp_s": 14.014,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000420.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 440,
+      "timestamp_s": 14.681333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000440.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 460,
+      "timestamp_s": 15.348666666666666,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000460.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 480,
+      "timestamp_s": 16.016,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000480.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 500,
+      "timestamp_s": 16.683333333333334,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000500.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 520,
+      "timestamp_s": 17.350666666666665,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000520.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 540,
+      "timestamp_s": 18.018,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000540.jpg",
+      "boxes": [
+        [
+          160.0,
+          25.0,
+          505.0,
+          695.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 600,
+      "timestamp_s": 20.02,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000600.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 620,
+      "timestamp_s": 20.687333333333335,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000620.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 640,
+      "timestamp_s": 21.354666666666667,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000640.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 660,
+      "timestamp_s": 22.022,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000660.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 680,
+      "timestamp_s": 22.689333333333334,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000680.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 700,
+      "timestamp_s": 23.356666666666666,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000700.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 720,
+      "timestamp_s": 24.024,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000720.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 740,
+      "timestamp_s": 24.691333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000740.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 760,
+      "timestamp_s": 25.358666666666668,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000760.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 780,
+      "timestamp_s": 26.026,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000780.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 800,
+      "timestamp_s": 26.69333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000800.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 820,
+      "timestamp_s": 27.360666666666667,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000820.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 840,
+      "timestamp_s": 28.028,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000840.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 860,
+      "timestamp_s": 28.695333333333334,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000860.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 880,
+      "timestamp_s": 29.362666666666666,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000880.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 900,
+      "timestamp_s": 30.03,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000900.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 920,
+      "timestamp_s": 30.697333333333333,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000920.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "recording_group_id": "noaa-ex2103-octopus-greetings",
+      "split": "train",
+      "frame_index": 940,
+      "timestamp_s": 31.36466666666667,
+      "path": "images/train/bruv-noaa-ex2103-octopus-greetings-00000940.jpg",
+      "boxes": [
+        [
+          175.0,
+          0.0,
+          600.0,
+          720.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1360,
+      "timestamp_s": 45.37866666666667,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001360.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1380,
+      "timestamp_s": 46.046,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001380.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1400,
+      "timestamp_s": 46.71333333333333,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001400.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1420,
+      "timestamp_s": 47.38066666666667,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001420.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1440,
+      "timestamp_s": 48.048,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001440.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1460,
+      "timestamp_s": 48.715333333333334,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001460.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1480,
+      "timestamp_s": 49.382666666666665,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001480.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1500,
+      "timestamp_s": 50.05,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001500.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1520,
+      "timestamp_s": 50.717333333333336,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001520.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1540,
+      "timestamp_s": 51.38466666666667,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001540.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "recording_group_id": "noaa-ex2301-flapjack-octopus",
+      "split": "train",
+      "frame_index": 1560,
+      "timestamp_s": 52.052,
+      "path": "images/train/bruv-noaa-ex2301-flapjack-octopus-00001560.jpg",
+      "boxes": [
+        [
+          240.0,
+          110.0,
+          840.0,
+          470.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 560,
+      "timestamp_s": 18.685333333333332,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000560.jpg",
+      "boxes": [
+        [
+          390.0,
+          395.0,
+          525.0,
+          785.0
+        ],
+        [
+          1075.0,
+          415.0,
+          1305.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 580,
+      "timestamp_s": 19.352666666666668,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000580.jpg",
+      "boxes": [
+        [
+          385.0,
+          395.0,
+          520.0,
+          785.0
+        ],
+        [
+          1075.0,
+          410.0,
+          1305.0,
+          870.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 600,
+      "timestamp_s": 20.02,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000600.jpg",
+      "boxes": [
+        [
+          380.0,
+          395.0,
+          520.0,
+          790.0
+        ],
+        [
+          1070.0,
+          410.0,
+          1310.0,
+          875.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 620,
+      "timestamp_s": 20.687333333333335,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000620.jpg",
+      "boxes": [
+        [
+          380.0,
+          400.0,
+          520.0,
+          790.0
+        ],
+        [
+          1070.0,
+          410.0,
+          1310.0,
+          875.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 640,
+      "timestamp_s": 21.354666666666667,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000640.jpg",
+      "boxes": [
+        [
+          375.0,
+          400.0,
+          515.0,
+          790.0
+        ],
+        [
+          1065.0,
+          410.0,
+          1310.0,
+          880.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 660,
+      "timestamp_s": 22.022,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000660.jpg",
+      "boxes": [
+        [
+          370.0,
+          400.0,
+          515.0,
+          790.0
+        ],
+        [
+          1065.0,
+          405.0,
+          1315.0,
+          880.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 680,
+      "timestamp_s": 22.689333333333334,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000680.jpg",
+      "boxes": [
+        [
+          365.0,
+          400.0,
+          510.0,
+          790.0
+        ],
+        [
+          1060.0,
+          405.0,
+          1315.0,
+          885.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 700,
+      "timestamp_s": 23.356666666666666,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000700.jpg",
+      "boxes": [
+        [
+          360.0,
+          400.0,
+          510.0,
+          790.0
+        ],
+        [
+          1055.0,
+          405.0,
+          1320.0,
+          890.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "recording_group_id": "noaa-ex2306-octopus-nursery",
+      "split": "train",
+      "frame_index": 720,
+      "timestamp_s": 24.024,
+      "path": "images/train/bruv-noaa-ex2306-octopus-nursery-00000720.jpg",
+      "boxes": [
+        [
+          340.0,
+          395.0,
+          505.0,
+          790.0
+        ],
+        [
+          1045.0,
+          400.0,
+          1320.0,
+          890.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000000.jpg",
+      "boxes": [
+        [
+          1180.0,
+          620.0,
+          1420.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 17,
+      "timestamp_s": 0.68,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000017.jpg",
+      "boxes": [
+        [
+          1240.0,
+          600.0,
+          1460.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 34,
+      "timestamp_s": 1.36,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000034.jpg",
+      "boxes": [
+        [
+          1205.0,
+          585.0,
+          1425.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 51,
+      "timestamp_s": 2.04,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000051.jpg",
+      "boxes": [
+        [
+          1385.0,
+          378.0,
+          1525.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 68,
+      "timestamp_s": 2.72,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000068.jpg",
+      "boxes": [
+        [
+          1150.0,
+          555.0,
+          1520.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 136,
+      "timestamp_s": 5.44,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000136.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 153,
+      "timestamp_s": 6.12,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000153.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 170,
+      "timestamp_s": 6.8,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000170.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 187,
+      "timestamp_s": 7.48,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000187.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 204,
+      "timestamp_s": 8.16,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000204.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 221,
+      "timestamp_s": 8.84,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000221.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 238,
+      "timestamp_s": 9.52,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000238.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 255,
+      "timestamp_s": 10.2,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000255.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 272,
+      "timestamp_s": 10.88,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000272.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 289,
+      "timestamp_s": 11.56,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000289.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 306,
+      "timestamp_s": 12.24,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000306.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 323,
+      "timestamp_s": 12.92,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000323.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 340,
+      "timestamp_s": 13.6,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000340.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 357,
+      "timestamp_s": 14.28,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000357.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 374,
+      "timestamp_s": 14.96,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000374.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 391,
+      "timestamp_s": 15.64,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000391.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 408,
+      "timestamp_s": 16.32,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000408.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 425,
+      "timestamp_s": 17.0,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000425.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 442,
+      "timestamp_s": 17.68,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000442.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 459,
+      "timestamp_s": 18.36,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000459.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 476,
+      "timestamp_s": 19.04,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000476.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "recording_group_id": "bruv-tasfracture-site-166",
+      "split": "train",
+      "frame_index": 493,
+      "timestamp_s": 19.72,
+      "path": "images/train/bruv-tf-166-406-407-406-laticeps-48.43-00000493.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000000.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 20,
+      "timestamp_s": 0.6673333333333333,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000020.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 40,
+      "timestamp_s": 1.3346666666666667,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000040.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 60,
+      "timestamp_s": 2.002,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000060.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 80,
+      "timestamp_s": 2.6693333333333333,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000080.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 100,
+      "timestamp_s": 3.3366666666666664,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000100.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 120,
+      "timestamp_s": 4.004,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000120.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 140,
+      "timestamp_s": 4.671333333333333,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000140.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 160,
+      "timestamp_s": 5.338666666666667,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000160.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 180,
+      "timestamp_s": 6.006,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000180.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 200,
+      "timestamp_s": 6.673333333333333,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000200.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 220,
+      "timestamp_s": 7.3406666666666665,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000220.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 240,
+      "timestamp_s": 8.008,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000240.jpg",
+      "boxes": []
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 300,
+      "timestamp_s": 10.01,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000300.jpg",
+      "boxes": [
+        [
+          1095.0,
+          745.0,
+          1185.0,
+          1050.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 320,
+      "timestamp_s": 10.677333333333333,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000320.jpg",
+      "boxes": [
+        [
+          1120.0,
+          750.0,
+          1215.0,
+          1010.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 340,
+      "timestamp_s": 11.344666666666667,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000340.jpg",
+      "boxes": [
+        [
+          1140.0,
+          760.0,
+          1247.0,
+          978.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 360,
+      "timestamp_s": 12.012,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000360.jpg",
+      "boxes": [
+        [
+          1165.0,
+          757.0,
+          1290.0,
+          995.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 380,
+      "timestamp_s": 12.679333333333334,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000380.jpg",
+      "boxes": [
+        [
+          1175.0,
+          755.0,
+          1310.0,
+          1002.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 400,
+      "timestamp_s": 13.346666666666666,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000400.jpg",
+      "boxes": [
+        [
+          1185.0,
+          755.0,
+          1330.0,
+          1012.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 420,
+      "timestamp_s": 14.014,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000420.jpg",
+      "boxes": [
+        [
+          1215.0,
+          745.0,
+          1365.0,
+          1000.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "recording_group_id": "bruv-tasfracture-site-171",
+      "split": "train",
+      "frame_index": 440,
+      "timestamp_s": 14.681333333333333,
+      "path": "images/train/bruv-tf-171-1258-1259-1258-laticepsgalore-39.02-00000440.jpg",
+      "boxes": [
+        [
+          1240.0,
+          740.0,
+          1400.0,
+          985.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
+      "recording_group_id": "bruv-tasfracture-site-67",
+      "split": "train",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/train/bruv-tf-67-282-283-282-99.14-gigas-on-bait-00000000.jpg",
+      "boxes": [
+        [
+          960.0,
+          415.0,
+          1215.0,
+          800.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
+      "recording_group_id": "bruv-tasfracture-site-67",
+      "split": "train",
+      "frame_index": 20,
+      "timestamp_s": 0.6666666666666666,
+      "path": "images/train/bruv-tf-67-282-283-282-99.14-gigas-on-bait-00000020.jpg",
+      "boxes": [
+        [
+          1225.0,
+          535.0,
+          1440.0,
+          840.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
+      "recording_group_id": "bruv-tasfracture-site-67",
+      "split": "train",
+      "frame_index": 40,
+      "timestamp_s": 1.3333333333333333,
+      "path": "images/train/bruv-tf-67-282-283-282-99.14-gigas-on-bait-00000040.jpg",
+      "boxes": [
+        [
+          845.0,
+          720.0,
+          1245.0,
+          985.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
+      "recording_group_id": "bruv-tasfracture-site-67",
+      "split": "train",
+      "frame_index": 60,
+      "timestamp_s": 2.0,
+      "path": "images/train/bruv-tf-67-282-283-282-99.14-gigas-on-bait-00000060.jpg",
+      "boxes": [
+        [
+          1395.0,
+          675.0,
+          1625.0,
+          1015.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000000.jpg",
+      "boxes": [
+        [
+          1075.0,
+          680.0,
+          1195.0,
+          810.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 20,
+      "timestamp_s": 0.6666666666666666,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000020.jpg",
+      "boxes": [
+        [
+          1075.0,
+          680.0,
+          1200.0,
+          810.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 40,
+      "timestamp_s": 1.3333333333333333,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000040.jpg",
+      "boxes": [
+        [
+          1070.0,
+          680.0,
+          1220.0,
+          820.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 60,
+      "timestamp_s": 2.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000060.jpg",
+      "boxes": [
+        [
+          1070.0,
+          680.0,
+          1235.0,
+          825.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 80,
+      "timestamp_s": 2.6666666666666665,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000080.jpg",
+      "boxes": [
+        [
+          1075.0,
+          680.0,
+          1190.0,
+          810.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 100,
+      "timestamp_s": 3.3333333333333335,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000100.jpg",
+      "boxes": [
+        [
+          1075.0,
+          680.0,
+          1200.0,
+          810.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 120,
+      "timestamp_s": 4.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000120.jpg",
+      "boxes": [
+        [
+          1070.0,
+          680.0,
+          1240.0,
+          825.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 140,
+      "timestamp_s": 4.666666666666667,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000140.jpg",
+      "boxes": [
+        [
+          1070.0,
+          680.0,
+          1260.0,
+          830.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 160,
+      "timestamp_s": 5.333333333333333,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000160.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 180,
+      "timestamp_s": 6.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000180.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 200,
+      "timestamp_s": 6.666666666666667,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000200.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 220,
+      "timestamp_s": 7.333333333333333,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000220.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 240,
+      "timestamp_s": 8.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000240.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 260,
+      "timestamp_s": 8.666666666666666,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000260.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 280,
+      "timestamp_s": 9.333333333333334,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000280.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 300,
+      "timestamp_s": 10.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000300.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 320,
+      "timestamp_s": 10.666666666666666,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000320.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 340,
+      "timestamp_s": 11.333333333333334,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000340.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 360,
+      "timestamp_s": 12.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000360.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 380,
+      "timestamp_s": 12.666666666666666,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000380.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 400,
+      "timestamp_s": 13.333333333333334,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000400.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 420,
+      "timestamp_s": 14.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000420.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 440,
+      "timestamp_s": 14.666666666666666,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000440.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 460,
+      "timestamp_s": 15.333333333333334,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000460.jpg",
+      "boxes": [
+        [
+          1015.0,
+          710.0,
+          1175.0,
+          865.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 480,
+      "timestamp_s": 16.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000480.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 500,
+      "timestamp_s": 16.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000500.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 520,
+      "timestamp_s": 17.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000520.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 540,
+      "timestamp_s": 18.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000540.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 560,
+      "timestamp_s": 18.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000560.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 580,
+      "timestamp_s": 19.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000580.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 600,
+      "timestamp_s": 20.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000600.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 620,
+      "timestamp_s": 20.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000620.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 640,
+      "timestamp_s": 21.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000640.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 660,
+      "timestamp_s": 22.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000660.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 680,
+      "timestamp_s": 22.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000680.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 700,
+      "timestamp_s": 23.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000700.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 720,
+      "timestamp_s": 24.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000720.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 740,
+      "timestamp_s": 24.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000740.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 760,
+      "timestamp_s": 25.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000760.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 780,
+      "timestamp_s": 26.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000780.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 800,
+      "timestamp_s": 26.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000800.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 820,
+      "timestamp_s": 27.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000820.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 840,
+      "timestamp_s": 28.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000840.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 860,
+      "timestamp_s": 28.666666666666668,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000860.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 880,
+      "timestamp_s": 29.333333333333332,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000880.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "recording_group_id": "bruv-tasfracture-site-89",
+      "split": "test",
+      "frame_index": 900,
+      "timestamp_s": 30.0,
+      "path": "images/test/bruv-tf-89-406-407-406-34.02-octopus-00000900.jpg",
+      "boxes": [
+        [
+          1020.0,
+          715.0,
+          1165.0,
+          860.0
+        ]
+      ]
+    }
+  ],
+  "fingerprint": "f7fe2460c3d9743322ef072a69b25e485be1e742f1cf1034cc72fbcd4549304a"
+}

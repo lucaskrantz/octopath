@@ -33,7 +33,6 @@ PACK = Path(__file__).resolve().parent
 PROJECT = PACK.parents[2]
 LOG = PACK / "verification" / "acquisition-log.json"
 SITES = PACK / "verification" / "site-table.json"
-STAGING = "bruv-v1"
 USER_AGENT = "octopath-t039-acquire/1.0 (+research dataset acquisition)"
 CHUNK = 1 << 20
 
@@ -202,7 +201,7 @@ def document(files: list[dict], sites: dict, names: set[str]) -> dict:
 
 def run(source: Path) -> dict:
     source = source.resolve()
-    root = source / "staging" / STAGING
+    root = source / "staging"
     previous: dict[str, dict] = {}
     if LOG.is_file():
         previous = {row["asset_id"]: row for row in read_json(LOG)["files"]}
@@ -234,7 +233,7 @@ def run(source: Path) -> dict:
 
     for name in TASMAN_FILES:
         asset_id = "bruv-" + name.removesuffix(".mp4").lower().replace("_", "-")
-        target = root / "tasfracture" / name
+        target = root / "bruv-tasfracture" / name
         if staged(target, previous.get(asset_id)):
             row = dict(previous[asset_id])
             row["skipped"] = True
@@ -254,7 +253,7 @@ def run(source: Path) -> dict:
     for item in NOAA_ITEMS:
         name = item["path"].rsplit("/", 1)[-1]
         asset_id = item["asset_id"]
-        target = root / "noaa" / name
+        target = root / "bruv-noaa-ocean-exploration" / name
         if staged(target, previous.get(asset_id)):
             row = dict(previous[asset_id])
             row["skipped"] = True

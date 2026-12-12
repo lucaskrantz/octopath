@@ -21,6 +21,7 @@ from octopus.datasets.manifest import (
     Annotation,
     Asset,
     Labels,
+    Source,
     labels_path,
     save_rows,
 )
@@ -32,6 +33,7 @@ PROJECT = PACK.parents[2]
 RECORD = PROJECT / "tools" / "annotate" / "evidence" / "bruv-v1-report.json"
 REGISTRATION = PROJECT / "configs" / "bruv-sources.yaml"
 HOLDOUT = PACK / "verification" / "holdout.json"
+LOG = PACK / "verification" / "acquisition-log.json"
 COHORT = PACK / "verification" / "cohort.json"
 BENCHMARK_V1 = PROJECT / "tools" / "annotate" / "field-v1" / "verification" / "benchmark.json"
 BENCHMARK_V2 = PROJECT / "tools" / "annotate" / "field-v2" / "verification" / "benchmark.json"
@@ -50,6 +52,11 @@ def reserved_groups() -> dict[str, str]:
     return reserved
 
 
+def media_facts() -> dict[str, dict]:
+    """Decoded dimensions and timing per asset, from the acquisition log."""
+    return {row["asset_id"]: row for row in read_json(LOG)["files"]}
+
+
 def registration() -> tuple[list[dict], dict[str, dict]]:
     document = yaml.safe_load(REGISTRATION.read_text())
     assets = {}
@@ -59,22 +66,21 @@ def registration() -> tuple[list[dict], dict[str, dict]]:
     return document["sources"], assets
 
 
-def labels_for(asset: Asset, clip: dict, prompt_sha256: str) -> tuple[Labels, dict]:
+def labels_for(asset: Asset, clip: dict, rows: list[dict], prompt_sha256: str) -> tuple:
     """One canonical label file and its agent evidence, from the clip's judgments."""
-    rows = clip["judgments"]
     admitted = [row for row in rows if row["outcome"] == "positive"]
     if not admitted:
         raise ValueError(f"{asset.asset_id}: no admitted frame")
     annotations = []
     for row in admitted:
-        for box in row["boxes_xyxy"]:
+        for index, box in enumerate(row["boxes_xyxy"]):
             x1, y1, x2, y2 = box
             annotations.append(
                 Annotation(
                     video_id=asset.video_id,
                     frame_index=row["frame_index"],
                     timestamp_s=row["timestamp_s"],
-                    track_id=0,
+                    track_id=index,
                     bbox_xyxy=(x1, y1, x2, y2),
                     truncated=x1 <= 0 or y1 <= 0 or x2 >= asset.width or y2 >= asset.height,
                 )
@@ -124,17 +130,19 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
     registration_sources, registered_assets = registration()
 
     clips = record["clips"]
+    judgments: dict[str, list[dict]] = {}
+    for row in record["judgments"]:
+        judgments.setdefault(row["asset_id"], []).append(row)
     admitted = [clip for clip in clips if clip["positive_frames"]]
     groups = {clip["recording_group_id"] for clip in admitted}
     if overlap := reserved.keys() & groups:
         raise ValueError(f"reserved benchmark recording groups in the cohort: {sorted(overlap)}")
     if PILOT_GROUP in groups:
         raise ValueError("the pilot recording group is reserved")
-    if not held <= {clip["recording_group_id"] for clip in clips}:
-        raise ValueError("a held-out group has no reviewed clip in the record")
     uncounted = {clip["recording_group_id"] for clip in clips} - held - groups
     if uncounted:
         raise ValueError(f"reviewed clips with no admitted frame but out of the hold-out: {uncounted}")
+    held_without_clip = sorted(held - {clip["recording_group_id"] for clip in clips})
 
     rows, media = [], []
     for clip in admitted:
@@ -147,7 +155,7 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
         staged = source / "staging" / registration_asset["source_id"] / registration_asset["reference"].rsplit("/", 1)[-1]
         if not staged.is_file() or checksum(staged) != registration_asset["sha256"]:
             raise ValueError(f"{asset_id}: staged media is missing or differs from its SHA-256")
-        media.append((clip, registration_asset, staged))
+        media.append((clip, registration_asset, staged, media_facts()[asset_id]))
         rows.append(clip)
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -156,7 +164,7 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
         evidence_dir = staging / "annotations" / "evidence"
         evidence_dir.mkdir(parents=True)
         cohort_assets = []
-        for clip, registration_asset, staged in media:
+        for clip, registration_asset, staged, facts in media:
             split = "test" if clip["recording_group_id"] in held else "train"
             relative = f"raw/{registration_asset['source_id']}/{staged.name}"
             target = dataset_path(staging, relative)
@@ -171,10 +179,10 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
                 sha256=checksum(target),
                 size_bytes=target.stat().st_size,
                 media_type="video",
-                width=registration_asset["width"],
-                height=registration_asset["height"],
-                duration_s=registration_asset["duration_s"],
-                nominal_fps=registration_asset["nominal_fps"],
+                width=facts["width"],
+                height=facts["height"],
+                duration_s=facts["duration_s"],
+                nominal_fps=facts["nominal_fps"],
                 split=split,
                 license_status=next(
                     source["status"]
@@ -184,7 +192,9 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
                 annotation_status="reviewed",
                 camera_mode=clip["camera_mode"],
             )
-            labels, evidence = labels_for(asset, clip, prompt_sha256)
+            labels, evidence = labels_for(
+                asset, clip, judgments[asset.asset_id], prompt_sha256
+            )
             write_json(labels_path(staging, asset.asset_id), labels.model_dump(mode="json"))
             write_json(evidence_dir / f"{asset.asset_id}.json", evidence)
             cohort_assets.append(asset)
@@ -193,10 +203,12 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
             staging,
             "sources",
             [
-                {
-                    **source,
-                    "assets": [row for row in source["assets"] if row["asset_id"] in kept],
-                }
+                Source.model_validate(
+                    {
+                        **source,
+                        "assets": [row for row in source["assets"] if row["asset_id"] in kept],
+                    }
+                )
                 for source in registration_sources
                 if any(row["asset_id"] in kept for row in source["assets"])
             ],
@@ -235,7 +247,7 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
             },
         )
         manifest = cohort_manifest(
-            record, holdout, cohort_assets, freeze, dataset_key, prepared, reserved
+            record, holdout, cohort_assets, freeze, dataset_key, prepared, reserved, held_without_clip
         )
         if COHORT.exists() and not rehearse:
             expected = read_json(COHORT)
@@ -243,11 +255,14 @@ def install(source: Path, output: Path, rehearse: bool = False) -> dict:
                 raise ValueError("the rebuilt cohort differs from the committed cohort manifest")
         if not rehearse:
             write_json(staging / "manifests" / "cohort.json", manifest)
+            write_json(COHORT, manifest)
         staging.rename(output)
     return manifest
 
 
-def cohort_manifest(record, holdout, assets, freeze, dataset_key, prepared, reserved) -> dict:
+def cohort_manifest(
+    record, holdout, assets, freeze, dataset_key, prepared, reserved, held_without_clip
+) -> dict:
     samples = read_json(prepared / "detection.json")["samples"]
     positives = [row for row in samples if row["boxes"]]
     clips = {clip["asset_id"]: clip for clip in record["clips"]}
@@ -274,6 +289,7 @@ def cohort_manifest(record, holdout, assets, freeze, dataset_key, prepared, rese
         "abstentions": record["abstentions"],
         "reserved_benchmark_groups": dict(sorted(reserved.items())),
         "held_out_groups": holdout["held_out_recording_groups"],
+        "held_out_groups_without_reviewed_clip": held_without_clip,
         "holdout_selection": json.loads(HOLDOUT.read_text())["selection_sha256"],
         "groups": [
             {

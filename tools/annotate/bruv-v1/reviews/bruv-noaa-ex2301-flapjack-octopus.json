@@ -1,0 +1,1203 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+ "recording_group_id": "noaa-ex2301-flapjack-octopus",
+ "source_id": "bruv-noaa-ocean-exploration",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "moving",
+ "motion": "stationary",
+ "challenges": [
+  "moving_camera",
+  "burned_in_logo"
+ ],
+ "note": "A single dumbo octopus on green sediment. The OCEAN EXPLORATION logo is burned in at the top-left corner; boxes stop short of it.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 40,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 60,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 80,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 120,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 140,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 160,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 180,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 220,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 240,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 260,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 280,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 320,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 340,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 360,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 380,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 400,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 420,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 440,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 460,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 480,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 500,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 520,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 540,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 560,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 580,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 600,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 620,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 640,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 660,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 680,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 700,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 720,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 740,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 760,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 780,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 800,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 820,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 840,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 860,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 880,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 900,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 920,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 940,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 960,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 980,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1000,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1020,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1040,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1060,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1080,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1100,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1120,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1140,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1160,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1180,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1200,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1220,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1240,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1260,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1280,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1300,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1320,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1340,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1360,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1380,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1400,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1420,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1440,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1460,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1480,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1500,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1520,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1540,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1560,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     235,
+     100,
+     380,
+     245
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1580,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1600,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1620,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1640,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1660,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1680,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     232,
+     128,
+     378,
+     250
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1700,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     232,
+     128,
+     378,
+     250
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1720,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     232,
+     128,
+     378,
+     250
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1740,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     232,
+     128,
+     378,
+     250
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1760,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1780,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1800,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1820,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1840,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     85,
+     22,
+     435,
+     325
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1860,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     85,
+     22,
+     435,
+     325
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1880,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     85,
+     22,
+     435,
+     325
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1900,
+   "outcome": "positive",
+   "boxes_xyxy": [
+    [
+     85,
+     22,
+     435,
+     325
+    ]
+   ],
+   "provenance": "sheet-half-scale-grid",
+   "note": "dumbo octopus on green sediment, box clear of the burned-in OCEAN EXPLORATION logo"
+  },
+  {
+   "frame_index": 1920,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1940,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1960,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 1980,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2000,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2020,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2040,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2060,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2080,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2100,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2120,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2140,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2160,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2180,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2200,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2220,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2240,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2260,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2280,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2300,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2320,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2340,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2360,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2380,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2400,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2420,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2440,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2460,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2480,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2500,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2520,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2540,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2560,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2580,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2600,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2620,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2640,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  },
+  {
+   "frame_index": 2660,
+   "outcome": "abstain",
+   "boxes_xyxy": [],
+   "provenance": "sheet-half-scale-grid",
+   "note": "",
+   "reason": "outside the reviewed window, or the ROV close-up fills the frame so the visible extent is not a bounded animal"
+  }
+ ]
+}

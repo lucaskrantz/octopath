@@ -15,7 +15,7 @@
     {
       "asset_id": "bruv-tf-62-1258-1259-1258-2-6.46-whitleyi",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_62_1258_1259_1258_2_6.46_whitleyi.mp4",
       "http_status": 200,
       "size_bytes": 31432080,
@@ -29,12 +29,12 @@
       "nominal_fps": 30.0,
       "file": "TF_62_1258_1259_1258_2_6.46_whitleyi.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_62_1258_1259_1258_2_6.46_whitleyi.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_62_1258_1259_1258_2_6.46_whitleyi.mp4"
     },
     {
       "asset_id": "bruv-tf-67-282-283-282-53.10-gigas-vs-barbata",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_67_282_283_282_53.10_gigas_vs_barbata.mp4",
       "http_status": 200,
       "size_bytes": 17134900,
@@ -48,12 +48,12 @@
       "nominal_fps": 30.0,
       "file": "TF_67_282_283_282_53.10_gigas_vs_barbata.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_67_282_283_282_53.10_gigas_vs_barbata.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_67_282_283_282_53.10_gigas_vs_barbata.mp4"
     },
     {
       "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_67_282_283_282_99.14_gigas_on_bait.mp4",
       "http_status": 200,
       "size_bytes": 6590864,
@@ -67,12 +67,12 @@
       "nominal_fps": 30.0,
       "file": "TF_67_282_283_282_99.14_gigas_on_bait.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_67_282_283_282_99.14_gigas_on_bait.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_67_282_283_282_99.14_gigas_on_bait.mp4"
     },
     {
       "asset_id": "bruv-tf-70-1260-1261-1261-4-5.31-octopus",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_70_1260_1261_1261_4_5.31_octopus.mp4",
       "http_status": 200,
       "size_bytes": 6863536,
@@ -86,12 +86,12 @@
       "nominal_fps": 30.0,
       "file": "TF_70_1260_1261_1261_4_5.31_octopus.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_70_1260_1261_1261_4_5.31_octopus.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_70_1260_1261_1261_4_5.31_octopus.mp4"
     },
     {
       "asset_id": "bruv-tf-83-286-287-286-16.08-octopus",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_83_286_287_286_16.08_octopus.mp4",
       "http_status": 200,
       "size_bytes": 9027016,
@@ -105,12 +105,12 @@
       "nominal_fps": 30.0,
       "file": "TF_83_286_287_286_16.08_octopus.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_83_286_287_286_16.08_octopus.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_83_286_287_286_16.08_octopus.mp4"
     },
     {
       "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_89_406_407_406_34.02_octopus.mp4",
       "http_status": 200,
       "size_bytes": 12382845,
@@ -124,12 +124,12 @@
       "nominal_fps": 30.0,
       "file": "TF_89_406_407_406_34.02_octopus.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_89_406_407_406_34.02_octopus.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_89_406_407_406_34.02_octopus.mp4"
     },
     {
       "asset_id": "bruv-tf-90-1258-1259-1258-1-5.44-octopi-galore",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_90_1258_1259_1258_1_5.44_octopi_galore.mp4",
       "http_status": 200,
       "size_bytes": 114959232,
@@ -143,12 +143,12 @@
       "nominal_fps": 30.0,
       "file": "TF_90_1258_1259_1258_1_5.44_octopi_galore.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_90_1258_1259_1258_1_5.44_octopi_galore.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_90_1258_1259_1258_1_5.44_octopi_galore.mp4"
     },
     {
       "asset_id": "bruv-tf-143-1262-1263-1262-2-8.13-limpreiri",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_143_1262_1263_1262_2_8.13_limpreiri.mp4",
       "http_status": 200,
       "size_bytes": 18879337,
@@ -162,12 +162,12 @@
       "nominal_fps": 28.560079993781102,
       "file": "TF_143_1262_1263_1262_2_8.13_limpreiri.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_143_1262_1263_1262_2_8.13_limpreiri.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_143_1262_1263_1262_2_8.13_limpreiri.mp4"
     },
     {
       "asset_id": "bruv-tf-143-1262-1263-1262-2-8.39-barbata-attack-laticeps-percoides",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_143_1262_1263_1262_2_8.39_barbata_attack_laticeps_percoides.mp4",
       "http_status": 200,
       "size_bytes": 19947227,
@@ -181,12 +181,12 @@
       "nominal_fps": 30.0,
       "file": "TF_143_1262_1263_1262_2_8.39_barbata_attack_laticeps_percoides.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_143_1262_1263_1262_2_8.39_barbata_attack_laticeps_percoides.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_143_1262_1263_1262_2_8.39_barbata_attack_laticeps_percoides.mp4"
     },
     {
       "asset_id": "bruv-tf-161-1258-1259-1258-lineata-percoides-edwardsii-46.45",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_161_1258_1259_1258_lineata_percoides_edwardsii_46.45.mp4",
       "http_status": 200,
       "size_bytes": 49718437,
@@ -200,12 +200,12 @@
       "nominal_fps": 29.97,
       "file": "TF_161_1258_1259_1258_lineata_percoides_edwardsii_46.45.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_161_1258_1259_1258_lineata_percoides_edwardsii_46.45.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_161_1258_1259_1258_lineata_percoides_edwardsii_46.45.mp4"
     },
     {
       "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_166_406_407_406_laticeps_48.43.mp4",
       "http_status": 200,
       "size_bytes": 11398059,
@@ -219,12 +219,12 @@
       "nominal_fps": 25.0,
       "file": "TF_166_406_407_406_laticeps_48.43.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_166_406_407_406_laticeps_48.43.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_166_406_407_406_laticeps_48.43.mp4"
     },
     {
       "asset_id": "bruv-tf-170-286-287-286-laticeps-bachus-33.53",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_170_286_287_286_laticeps_bachus_33.53.mp4",
       "http_status": 200,
       "size_bytes": 13877466,
@@ -238,12 +238,12 @@
       "nominal_fps": 25.0,
       "file": "TF_170_286_287_286_laticeps_bachus_33.53.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_170_286_287_286_laticeps_bachus_33.53.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_170_286_287_286_laticeps_bachus_33.53.mp4"
     },
     {
       "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_171_1258_1259_1258_laticepsgalore_39.02.mp4",
       "http_status": 200,
       "size_bytes": 9664256,
@@ -257,12 +257,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_171_1258_1259_1258_laticepsgalore_39.02.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_171_1258_1259_1258_laticepsgalore_39.02.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_171_1258_1259_1258_laticepsgalore_39.02.mp4"
     },
     {
       "asset_id": "bruv-tf-182-406-407-407-lilliei-32.67",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_182_406_407_407_lilliei_32.67.mp4",
       "http_status": 200,
       "size_bytes": 7465978,
@@ -276,12 +276,12 @@
       "nominal_fps": 25.0,
       "file": "TF_182_406_407_407_lilliei_32.67.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_182_406_407_407_lilliei_32.67.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_182_406_407_407_lilliei_32.67.mp4"
     },
     {
       "asset_id": "bruv-tf-205-1260-1261-1260-antarcticus-37.33",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_205_1260_1261_1260_antarcticus_37.33.mp4",
       "http_status": 200,
       "size_bytes": 16702396,
@@ -295,12 +295,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_205_1260_1261_1260_antarcticus_37.33.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_205_1260_1261_1260_antarcticus_37.33.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_205_1260_1261_1260_antarcticus_37.33.mp4"
     },
     {
       "asset_id": "bruv-tf-205-1260-1261-1260-laticeps-48.31",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_205_1260_1261_1260_laticeps_48.31.mp4",
       "http_status": 200,
       "size_bytes": 14003063,
@@ -314,12 +314,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_205_1260_1261_1260_laticeps_48.31.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_205_1260_1261_1260_laticeps_48.31.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_205_1260_1261_1260_laticeps_48.31.mp4"
     },
     {
       "asset_id": "bruv-tf-206-286-287-286-laticeps-32.186",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_206_286_287_286_laticeps_32.186.mp4",
       "http_status": 200,
       "size_bytes": 14120483,
@@ -333,12 +333,12 @@
       "nominal_fps": 25.0,
       "file": "TF_206_286_287_286_laticeps_32.186.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_206_286_287_286_laticeps_32.186.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_206_286_287_286_laticeps_32.186.mp4"
     },
     {
       "asset_id": "bruv-tf-207-1262-1263-1262-cruciatus-48",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_207_1262_1263_1262_cruciatus_48.mp4",
       "http_status": 200,
       "size_bytes": 19945706,
@@ -352,12 +352,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_207_1262_1263_1262_cruciatus_48.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_207_1262_1263_1262_cruciatus_48.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_207_1262_1263_1262_cruciatus_48.mp4"
     },
     {
       "asset_id": "bruv-tf-208-1260-1261-1260-crayfishlaticeps-36.12",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_208_1260_1261_1260_crayfishlaticeps_36.12.mp4",
       "http_status": 200,
       "size_bytes": 37585019,
@@ -371,12 +371,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_208_1260_1261_1260_crayfishlaticeps_36.12.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_208_1260_1261_1260_crayfishlaticeps_36.12.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_208_1260_1261_1260_crayfishlaticeps_36.12.mp4"
     },
     {
       "asset_id": "bruv-tf-210-1258-1259-1258-lilliei-13.05",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_210_1258_1259_1258_lilliei_13.05.mp4",
       "http_status": 200,
       "size_bytes": 14059779,
@@ -390,12 +390,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_210_1258_1259_1258_lilliei_13.05.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_210_1258_1259_1258_lilliei_13.05.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_210_1258_1259_1258_lilliei_13.05.mp4"
     },
     {
       "asset_id": "bruv-tf-210-1258-1259-1258-papillosa-43.51",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_210_1258_1259_1258_papillosa_43.51.mp4",
       "http_status": 200,
       "size_bytes": 18448126,
@@ -409,12 +409,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_210_1258_1259_1258_papillosa_43.51.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_210_1258_1259_1258_papillosa_43.51.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_210_1258_1259_1258_papillosa_43.51.mp4"
     },
     {
       "asset_id": "bruv-tf-211-1260-1261-1260-lineata-42.51",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_211_1260_1261_1260_lineata_42.51.mp4",
       "http_status": 200,
       "size_bytes": 9372413,
@@ -428,12 +428,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_211_1260_1261_1260_lineata_42.51.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_211_1260_1261_1260_lineata_42.51.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_211_1260_1261_1260_lineata_42.51.mp4"
     },
     {
       "asset_id": "bruv-tf-212-282-283-282-octopus-44.08",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_212_282_283_282_octopus_44.08.mp4",
       "http_status": 200,
       "size_bytes": 14493112,
@@ -447,12 +447,12 @@
       "nominal_fps": 25.0,
       "file": "TF_212_282_283_282_octopus_44.08.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_212_282_283_282_octopus_44.08.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_212_282_283_282_octopus_44.08.mp4"
     },
     {
       "asset_id": "bruv-tf-214-1258-1259-1258-antarcticus-45.39",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_214_1258_1259_1258_antarcticus_45.39.mp4",
       "http_status": 200,
       "size_bytes": 35506321,
@@ -466,12 +466,12 @@
       "nominal_fps": 29.97002997002997,
       "file": "TF_214_1258_1259_1258_antarcticus_45.39.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_214_1258_1259_1258_antarcticus_45.39.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_214_1258_1259_1258_antarcticus_45.39.mp4"
     },
     {
       "asset_id": "bruv-tf-215-406-407-406-papillosa",
       "source_id": "bruv-tasfracture",
-      "skipped": false,
+      "skipped": true,
       "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_215_406_407_406_papillosa.mp4",
       "http_status": 200,
       "size_bytes": 26523287,
@@ -485,7 +485,145 @@
       "nominal_fps": 30.0,
       "file": "TF_215_406_407_406_papillosa.mp4",
       "in_publisher_index": true,
-      "path": "data/staging/bruv-v1/tasfracture/TF_215_406_407_406_papillosa.mp4"
+      "path": "data/staging/bruv-tasfracture/TF_215_406_407_406_papillosa.mp4"
+    },
+    {
+      "asset_id": "bruv-tf-217-1262-1263-1262-edwardsii",
+      "source_id": "bruv-tasfracture",
+      "skipped": true,
+      "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_217_1262_1263_1262_edwardsii.mp4",
+      "http_status": 200,
+      "size_bytes": 28408255,
+      "sha256": "b43182ce4dcdf20abf6b964b221bda9b6bc8267fd66bbcfee0a90b277d7eb8bf",
+      "elapsed_s": 368.4,
+      "attempts": 1,
+      "error": null,
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 30.9,
+      "nominal_fps": 30.0,
+      "file": "TF_217_1262_1263_1262_edwardsii.mp4",
+      "in_publisher_index": true,
+      "path": "data/staging/bruv-tasfracture/TF_217_1262_1263_1262_edwardsii.mp4"
+    },
+    {
+      "asset_id": "bruv-tf-218-1258-1259-1258-antarcticus-15.5",
+      "source_id": "bruv-tasfracture",
+      "skipped": true,
+      "url": "https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TF_218_1258_1259_1258_antarcticus_15.5.mp4",
+      "http_status": 200,
+      "size_bytes": 11707881,
+      "sha256": "54f594cb652e366698a6992aee6c7e9e6c1888b8d59fbad25812e67d19b0ba12",
+      "elapsed_s": 30.0,
+      "attempts": 1,
+      "error": null,
+      "width": 1464,
+      "height": 1080,
+      "duration_s": 25.058,
+      "nominal_fps": 29.97002997002997,
+      "file": "TF_218_1258_1259_1258_antarcticus_15.5.mp4",
+      "in_publisher_index": true,
+      "path": "data/staging/bruv-tasfracture/TF_218_1258_1259_1258_antarcticus_15.5.mp4"
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "skipped": true,
+      "url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/seascape-alaska/ex2306/gallery/media/dive12-nursery-1920x1080.mp4",
+      "http_status": 200,
+      "size_bytes": 240759578,
+      "sha256": "93b70d41d13d72fe6064b6686082b7825af5231d601861803fb34b3a2de8a24c",
+      "elapsed_s": 38.7,
+      "attempts": 1,
+      "error": null,
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 99.7,
+      "nominal_fps": 29.97002997002997,
+      "file": "dive12-nursery-1920x1080.mp4",
+      "item_page": "https://archive.oceanexplorer.noaa.gov/video_playlist/ex2306-octopus-nursery.html",
+      "label": "Octopus Nursery: September 5, 2023 (EX2306, Dive 12)",
+      "path": "data/staging/bruv-noaa-ocean-exploration/dive12-nursery-1920x1080.mp4"
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "skipped": true,
+      "url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/express/ex2301/gallery/media/ex2301-dive09-dumbo-1280x720.mp4",
+      "http_status": 200,
+      "size_bytes": 72517786,
+      "sha256": "5bc35dd42ed1cf4c9105cf003ea0551361555f95fe8978f4176a6585da18f814",
+      "elapsed_s": 9.1,
+      "attempts": 1,
+      "error": null,
+      "width": 1280,
+      "height": 720,
+      "duration_s": 89.389,
+      "nominal_fps": 29.97002997002997,
+      "file": "ex2301-dive09-dumbo-1280x720.mp4",
+      "item_page": "https://archive.oceanexplorer.noaa.gov/video_playlist/ex2301-dumbo.html",
+      "label": "Flapjack Octopus: April 26, 2023 (EX2301, Dive 9)",
+      "path": "data/staging/bruv-noaa-ocean-exploration/ex2301-dive09-dumbo-1280x720.mp4"
+    },
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "skipped": true,
+      "url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1603/dailyupdates/media/video/dive_1/EX1603_DIVE01_20160227_OCTOPUS_LOGO.mp4",
+      "http_status": 200,
+      "size_bytes": 89552517,
+      "sha256": "975b393efa35a368213f71f37e3f9d0226d599798f3c4baf540ac36ef50e5edd",
+      "elapsed_s": 12.8,
+      "attempts": 1,
+      "error": null,
+      "width": 1920,
+      "height": 1080,
+      "duration_s": 43.877,
+      "nominal_fps": 29.97002997002997,
+      "file": "EX1603_DIVE01_20160227_OCTOPUS_LOGO.mp4",
+      "item_page": "https://archive.oceanexplorer.noaa.gov/video_playlist/best-casper.html",
+      "label": "\"Casper\" Octopus: February 27, 2016 (EX1603, Dive 1)",
+      "path": "data/staging/bruv-noaa-ocean-exploration/EX1603_DIVE01_20160227_OCTOPUS_LOGO.mp4"
+    },
+    {
+      "asset_id": "bruv-noaa-16arctic-dumbo-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "skipped": true,
+      "url": "https://archive.oceanexplorer.noaa.gov/explorations/16arctic/logs/video/octopus/dumbo_octopus_1280x720.mp4",
+      "http_status": 200,
+      "size_bytes": 26641035,
+      "sha256": "f81017cb0d57e09e89457c70e826fc128935abdc8487978a3a66b97522779402",
+      "elapsed_s": 3.7,
+      "attempts": 1,
+      "error": null,
+      "width": 1280,
+      "height": 720,
+      "duration_s": 47.147,
+      "nominal_fps": 29.970072348136434,
+      "file": "dumbo_octopus_1280x720.mp4",
+      "item_page": "https://archive.oceanexplorer.noaa.gov/video_playlist/arctic-dumbo.html",
+      "label": "Dumbo Octopus: July 2016 (2016 Hohonu Moana, Arctic)",
+      "path": "data/staging/bruv-noaa-ocean-exploration/dumbo_octopus_1280x720.mp4"
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "skipped": true,
+      "url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex2103/gallery/media/EX2103_VID_20210624_DIVE09_OCTOPUS_GREETINGS_Web.mp4",
+      "http_status": 200,
+      "size_bytes": 45579496,
+      "sha256": "861d2e45b81159dbc65379b181772a5743d4494f51b70154e6e29dc9cddfaa17",
+      "elapsed_s": 5.5,
+      "attempts": 1,
+      "error": null,
+      "width": 1280,
+      "height": 720,
+      "duration_s": 45.212,
+      "nominal_fps": 29.97002997002997,
+      "file": "EX2103_VID_20210624_DIVE09_OCTOPUS_GREETINGS_Web.mp4",
+      "item_page": "https://archive.oceanexplorer.noaa.gov/video_playlist/ex2103-octopus.html",
+      "label": "Octopus Greetings: June 24, 2021 (EX2103, Dive 9)",
+      "path": "data/staging/bruv-noaa-ocean-exploration/EX2103_VID_20210624_DIVE09_OCTOPUS_GREETINGS_Web.mp4"
     }
   ],
   "site_table": [
@@ -965,6 +1103,44 @@
       "recording_group_id": "bruv-tasfracture-site-215"
     },
     {
+      "asset_id": "bruv-tf-217-1262-1263-1262-edwardsii",
+      "file": "TF_217_1262_1263_1262_edwardsii.mp4",
+      "site": "217",
+      "platform": "BRUV",
+      "date": "21/03/2021",
+      "time_on": "12:56",
+      "time_off": "14:03",
+      "depth_m": "-141.63",
+      "latitude": "-43.73251667",
+      "longitude": "146.18615",
+      "location": "Tas Fracture (Ref)",
+      "left_camera": "1262",
+      "right_camera": "1263",
+      "observer": "Shenae",
+      "management": "No-take",
+      "in_csv": true,
+      "recording_group_id": "bruv-tasfracture-site-217"
+    },
+    {
+      "asset_id": "bruv-tf-218-1258-1259-1258-antarcticus-15.5",
+      "file": "TF_218_1258_1259_1258_antarcticus_15.5.mp4",
+      "site": "218",
+      "platform": "BRUV",
+      "date": "20/03/2021",
+      "time_on": "16:56",
+      "time_off": "17:59",
+      "depth_m": "-101.59",
+      "latitude": "-43.71459469",
+      "longitude": "146.2304632",
+      "location": "Tas Fracture (Ref)",
+      "left_camera": "1258",
+      "right_camera": "1259",
+      "observer": "ashlee b",
+      "management": "Fished",
+      "in_csv": true,
+      "recording_group_id": "bruv-tasfracture-site-218"
+    },
+    {
       "asset_id": "bruv-noaa-ex2306-octopus-nursery",
       "file": "dive12-nursery-1920x1080.mp4",
       "site": null,
@@ -1078,12 +1254,12 @@
   "failed": [],
   "counts": {
     "requested": 32,
-    "recorded": 25,
-    "acquired": 25,
+    "recorded": 32,
+    "acquired": 32,
     "failed": 0,
     "index_names_seen": 64
   },
-  "complete": false,
+  "complete": true,
   "missing_from_index": [],
-  "total_bytes": 550100938
+  "total_bytes": 1065267486
 }

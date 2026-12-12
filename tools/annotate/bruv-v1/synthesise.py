@@ -21,6 +21,7 @@ PACK = Path(__file__).resolve().parent
 PROJECT = PACK.parents[2]
 REGISTRATION = PROJECT / "configs" / "bruv-sources.yaml"
 SITES = PACK / "verification" / "site-table.json"
+LOG = PACK / "verification" / "acquisition-log.json"
 FRAMES = PROJECT / "artifacts" / "scratch" / "frames"
 REVIEWS = PACK / "reviews"
 RECORD = PROJECT / "tools" / "annotate" / "evidence" / "bruv-v1-report.json"
@@ -36,6 +37,11 @@ def registration() -> tuple[dict[str, dict], dict[str, dict]]:
         for asset in source["assets"]:
             assets[asset["asset_id"]] = {**asset, "source_id": source["source_id"]}
     return sources, assets
+
+
+def media_facts() -> dict[str, dict]:
+    """Decoded dimensions and timing per asset, from the acquisition log."""
+    return {row["asset_id"]: row for row in json.loads(LOG.read_text())["files"]}
 
 
 def frames(asset_id: str) -> dict[int, dict]:
@@ -64,7 +70,8 @@ def clip_rows(assets: dict, sites: dict) -> list[dict]:
             extra = sorted(set(indices) - set(reference))[:5]
             raise SystemExit(f"{asset_id}: judged frames differ from the extraction {missing}{extra}")
         site = site_by_asset[asset_id]
-        width, height = assets[asset_id].get("width"), assets[asset_id].get("height")
+        facts = media_facts()[asset_id]
+        width, height = facts["width"], facts["height"]
         rows.append(
             {
                 **review,
@@ -137,7 +144,7 @@ def record() -> dict:
         "review_record_prompt_sha256": sha256(PROMPT.read_bytes()).hexdigest(),
         "method": {
             "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
-            "reviewed_on": "2026-12-11",
+            "reviewed_on": sorted({clip["reviewed_on"] for clip in clips})[0],
             "sample_selection": (
                 "Every staged clip was decoded once and sampled at 1.5 Hz with the exporter's own "
                 "greedy stride (a frame is sampled when its presentation timestamp is at least "

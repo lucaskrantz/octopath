@@ -20,6 +20,8 @@ LOG = PACK / "verification" / "acquisition-log.json"
 REGISTRATION = PROJECT / "configs" / "bruv-sources.yaml"
 STAGING = PROJECT / "data" / "staging"
 
+ACQUIRED_ON = "2026-12-12"
+
 RULING = {
     "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
     "dated": "2026-12-11",
@@ -119,6 +121,7 @@ def registration(log: dict) -> dict:
                 "access": "local",
                 "status": "operator-authorized",
                 "operator_authorization": RULING,
+                "acquired_on": ACQUIRED_ON,
                 "notes": TASMAN_NOTES,
                 "assets": [asset_row(row, "bruv-tasfracture") for row in tasman],
             },
@@ -141,6 +144,7 @@ def registration(log: dict) -> dict:
                 "permitted_uses": ["annotation", "training", "evaluation", "demo"],
                 "access": "local",
                 "status": "verified",
+                "acquired_on": ACQUIRED_ON,
                 "notes": NOAA_NOTES,
                 "assets": [asset_row(row, "bruv-noaa-ocean-exploration") for row in noaa],
             },

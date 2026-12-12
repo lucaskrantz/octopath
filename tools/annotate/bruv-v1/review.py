@@ -22,12 +22,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from catalogue import NOAA_ITEMS
+
 from octopus.video.decode import Decoder
 
 PACK = Path(__file__).resolve().parent
 PROJECT = PACK.parents[2]
 SAMPLE_HZ = 1.5
-STAGING = PROJECT / "data" / "staging" / "bruv-v1"
+STAGING = PROJECT / "data" / "staging"
 SCRATCH = PROJECT / "artifacts" / "scratch"
 FRAMES = SCRATCH / "frames"
 SHEETS = SCRATCH / "sheets"
@@ -36,10 +38,19 @@ RED = (0, 0, 255)
 YELLOW = (0, 220, 255)
 
 
+NOAA_FILES = {item["asset_id"]: item["path"].rsplit("/", 1)[-1] for item in NOAA_ITEMS}
+
+
 def clip_path(asset_id: str) -> Path:
-    for candidate in STAGING.rglob("*.mp4"):
+    """The staged file for an asset: Tasman filenames are the asset IDs, NOAA files are not."""
+    candidates = list(STAGING.rglob("*.mp4"))
+    for candidate in candidates:
         if "bruv-" + candidate.name.removesuffix(".mp4").lower().replace("_", "-") == asset_id:
             return candidate
+    if asset_id in NOAA_FILES:
+        for candidate in candidates:
+            if candidate.name == NOAA_FILES[asset_id]:
+                return candidate
     raise SystemExit(f"no staged clip for {asset_id}")
 
 

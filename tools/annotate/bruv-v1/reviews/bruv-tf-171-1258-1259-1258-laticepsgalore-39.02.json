@@ -4,7 +4,7 @@
  "recording_group_id": "bruv-tasfracture-site-171",
  "source_id": "bruv-tasfracture",
  "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
- "reviewed_on": "2026-12-11",
+ "reviewed_on": "2026-12-12",
  "camera_mode": "static",
  "motion": "crawling",
  "challenges": [
@@ -84,7 +84,7 @@
      1095,
      745,
      1185,
-     1080
+     1050
     ]
    ],
    "provenance": "wide-crop-native-grid",

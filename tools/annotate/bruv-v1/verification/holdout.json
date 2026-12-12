@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cohort_version": "cohort-bruv-v1",
-  "registered_on": "2026-12-11",
+  "registered_on": "2026-12-12",
   "rule": "Hold out the four Tasman Fracture deployment sites whose SHA-256 of 'bruv-holdout-v1:<recording_group_id>' sorts first, computed over the acquisition catalogue before any frame was reviewed. The rule is content-blind: it reads group identifiers only, never a frame, a label, a detector score or a clip duration, so it cannot select sites for how well or how badly a model performs on them.",
   "why_four": "The ticket floors the hold-out at four whole sites. Four of 23 BRUV sites leaves 19 sites (24 clips) for training, which is the split that keeps a multi-site training domain while still reserving a whole-site measurement.",
   "stratification": "Only the BRUV deployment sites are eligible. The five NOAA Ocean Exploration dives are ROV transects, not baited deployments, and are kept in training so that the reserved measurement stays on the deployment domain this cohort exists for.",
@@ -67,5 +67,5 @@
   ],
   "chosen_before": "Any detector fit, any frame review and any measurement. This record was committed before the first review sheet was rendered.",
   "use": "The held-out sites carry reviewed labels and are assigned the reserved test split. They must not be used for model selection, early stopping, threshold choice or any other tuning decision; a model measured on them has to arrive already frozen.",
-  "selection_sha256": "c910b747cd6ae7d5b94cbdd2ef6dcba594262a5751095212edb8c712a835492d"
+  "selection_sha256": "41513b6f39ad6ae4b255c71f6f72b5c5d6b369c668d12f4f89b6ee795743c747"
 }

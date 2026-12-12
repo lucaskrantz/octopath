@@ -36,7 +36,7 @@ def selection() -> dict:
     return {
         "schema_version": 1,
         "cohort_version": COHORT_VERSION,
-        "registered_on": "2026-12-11",
+        "registered_on": "2026-12-12",
         "rule": (
             "Hold out the four Tasman Fracture deployment sites whose SHA-256 of "
             f"'{RULE_SEED}:<recording_group_id>' sorts first, computed over the acquisition "

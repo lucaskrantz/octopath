@@ -1,0 +1,58 @@
+{
+  "method": "exact decoded-pixel SHA-256 plus 64-bit DCT perceptual hash, every admitted cohort frame against every decoded benchmark frame",
+  "cohort_frames": 152,
+  "benchmark_frames": 17547,
+  "benchmark_frames_by_set": {
+    "field-v1": 10741,
+    "field-v2": 6806
+  },
+  "exact_matches": 0,
+  "exact_match_pairs": [],
+  "perceptual_rejection_distance": 5,
+  "matches_at_or_below_rejection_distance": 0,
+  "minimum_distance_bits": 12,
+  "distance_histogram": {
+    "12": 3,
+    "14": 18,
+    "16": 51,
+    "18": 72,
+    "20": 8
+  },
+  "closest_pairs": [
+    {
+      "cohort_asset": "bruv-noaa-ex1603-casper-octopus",
+      "cohort_frame": 860,
+      "nearest_benchmark_clip": "field-v1-brooding-aggregation",
+      "nearest_benchmark_frame": 1012,
+      "distance_bits": 12
+    },
+    {
+      "cohort_asset": "bruv-noaa-ex2103-octopus-greetings",
+      "cohort_frame": 220,
+      "nearest_benchmark_clip": "field-v2-den-macro",
+      "nearest_benchmark_frame": 868,
+      "distance_bits": 12
+    },
+    {
+      "cohort_asset": "bruv-noaa-ex2301-flapjack-octopus",
+      "cohort_frame": 1440,
+      "nearest_benchmark_clip": "field-v2-blue-camouflage",
+      "nearest_benchmark_frame": 34,
+      "distance_bits": 12
+    },
+    {
+      "cohort_asset": "bruv-noaa-ex1603-casper-octopus",
+      "cohort_frame": 660,
+      "nearest_benchmark_clip": "field-v1-brooding-aggregation",
+      "nearest_benchmark_frame": 973,
+      "distance_bits": 14
+    },
+    {
+      "cohort_asset": "bruv-noaa-ex2103-octopus-greetings",
+      "cohort_frame": 100,
+      "nearest_benchmark_clip": "field-v2-atlantic-walk",
+      "nearest_benchmark_frame": 7,
+      "distance_bits": 14
+    }
+  ]
+}
