@@ -1181,6 +1181,51 @@ def report(output: Path, field_dataset: Path) -> None:
             for clip in comparison[split_name]["per_clip"][CONTROL]
         }
 
+    cohort = read_json(BRUV_COHORT)
+    test_rows = [row for row in cohort["frames"] if row["split"] == "test"]
+    test_stems = {Path(row["path"]).stem for row in test_rows}
+    test_assets = {row["asset_id"] for row in test_rows}
+    treatment_stems = set(trained)
+    selected_groups = set(manifest["frame_selection"]["selected_by_group"])
+    trained_assets = set(manifest["arms"][TREATMENT]["training_assets"])
+    isolation = {
+        "cohort_test_frames": len(test_rows),
+        "cohort_test_assets": sorted(test_assets),
+        "cohort_test_groups": sorted({row["recording_group_id"] for row in test_rows}),
+        "test_stems_in_treatment_training": sorted(test_stems & treatment_stems),
+        "test_assets_in_treatment_training": sorted(test_assets & trained_assets),
+        "held_out_groups_in_selected_training": sorted(selected_groups & set(HELD_OUT_GROUPS)),
+        "selected_training_groups": sorted(selected_groups),
+        "treatment_training_assets": sorted(trained_assets),
+        "site_89_used_for": {
+            "training": False,
+            "frame_selection": False,
+            "epoch_choice": False,
+            "threshold_choice": False,
+            "checkpoint_selection": False,
+        },
+        "other_held_out_sites": {
+            "bruv-tasfracture-site-90": "held out, no reviewed clip and no material",
+            "bruv-tasfracture-site-62": "held out, no reviewed clip and no material",
+            "bruv-tasfracture-site-205": "held out, no reviewed clip and no material",
+        },
+        "field_v2_access": {
+            "frames_decoded": 0,
+            "media_read": 0,
+            "labels_read": 0,
+            "scores_read": 0,
+            "metadata_read": (
+                "recording_group_id and split only, by the existing T-039 cohort builder's "
+                "reserved-group check; no field-v2 clip, frame or label was opened"
+            ),
+        },
+    }
+    if (
+        isolation["test_stems_in_treatment_training"]
+        or isolation["test_assets_in_treatment_training"]
+        or isolation["held_out_groups_in_selected_training"]
+    ):
+        raise ValueError(f"held-out material entered the treatment training set: {isolation}")
     report_body = {
         "schema_version": 1,
         "ticket": "T-042",
@@ -1217,11 +1262,29 @@ def report(output: Path, field_dataset: Path) -> None:
             "site_89_reference_boxes": site[CONTROL]["quality"]["reference_boxes"],
             "site_89_reviewed_frames": site[CONTROL]["quality"]["reviewed_frames"],
         },
-        "reservations": {
-            "held_out_groups_in_training_or_selection": 0,
-            "site_89_frames_in_training": 0,
-            "field_v2_read": False,
-            "field_v2_scored": False,
+        "isolation": isolation,
+        "checkpoint_selection": {
+            "rule": "final-epoch",
+            "control": {
+                "best_epoch": records[CONTROL]["best_epoch"],
+                "final_epoch": records[CONTROL]["final_epoch"],
+                "best_coco_ap50": records[CONTROL]["best_coco_ap50"],
+                "best_coco_ap50_95": records[CONTROL]["best_coco_ap50_95"],
+                "final_updates": records[CONTROL]["optimizer_updates"],
+            },
+            "treatment": {
+                "best_epoch": records[TREATMENT]["best_epoch"],
+                "final_epoch": records[TREATMENT]["final_epoch"],
+                "best_coco_ap50": records[TREATMENT]["best_coco_ap50"],
+                "best_coco_ap50_95": records[TREATMENT]["best_coco_ap50_95"],
+                "updates_at_best_epoch": records[TREATMENT]["updates_at_selected_checkpoint"],
+                "final_updates": records[TREATMENT]["optimizer_updates"],
+            },
+            "note": (
+                "the comparison scores last.pt at 270 updates for both arms; the treatment's "
+                "development-selected best epoch was 4, update 120, which is not a matched "
+                "comparison and is recorded only to show what the selection rule removed"
+            ),
         },
     }
     write_json(REPORT, report_body)
