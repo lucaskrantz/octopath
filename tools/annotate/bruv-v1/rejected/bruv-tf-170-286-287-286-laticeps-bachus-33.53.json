@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-170-286-287-286-laticeps-bachus-33.53",
+ "recording_group_id": "bruv-tasfracture-site-170",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "low_light",
+  "occlusion"
+ ],
+ "note": "A large pale animal passes close to the lens and over the bait armature. At native resolution it is a benthic fish (body, head and fin, in frame 136 clearly), not an octopus; the remaining frames are empty sand.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 17,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 85,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 136,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 170,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 255,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 272,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  },
+  {
+   "frame_index": 374,
+   "outcome": "abstain",
+   "reason": "the pale animal passing the lens is a benthic fish; the rest is empty sand"
+  }
+ ]
+}

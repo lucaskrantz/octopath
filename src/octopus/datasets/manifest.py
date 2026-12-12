@@ -7,6 +7,20 @@ from octopus.io import read_json, write_json
 from octopus.types import Box, Point, Record
 
 Split = Literal["train", "val", "test", "demo"]
+# ``verified`` is the path where the publisher's licence was read and permits the use.
+# ``operator-authorized`` is the path where a dated operator ruling authorizes the use regardless
+# of licence; it is admissible only with the ruling recorded on the source, and it never stands in
+# for the publisher's own licence text.
+LicenseStatus = Literal["verified", "operator-authorized", "restricted", "unknown"]
+
+
+class OperatorAuthorization(Record):
+    """The operator's dated ruling that authorizes a source the publisher's licence does not."""
+
+    reference: str = Field(min_length=1)
+    dated: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    scope: str = Field(min_length=1)
+    statement: str = Field(min_length=1)
 
 
 class Source(Record):
@@ -20,7 +34,8 @@ class Source(Record):
         default_factory=list
     )
     access: Literal["https", "local", "manual"]
-    status: Literal["verified", "restricted", "unknown"]
+    status: LicenseStatus
+    operator_authorization: OperatorAuthorization | None = None
     notes: str
     assets: list["SourceAsset"] = Field(default_factory=list)
     acquired_on: str | None = None
@@ -53,7 +68,7 @@ class Asset(Record):
     duration_s: float | None = Field(default=None, gt=0)
     nominal_fps: float | None = Field(default=None, gt=0)
     split: Split | None = None
-    license_status: Literal["verified", "restricted", "unknown"]
+    license_status: LicenseStatus
     annotation_status: Literal["unannotated", "draft", "reviewed", "excluded"] = "unannotated"
     camera_mode: Literal["static", "moving", "stabilised", "unknown"] = "unknown"
     perceptual_hash: str | None = None
@@ -83,6 +98,38 @@ class Labels(Record):
     motion: str | None = None
     challenges: list[str] = Field(default_factory=list)
     annotations: list[Annotation] = Field(default_factory=list)
+
+
+def provenance_error(source: "Source | None", license_status: str) -> str | None:
+    """Why an asset's source provenance does not stand, or None when it does.
+
+    The ``verified`` path and the ``operator-authorized`` path are checked separately and never
+    substituted for each other: an asset may only claim the status its source claims, and the
+    operator-authorized status is admissible only when the ruling itself is recorded.
+    """
+    if source is None:
+        return "missing verified source provenance"
+    if not (
+        source.license
+        and source.creator
+        and source.attribution
+        and source.version
+        and source.acquired_on
+        and source.permitted_uses
+    ):
+        return "missing verified source provenance"
+    if source.status == "operator-authorized":
+        ruling = source.operator_authorization
+        if ruling is None:
+            return "operator-authorized source has no recorded operator authorization"
+        if license_status != "operator-authorized":
+            return "operator-authorized source carries a differently licensed asset"
+        return None
+    if source.status == "verified":
+        if license_status != "verified":
+            return f"asset licence status {license_status} differs from its verified source"
+        return None
+    return f"source status {source.status} is not admissible"
 
 
 def load_manifest(root: Path) -> tuple[list[Source], list[Asset]]:

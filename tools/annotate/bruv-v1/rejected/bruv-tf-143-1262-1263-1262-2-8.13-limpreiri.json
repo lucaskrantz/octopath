@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-143-1262-1263-1262-2-8.13-limpreiri",
+ "recording_group_id": "bruv-tasfracture-site-143",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "unknown",
+ "challenges": [
+  "occlusion"
+ ],
+ "note": "The same deployment as the barbata clip: a flathead resting off the armature and a percoides on the rubble. No octopus is separable in any inspected frame.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 13,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 73,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 93,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 173,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 193,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 273,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  },
+  {
+   "frame_index": 293,
+   "outcome": "abstain",
+   "reason": "flathead and percoides on rubble; no octopus separable"
+  }
+ ]
+}

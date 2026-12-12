@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-211-1260-1261-1260-lineata-42.51",
+ "recording_group_id": "bruv-tasfracture-site-211",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "unknown",
+ "challenges": [
+  "low_light"
+ ],
+ "note": "Dark water over a yellow reef spur with orange fish. At native resolution the bottom-edge shapes are coral and fish; no octopus is separable.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 160,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 320,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  },
+  {
+   "frame_index": 440,
+   "outcome": "abstain",
+   "reason": "dark water over a reef spur; bottom-edge shapes are coral and fish"
+  }
+ ]
+}
