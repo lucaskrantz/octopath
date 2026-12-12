@@ -11,16 +11,6 @@
 
 42 tickets: 5 open, 0 doing, 0 owner, 0 blocked, 35 done, 1 obsolete, 1 superseded.
 
-## Check before you build — premises and claims to revisit
-
-| Ticket | Why it needs re-derivation |
-| --- | --- |
-| [`T-042`](T-042-measure-bruv-cohort.md) Measure the BRUV cohort against its own held-out deployment | authority missing: docs/bruv-cohort-v1.md |
-
-Re-affirm with `tickets reaffirm <ID>` only after
-checking the ticket still describes work worth doing. Otherwise mark it
-`obsolete` (with a reason) or `superseded` (with a replacement ticket).
-
 ## Owner inbox — only a human can settle these
 
 Each states the question and the decision it unblocks. Nothing below can be closed by

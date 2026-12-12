@@ -4,11 +4,11 @@
 **Milestone:** M6
 **Priority:** high
 **Safe to build:** yes
-**Derived from:** docs/bruv-cohort-v1.md
+**Derived from:** docs/field-test-gates.md
 **Done when:** A matched-optimizer-update RF-DETR Nano comparison trains one arm on the field corpus alone and one arm on the field corpus plus the T-039 BRUV cohort, and reports detection AP50, AP50-95, precision and recall at a pre-registered operating point plus 0.50 and 0.10, and the small and camouflage strata, on the cohort's own held-out deployment (site 89) and on the four field-v1 development recordings, with the direction of the change stated plainly.
 **Verify:** Record both arms' weight digests, matched optimizer-update counts and the exact scheduling arithmetic; the pre-registration commit for the operating point; the control's reproduction of the published development metrics within the declared seed envelope; per-clip and aggregate results on held-out site 89 and on the four development recordings; proof that site 89 and the other held-out sites contributed nothing to training, frame selection or epoch choice; and confirmation that the reserved field-v2 split was not read.
 **Depends on:** T-039
-**Reviewed:** 2026-12-11 — new ticket from T-039. The cohort held out an entire deployment as a test split precisely so this comparison could be made without spending field-v2.
+**Reviewed:** 2026-12-12 — new ticket from T-039. The cohort held out an entire deployment as a test split precisely so this comparison could be made without spending field-v2.
 
 ## Context
 
