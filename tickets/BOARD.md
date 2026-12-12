@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-39 tickets: 3 open, 0 doing, 1 owner, 0 blocked, 33 done, 1 obsolete, 1 superseded.
+40 tickets: 4 open, 0 doing, 1 owner, 0 blocked, 33 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -26,6 +26,7 @@ an agent.
 | --- | --- | --- | --- |
 | [`T-038`](T-038-fix-field-v2-static-coverage.md) Fix or caveat field-v2's static test coverage | high | M1 | field-v2's reserved static test group is either replaced by a field recording whose presence and visible extent survive independent review, or the benchmark record and its doc state explicitly that the split's static coverage rests on a wholly occluded and truncated track and cannot support a static-camera conclusion, so T-036 cannot read it as one. |
 | [`T-039`](T-039-acquire-bruv-training-domain.md) Acquire the Tasman Fracture BRUV set and rebuild the training domain | high | M2 | The Tasman Fracture BRUV octopus clips and the NOAA Ocean Exploration octopus videos are acquired, registered with their published attribution and the operator's blanket authorization ruling recorded per source, reviewed into a versioned cohort of at least 300 positive frames from at least 12 independent deployment sites, and a held-out split keeps at least 4 whole sites out of training, with the cohort rebuilding byte for byte. |
+| [`T-040`](T-040-container-ci.md) Build the container image in CI | normal | M7 | A CI workflow builds the container image and runs its entrypoint whenever the image's inputs change, so a Dockerfile regression fails the build instead of waiting to be discovered by hand. |
 
 ## In progress
 
