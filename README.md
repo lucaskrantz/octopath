@@ -48,6 +48,7 @@ uv run --no-sync octopus process --input specimen.mp4 --output outputs \
 
 ## Reference
 
+- [Documentary source registry and worker queue](docs/harvest.md)
 - [Dataset and licenses](docs/dataset.md)
 - [Annotation protocol](docs/annotation.md)
 - [Architecture and coordinate conventions](docs/architecture.md)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 from importlib.metadata import version
 from pathlib import Path
@@ -22,6 +23,7 @@ from octopus.evaluation.run import evaluate
 from octopus.forecasting.baselines import Baseline
 from octopus.forecasting.calibration import calibrate, load_calibration, load_selection
 from octopus.forecasting.train import BASELINES, train_forecaster
+from octopus.harvest import HarvestQueue
 from octopus.io import checksum
 from octopus.pipeline import Pipeline, process_video
 from octopus.visualization.renderer import render_file
@@ -87,6 +89,14 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="octopus", description="Causal octopus video analysis")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Probe environment, devices and H.264 playback")
+    harvest = commands.add_parser("harvest", help="Register footage and inspect the worker queue")
+    operations = harvest.add_subparsers(dest="operation", required=True)
+    ingest = operations.add_parser("ingest", help="Register a local video and queue segmentation")
+    _paths(ingest, "source")
+    ingest.add_argument("--url", help="Original source URL for provenance")
+    status = operations.add_parser("status", help="Show registered sources, jobs and evidence")
+    for action in (ingest, status):
+        action.add_argument("--db", type=Path, default=Path("artifacts/harvest.sqlite3"))
     data = commands.add_parser("data", help="Acquire, annotate, validate and prepare datasets")
     data_commands = data.add_subparsers(dest="operation", required=True)
     _paths(
@@ -239,6 +249,11 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
     if args.command == "doctor":
         report = doctor()
         return report, 0 if report["h264_render_verified"] else 1
+    if args.command == "harvest":
+        queue = HarvestQueue(args.db)
+        if args.operation == "ingest":
+            return queue.ingest(args.source, args.url), 0
+        return queue.status(), 0
     if args.command == "data":
         if args.operation == "acquire":
             return acquire(args.sources, args.output), 0
@@ -310,6 +325,7 @@ def main() -> int:
         return 130
     except (
         OSError,
+        sqlite3.Error,
         ValueError,
         RuntimeError,
         ImportError,
