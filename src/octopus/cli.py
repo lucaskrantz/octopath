@@ -18,6 +18,7 @@ from octopus.datasets.split import prepare
 from octopus.datasets.validate import validate
 from octopus.detection.family import MODEL_FAMILIES, build_detector
 from octopus.detection.train import train_detector
+from octopus.discovery import review_one
 from octopus.doctor import doctor
 from octopus.evaluation.benchmark import benchmark
 from octopus.evaluation.run import evaluate
@@ -103,7 +104,16 @@ def parser() -> argparse.ArgumentParser:
     dense.add_argument("--source", required=True, help="Registered source SHA-256")
     dense.add_argument("--start", required=True, type=float)
     dense.add_argument("--end", required=True, type=float)
-    for action in (ingest, status, segment, dense):
+    discover = operations.add_parser("discover", help="Review one sheet with a visual reviewer")
+    discover.add_argument(
+        "--owner", required=True, help="Reviewer identity for the evidence ledger"
+    )
+    discover.add_argument(
+        "--reviewer",
+        nargs=argparse.REMAINDER,
+        help="Local reviewer command and arguments, last. Otherwise read a JSON response from stdin.",
+    )
+    for action in (ingest, status, segment, dense, discover):
         action.add_argument("--db", type=Path, default=Path("artifacts/harvest.sqlite3"))
     data = commands.add_parser("data", help="Acquire, annotate, validate and prepare datasets")
     data_commands = data.add_subparsers(dest="operation", required=True)
@@ -261,6 +271,8 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
         queue = HarvestQueue(args.db)
         if args.operation == "ingest":
             return queue.ingest(args.source, args.url), 0
+        if args.operation == "discover":
+            return review_one(queue, args.owner, args.reviewer), 0
         if args.operation == "segment":
             return run_segment(queue, args.owner), 0
         if args.operation == "recheck":

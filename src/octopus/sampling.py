@@ -20,19 +20,14 @@ COLS, ROWS = 4, 6
 WIDTH, HEIGHT, LABEL = 384, 216, 26
 
 
-def recheck(queue: HarvestQueue, source: str, start: float, end: float) -> str:
+def dense_inputs(start: float, end: float) -> dict:
     if not 0 <= start < end < math.inf:
         raise ValueError("expected a finite interval with 0 <= start < end")
-    return queue.enqueue(
-        source,
-        "segment",
-        {
-            **SEGMENT_DEFAULTS,
-            "hz": 5,
-            "start_s": start,
-            "end_s": end,
-        },
-    )
+    return {**SEGMENT_DEFAULTS, "hz": 5, "start_s": start, "end_s": end}
+
+
+def recheck(queue: HarvestQueue, source: str, start: float, end: float) -> str:
+    return queue.enqueue(source, "segment", dense_inputs(start, end))
 
 
 def _timeline(

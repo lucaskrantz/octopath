@@ -114,6 +114,18 @@ class HarvestQueue:
             raise ValueError("registered media changed")
         return path
 
+    def completed(self, job: str, source: str, stage: str) -> dict:
+        """Read a verified parent's evidence without loading the entire queue."""
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            row = db.execute(
+                """SELECT evidence FROM jobs WHERE id=? AND source=?
+                   AND stage=? AND state='done'""",
+                (job, source, stage),
+            ).fetchone()
+        if row is None:
+            raise ValueError(f"missing completed {stage} job for this source")
+        return json.loads(row[0])
+
     def enqueue(self, source: str, stage: str, inputs: dict, *, max_attempts: int = 3) -> str:
         with self._transaction() as db:
             return _enqueue(db, source, stage, inputs, max_attempts)
