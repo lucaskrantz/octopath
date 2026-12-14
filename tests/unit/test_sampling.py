@@ -122,3 +122,43 @@ def test_interrupted_handoff(shots, tmp_path, monkeypatch):
         assert child["inputs"]["index_sha256"] == result["index_sha256"]
         assert child["inputs"]["sheet"] == i
     assert db.claim("discover", "reader") is None
+
+
+def test_sustained_motion_and_low_contrast_cut(tmp_path, monkeypatch):
+    # A steady 25-level change is above the absolute threshold but has no spike.
+    # A 33-level jump after motion slows is a cut, even below 15% of full scale.
+    levels = [20, 45, 70, 95, 105, 138, 148, 158]
+
+    def frames(_path):
+        for i, level in enumerate(levels):
+            image = np.full((32, 48, 3), level, np.uint8)
+            yield VideoFrame(i, i + 10, Fraction(1, 3), Fraction(1, 3), image)
+
+    monkeypatch.setattr(sampling, "Decoder", frames)
+    settings = dict(SEGMENT_DEFAULTS, hz=5, start_s=1 / 3, end_s=7 / 3)
+    m = sampling.sample(tmp_path, "fixture", settings, tmp_path / "out", lambda: None)
+    assert [s["first_frame"] for s in m["scenes"]] == [1, 5]
+    assert m["ticks"] == 10
+    assert m["sheets"][0]["tiles"][0]["pts"] == 11
+
+
+def test_cli_legacy_job_and_recheck(synthetic_video, tmp_path, monkeypatch):
+    from octopus.cli import dispatch, parser
+
+    path = tmp_path / "queue.db"
+    db = HarvestQueue(path)
+    # Simulate the T-046 registry before settings were explicit.
+    monkeypatch.setattr("octopus.harvest.SEGMENT_DEFAULTS", {})
+    source = db.ingest(synthetic_video)
+    monkeypatch.undo()
+    assert db.ingest(synthetic_video) == source
+    assert db.status()["counts"]["queued"] == 1
+
+    def cli(*args):
+        return dispatch(parser().parse_args(["harvest", *args, "--db", str(path)]))[0]
+
+    assert cli("segment")["job"] == source["job"]
+    follow = cli("recheck", "--source", source["sha256"], "--start", "0.1", "--end", "0.8")
+    assert cli("segment")["job"] == follow["job"]
+    assert cli("segment") == {"claimed": False}
+    assert cli("status")["counts"]["done"] == 2

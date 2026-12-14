@@ -21,6 +21,71 @@ Status returns JSON with sources, counts and jobs. A queued job waits for a
 worker. [T-047](../tickets/T-047-harvest-sampling.md) implements segmentation.
 Database creation and lease expiry happen on demand. No daemon is required.
 
+## Generate discovery sheets
+
+Run one segmentation job per invocation on the host that owns the media. Use the same
+database path for all operations. A worker returns JSON with the published index path
+and digest, or `{"claimed": false}` when there is no segmentation work.
+
+```bash
+uv run --no-sync octopus harvest segment --db "$db" --owner sampler-1
+uv run --no-sync octopus harvest status --db "$db"
+```
+
+For a closer look, copy the source SHA-256 from status. Rechecks use source-relative
+seconds, include the start and exclude the end. Use an end within the media duration.
+
+```bash
+uv run --no-sync octopus harvest recheck --db "$db" --source "$sha256" --start 30 --end 35
+uv run --no-sync octopus harvest segment --db "$db" --owner sampler-1
+```
+
+A recheck joins the same first-in, first-out queue as full-source runs. The sampler
+decodes from the beginning to preserve exact frame numbers, so rechecks late in long
+videos cost more. The worker renews its lease during decoding. After interruption,
+rerun the command. A hard crash requires lease expiry first. An unfinished source
+restarts from frame zero in a fresh attempt directory. Previously completed jobs stay
+complete. Only the winning attempt publishes review work.
+
+### Sampling and scene boundaries
+
+The [sampler](../src/octopus/sampling.py) uses a half-second grid for discovery and
+a 0.2-second grid for rechecks. Each tick selects the frame displayed then, using
+presentation timestamps relative to the first frame. Consecutive ticks on a held
+frame share a tile. The last frame uses its encoded duration or the preceding gap.
+A single frame with no known duration fails explicitly.
+
+Version 1 compares consecutive 96×54 BGR thumbnails. Its score is mean absolute
+channel difference divided by 255, minus the smaller of the two neighboring
+differences. Missing neighbors count as zero. A score of at least 0.08 starts a
+new scene. This favors abrupt changes over sustained movement and keeps both
+edges of a one-frame shot. Gradual edits can be missed and abrupt camera motion
+can resemble a cut. Reviewers should inspect transitions even within one scene ID.
+
+Each scene contributes its first and last frame even if no tick falls inside it.
+The worker saves full-size boundary JPEGs and places those frames on the sheets
+in timestamp order. Long holds and edges mean a page need not span 12 seconds.
+Every page covers a contiguous review interval. Its last instant belongs to the
+next page. The final page leaves unused cells black.
+
+### Read a discovery job
+
+1. Look up `inputs.parent` in the same queue's status. Read the parent's
+   `evidence.index` and check its SHA-256 against the child's `inputs.index_sha256`.
+2. Read `sheets[inputs.sheet]` from the index. Paths resolve beside the index.
+   Check the JPEG hash before review. Tiles run left to right, then top to bottom,
+   four columns by six rows. A single page can span several scenes.
+3. The label under each image shows frame time in seconds, zero-based scene and
+   source frame. For native review use the tile's original `pts`, `time_base`,
+   frame number and decoded BGR pixel SHA-256. A frame already on display when
+   a recheck starts can carry an earlier timestamp. The `ticks` pair gives the
+   half-open range of grid indices, relative to the requested interval.
+4. Save decisions against source hash, input fingerprint and source interval.
+   The fingerprint covers the sampling version, cadence, threshold and any
+   recheck limits. T-046 jobs with empty settings use the initial 2 Hz defaults.
+   Scene numbers are local to the index. Preserve uncertainty for
+   [T-048](../tickets/T-048-discovery-workers.md).
+
 ## Worker contract
 
 Use [HarvestQueue](../src/octopus/harvest.py) from a worker on the database host.
