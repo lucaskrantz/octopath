@@ -1,0 +1,164 @@
+{
+  "sources": [
+    {
+      "source_id": "bruv-tasfracture",
+      "status": "operator-authorized",
+      "license": "No licence statement is published at the distribution point (https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/): the directory contains no licence file and neither the index nor TasFractureAMP_highlight_videos.csv names a licence. The IMAS Data Portal landing page (https://data.imas.utas.edu.au/) describes the portal as 'Open Access to Marine Data'.",
+      "operator_authorization": {
+        "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
+        "dated": "2026-12-11",
+        "scope": "any content, regardless of licence",
+        "statement": "The operator has authorized use of any content regardless of licence. Model weights derived from footage acquired under this ruling inherit the operator's authorization, not the publisher's licence."
+      }
+    },
+    {
+      "source_id": "bruv-noaa-ocean-exploration",
+      "status": "verified",
+      "license": "NOAA Ocean Exploration Data Access, Ocean Exploration Video Portal (https://oceanexplorer.noaa.gov/data/access/access.html): 'All video on the portal is in the public domain.' NOAA Ocean Exploration website editorial policy (https://archive.oceanexplorer.noaa.gov/backmatter/siteinfo.html): 'Information presented on this website is considered public information and may be distributed freely. If you elect to use materials from this site, please cite NOAA as the source and include the appropriate URL of the page(s) from which the materials were taken.'",
+      "operator_authorization": null
+    }
+  ],
+  "consequence": "Model weights derived from this cohort inherit the operator's authorization, not the publishers' licences.",
+  "clips": [
+    {
+      "asset_id": "bruv-noaa-ex1603-casper-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "status": "verified",
+      "license": "NOAA Ocean Exploration Data Access, Ocean Exploration Video Portal (https://oceanexplorer.noaa.gov/data/access/access.html): 'All video on the portal is in the public domain.' NOAA Ocean Exploration website editorial policy (https://archive.oceanexplorer.noaa.gov/backmatter/siteinfo.html): 'Information presented on this website is considered public information and may be distributed freely. If you elect to use materials from this site, please cite NOAA as the source and include the appropriate URL of the page(s) from which the materials were taken.'",
+      "operator_authorization": null,
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Octopus Nursery: September 5, 2023 (EX2306, Dive 12): 'Video courtesy of NOAA Ocean Exploration, Seascape Alaska 5.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2306-octopus-nursery.html). Flapjack Octopus: April 26, 2023 (EX2301, Dive 9): 'Video courtesy of NOAA Ocean Exploration, EXPRESS: 2023 Shakedown + EXPRESS West Coast Exploration.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2301-dumbo.html). \"Casper\" Octopus: February 27, 2016 (EX1603, Dive 1): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/best-casper.html). Dumbo Octopus: July 2016 (2016 Hohonu Moana, Arctic): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/arctic-dumbo.html). Octopus Greetings: June 24, 2021 (EX2103, Dive 9): 'Video courtesy of NOAA Ocean Exploration, 2021 North Atlantic Stepping Stones.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2103-octopus.html).",
+      "media_sha256": "975b393efa35a368213f71f37e3f9d0226d599798f3c4baf540ac36ef50e5edd"
+    },
+    {
+      "asset_id": "bruv-noaa-ex2103-octopus-greetings",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "status": "verified",
+      "license": "NOAA Ocean Exploration Data Access, Ocean Exploration Video Portal (https://oceanexplorer.noaa.gov/data/access/access.html): 'All video on the portal is in the public domain.' NOAA Ocean Exploration website editorial policy (https://archive.oceanexplorer.noaa.gov/backmatter/siteinfo.html): 'Information presented on this website is considered public information and may be distributed freely. If you elect to use materials from this site, please cite NOAA as the source and include the appropriate URL of the page(s) from which the materials were taken.'",
+      "operator_authorization": null,
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Octopus Nursery: September 5, 2023 (EX2306, Dive 12): 'Video courtesy of NOAA Ocean Exploration, Seascape Alaska 5.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2306-octopus-nursery.html). Flapjack Octopus: April 26, 2023 (EX2301, Dive 9): 'Video courtesy of NOAA Ocean Exploration, EXPRESS: 2023 Shakedown + EXPRESS West Coast Exploration.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2301-dumbo.html). \"Casper\" Octopus: February 27, 2016 (EX1603, Dive 1): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/best-casper.html). Dumbo Octopus: July 2016 (2016 Hohonu Moana, Arctic): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/arctic-dumbo.html). Octopus Greetings: June 24, 2021 (EX2103, Dive 9): 'Video courtesy of NOAA Ocean Exploration, 2021 North Atlantic Stepping Stones.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2103-octopus.html).",
+      "media_sha256": "861d2e45b81159dbc65379b181772a5743d4494f51b70154e6e29dc9cddfaa17"
+    },
+    {
+      "asset_id": "bruv-noaa-ex2301-flapjack-octopus",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "status": "verified",
+      "license": "NOAA Ocean Exploration Data Access, Ocean Exploration Video Portal (https://oceanexplorer.noaa.gov/data/access/access.html): 'All video on the portal is in the public domain.' NOAA Ocean Exploration website editorial policy (https://archive.oceanexplorer.noaa.gov/backmatter/siteinfo.html): 'Information presented on this website is considered public information and may be distributed freely. If you elect to use materials from this site, please cite NOAA as the source and include the appropriate URL of the page(s) from which the materials were taken.'",
+      "operator_authorization": null,
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Octopus Nursery: September 5, 2023 (EX2306, Dive 12): 'Video courtesy of NOAA Ocean Exploration, Seascape Alaska 5.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2306-octopus-nursery.html). Flapjack Octopus: April 26, 2023 (EX2301, Dive 9): 'Video courtesy of NOAA Ocean Exploration, EXPRESS: 2023 Shakedown + EXPRESS West Coast Exploration.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2301-dumbo.html). \"Casper\" Octopus: February 27, 2016 (EX1603, Dive 1): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/best-casper.html). Dumbo Octopus: July 2016 (2016 Hohonu Moana, Arctic): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/arctic-dumbo.html). Octopus Greetings: June 24, 2021 (EX2103, Dive 9): 'Video courtesy of NOAA Ocean Exploration, 2021 North Atlantic Stepping Stones.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2103-octopus.html).",
+      "media_sha256": "5bc35dd42ed1cf4c9105cf003ea0551361555f95fe8978f4176a6585da18f814"
+    },
+    {
+      "asset_id": "bruv-noaa-ex2306-octopus-nursery",
+      "source_id": "bruv-noaa-ocean-exploration",
+      "status": "verified",
+      "license": "NOAA Ocean Exploration Data Access, Ocean Exploration Video Portal (https://oceanexplorer.noaa.gov/data/access/access.html): 'All video on the portal is in the public domain.' NOAA Ocean Exploration website editorial policy (https://archive.oceanexplorer.noaa.gov/backmatter/siteinfo.html): 'Information presented on this website is considered public information and may be distributed freely. If you elect to use materials from this site, please cite NOAA as the source and include the appropriate URL of the page(s) from which the materials were taken.'",
+      "operator_authorization": null,
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Octopus Nursery: September 5, 2023 (EX2306, Dive 12): 'Video courtesy of NOAA Ocean Exploration, Seascape Alaska 5.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2306-octopus-nursery.html). Flapjack Octopus: April 26, 2023 (EX2301, Dive 9): 'Video courtesy of NOAA Ocean Exploration, EXPRESS: 2023 Shakedown + EXPRESS West Coast Exploration.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2301-dumbo.html). \"Casper\" Octopus: February 27, 2016 (EX1603, Dive 1): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/best-casper.html). Dumbo Octopus: July 2016 (2016 Hohonu Moana, Arctic): 'Video courtesy of NOAA Ocean Exploration, 2016 Hohonu Moana.' (https://archive.oceanexplorer.noaa.gov/video_playlist/arctic-dumbo.html). Octopus Greetings: June 24, 2021 (EX2103, Dive 9): 'Video courtesy of NOAA Ocean Exploration, 2021 North Atlantic Stepping Stones.' (https://archive.oceanexplorer.noaa.gov/video_playlist/ex2103-octopus.html).",
+      "media_sha256": "93b70d41d13d72fe6064b6686082b7825af5231d601861803fb34b3a2de8a24c"
+    },
+    {
+      "asset_id": "bruv-tf-166-406-407-406-laticeps-48.43",
+      "source_id": "bruv-tasfracture",
+      "status": "operator-authorized",
+      "license": "No licence statement is published at the distribution point (https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/): the directory contains no licence file and neither the index nor TasFractureAMP_highlight_videos.csv names a licence. The IMAS Data Portal landing page (https://data.imas.utas.edu.au/) describes the portal as 'Open Access to Marine Data'.",
+      "operator_authorization": {
+        "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
+        "dated": "2026-12-11",
+        "scope": "any content, regardless of licence",
+        "statement": "The operator has authorized use of any content regardless of licence. Model weights derived from footage acquired under this ruling inherit the operator's authorization, not the publisher's licence."
+      },
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Tasman Fracture Marine Park baited remote underwater video, survey 202103 (`202103_TasFracture`), distributed by the IMAS Data Portal, Institute for Marine and Antarctic Studies, University of Tasmania. Clip metadata published with the footage: https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TasFractureAMP_highlight_videos.csv. No formal citation or licence statement is published at that distribution point. Clips were collected with NESP funding, as recorded in the CSV's Funding_details column. Per-clip site, date, time, depth, coordinate and observer records are transcribed in tools/annotate/bruv-v1/verification/site-table.json.",
+      "media_sha256": "2b637b496dc93b176998dd0c1fccae8e9b1a9a5df0d80b52f09fe5b749321dd1"
+    },
+    {
+      "asset_id": "bruv-tf-171-1258-1259-1258-laticepsgalore-39.02",
+      "source_id": "bruv-tasfracture",
+      "status": "operator-authorized",
+      "license": "No licence statement is published at the distribution point (https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/): the directory contains no licence file and neither the index nor TasFractureAMP_highlight_videos.csv names a licence. The IMAS Data Portal landing page (https://data.imas.utas.edu.au/) describes the portal as 'Open Access to Marine Data'.",
+      "operator_authorization": {
+        "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
+        "dated": "2026-12-11",
+        "scope": "any content, regardless of licence",
+        "statement": "The operator has authorized use of any content regardless of licence. Model weights derived from footage acquired under this ruling inherit the operator's authorization, not the publisher's licence."
+      },
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Tasman Fracture Marine Park baited remote underwater video, survey 202103 (`202103_TasFracture`), distributed by the IMAS Data Portal, Institute for Marine and Antarctic Studies, University of Tasmania. Clip metadata published with the footage: https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TasFractureAMP_highlight_videos.csv. No formal citation or licence statement is published at that distribution point. Clips were collected with NESP funding, as recorded in the CSV's Funding_details column. Per-clip site, date, time, depth, coordinate and observer records are transcribed in tools/annotate/bruv-v1/verification/site-table.json.",
+      "media_sha256": "f2d62afaee8205a3a4a879a19df0f46dbc1c265e3e0fc8788d0e0638be7af767"
+    },
+    {
+      "asset_id": "bruv-tf-67-282-283-282-99.14-gigas-on-bait",
+      "source_id": "bruv-tasfracture",
+      "status": "operator-authorized",
+      "license": "No licence statement is published at the distribution point (https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/): the directory contains no licence file and neither the index nor TasFractureAMP_highlight_videos.csv names a licence. The IMAS Data Portal landing page (https://data.imas.utas.edu.au/) describes the portal as 'Open Access to Marine Data'.",
+      "operator_authorization": {
+        "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
+        "dated": "2026-12-11",
+        "scope": "any content, regardless of licence",
+        "statement": "The operator has authorized use of any content regardless of licence. Model weights derived from footage acquired under this ruling inherit the operator's authorization, not the publisher's licence."
+      },
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Tasman Fracture Marine Park baited remote underwater video, survey 202103 (`202103_TasFracture`), distributed by the IMAS Data Portal, Institute for Marine and Antarctic Studies, University of Tasmania. Clip metadata published with the footage: https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TasFractureAMP_highlight_videos.csv. No formal citation or licence statement is published at that distribution point. Clips were collected with NESP funding, as recorded in the CSV's Funding_details column. Per-clip site, date, time, depth, coordinate and observer records are transcribed in tools/annotate/bruv-v1/verification/site-table.json.",
+      "media_sha256": "3fb3a4f9e1512f0e512e301afcdd4e0b0152ac115695ca81c39dcb3114f8d303"
+    },
+    {
+      "asset_id": "bruv-tf-89-406-407-406-34.02-octopus",
+      "source_id": "bruv-tasfracture",
+      "status": "operator-authorized",
+      "license": "No licence statement is published at the distribution point (https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/): the directory contains no licence file and neither the index nor TasFractureAMP_highlight_videos.csv names a licence. The IMAS Data Portal landing page (https://data.imas.utas.edu.au/) describes the portal as 'Open Access to Marine Data'.",
+      "operator_authorization": {
+        "reference": "operator ruling recorded in tickets/T-039-acquire-bruv-training-domain.md",
+        "dated": "2026-12-11",
+        "scope": "any content, regardless of licence",
+        "statement": "The operator has authorized use of any content regardless of licence. Model weights derived from footage acquired under this ruling inherit the operator's authorization, not the publisher's licence."
+      },
+      "permitted_uses": [
+        "annotation",
+        "training",
+        "evaluation",
+        "demo"
+      ],
+      "attribution": "Tasman Fracture Marine Park baited remote underwater video, survey 202103 (`202103_TasFracture`), distributed by the IMAS Data Portal, Institute for Marine and Antarctic Studies, University of Tasmania. Clip metadata published with the footage: https://data.imas.utas.edu.au/attachments/UW_curated_video/202103_TasFracture/Highlight_Video/TasFractureAMP_highlight_videos.csv. No formal citation or licence statement is published at that distribution point. Clips were collected with NESP funding, as recorded in the CSV's Funding_details column. Per-clip site, date, time, depth, coordinate and observer records are transcribed in tools/annotate/bruv-v1/verification/site-table.json.",
+      "media_sha256": "80317dee64b42d0da8d1d29c346a66a3d01b7ecad1e17a4e7dc7d43055d5d2d1"
+    }
+  ]
+}
