@@ -58,6 +58,7 @@ def setup_queue(path, video):
 
 def test_fixture_misses_and_disagreement(tmp_path, reel):
     labels = {}
+    retained = {}
     for rule in ("sensitive", "strict"):
         queue, index = setup_queue(tmp_path / f"{rule}.db", reel)
         assert len(index["sheets"]) == 2
@@ -65,11 +66,14 @@ def test_fixture_misses_and_disagreement(tmp_path, reel):
             discovery.review_one(queue, rule, reviewer(rule))
         rows = [j["evidence"] for j in queue.status()["jobs"] if j["stage"] == "discover"]
         labels[rule] = {}
+        retained[rule] = set()
         for row in rows:
             assert row["reviewer"] == rule
             for span in row["spans"]:
                 frame = row["frames"][span["first"]]
                 labels[rule][frame] = span["label"]
+                if span["route"] in {"candidate", "segment"}:
+                    retained[rule].add(frame)
                 if frame in (2, 26):
                     assert span["route"] == "candidate"
                 if frame in (5, 9):
@@ -82,7 +86,7 @@ def test_fixture_misses_and_disagreement(tmp_path, reel):
         assert set(labels[rule]) == set(range(28))
     # A miss discards a target instead of retaining it for closer inspection.
     positives = {2, 5, 9, 19, 26}
-    misses = {k: {i for i in positives if v[i] == "empty_candidate"} for k, v in labels.items()}
+    misses = {k: positives - frames for k, frames in retained.items()}
     assert misses == {"sensitive": set(), "strict": {19}}
     assert {i for i in range(28) if labels["sensitive"][i] != labels["strict"][i]} == {19}
 
@@ -218,3 +222,36 @@ def test_targeted_review_does_not_consume_other_work(tmp_path, reel):
     assert result["job"] == second["id"]
     assert discovery.review_one(queue, "later", job_id=second["id"]) == {"claimed": False}
     assert queue.claim("discover", "fifo")["id"] == first["id"]
+
+
+def test_pilot_rechecks_reconcile_with_initial_decisions():
+    from octopus.io import fingerprint
+
+    directory = Path(__file__).parents[2] / "tools/annotate/video-v1/verification"
+    pilot = read_json(directory / "discovery-pilot.json")
+    source = read_json(directory / "sampling.json")[0]
+    ordinary = [row for row in pilot if row["hz"] == 2]
+    dense = [row for row in pilot if row["hz"] == 5]
+    assert [r["sheet"] for r in ordinary] == [0, 1]
+    assert ordinary[0]["end_s"] == ordinary[1]["start_s"]
+    expected = {}
+    for row in pilot:
+        assert row["source"] == source["sha256"]
+        if row["hz"] == 2:
+            assert row["index_sha256"] == source["index_sha256"]
+        inputs = {
+            k: row[k]
+            for k in ("parent", "input_sha256", "index_sha256", "sheet", "start_s", "end_s")
+        }
+        assert fingerprint([row["source"], "discover", inputs]) == row["job"]
+        cursor, time = 0, row["start_s"]
+        for span in row["spans"]:
+            assert (span["first"], span["start_s"]) == (cursor, time)
+            assert span["end_s"] > time
+            cursor, time = span["last"] + 1, span["end_s"]
+            if span["route"] == "segment":
+                assert row["hz"] == 2
+                expected[span["child"]] = (span["start_s"], span["end_s"])
+        assert (cursor, time) == (len(row["frames"]), row["end_s"])
+    assert len(expected) == len(dense) == 4
+    assert {row["parent"]: (row["start_s"], row["end_s"]) for row in dense} == expected

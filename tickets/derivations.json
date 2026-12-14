@@ -180,6 +180,10 @@
     "T-055": {
       "authority": "docs/harvest.md",
       "sha256": "8ec28bfb5748513be4ead0469a5d57f4d909bdcf44725d4068e349aa7a2f7c30"
+    },
+    "T-056": {
+      "authority": "docs/discovery.md",
+      "sha256": "c300eab2f362c8177fb7d9f3e456a15702420796449b76b3691792e5c53e58f0"
     }
   }
 }
