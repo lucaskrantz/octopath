@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "cohort_version": "cohort-video-v1",
+  "split": "train",
+  "counts": {
+    "frames": 300,
+    "scenes": 24,
+    "sources": 4,
+    "boxes": 300
+  },
+  "per_scene": [
+    {
+      "source_id": "mbari-garden",
+      "scene_index": 0,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 41,
+      "frames": 12,
+      "boxes": 12
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 42,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 44,
+      "frames": 5,
+      "boxes": 5
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 188,
+      "frames": 9,
+      "boxes": 9
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 237,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 246,
+      "frames": 9,
+      "boxes": 9
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 252,
+      "frames": 9,
+      "boxes": 9
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 264,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 268,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 307,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-inside-brain",
+      "scene_index": 352,
+      "frames": 11,
+      "boxes": 11
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 9,
+      "frames": 11,
+      "boxes": 11
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 39,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 82,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 123,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 127,
+      "frames": 11,
+      "boxes": 11
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 130,
+      "frames": 5,
+      "boxes": 5
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 165,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 186,
+      "frames": 8,
+      "boxes": 8
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 200,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 216,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "natgeo-social",
+      "scene_index": 308,
+      "frames": 15,
+      "boxes": 15
+    },
+    {
+      "source_id": "noaa-nursery",
+      "scene_index": 6,
+      "frames": 15,
+      "boxes": 15
+    }
+  ],
+  "sources": [
+    "mbari-garden",
+    "natgeo-inside-brain",
+    "natgeo-social",
+    "noaa-nursery"
+  ],
+  "excluded": [],
+  "fingerprint": "1d6207ca54937510ac0bf26700dd85ea3b2a0fca6550653be3cf818e0cfcf63d",
+  "dataset_fingerprint": "80e20e900c049d3d8f710a6677e9a929c54021c3ab25b30d5bb80b6bd28a8545",
+  "notes": [
+    "Documentary footage is a training-only pool. No frame is placed in a reserved benchmark split.",
+    "Scene identity is global: the duplicate audit hash-scans every admitted frame across cohort scenes and against every decoded field-v1 and field-v2 frame.",
+    "Every box was placed by eye on a native-resolution keyframe and checked on a drawn contact sheet; boxes are visual estimates, roughly 25-50 native pixels."
+  ]
+}
