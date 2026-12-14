@@ -21,6 +21,71 @@ Status returns JSON with sources, counts and jobs. A queued job waits for a
 worker. [T-047](../tickets/T-047-harvest-sampling.md) implements segmentation.
 Database creation and lease expiry happen on demand. No daemon is required.
 
+## Generate discovery sheets
+
+Run one segmentation job per invocation on the host that owns the media. Use the same
+database path for all operations. A worker returns JSON with the published index path
+and digest, or `{"claimed": false}` when there is no segmentation work.
+
+```bash
+uv run --no-sync octopus harvest segment --db "$db" --owner sampler-1
+uv run --no-sync octopus harvest status --db "$db"
+```
+
+For a closer look, copy the source SHA-256 from status. Rechecks use source-relative
+seconds, include the start and exclude the end. Use an end within the media duration.
+
+```bash
+uv run --no-sync octopus harvest recheck --db "$db" --source "$sha256" --start 30 --end 35
+uv run --no-sync octopus harvest segment --db "$db" --owner sampler-1
+```
+
+A recheck joins the same first-in, first-out queue as full-source runs. The sampler
+decodes from the beginning to preserve exact frame numbers, so rechecks late in long
+videos cost more. The worker renews its lease during decoding. After interruption,
+rerun the command. A hard crash requires lease expiry first. An unfinished source
+restarts from frame zero in a fresh attempt directory. Previously completed jobs stay
+complete. Only the winning attempt publishes review work.
+
+### Sampling and scene boundaries
+
+The [sampler](../src/octopus/sampling.py) uses a half-second grid for discovery and
+a 0.2-second grid for rechecks. Each tick selects the frame displayed then, using
+presentation timestamps relative to the first frame. Consecutive ticks on a held
+frame share a tile. The last frame uses its encoded duration or the preceding gap.
+A single frame with no known duration fails explicitly.
+
+Version 1 compares consecutive 96×54 BGR thumbnails. Its score is mean absolute
+channel difference divided by 255, minus the smaller of the two neighboring
+differences. Missing neighbors count as zero. A score of at least 0.08 starts a
+new scene. This favors abrupt changes over sustained movement and keeps both
+edges of a one-frame shot. Gradual edits can be missed and abrupt camera motion
+can resemble a cut. Reviewers should inspect transitions even within one scene ID.
+
+Each scene contributes its first and last frame even if no tick falls inside it.
+The worker saves full-size boundary JPEGs and places those frames on the sheets
+in timestamp order. Long holds and edges mean a page need not span 12 seconds.
+Every page covers a contiguous review interval. Its last instant belongs to the
+next page. The final page leaves unused cells black.
+
+### Read a discovery job
+
+1. Look up `inputs.parent` in the same queue's status. Read the parent's
+   `evidence.index` and check its SHA-256 against the child's `inputs.index_sha256`.
+2. Read `sheets[inputs.sheet]` from the index. Paths resolve beside the index.
+   Check the JPEG hash before review. Tiles run left to right, then top to bottom,
+   four columns by six rows. A single page can span several scenes.
+3. The label under each image shows frame time in seconds, zero-based scene and
+   source frame. For native review use the tile's original `pts`, `time_base`,
+   frame number and decoded BGR pixel SHA-256. A frame already on display when
+   a recheck starts can carry an earlier timestamp. The `ticks` pair gives the
+   half-open range of grid indices, relative to the requested interval.
+4. Save decisions against source hash, input fingerprint and source interval.
+   The fingerprint covers the sampling version, cadence, threshold and any
+   recheck limits. T-046 jobs with empty settings use the initial 2 Hz defaults.
+   Scene numbers are local to the index. Preserve uncertainty for
+   [T-048](../tickets/T-048-discovery-workers.md).
+
 ## Worker contract
 
 Use [HarvestQueue](../src/octopus/harvest.py) from a worker on the database host.
@@ -75,3 +140,50 @@ revision `94a2f13` printed duplicate Objective-C class warnings for AVFFrameRece
 and AVFAudioReceiver from PyAV libavdevice.62 and OpenCV libavdevice.61 on stderr.
 JSON output and decoding succeeded. [T-054](../tickets/T-054-macos-video-libraries.md)
 tracks the conflicting libraries.
+
+## T-047 verification
+
+The [sampling tests](../tests/unit/test_sampling.py) use 39 variable-rate frames over
+13.56 seconds. A one-frame shot between 0.13 and 0.19 seconds survives between
+sampling ticks. The tests compare native pixel hashes, timestamps and interval
+membership against a fresh decode, compare all regenerated files byte for byte,
+and interrupt a write on the second sheet. Only the successful retry releases
+discovery work. Rechecks also cover a nonzero timestamp origin and fractional
+interval endpoints.
+
+### Cut and recheck spot check
+
+A visual check of Social Life sheet 4 showed a transition from a reef to an
+overhead view that an initial absolute threshold of 0.15 missed. The worker was
+interrupted before publication. On retry the motion-relative rule preserved
+both frames 802 and 803, splitting at 33.491792 seconds. A separate 5 Hz
+sampling pass over [33.25, 34.25) selected frames 797, 801, 806, 811 and 816,
+plus boundary frames 802, 803 and 821. Shared frames had identical decoded
+pixel hashes. This one-second recheck required reading the preceding 797 frames.
+[T-055](../tickets/T-055-indexed-rechecks.md) tracks direct access to late intervals.
+
+### Documentary coverage
+
+The [dev audit](../tools/annotate/video-v1/verification/sampling.json) reconciled
+both MP4 packet timelines with every grid tick, scene span, source frame reference,
+sheet interval and discovery job. It verified the stored JPEG checksums for all
+sheets and boundary frames. Native pixel hashes were independently checked on the
+synthetic fixture and the recheck overlap above.
+
+| Source | Frames | 2 Hz ticks | Scenes | Boundary JPEGs | Tiles | Sheets |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Social Life | 61,965 | 5,169 | 446 | 892 | 5,982 | 250 |
+| Inside the Brain | 61,137 | 5,100 | 509 | 1,018 | 6,024 | 251 |
+
+All 718 cuts in the earlier T-041 review had a match within 50 ms. This measures
+agreement with one earlier detector. The 955 candidate scenes still need visual
+classification. Neither timeline coverage nor an apparent absence on a sheet
+establishes an empty interval.
+
+Run the audit from the repository root with the shared queue on dev.
+
+```bash
+v=tools/annotate/video-v1
+uv run --no-sync python "$v/verify_sampling.py" --db "$db" --output artifacts/sampling.json
+cmp artifacts/sampling.json "$v/verification/sampling.json"
+```

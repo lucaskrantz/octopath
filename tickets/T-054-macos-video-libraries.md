@@ -8,7 +8,7 @@
 **Done when:** In a clean locked macOS arm64 environment the CLI loads its video dependencies without duplicate AVFFrameReceiver or AVFAudioReceiver warnings and preserves decoding and encoding behavior.
 **Verify:** Capture stderr from octopus --help, doctor and harvest ingest on generated H.264 footage. Check imports in both orders, run make check and confirm Linux CPU checks still pass. Do not mask stderr.
 **Depends on:** none
-**Reviewed:** 2026-12-14 — new ticket after T-046 reproduced the warning on main.
+**Reviewed:** 2026-12-14 — confirmed after T-047. Both duplicate class warnings still appear on harvest segment --help. The new sampling documentation leaves the macOS evidence unchanged.
 
 ## Context
 
