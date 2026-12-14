@@ -1,0 +1,34 @@
+[
+  {
+    "prior_cuts": 338,
+    "prior_cuts_without_match_within_50ms": 0,
+    "source": "natgeo-social",
+    "sha256": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+    "frames": 61965,
+    "duration_s": 2584.456875,
+    "boundary_frames": 892,
+    "tiles": 5982,
+    "final_tiles": 6,
+    "index_sha256": "b7be4a56b3cd69aabe6f0f315e46a1d4af45b3d9b67ec5904a114c139e6af53b",
+    "input_sha256": "afb45d67506936451eb8843c234fd3a1dc12f9b5d6fee10f14e3e272a93b2683",
+    "scenes": 446,
+    "sheets": 250,
+    "ticks": 5169
+  },
+  {
+    "prior_cuts": 380,
+    "prior_cuts_without_match_within_50ms": 0,
+    "source": "natgeo-inside-brain",
+    "sha256": "09e776e19c4286f63ddd26a014d6a22c6bab6b06fb48347dfb547a0cbb7694c3",
+    "frames": 61137,
+    "duration_s": 2549.922375,
+    "boundary_frames": 1018,
+    "tiles": 6024,
+    "final_tiles": 24,
+    "index_sha256": "2bd32269ca50eaceaddbfe4f69bc3f87f7fb429369016d9f4e4012141adda15f",
+    "input_sha256": "aafd3d6c15e3635ea47f04780dc4e8e11f23bd015597e3ecaa600c9ab0b1aa21",
+    "scenes": 509,
+    "sheets": 251,
+    "ticks": 5100
+  }
+]

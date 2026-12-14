@@ -140,3 +140,50 @@ revision `94a2f13` printed duplicate Objective-C class warnings for AVFFrameRece
 and AVFAudioReceiver from PyAV libavdevice.62 and OpenCV libavdevice.61 on stderr.
 JSON output and decoding succeeded. [T-054](../tickets/T-054-macos-video-libraries.md)
 tracks the conflicting libraries.
+
+## T-047 verification
+
+The [sampling tests](../tests/unit/test_sampling.py) use 39 variable-rate frames over
+13.56 seconds. A one-frame shot between 0.13 and 0.19 seconds survives between
+sampling ticks. The tests compare native pixel hashes, timestamps and interval
+membership against a fresh decode, compare all regenerated files byte for byte,
+and interrupt a write on the second sheet. Only the successful retry releases
+discovery work. Rechecks also cover a nonzero timestamp origin and fractional
+interval endpoints.
+
+### Cut and recheck spot check
+
+A visual check of Social Life sheet 4 showed a transition from a reef to an
+overhead view that an initial absolute threshold of 0.15 missed. The worker was
+interrupted before publication. On retry the motion-relative rule preserved
+both frames 802 and 803, splitting at 33.491792 seconds. A separate 5 Hz
+sampling pass over [33.25, 34.25) selected frames 797, 801, 806, 811 and 816,
+plus boundary frames 802, 803 and 821. Shared frames had identical decoded
+pixel hashes. This one-second recheck required reading the preceding 797 frames.
+[T-055](../tickets/T-055-indexed-rechecks.md) tracks direct access to late intervals.
+
+### Documentary coverage
+
+The [dev audit](../tools/annotate/video-v1/verification/sampling.json) reconciled
+both MP4 packet timelines with every grid tick, scene span, source frame reference,
+sheet interval and discovery job. It verified the stored JPEG checksums for all
+sheets and boundary frames. Native pixel hashes were independently checked on the
+synthetic fixture and the recheck overlap above.
+
+| Source | Frames | 2 Hz ticks | Scenes | Boundary JPEGs | Tiles | Sheets |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Social Life | 61,965 | 5,169 | 446 | 892 | 5,982 | 250 |
+| Inside the Brain | 61,137 | 5,100 | 509 | 1,018 | 6,024 | 251 |
+
+All 718 cuts in the earlier T-041 review had a match within 50 ms. This measures
+agreement with one earlier detector. The 955 candidate scenes still need visual
+classification. Neither timeline coverage nor an apparent absence on a sheet
+establishes an empty interval.
+
+Run the audit from the repository root with the shared queue on dev.
+
+```bash
+v=tools/annotate/video-v1
+uv run --no-sync python "$v/verify_sampling.py" --db "$db" --output artifacts/sampling.json
+cmp artifacts/sampling.json "$v/verification/sampling.json"
+```
