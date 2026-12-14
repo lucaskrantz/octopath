@@ -38,20 +38,31 @@ def recheck(queue: HarvestQueue, source: str, start: float, end: float) -> str:
 def _timeline(
     decoder: Decoder,
 ) -> Generator[tuple[VideoFrame, Fraction, Fraction, float | None], None, None]:
-    """One frame of lookahead gives exact display spans and the cut score at each end."""
+    """Score each transition against the quieter of its two neighbors."""
     with closing(decoder.__iter__()) as frames:
         current = next(frames)
         origin = current.pts * current.time_base
         start = Fraction(0)
         thumb = cv2.resize(current.image, (96, 54))
         gap = None
+        pending = None
+        before = 0.0
         for following in frames:
             end = following.pts * following.time_base - origin
             other = cv2.resize(following.image, (96, 54))
             difference = float(cv2.absdiff(thumb, other).mean()) / 255
-            yield current, start, end, difference
+            # A one-frame shot creates two adjacent spikes. Compare each to the
+            # quieter side to preserve both, but discount sustained camera motion.
+            if pending is not None:
+                frame, begin, delta = pending
+                yield frame, begin, start, delta - min(before, difference)
+                before = delta
+            pending = current, start, difference
             gap = end - start
             current, start, thumb = following, end, other
+        if pending is not None:
+            frame, begin, delta = pending
+            yield frame, begin, start, delta
         duration = current.duration or gap
         if not duration:
             raise ValueError("no duration for single-frame video")
@@ -114,6 +125,8 @@ def sample(
         raise ValueError("unsupported sampling settings")
     lo = Fraction(str(settings.get("start_s", 0)))
     hi = Fraction(str(settings["end_s"])) if "end_s" in settings else None
+    if lo < 0 or (hi is not None and hi <= lo):
+        raise ValueError("invalid sampling interval")
     directory.mkdir(parents=True)
     sheets = _Sheets(directory)
     scenes: list[dict] = []
@@ -123,6 +136,11 @@ def sample(
     with closing(_timeline(Decoder(path))) as spans:
         for frame, start, end, difference in spans:
             heartbeat()
+            # Intervals copied from JSON can round a rational PTS either way.
+            if float(end) == float(lo):
+                lo = end
+            if hi is not None and float(end) == float(hi):
+                hi = end
             if end <= lo:
                 continue
             begin = max(start, lo)
