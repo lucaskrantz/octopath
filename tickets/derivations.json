@@ -172,6 +172,10 @@
     "T-045": {
       "authority": "docs/documentary-comparison.md",
       "sha256": "d0e01d90f802e2e7b5648ba24ec834ba0d75bf1dbcef08adaaf84e4baba601ed"
+    },
+    "T-054": {
+      "authority": "docs/harvest.md",
+      "sha256": "47c0a5818db790f4ef61b6b4926489e79572526ef273d7eddd0a1618b50a071c"
     }
   }
 }
