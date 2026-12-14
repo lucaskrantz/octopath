@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-45 tickets: 4 open, 0 doing, 0 owner, 0 blocked, 39 done, 1 obsolete, 1 superseded.
+53 tickets: 12 open, 0 doing, 0 owner, 0 blocked, 39 done, 1 obsolete, 1 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -23,6 +23,7 @@ _Empty._
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
 | [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | high | M6 | A matched-optimizer-update RF-DETR Nano run trained on the T-035 cohort reports whether AP50 on the field-v2 reserved test groups improves over the 37-frame single-clip recipe, at a single pre-registered operating point, with both arms fitted and scored under the same rule. |
+| [`T-046`](T-046-harvest-queue.md) Build a restartable harvest queue and source registry | high | M1 | Local video ingestion records provenance, media metadata and SHA-256, queues segmentation exactly once per input, and exposes JSON status. SQLite workers can enqueue deterministic jobs, claim exclusive expiring leases, renew, complete with evidence or fail with bounded retries. Restarts preserve progress. |
 | [`T-026`](T-026-acquire-remaining-empty-interval-scenes.md) Acquire the remaining empty-interval negatives for the 20-scene pool | normal | M1 | At least twenty independent empty underwater scenes across at least three recording groups with verified training rights and no broadcast overlay are acquired, registered and reviewed under the T-020 abstention rules, and the cohort is frozen with its fingerprint and duplicate audit. |
 | [`T-043`](T-043-complete-video-census.md) Complete the documentary scene census | normal | M2 | Each of the four unsegmented probes has a complete scene ledger with cut boundaries, sampled evidence, classification and reason. Recheck the 711 broad no-octopus rejections for presenter, animation, aquarium and overlay scenes. Preserve the frozen training pool. |
 | [`T-045`](T-045-documentary-exposure.md) Test whether more updates recover documentary development performance | normal | M2 | Compare T-044's 120-image treatment at nine and 30 epochs with the original 30-epoch control. Quantify how much of the development AP50 and recall loss remains after both recipes have made 30 passes over the original images. Report the extra compute separately. |
@@ -37,7 +38,15 @@ _None._
 
 ## Open but waiting on another ticket
 
-_None._
+| Ticket | Depends on | Safe to build |
+| --- | --- | --- |
+| [`T-047`](T-047-harvest-sampling.md) Segment video and build timestamped discovery sheets | T-046 | yes |
+| [`T-048`](T-048-discovery-workers.md) Distribute visual discovery and escalate uncertain scenes | T-047 | yes |
+| [`T-049`](T-049-candidate-annotation.md) Extract native clips and annotate verified keyframes | T-048 | yes |
+| [`T-050`](T-050-propagation-review.md) Propagate annotations and flag tracking failures | T-049 | yes |
+| [`T-051`](T-051-harvest-export.md) Independently verify and export versioned datasets | T-050 | yes |
+| [`T-052`](T-052-documentary-pilot.md) Run the complete two-documentary harvest pilot | T-051, T-041 | yes |
+| [`T-053`](T-053-documentary-training.md) Evaluate the curated pool across training budgets | T-052, T-044, T-045 | yes |
 
 ## Done
 
