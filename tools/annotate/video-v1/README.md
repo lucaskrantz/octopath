@@ -98,15 +98,23 @@ against the 1,961 benchmark frames; the minimum distance is 12 bits. No two coho
 frame at five bits. The two NatGeo episodes reuse an opening montage; the shared opening scenes were
 not admitted from both sources, so no stock scene is counted twice.
 
+## Review coverage
+
+Five of nine probes have scene records. Three compilations received metadata checks only,
+and the mixed-cephalopod video received a preview only. None of those four contributed frames.
+Of 741 classified scenes, 711 carry the broad `no_octopus` rejection code. This means the
+reviewer could not confidently identify an animal in the samples. These scenes cannot serve
+as verified empty intervals. [T-043](../../../tickets/T-043-complete-video-census.md) tracks the missing review.
+
 ## Reproduce
 
-The media is not committed. Put the four downloaded files in a directory and pass it with
+The media is not committed. Put the five segmented files (including the rejected EVNautilus clip) in a directory and pass it with
 `--media`; their SHA-256 values are in `review.json` and are checked before a frame is exported.
 
 ```bash
 # Rebuild into a fresh directory and compare with the committed manifest
 artifacts/venv/bin/python tools/annotate/video-v1/build.py \
-  --media artifacts/scratch/media --output /tmp/cohort-video-v1 --rehearse
+  --media artifacts/scratch/media --output /tmp/cohort-video-v1
 
 # Re-derive the benchmark and cross-scene duplicate audit
 artifacts/venv/bin/python tools/annotate/video-v1/audit.py \

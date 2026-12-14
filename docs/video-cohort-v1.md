@@ -67,12 +67,20 @@ independent second pass; boxes are visual estimates, roughly 25 to 50 native pix
 scenes were classified from a mid-scene census frame and candidate sheets, not frame by frame.
 Extreme close-ups were admitted only where the visible extent stayed clear of the logo.
 
+## Review coverage
+
+Five of nine probes have scene records. Three compilations received metadata checks only,
+and the mixed-cephalopod video received a preview only. None of those four contributed frames.
+Of 741 classified scenes, 711 carry the broad `no_octopus` rejection code. This means the
+reviewer could not confidently identify an animal in the samples. These scenes cannot serve
+as verified empty intervals. [T-043](../tickets/T-043-complete-video-census.md) tracks the missing review.
+
 ## Reproduce
 
 ```bash
 # Rebuild the 300-frame cohort and compare with the committed fingerprint
 artifacts/venv/bin/python tools/annotate/video-v1/build.py \
-  --media artifacts/scratch/media --output /tmp/cohort-video-v1 --rehearse
+  --media artifacts/scratch/media --output /tmp/cohort-video-v1
 
 # Re-derive the benchmark and cross-scene duplicate audit
 artifacts/venv/bin/python tools/annotate/video-v1/audit.py \

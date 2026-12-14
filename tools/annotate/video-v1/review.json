@@ -15,7 +15,7 @@
       "width": 1920,
       "height": 1080,
       "format": "137 (1080p MP4, H.264)",
-      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 338 cuts at scene threshold 0.28, 339 scenes; 9 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out with the T-018 mirrored-band rule.",
+      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 338 cuts at scene threshold 0.28, 339 scenes; 11 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out with the T-018 mirrored-band rule.",
       "scene_cut_filter": "select='gt(scene,0.28)'",
       "scene_cut_threshold": 0.28,
       "scene_count": 339
@@ -31,7 +31,7 @@
       "width": 1920,
       "height": 1080,
       "format": "137 (1080p MP4, H.264)",
-      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 380 cuts at scene threshold 0.28, 381 scenes; 12 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out.",
+      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 380 cuts at scene threshold 0.28, 381 scenes; 11 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out.",
       "scene_cut_filter": "select='gt(scene,0.28)'",
       "scene_cut_threshold": 0.28,
       "scene_count": 381

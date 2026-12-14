@@ -11,7 +11,7 @@
       "media_sha256": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
       "resolution": "1920x1080",
       "scene_count": 339,
-      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 338 cuts at scene threshold 0.28, 339 scenes; 9 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out with the T-018 mirrored-band rule."
+      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 338 cuts at scene threshold 0.28, 339 scenes; 11 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out with the T-018 mirrored-band rule."
     },
     {
       "url": "https://www.youtube.com/watch?v=ujH1VmhDQQQ",
@@ -22,7 +22,7 @@
       "media_sha256": "09e776e19c4286f63ddd26a014d6a22c6bab6b06fb48347dfb547a0cbb7694c3",
       "resolution": "1920x1080",
       "scene_count": 381,
-      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 380 cuts at scene threshold 0.28, 381 scenes; 12 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out."
+      "probe_result": "480p downloaded for triage, then 1080p for admitted scenes; 380 cuts at scene threshold 0.28, 381 scenes; 11 admitted scenes. Burned-in yellow National Geographic logo at bottom right, painted out."
     },
     {
       "url": "https://www.youtube.com/watch?v=aZ1RrgtCa4E",
