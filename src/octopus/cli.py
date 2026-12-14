@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import socket
 import sqlite3
 import sys
 from importlib.metadata import version
@@ -26,6 +27,7 @@ from octopus.forecasting.train import BASELINES, train_forecaster
 from octopus.harvest import HarvestQueue
 from octopus.io import checksum
 from octopus.pipeline import Pipeline, process_video
+from octopus.sampling import recheck, run_segment
 from octopus.visualization.renderer import render_file
 
 DEVICES = ("auto", "cpu", "cuda", "mps")
@@ -95,7 +97,13 @@ def parser() -> argparse.ArgumentParser:
     _paths(ingest, "source")
     ingest.add_argument("--url", help="Original source URL for provenance")
     status = operations.add_parser("status", help="Show registered sources, jobs and evidence")
-    for action in (ingest, status):
+    segment = operations.add_parser("segment", help="Process one queued video or recheck interval")
+    segment.add_argument("--owner", default=socket.gethostname())
+    dense = operations.add_parser("recheck", help="Queue a 5 Hz recheck in source-relative seconds")
+    dense.add_argument("--source", required=True, help="Registered source SHA-256")
+    dense.add_argument("--start", required=True, type=float)
+    dense.add_argument("--end", required=True, type=float)
+    for action in (ingest, status, segment, dense):
         action.add_argument("--db", type=Path, default=Path("artifacts/harvest.sqlite3"))
     data = commands.add_parser("data", help="Acquire, annotate, validate and prepare datasets")
     data_commands = data.add_subparsers(dest="operation", required=True)
@@ -253,6 +261,10 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
         queue = HarvestQueue(args.db)
         if args.operation == "ingest":
             return queue.ingest(args.source, args.url), 0
+        if args.operation == "segment":
+            return run_segment(queue, args.owner), 0
+        if args.operation == "recheck":
+            return {"job": recheck(queue, args.source, args.start, args.end)}, 0
         return queue.status(), 0
     if args.command == "data":
         if args.operation == "acquire":
