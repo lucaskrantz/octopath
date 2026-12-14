@@ -8,7 +8,7 @@
 **Done when:** Both T-041 National Geographic episodes are screened end to end. Publish interval coverage, uncertain-case resolution, yield by scene and domain, costs, error samples, exclusions and reproducible export manifests.
 **Verify:** Reconcile every interval with the source timeline and review ledger. Audit a stratified sample of rejections, compare to T-041, rebuild twice, check split isolation and report any shortfall against 100 scenes, 3000 positives, 1000 verified negatives and 50 tracking sequences.
 **Depends on:** T-051, T-041
-**Reviewed:** 2026-12-14 — confirmed after T-047. Reconcile visual decisions against the [501 published sheet intervals](../docs/harvest.md#documentary-coverage), including boundaries. The two sources already have complete 2 Hz exports.
+**Reviewed:** 2026-12-14 — confirmed after T-048. Resume with 499 original discovery sheets. Reconcile the [six completed reviews](../docs/discovery.md#social-life-pilot) by source interval without counting the four dense rechecks twice.
 
 ## Context
 
