@@ -168,6 +168,10 @@
     "T-044": {
       "authority": "docs/video-cohort-v1.md",
       "sha256": "731cbe2a4091b4bcad38356fc2c2b90a2ab4a32183e130c650887cd22144457f"
+    },
+    "T-045": {
+      "authority": "docs/documentary-comparison.md",
+      "sha256": "d0e01d90f802e2e7b5648ba24ec834ba0d75bf1dbcef08adaaf84e4baba601ed"
     }
   }
 }

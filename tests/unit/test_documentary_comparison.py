@@ -56,3 +56,37 @@ def test_scoring_rejects_reserved_observations_and_best_checkpoint(study, tmp_pa
     scores["observations_sha256"] = study.checksum(observations)
     with pytest.raises(ValueError, match="unexpected scoring assets"):
         study.validate_scores(scores, {"development"}, checkpoint, observations)
+
+
+def test_published_comparison_matches_registration_and_ledger(study):
+    result = study.read_json(study.VERIFY / "report.json")
+    ledger = result["ledger"]
+    assert ledger["plan_sha256"] == study.checksum(study.VERIFY / "plan.md")
+    assert ledger["audit_sha256"] == study.checksum(study.VERIFY / "duplicate-audit.json")
+    assert ledger["selected"] == study.select(samples())
+    assert ledger["gate"]["passed"]
+    control, treatment = result["control"], result["treatment"]
+    assert control["weights_sha256"] == ledger["gate"]["final_weights_sha256"]
+    assert control["reviewed_rows_fingerprint"] == treatment["reviewed_rows_fingerprint"]
+    assert control["coverage"] == treatment["coverage"]
+    split = study.read_json(study.rf.FIELD_V1_SPLIT)["assets"]
+    development = {k for k, v in split.items() if v[1] == "val"}
+    assert {name.rsplit("-", 1)[0] for name in ledger["validation"]} == development
+    assert {name.rsplit("-", 1)[0] for name in ledger["train"]} == {
+        k for k, v in split.items() if v[1] == "train"
+    }
+    for arm in (control, treatment):
+        assert arm["train_images"] // 4 * arm["epochs"] == arm["optimizer_updates"] == 270
+        assert set(arm["per_clip"]) == set(arm["coverage"]["decoded_frames"]) == development
+        for index, point in enumerate(arm["quality"]["operating_points_iou50"]):
+            assert point["confidence"] == (0.30, 0.50, 0.10)[index]
+            for metric in (
+                "true_positives",
+                "false_positives",
+                "false_positives_on_negative_frames",
+            ):
+                assert point[metric] == sum(
+                    clip["operating_points_iou50"][index][metric]
+                    for clip in arm["per_clip"].values()
+                )
+    assert result["ap50_change"] == treatment["quality"]["ap50"] - control["quality"]["ap50"]
