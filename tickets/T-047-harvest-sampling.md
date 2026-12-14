@@ -1,6 +1,7 @@
 # T-047 — Segment video and build timestamped discovery sheets
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-14
 **Milestone:** M1
 **Priority:** high
 **Safe to build:** yes
