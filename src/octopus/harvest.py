@@ -114,17 +114,32 @@ class HarvestQueue:
             raise ValueError("registered media changed")
         return path
 
+    def completed(self, job: str, source: str, stage: str) -> dict:
+        """Read a verified parent's evidence without loading the entire queue."""
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            row = db.execute(
+                """SELECT evidence FROM jobs WHERE id=? AND source=?
+                   AND stage=? AND state='done'""",
+                (job, source, stage),
+            ).fetchone()
+        if row is None:
+            raise ValueError(f"missing completed {stage} job for this source")
+        return json.loads(row[0])
+
     def enqueue(self, source: str, stage: str, inputs: dict, *, max_attempts: int = 3) -> str:
         with self._transaction() as db:
             return _enqueue(db, source, stage, inputs, max_attempts)
 
-    def claim(self, stage: str, owner: str, seconds: int = 300) -> dict | None:
+    def claim(
+        self, stage: str, owner: str, seconds: int = 300, *, job_id: str | None = None
+    ) -> dict | None:
         if not owner.strip() or type(seconds) is not int or seconds <= 0:
             raise ValueError("worker and positive lease duration required")
         with self._transaction() as db:
             row = db.execute(
-                """SELECT * FROM jobs WHERE stage=? AND state='queued' ORDER BY rowid LIMIT 1""",
-                (stage,),
+                """SELECT * FROM jobs WHERE stage=? AND state='queued'
+                   AND (? IS NULL OR id=?) ORDER BY rowid LIMIT 1""",
+                (stage, job_id, job_id),
             ).fetchone()
             if row is None:
                 return None
