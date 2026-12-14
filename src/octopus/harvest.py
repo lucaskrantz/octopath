@@ -130,13 +130,16 @@ class HarvestQueue:
         with self._transaction() as db:
             return _enqueue(db, source, stage, inputs, max_attempts)
 
-    def claim(self, stage: str, owner: str, seconds: int = 300) -> dict | None:
+    def claim(
+        self, stage: str, owner: str, seconds: int = 300, *, job_id: str | None = None
+    ) -> dict | None:
         if not owner.strip() or type(seconds) is not int or seconds <= 0:
             raise ValueError("worker and positive lease duration required")
         with self._transaction() as db:
             row = db.execute(
-                """SELECT * FROM jobs WHERE stage=? AND state='queued' ORDER BY rowid LIMIT 1""",
-                (stage,),
+                """SELECT * FROM jobs WHERE stage=? AND state='queued'
+                   AND (? IS NULL OR id=?) ORDER BY rowid LIMIT 1""",
+                (stage, job_id, job_id),
             ).fetchone()
             if row is None:
                 return None

@@ -151,10 +151,12 @@ def _decisions(task: dict, review: Review) -> tuple[list[dict], list[tuple[str, 
     return decisions, children
 
 
-def review_one(queue: HarvestQueue, owner: str, command: list[str] | None = None) -> dict:
+def review_one(
+    queue: HarvestQueue, owner: str, command: list[str] | None = None, *, job_id: str | None = None
+) -> dict:
     if command == []:
         raise ValueError("--reviewer requires a command")
-    job = queue.claim("discover", owner, LEASE_SECONDS)
+    job = queue.claim("discover", owner, LEASE_SECONDS, job_id=job_id)
     if not job:
         return {"claimed": False}
     key = job["id"], job["lease"]

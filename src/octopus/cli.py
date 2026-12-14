@@ -109,6 +109,9 @@ def parser() -> argparse.ArgumentParser:
         "--owner", required=True, help="Reviewer identity for the evidence ledger"
     )
     discover.add_argument(
+        "--job", help="Claim only this queued discovery job, for example a dense recheck"
+    )
+    discover.add_argument(
         "--reviewer",
         nargs=argparse.REMAINDER,
         help="Local reviewer command and arguments, last. Otherwise read a JSON response from stdin.",
@@ -272,7 +275,7 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
         if args.operation == "ingest":
             return queue.ingest(args.source, args.url), 0
         if args.operation == "discover":
-            return review_one(queue, args.owner, args.reviewer), 0
+            return review_one(queue, args.owner, args.reviewer, job_id=args.job), 0
         if args.operation == "segment":
             return run_segment(queue, args.owner), 0
         if args.operation == "recheck":

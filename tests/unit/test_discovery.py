@@ -209,3 +209,12 @@ def test_cli_manual_review(synthetic_video, tmp_path, monkeypatch, capsys):
     assert code == 0 and data["job"] == job
     assert json.loads(capsys.readouterr().out)["job"] == job
     assert queue.status()["counts"] == dict(done=2, queued=0, failed=0, running=0)
+
+
+def test_targeted_review_does_not_consume_other_work(tmp_path, reel):
+    queue, _ = setup_queue(tmp_path / "jobs.db", reel)
+    _, first, second = queue.status()["jobs"]
+    result = discovery.review_one(queue, "target", reviewer("strict"), job_id=second["id"])
+    assert result["job"] == second["id"]
+    assert discovery.review_one(queue, "later", job_id=second["id"]) == {"claimed": False}
+    assert queue.claim("discover", "fifo")["id"] == first["id"]
