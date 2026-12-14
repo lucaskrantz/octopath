@@ -1,6 +1,7 @@
 # T-044 — Measure documentary training on field development footage
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-14
 **Milestone:** M2
 **Priority:** high
 **Safe to build:** yes
