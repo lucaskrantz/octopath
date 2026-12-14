@@ -11,6 +11,8 @@ from uuid import uuid4
 from octopus.io import checksum, fingerprint
 from octopus.video.decode import Decoder
 
+SEGMENT_DEFAULTS = {"version": 1, "hz": 2, "threshold": 0.15}
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
     sha256 TEXT PRIMARY KEY, path TEXT UNIQUE NOT NULL, url TEXT,
@@ -94,7 +96,12 @@ class HarvestQueue:
                    ON CONFLICT(sha256) DO UPDATE SET url=coalesce(sources.url, excluded.url)""",
                 (digest, str(path), url, json.dumps(metadata, allow_nan=False), self.clock()),
             )
-            job = _enqueue(db, digest, "segment", {}, 3)
+            # T-046 registered the original default segment jobs with empty inputs.
+            legacy = fingerprint([digest, "segment", {}])
+            if db.execute("SELECT 1 FROM jobs WHERE id=?", (legacy,)).fetchone():
+                job = legacy
+            else:
+                job = _enqueue(db, digest, "segment", SEGMENT_DEFAULTS, 3)
             return {"sha256": digest, "job": job, "metadata": metadata}
 
     def source_path(self, source: str) -> Path:
