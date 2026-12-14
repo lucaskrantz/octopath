@@ -160,6 +160,14 @@
     "T-042": {
       "authority": "docs/field-test-gates.md",
       "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-043": {
+      "authority": "docs/video-cohort-v1.md",
+      "sha256": "731cbe2a4091b4bcad38356fc2c2b90a2ab4a32183e130c650887cd22144457f"
+    },
+    "T-044": {
+      "authority": "docs/video-cohort-v1.md",
+      "sha256": "731cbe2a4091b4bcad38356fc2c2b90a2ab4a32183e130c650887cd22144457f"
     }
   }
 }
