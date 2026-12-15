@@ -4,9 +4,9 @@ from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, StringConstraints
 
 from octopus.annotation.extract import packet_for
 from octopus.annotation.review import Strict, validate
@@ -31,7 +31,7 @@ class Selection(Strict):
 
 class Review(Strict):
     reviewer: str = Field(min_length=1)
-    response: str = Field(min_length=1)
+    response: Annotated[str, StringConstraints(strip_whitespace=False, min_length=1)]
 
 
 class Pair(Strict):
