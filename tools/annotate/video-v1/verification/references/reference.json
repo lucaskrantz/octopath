@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "inputs_sha256": "0f16bf9c9c8f9f2a019ccca83bfb4dee4ff84c3e0541a5d6c559309d1bdf24ed",
+  "audit_sha256": "20e9aceb84cf0c00ec4202773ccb8afae59ba7b5852ee2cd4a2f3469c7fe5669",
+  "selection_sha256": "d4093ae60979825cf0252a8833d78991cd27a61b2ab7eb74ef0fc7989e1faa47",
+  "interiors": [
+    {
+      "source_frame": 425,
+      "source_pts": 425425,
+      "time_base": "1/24000",
+      "time_s": 17.726041666666667,
+      "clip_frame": 6,
+      "relative": "1001/4000",
+      "pixels_sha256": "24ab4155205e40b8cb4b4b182968f12187494165ad7e861cf762b0032ca3865b",
+      "clip_pts": 12012,
+      "clip_time_base": "1/48000",
+      "object": {
+        "track_id": 1,
+        "bbox_xyxy": [
+          600,
+          190,
+          1517,
+          1080
+        ],
+        "visibility": 0.9,
+        "occluded": false,
+        "truncated": true
+      },
+      "iou": 0.9978189749182116
+    },
+    {
+      "source_frame": 431,
+      "source_pts": 431431,
+      "time_base": "1/24000",
+      "time_s": 17.97629166666667,
+      "clip_frame": 12,
+      "relative": "1001/2000",
+      "pixels_sha256": "8b7df975e5e35d8481d0e40d3e773a7b25f553a46cabec65c20144c3dd304181",
+      "clip_pts": 24024,
+      "clip_time_base": "1/48000",
+      "object": {
+        "track_id": 1,
+        "bbox_xyxy": [
+          624,
+          174,
+          1509,
+          1048
+        ],
+        "visibility": 1.0,
+        "occluded": false,
+        "truncated": false
+      },
+      "iou": 0.9988713318284425
+    },
+    {
+      "source_frame": 436,
+      "source_pts": 436436,
+      "time_base": "1/24000",
+      "time_s": 18.184833333333334,
+      "clip_frame": 17,
+      "relative": "17017/24000",
+      "pixels_sha256": "7eb8336e53563cf5bfee63f7e49ea399cbf484f054848929baeb481509b1916f",
+      "clip_pts": 34034,
+      "clip_time_base": "1/48000",
+      "object": {
+        "track_id": 1,
+        "bbox_xyxy": [
+          637,
+          162,
+          1486,
+          835
+        ],
+        "visibility": 1.0,
+        "occluded": false,
+        "truncated": false
+      },
+      "iou": 1.0
+    }
+  ],
+  "reviewed": 5,
+  "span_frames": 24,
+  "exclusions": [
+    {
+      "first": 311,
+      "last": 311,
+      "reason": "uncertain",
+      "evidence": "T-049 frame 311, extent lost in shadow"
+    },
+    {
+      "first": 347,
+      "last": 382,
+      "reason": "fade",
+      "evidence": "T-048 dense review and T-049 black frame 361, conservative holdout around the transition"
+    },
+    {
+      "first": 443,
+      "last": 443,
+      "reason": "cut",
+      "evidence": "First frame after the T-047 scene 3 boundary at 18.47679 s"
+    },
+    {
+      "first": 467,
+      "last": 467,
+      "reason": "overlay",
+      "evidence": "T-049 frame 467, logo inside both boxes"
+    }
+  ]
+}

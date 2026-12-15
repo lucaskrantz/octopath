@@ -188,6 +188,10 @@
     "T-057": {
       "authority": "docs/keyframe-annotation.md",
       "sha256": "347d617ec7706eba9d4edf05ccb0581d33a9bb03e86c6b9c49281ec93d12cf51"
+    },
+    "T-058": {
+      "authority": "docs/keyframe-annotation.md",
+      "sha256": "347d617ec7706eba9d4edf05ccb0581d33a9bb03e86c6b9c49281ec93d12cf51"
     }
   }
 }
