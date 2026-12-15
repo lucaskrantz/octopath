@@ -11,6 +11,9 @@ from pathlib import Path
 import yaml
 from av.error import FFmpegError
 
+from octopus.annotation.extract import extract_one
+from octopus.annotation.review import preview
+from octopus.annotation.worker import annotate, reconcile
 from octopus.config import DetectorConfig, ForecastConfig, PipelineConfig, RenderConfig, load_config
 from octopus.datasets.acquire import acquire
 from octopus.datasets.convert import import_labels
@@ -116,7 +119,25 @@ def parser() -> argparse.ArgumentParser:
         nargs=argparse.REMAINDER,
         help="Local reviewer command and arguments, last. Otherwise read a JSON response from stdin.",
     )
-    for action in (ingest, status, segment, dense, discover):
+    extract = operations.add_parser("extract", help="Extract one discovery interval")
+    extract.add_argument("--stage", choices=("candidate", "native_review"), required=True)
+    extract.add_argument("--domain", required=True)
+    extract.add_argument("--overlay", type=int, nargs=4, action="append", default=[])
+    extract.add_argument("--owner", default=socket.gethostname())
+    annotate_cmd = operations.add_parser("annotate", help="Deliver one blind review")
+    annotate_cmd.add_argument("--slot", choices=("a", "b"), required=True)
+    annotate_cmd.add_argument("--owner", required=True)
+    delivery = annotate_cmd.add_mutually_exclusive_group(required=True)
+    delivery.add_argument("--response", type=Path)
+    delivery.add_argument("--reviewer", nargs=argparse.REMAINDER)
+    resolve = operations.add_parser("reconcile", help="Compare reviews and write agreed drafts")
+    resolve.add_argument("--output", type=Path, required=True)
+    for action in (extract, annotate_cmd, resolve):
+        action.add_argument("--job", required=True)
+    render = operations.add_parser("preview", help="Render draft boxes on a native keyframe")
+    _paths(render, "packet", "response", "output")
+    render.add_argument("--crop", type=int, nargs=4)
+    for action in (ingest, status, segment, dense, discover, extract, annotate_cmd, resolve):
         action.add_argument("--db", type=Path, default=Path("artifacts/harvest.sqlite3"))
     data = commands.add_parser("data", help="Acquire, annotate, validate and prepare datasets")
     data_commands = data.add_subparsers(dest="operation", required=True)
@@ -271,7 +292,18 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
         report = doctor()
         return report, 0 if report["h264_render_verified"] else 1
     if args.command == "harvest":
+        if args.operation == "preview":
+            preview(args.packet, args.response.read_text(), args.output, args.crop)
+            return {"output": str(args.output)}, 0
         queue = HarvestQueue(args.db)
+        if args.operation == "extract":
+            return extract_one(
+                queue, args.owner, args.stage, args.domain, args.overlay, args.job
+            ), 0
+        if args.operation == "annotate":
+            return annotate(queue, args.slot, args.owner, args.job, args.response, args.reviewer), 0
+        if args.operation == "reconcile":
+            return reconcile(queue, args.job, args.output), 0
         if args.operation == "ingest":
             return queue.ingest(args.source, args.url), 0
         if args.operation == "discover":

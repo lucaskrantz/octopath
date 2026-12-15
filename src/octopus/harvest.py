@@ -114,6 +114,15 @@ class HarvestQueue:
             raise ValueError("registered media changed")
         return path
 
+    def completed_origin(self, job: str) -> tuple[str, str]:
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            row = db.execute(
+                "SELECT source, stage FROM jobs WHERE id=? AND state='done'", (job,)
+            ).fetchone()
+        if row is None:
+            raise ValueError("expected completed job")
+        return row[0], row[1]
+
     def completed(self, job: str, source: str, stage: str) -> dict:
         """Read a verified parent's evidence without loading the entire queue."""
         with closing(sqlite3.connect(self.path, timeout=10)) as db:
