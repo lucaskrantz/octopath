@@ -1,6 +1,7 @@
 # T-049 — Extract native clips and annotate verified keyframes
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-15
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
