@@ -1,0 +1,37 @@
+{
+  "source": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+  "map_sha256": "9f59746ab62e10f4e9f655fce1a350b4d6eb4fe1f7308da885ae092321b13401",
+  "frames": [
+    419,
+    425,
+    431,
+    436,
+    442
+  ],
+  "exclusions": [
+    {
+      "first": 311,
+      "last": 311,
+      "reason": "uncertain",
+      "evidence": "T-049 frame 311, extent lost in shadow"
+    },
+    {
+      "first": 347,
+      "last": 382,
+      "reason": "fade",
+      "evidence": "T-048 dense review and T-049 black frame 361, conservative holdout around the transition"
+    },
+    {
+      "first": 443,
+      "last": 443,
+      "reason": "cut",
+      "evidence": "First frame after the T-047 scene 3 boundary at 18.47679 s"
+    },
+    {
+      "first": 467,
+      "last": 467,
+      "reason": "overlay",
+      "evidence": "T-049 frame 467, logo inside both boxes"
+    }
+  ]
+}
