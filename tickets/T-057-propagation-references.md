@@ -1,6 +1,7 @@
 # T-057 — Build reviewed reference windows for propagation
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-15
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
