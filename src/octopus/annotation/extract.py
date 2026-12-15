@@ -170,7 +170,7 @@ def extract_one(
         folder.mkdir(parents=True)
         clip = folder / "clip.nut"
         path = queue.source_path(source)
-        rows = excerpt(path, clip, span["start_s"], span["end_s"])
+        rows = excerpt(path, clip, tiles[0]["time_s"], span["end_s"])
         hashes = {r["source_frame"]: r["pixels_sha256"] for r in rows}
         if checksum(path) != source or any(
             hashes.get(t["frame"]) != t["pixels_sha256"] for t in tiles

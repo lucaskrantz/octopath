@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from octopus.annotation.review import Answer, validate
-from octopus.datasets.manifest import Annotation, Labels
+from octopus.datasets.manifest import Annotation, Labels, labels_path
 from octopus.datasets.review_evidence import AgentReviewEvidence, EvidenceFrame
 from octopus.harvest import HarvestQueue
 from octopus.io import checksum, fingerprint, read_json, write_json
@@ -87,7 +87,7 @@ def annotate(
             response=raw,
             verdict=answer.verdict,
         )
-        queue.complete(*key, evidence)
+        queue.complete(*key, evidence, independent_of=parent["reviews"][int(slot == "a")])
         return {"claimed": True, "job": job_id, "verdict": answer.verdict}
     except (Exception, KeyboardInterrupt) as error:
         with suppress(ValueError):
@@ -151,7 +151,7 @@ def write_draft(
         frames=[EvidenceFrame(frame_index=index, sha256=row["pixels_sha256"])],
     )
     write_json(output / "annotations/evidence" / f"{asset}.json", evidence.model_dump(mode="json"))
-    write_json(output / "annotations" / f"{asset}.json", data)
+    write_json(labels_path(output, asset), data)
 
 
 def reconcile(queue: HarvestQueue, job_id: str, output: Path) -> dict:
