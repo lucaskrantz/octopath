@@ -184,6 +184,10 @@
     "T-056": {
       "authority": "docs/discovery.md",
       "sha256": "c300eab2f362c8177fb7d9f3e456a15702420796449b76b3691792e5c53e58f0"
+    },
+    "T-057": {
+      "authority": "docs/keyframe-annotation.md",
+      "sha256": "347d617ec7706eba9d4edf05ccb0581d33a9bb03e86c6b9c49281ec93d12cf51"
     }
   }
 }

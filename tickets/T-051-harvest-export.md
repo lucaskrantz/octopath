@@ -8,7 +8,7 @@
 **Done when:** Independent review and adjudication gate every admitted annotation. Export diverse detection samples and contiguous tracking and forecast windows with timestamps, provenance, rights, recording-group splits and exact and perceptual duplicate audits against reserved data.
 **Verify:** Inject missing evidence, self-review, unresolved disagreements, repeated footage, overlays and split leaks. Require rejection, validate all three exports, then compare two builds byte for byte and record fingerprints.
 **Depends on:** T-050
-**Reviewed:** 2026-12-14 — new ticket for the documentary harvesting pipeline.
+**Reviewed:** 2026-12-15 — confirmed. Require independent verification beyond the [Codex drafts](../docs/keyframe-annotation.md) and preserve both raw decisions.
 
 ## Context
 

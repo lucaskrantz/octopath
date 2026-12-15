@@ -114,6 +114,15 @@ class HarvestQueue:
             raise ValueError("registered media changed")
         return path
 
+    def completed_origin(self, job: str) -> tuple[str, str]:
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            row = db.execute(
+                "SELECT source, stage FROM jobs WHERE id=? AND state='done'", (job,)
+            ).fetchone()
+        if row is None:
+            raise ValueError("expected completed job")
+        return row[0], row[1]
+
     def completed(self, job: str, source: str, stage: str) -> dict:
         """Read a verified parent's evidence without loading the entire queue."""
         with closing(sqlite3.connect(self.path, timeout=10)) as db:
@@ -181,12 +190,27 @@ class HarvestQueue:
             )
 
     def complete(
-        self, job: str, lease: str, evidence: dict, *, children: tuple[tuple[str, dict], ...] = ()
+        self,
+        job: str,
+        lease: str,
+        evidence: dict,
+        *,
+        children: tuple[tuple[str, dict], ...] = (),
+        independent_of: str | None = None,
     ) -> None:
         """Commit evidence and release downstream jobs together, or roll back both."""
         if not isinstance(evidence, dict) or not evidence:
             raise ValueError("completion requires evidence")
         with self._leased(job, lease) as (db, source):
+            if (
+                independent_of
+                and db.execute(
+                    """SELECT 1 FROM jobs WHERE id=? AND state='done'
+                   AND owner=(SELECT owner FROM jobs WHERE id=?)""",
+                    (independent_of, job),
+                ).fetchone()
+            ):
+                raise ValueError("review requires a different owner")
             db.execute(
                 """UPDATE jobs SET state='done', evidence=?, error=NULL,
                    lease=NULL, expires_at=NULL WHERE id=?""",
