@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "source": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+  "map_sha256": "9f59746ab62e10f4e9f655fce1a350b4d6eb4fe1f7308da885ae092321b13401",
+  "asset_sha256": "d070ff8a588d394c261333f93a44f7d1066c957b8fcf4e1de0ec2d8793bcbd49",
+  "asset_id": "clip-bfd618703251f0f7c2e91368f38f54ffe2d4315a3eee360de927c0960487507b",
+  "endpoints": [
+    {
+      "source_frame": 419,
+      "source_pts": 419419,
+      "time_base": "1/24000",
+      "time_s": 17.475791666666666,
+      "clip_frame": 0,
+      "relative": "0",
+      "pixels_sha256": "2e3f9e7198e8306679a4a5903d10fb543f54d69ae6fb3c64bcb06d0985c8cc3e",
+      "clip_pts": 0,
+      "clip_time_base": "1/48000",
+      "object": {
+        "track_id": 1,
+        "bbox_xyxy": [
+          546,
+          210,
+          1506,
+          1080
+        ],
+        "visibility": 0.78,
+        "occluded": false,
+        "truncated": true
+      },
+      "iou": 0.9978101053639846
+    },
+    {
+      "source_frame": 442,
+      "source_pts": 442442,
+      "time_base": "1/24000",
+      "time_s": 18.435083333333335,
+      "clip_frame": 23,
+      "relative": "23023/24000",
+      "pixels_sha256": "71f25ce707dccfd1f9a989695bcf908c6b82d168f63fba0aaa220dd941287311",
+      "clip_pts": 46046,
+      "clip_time_base": "1/48000",
+      "object": {
+        "track_id": 1,
+        "bbox_xyxy": [
+          776,
+          149,
+          1471,
+          705
+        ],
+        "visibility": 1.0,
+        "occluded": false,
+        "truncated": false
+      },
+      "iou": 0.9982014388489209
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-210-1258-1259-1258-papillosa-43.51",
+ "recording_group_id": "bruv-tasfracture-site-210",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "crawling",
+ "challenges": [
+  "occlusion",
+  "camouflage"
+ ],
+ "note": "Two spiny lobsters sit on the bait for the whole clip. At native resolution the brown mass they cover is coral and the yellow objects on the reef are sponges; no octopus is separable.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "spiny lobsters over coral and sponge; no octopus extent separable"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "spiny lobsters over coral and sponge; no octopus extent separable"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "reason": "spiny lobsters over coral and sponge; no octopus extent separable"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "spiny lobsters over coral and sponge; no octopus extent separable"
+  }
+ ]
+}

@@ -152,6 +152,46 @@
     "T-040": {
       "authority": "docs/runbook.md",
       "sha256": "a605607a6f693683847f6292184698fd84daafb8bfd92ea26fb3ceca98ef81a1"
+    },
+    "T-041": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-042": {
+      "authority": "docs/field-test-gates.md",
+      "sha256": "ab67b5615fb1f4f2b94347e63c721b77e42360d0806877b267f71263847d697a"
+    },
+    "T-043": {
+      "authority": "docs/video-cohort-v1.md",
+      "sha256": "731cbe2a4091b4bcad38356fc2c2b90a2ab4a32183e130c650887cd22144457f"
+    },
+    "T-044": {
+      "authority": "docs/video-cohort-v1.md",
+      "sha256": "731cbe2a4091b4bcad38356fc2c2b90a2ab4a32183e130c650887cd22144457f"
+    },
+    "T-045": {
+      "authority": "docs/documentary-comparison.md",
+      "sha256": "d0e01d90f802e2e7b5648ba24ec834ba0d75bf1dbcef08adaaf84e4baba601ed"
+    },
+    "T-054": {
+      "authority": "docs/harvest.md",
+      "sha256": "8ec28bfb5748513be4ead0469a5d57f4d909bdcf44725d4068e349aa7a2f7c30"
+    },
+    "T-055": {
+      "authority": "docs/harvest.md",
+      "sha256": "8ec28bfb5748513be4ead0469a5d57f4d909bdcf44725d4068e349aa7a2f7c30"
+    },
+    "T-056": {
+      "authority": "docs/discovery.md",
+      "sha256": "c300eab2f362c8177fb7d9f3e456a15702420796449b76b3691792e5c53e58f0"
+    },
+    "T-057": {
+      "authority": "docs/keyframe-annotation.md",
+      "sha256": "347d617ec7706eba9d4edf05ccb0581d33a9bb03e86c6b9c49281ec93d12cf51"
+    },
+    "T-058": {
+      "authority": "docs/keyframe-annotation.md",
+      "sha256": "347d617ec7706eba9d4edf05ccb0581d33a9bb03e86c6b9c49281ec93d12cf51"
     }
   }
 }

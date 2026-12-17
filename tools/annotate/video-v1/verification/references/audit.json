@@ -1,0 +1,78 @@
+{
+  "selection_sha256": "d4093ae60979825cf0252a8833d78991cd27a61b2ab7eb74ef0fc7989e1faa47",
+  "inspector": "codex-continuity",
+  "continuity": "one_visible_track",
+  "observations": "Inspected the full 24-frame contact sheet and five paired box previews. One octopus recedes over the same seabed. The arms lift clear of the lower edge. No disappearance, second identity, cut, fade or logo contact.",
+  "pairs": [
+    {
+      "frame": 419,
+      "request_sha256": "1f61906e1d3f5fcce35e33948c1c087d73abb6b9cad4facba058e28f7237401a",
+      "a": {
+        "reviewer": "codex-a",
+        "response": "{\n  \"reason\": \"A single rounded mantle leads a cluster of reddish arms. Pale suckers line the inside of the right arm. Multiple arms extend through the bottom edge, including a thin strand on the far left.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        546,\n        210,\n        1506,\n        1080\n      ],\n      \"visibility\": 0.78,\n      \"truncated\": true,\n      \"occluded\": false\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"2e3f9e7198e8306679a4a5903d10fb543f54d69ae6fb3c64bcb06d0985c8cc3e\"\n}\n"
+      },
+      "b": {
+        "reviewer": "codex-b",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"One rounded mantle with long maroon arms and exposed rows of suckers stands out against the pale sand. Several arms run past the bottom edge.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        547,\n        211,\n        1506,\n        1080\n      ],\n      \"visibility\": 0.8,\n      \"occluded\": false,\n      \"truncated\": true\n    }\n  ],\n  \"pixels_sha256\": \"2e3f9e7198e8306679a4a5903d10fb543f54d69ae6fb3c64bcb06d0985c8cc3e\"\n}\n"
+      },
+      "chosen": "a",
+      "inspection": "Mantle and trailing arms form one silhouette. Arms extend below the image."
+    },
+    {
+      "frame": 425,
+      "request_sha256": "da51c5ef12e8bb25d7f41b9faa495a967d5790cc53cd2df669c8a25508000657",
+      "a": {
+        "reviewer": "codex-a",
+        "response": "{\n  \"reason\": \"One bulbous mantle stands out against the blue water. Rows of suckers are clear on the pink arms fanning down over the sand. The outer arms and two central arms run beyond the bottom of the image.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        600,\n        190,\n        1517,\n        1080\n      ],\n      \"visibility\": 0.9,\n      \"truncated\": true,\n      \"occluded\": false\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"24ab4155205e40b8cb4b4b182968f12187494165ad7e861cf762b0032ca3865b\"\n}\n"
+      },
+      "b": {
+        "reviewer": "codex-b",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"A single red octopus has pale suckers on the trailing arms. One thin arm ends over the sand at left, while two larger arms beside it and the long right arm cross the bottom edge.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        600,\n        190,\n        1515,\n        1080\n      ],\n      \"visibility\": 0.92,\n      \"occluded\": false,\n      \"truncated\": true\n    }\n  ],\n  \"pixels_sha256\": \"24ab4155205e40b8cb4b4b182968f12187494165ad7e861cf762b0032ca3865b\"\n}\n"
+      },
+      "chosen": "a",
+      "inspection": "Left arm fans out. The long foreground arms still meet the bottom edge."
+    },
+    {
+      "frame": 431,
+      "request_sha256": "2581ea6fef88213f95ac0bf72f6439a020295e8a2ed8e278800ae4dffe100d23",
+      "a": {
+        "reviewer": "codex-a",
+        "response": "{\n  \"reason\": \"One rounded mantle leads into a fan of long tapering reddish arms with visible suckers. The longest arm curves down to the lower left and ends just inside the frame. The arms move together across the sand in context.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        624,\n        174,\n        1509,\n        1048\n      ],\n      \"visibility\": 1,\n      \"occluded\": false,\n      \"truncated\": false\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"8b7df975e5e35d8481d0e40d3e773a7b25f553a46cabec65c20144c3dd304181\"\n}\n"
+      },
+      "b": {
+        "reviewer": "codex-b",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"One rounded mantle leads a fan of tapering reddish arms with visible suckers above the sand. The long blurred arm at lower left ends inside the frame. The animal is clear of foreground obstacles.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        623,\n        174,\n        1509,\n        1048\n      ],\n      \"visibility\": 1,\n      \"occluded\": false,\n      \"truncated\": false\n    }\n  ],\n  \"pixels_sha256\": \"8b7df975e5e35d8481d0e40d3e773a7b25f553a46cabec65c20144c3dd304181\"\n}\n"
+      },
+      "chosen": "a",
+      "inspection": "Long left arm ends just above the lower edge. Sand is visible beneath it."
+    },
+    {
+      "frame": 436,
+      "request_sha256": "fe07e9e6249b7623741314b06a264770cc5a3d162df9fd94aa5f86228a4795ee",
+      "a": {
+        "reviewer": "codex-a",
+        "response": "{\n  \"reason\": \"One rounded mantle and multiple tapering arms with visible suckers move together above the seabed. The lowest point is the thin tip trailing to the lower left. The right arm curves down and ends well inside the image.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        637,\n        162,\n        1486,\n        835\n      ],\n      \"visibility\": 1,\n      \"truncated\": false,\n      \"occluded\": false\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"7eb8336e53563cf5bfee63f7e49ea399cbf484f054848929baeb481509b1916f\"\n}\n"
+      },
+      "b": {
+        "reviewer": "codex-b",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"The reddish mantle and splayed arms with visible suckers form one clear silhouette above the seabed. The thin diagonal arm reaches farthest down and left, still well inside the image.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        637,\n        162,\n        1486,\n        835\n      ],\n      \"visibility\": 1,\n      \"occluded\": false,\n      \"truncated\": false\n    }\n  ],\n  \"pixels_sha256\": \"7eb8336e53563cf5bfee63f7e49ea399cbf484f054848929baeb481509b1916f\"\n}\n"
+      },
+      "chosen": "a",
+      "inspection": "Two arms cross at lower left. All tips are inside the frame."
+    },
+    {
+      "frame": 442,
+      "request_sha256": "ef1efb956c6b43de10cf457a4115fc855debee2573afc1d28447b9704046e7a5",
+      "a": {
+        "reviewer": "codex-a",
+        "response": "{\n  \"reason\": \"The rounded mantle and trailing arms form one visible octopus above the sand. The outer right arm has a row of suckers and hooks inward. The long pale arm reaching down to the left defines the left and lower limits.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        776,\n        149,\n        1471,\n        705\n      ],\n      \"visibility\": 1,\n      \"truncated\": false,\n      \"occluded\": false\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"71f25ce707dccfd1f9a989695bcf908c6b82d168f63fba0aaa220dd941287311\"\n}\n"
+      },
+      "b": {
+        "reviewer": "codex-b",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"One octopus swims above the sand. The bulbous mantle, long pink left arm and inward curl of the right arm define clear outer bounds, all within the frame.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        776,\n        150,\n        1471,\n        705\n      ],\n      \"visibility\": 1,\n      \"occluded\": false,\n      \"truncated\": false\n    }\n  ],\n  \"pixels_sha256\": \"71f25ce707dccfd1f9a989695bcf908c6b82d168f63fba0aaa220dd941287311\"\n}\n"
+      },
+      "chosen": "a",
+      "inspection": "Retreating mantle and thin trailing arm are clear before the edit."
+    }
+  ]
+}

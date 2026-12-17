@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "asset_id": "bruv-tf-210-1258-1259-1258-lilliei-13.05",
+ "recording_group_id": "bruv-tasfracture-site-210",
+ "source_id": "bruv-tasfracture",
+ "reviewer": "Claude (agent session, vision) - agent:claude-t039-reviewer",
+ "reviewed_on": "2026-12-12",
+ "camera_mode": "static",
+ "motion": "unknown",
+ "challenges": [
+  "camouflage",
+  "small_specimen"
+ ],
+ "note": "The reef edge beside the bait armature with crinoids, yellow sponge and a few small orange fish. A full native-resolution quadrant scan of the frame finds no octopus.",
+ "judgments": [
+  {
+   "frame_index": 0,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 20,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 100,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 140,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 160,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 200,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 300,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 320,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  },
+  {
+   "frame_index": 440,
+   "outcome": "abstain",
+   "reason": "crinoids, sponge and small fish; a native quadrant scan finds no octopus"
+  }
+ ]
+}

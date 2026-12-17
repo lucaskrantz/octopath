@@ -1,0 +1,242 @@
+[
+  {
+    "job": "d78b2c313b1ebab5565c326c3b9cd7e326564b5080aea9a0b597823edc107a94",
+    "source": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+    "stage": "candidate",
+    "domain": "wild_underwater",
+    "scene": {
+      "start_s": 10.552208333333333,
+      "first_frame": 253,
+      "end_s": 18.476791666666667,
+      "last_frame": 442
+    },
+    "interval": {
+      "start_s": 11.469791666666667,
+      "end_s": 14.472791666666666,
+      "scene": 3,
+      "parent": "5ff0d0f0054d66073001e5977fcf9789c795871efb37bdc47544ce1d91c7cc37",
+      "first": 5,
+      "last": 10
+    },
+    "overlays": [
+      [
+        1720,
+        900,
+        1840,
+        1040
+      ]
+    ],
+    "keyframe": {
+      "source_frame": 311,
+      "source_pts": 311311,
+      "time_base": "1/24000",
+      "time_s": 12.971291666666668,
+      "clip_frame": 36,
+      "relative": "3003/2000",
+      "pixels_sha256": "9082ff7c2f9a40a35ae320c0d97b712a8b6ade7f0710146dfb36998876db584c",
+      "clip_pts": 72072,
+      "clip_time_base": "1/48000"
+    },
+    "frames": 72,
+    "asset_sha256": "13e136ec59a60bd2ae8192d3512c8463a621f95ae9d8624a27e6250df61d8656",
+    "map_sha256": "81259c566b318d6c3d3e766c9cc2ddc87a0ea94c8218ce63913d07b8fe665382",
+    "request_sha256": "c2c478b69f4515656b48db933ab66311f38ff1bff9fd9f4f968e779d5ba70bb4",
+    "reviews": [
+      {
+        "reviewer": "codex-a",
+        "request_sha256": "c2c478b69f4515656b48db933ab66311f38ff1bff9fd9f4f968e779d5ba70bb4",
+        "response": "{\n  \"pixels_sha256\": \"9082ff7c2f9a40a35ae320c0d97b712a8b6ade7f0710146dfb36998876db584c\",\n  \"verdict\": \"abstain\",\n  \"reason\": \"A coiled arm with a row of pale suckers moves at the right of the crevice. It merges into a dark, partly concealed area below and to the left. I cannot confidently trace how much of that area belongs to the octopus.\",\n  \"objects\": []\n}\n",
+        "verdict": "abstain"
+      },
+      {
+        "reviewer": "codex-b",
+        "request_sha256": "c2c478b69f4515656b48db933ab66311f38ff1bff9fd9f4f968e779d5ba70bb4",
+        "response": "{\n  \"verdict\": \"abstain\",\n  \"reason\": \"A tightly coiled arm with pale suckers unrolls in the crevice. Its base merges into deep shadow on the left, where I cannot distinguish the full visible extent of the animal from the reef.\",\n  \"objects\": [],\n  \"pixels_sha256\": \"9082ff7c2f9a40a35ae320c0d97b712a8b6ade7f0710146dfb36998876db584c\"\n}\n",
+        "verdict": "abstain"
+      }
+    ],
+    "status": "abstain",
+    "ious": []
+  },
+  {
+    "job": "bfd618703251f0f7c2e91368f38f54ffe2d4315a3eee360de927c0960487507b",
+    "source": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+    "stage": "candidate",
+    "domain": "wild_underwater",
+    "scene": {
+      "start_s": 10.552208333333333,
+      "first_frame": 253,
+      "end_s": 18.476791666666667,
+      "last_frame": 442
+    },
+    "interval": {
+      "start_s": 17.475791666666666,
+      "end_s": 18.476791666666667,
+      "scene": 3,
+      "parent": "5ff0d0f0054d66073001e5977fcf9789c795871efb37bdc47544ce1d91c7cc37",
+      "first": 17,
+      "last": 19
+    },
+    "overlays": [
+      [
+        1720,
+        900,
+        1840,
+        1040
+      ]
+    ],
+    "keyframe": {
+      "source_frame": 431,
+      "source_pts": 431431,
+      "time_base": "1/24000",
+      "time_s": 17.97629166666667,
+      "clip_frame": 12,
+      "relative": "1001/2000",
+      "pixels_sha256": "8b7df975e5e35d8481d0e40d3e773a7b25f553a46cabec65c20144c3dd304181",
+      "clip_pts": 24024,
+      "clip_time_base": "1/48000"
+    },
+    "frames": 24,
+    "asset_sha256": "d070ff8a588d394c261333f93a44f7d1066c957b8fcf4e1de0ec2d8793bcbd49",
+    "map_sha256": "9f59746ab62e10f4e9f655fce1a350b4d6eb4fe1f7308da885ae092321b13401",
+    "request_sha256": "2581ea6fef88213f95ac0bf72f6439a020295e8a2ed8e278800ae4dffe100d23",
+    "reviews": [
+      {
+        "reviewer": "codex-a",
+        "request_sha256": "2581ea6fef88213f95ac0bf72f6439a020295e8a2ed8e278800ae4dffe100d23",
+        "response": "{\n  \"reason\": \"One rounded mantle leads into a fan of long tapering reddish arms with visible suckers. The longest arm curves down to the lower left and ends just inside the frame. The arms move together across the sand in context.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        624,\n        174,\n        1509,\n        1048\n      ],\n      \"visibility\": 1,\n      \"occluded\": false,\n      \"truncated\": false\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"8b7df975e5e35d8481d0e40d3e773a7b25f553a46cabec65c20144c3dd304181\"\n}\n",
+        "verdict": "positive"
+      },
+      {
+        "reviewer": "codex-b",
+        "request_sha256": "2581ea6fef88213f95ac0bf72f6439a020295e8a2ed8e278800ae4dffe100d23",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"One rounded mantle leads a fan of tapering reddish arms with visible suckers above the sand. The long blurred arm at lower left ends inside the frame. The animal is clear of foreground obstacles.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        623,\n        174,\n        1509,\n        1048\n      ],\n      \"visibility\": 1,\n      \"occluded\": false,\n      \"truncated\": false\n    }\n  ],\n  \"pixels_sha256\": \"8b7df975e5e35d8481d0e40d3e773a7b25f553a46cabec65c20144c3dd304181\"\n}\n",
+        "verdict": "positive"
+      }
+    ],
+    "status": "positive",
+    "ious": [
+      0.9988713318284425
+    ]
+  },
+  {
+    "job": "f2db17cde31c647e10b0a586f61dcb450b6abb61edc6939350fc36f5a4e450e7",
+    "source": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+    "stage": "candidate",
+    "domain": "wild_underwater",
+    "scene": {
+      "start_s": 18.476791666666667,
+      "first_frame": 443,
+      "end_s": 23.064708333333332,
+      "last_frame": 552
+    },
+    "interval": {
+      "start_s": 18.476791666666667,
+      "end_s": 20.478791666666666,
+      "scene": 4,
+      "parent": "5ff0d0f0054d66073001e5977fcf9789c795871efb37bdc47544ce1d91c7cc37",
+      "first": 20,
+      "last": 23
+    },
+    "overlays": [
+      [
+        1720,
+        900,
+        1840,
+        1040
+      ]
+    ],
+    "keyframe": {
+      "source_frame": 467,
+      "source_pts": 467467,
+      "time_base": "1/24000",
+      "time_s": 19.47779166666667,
+      "clip_frame": 24,
+      "relative": "1001/1000",
+      "pixels_sha256": "3cff4233798cff677859aae93694aa770cf0e5fddba95e20f358bd7a4854a43f",
+      "clip_pts": 48048,
+      "clip_time_base": "1/48000"
+    },
+    "frames": 48,
+    "asset_sha256": "dfe3b68d0219f16a6343ca7709ae8eff7b1c644cd0c38eeac9154f5d31f8a503",
+    "map_sha256": "ef8ba6e8f3df52ef0775bec815f024b223fdfac23015d000d3ec8bd49eab3b6d",
+    "request_sha256": "a752d8879cc040daf9263203bed4defa14eca57b2667c5ef65a04a9d7d5e1ea6",
+    "reviews": [
+      {
+        "reviewer": "codex-a",
+        "request_sha256": "a752d8879cc040daf9263203bed4defa14eca57b2667c5ef65a04a9d7d5e1ea6",
+        "response": "{\n  \"reason\": \"One octopus fills the foreground. A horizontal pupil, raised skin papillae and the large opening next to the eye are clear. A projection crosses the top edge and tissue reaches both sides and the bottom. The yellow graphic covers a small patch at lower right.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        0,\n        0,\n        1920,\n        1080\n      ],\n      \"visibility\": 0.2,\n      \"occluded\": true,\n      \"truncated\": true\n    }\n  ],\n  \"verdict\": \"positive\",\n  \"pixels_sha256\": \"3cff4233798cff677859aae93694aa770cf0e5fddba95e20f358bd7a4854a43f\"\n}\n",
+        "verdict": "positive"
+      },
+      {
+        "reviewer": "codex-b",
+        "request_sha256": "a752d8879cc040daf9263203bed4defa14eca57b2667c5ef65a04a9d7d5e1ea6",
+        "response": "{\n  \"verdict\": \"positive\",\n  \"reason\": \"One horizontal slit pupil, raised papillae and a curved orange opening are visible in close-up. The upper projection and the lower and side contours meet the frame edges. A yellow logo overlays skin at bottom right.\",\n  \"objects\": [\n    {\n      \"track_id\": 1,\n      \"bbox_xyxy\": [\n        0,\n        0,\n        1920,\n        1080\n      ],\n      \"visibility\": 0.25,\n      \"occluded\": true,\n      \"truncated\": true\n    }\n  ],\n  \"pixels_sha256\": \"3cff4233798cff677859aae93694aa770cf0e5fddba95e20f358bd7a4854a43f\"\n}\n",
+        "verdict": "positive"
+      }
+    ],
+    "status": "excluded_overlay",
+    "ious": [
+      1.0
+    ]
+  },
+  {
+    "job": "45c133afa03f6a07e0a0c260cb54beafe24e4e369a02b03017b43402bb3d437a",
+    "source": "e2968ee7862ad380698a0847c347073ccc4f6d815291860f63b24079f70c10ae",
+    "stage": "native_review",
+    "domain": "wild_underwater",
+    "scene": {
+      "start_s": 14.472791666666666,
+      "first_frame": 347,
+      "end_s": 15.974291666666666,
+      "last_frame": 382
+    },
+    "interval": {
+      "start_s": 14.472791666666666,
+      "end_s": 15.640625,
+      "scene": 0,
+      "parent": "e80e0ce8bc3439574a060f4241fd23ff799f4b4c511b4d51a2f4fe3e5bbf9acb",
+      "first": 0,
+      "last": 5
+    },
+    "overlays": [
+      [
+        1720,
+        900,
+        1840,
+        1040
+      ]
+    ],
+    "keyframe": {
+      "source_frame": 361,
+      "source_pts": 361361,
+      "time_base": "1/24000",
+      "time_s": 15.056708333333333,
+      "clip_frame": 14,
+      "relative": "7007/12000",
+      "pixels_sha256": "1b4209cfe059cc78136caedb73414d6c7f21cf3233fbe5d7ac9ac551f59108e4",
+      "clip_pts": 28028,
+      "clip_time_base": "1/48000"
+    },
+    "frames": 28,
+    "asset_sha256": "ab7631c9e4eb203078d309d08a53e2fe46bdfc28a64f2149411c225c7af2b127",
+    "map_sha256": "90fd5733f8b8ffbaa32678d51bf107df38de121b1eaae619f532696dd8d810ff",
+    "request_sha256": "8f526ce57dd288faae52b23be2ba326fbc1760bcb9d7481bd285fdb150162b42",
+    "reviews": [
+      {
+        "reviewer": "codex-a",
+        "request_sha256": "8f526ce57dd288faae52b23be2ba326fbc1760bcb9d7481bd285fdb150162b42",
+        "response": "{\n  \"pixels_sha256\": \"1b4209cfe059cc78136caedb73414d6c7f21cf3233fbe5d7ac9ac551f59108e4\",\n  \"verdict\": \"abstain\",\n  \"reason\": \"The frame is black apart from the yellow logo. Context shows a transition between shots. No habitat is visible to establish absence.\",\n  \"objects\": []\n}\n",
+        "verdict": "abstain"
+      },
+      {
+        "reviewer": "codex-b",
+        "request_sha256": "8f526ce57dd288faae52b23be2ba326fbc1760bcb9d7481bd285fdb150162b42",
+        "response": "{\n  \"verdict\": \"abstain\",\n  \"reason\": \"The frame is black except for the yellow logo during a fade. No habitat is visible to establish absence.\",\n  \"objects\": [],\n  \"pixels_sha256\": \"1b4209cfe059cc78136caedb73414d6c7f21cf3233fbe5d7ac9ac551f59108e4\"\n}\n",
+        "verdict": "abstain"
+      }
+    ],
+    "status": "abstain",
+    "ious": []
+  }
+]

@@ -5,7 +5,7 @@ from pathlib import Path
 from av.error import FFmpegError
 
 from octopus.datasets.acquire import media_info
-from octopus.datasets.manifest import load_manifest, read_labels, reviewed
+from octopus.datasets.manifest import load_manifest, provenance_error, read_labels, reviewed
 from octopus.datasets.review_evidence import agent_frame_hashes
 from octopus.io import checksum, dataset_path, fingerprint, read_json, write_json
 from octopus.types import clip_box
@@ -42,19 +42,9 @@ def validate(root: Path, require_splits: bool = False) -> dict:
         groups[a.recording_group_id].add(a.split)
         duplicates[a.sha256].append(a.asset_id)
         source = source_by_id.get(a.source_id)
-        if (
-            source is None
-            or source.status != "verified"
-            or a.license_status != "verified"
-            or not source.license
-            or not source.creator
-            or not source.attribution
-            or not source.version
-            or not source.acquired_on
-            or not source.permitted_uses
-        ):
-            errors.append(f"{a.asset_id}: missing verified source provenance")
-        elif (
+        if error := provenance_error(source, a.license_status):
+            errors.append(f"{a.asset_id}: {error}")
+        elif source is not None and (
             a.split
             and {"train": "training", "val": "evaluation", "test": "evaluation", "demo": "demo"}[
                 a.split

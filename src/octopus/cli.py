@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import socket
+import sqlite3
 import sys
 from importlib.metadata import version
 from pathlib import Path
@@ -9,6 +11,9 @@ from pathlib import Path
 import yaml
 from av.error import FFmpegError
 
+from octopus.annotation.extract import extract_one
+from octopus.annotation.review import preview
+from octopus.annotation.worker import annotate, reconcile
 from octopus.config import DetectorConfig, ForecastConfig, PipelineConfig, RenderConfig, load_config
 from octopus.datasets.acquire import acquire
 from octopus.datasets.convert import import_labels
@@ -16,14 +21,17 @@ from octopus.datasets.split import prepare
 from octopus.datasets.validate import validate
 from octopus.detection.family import MODEL_FAMILIES, build_detector
 from octopus.detection.train import train_detector
+from octopus.discovery import review_one
 from octopus.doctor import doctor
 from octopus.evaluation.benchmark import benchmark
 from octopus.evaluation.run import evaluate
 from octopus.forecasting.baselines import Baseline
 from octopus.forecasting.calibration import calibrate, load_calibration, load_selection
 from octopus.forecasting.train import BASELINES, train_forecaster
+from octopus.harvest import HarvestQueue
 from octopus.io import checksum
 from octopus.pipeline import Pipeline, process_video
+from octopus.sampling import recheck, run_segment
 from octopus.visualization.renderer import render_file
 
 DEVICES = ("auto", "cpu", "cuda", "mps")
@@ -87,6 +95,50 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="octopus", description="Causal octopus video analysis")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="Probe environment, devices and H.264 playback")
+    harvest = commands.add_parser("harvest", help="Register footage and inspect the worker queue")
+    operations = harvest.add_subparsers(dest="operation", required=True)
+    ingest = operations.add_parser("ingest", help="Register a local video and queue segmentation")
+    _paths(ingest, "source")
+    ingest.add_argument("--url", help="Original source URL for provenance")
+    status = operations.add_parser("status", help="Show registered sources, jobs and evidence")
+    segment = operations.add_parser("segment", help="Process one queued video or recheck interval")
+    segment.add_argument("--owner", default=socket.gethostname())
+    dense = operations.add_parser("recheck", help="Queue a 5 Hz recheck in source-relative seconds")
+    dense.add_argument("--source", required=True, help="Registered source SHA-256")
+    dense.add_argument("--start", required=True, type=float)
+    dense.add_argument("--end", required=True, type=float)
+    discover = operations.add_parser("discover", help="Review one sheet with a visual reviewer")
+    discover.add_argument(
+        "--owner", required=True, help="Reviewer identity for the evidence ledger"
+    )
+    discover.add_argument(
+        "--job", help="Claim only this queued discovery job, for example a dense recheck"
+    )
+    discover.add_argument(
+        "--reviewer",
+        nargs=argparse.REMAINDER,
+        help="Local reviewer command and arguments, last. Otherwise read a JSON response from stdin.",
+    )
+    extract = operations.add_parser("extract", help="Extract one discovery interval")
+    extract.add_argument("--stage", choices=("candidate", "native_review"), required=True)
+    extract.add_argument("--domain", required=True)
+    extract.add_argument("--overlay", type=int, nargs=4, action="append", default=[])
+    extract.add_argument("--owner", default=socket.gethostname())
+    annotate_cmd = operations.add_parser("annotate", help="Deliver one blind review")
+    annotate_cmd.add_argument("--slot", choices=("a", "b"), required=True)
+    annotate_cmd.add_argument("--owner", required=True)
+    delivery = annotate_cmd.add_mutually_exclusive_group(required=True)
+    delivery.add_argument("--response", type=Path)
+    delivery.add_argument("--reviewer", nargs=argparse.REMAINDER)
+    resolve = operations.add_parser("reconcile", help="Compare reviews and write agreed drafts")
+    resolve.add_argument("--output", type=Path, required=True)
+    for action in (extract, annotate_cmd, resolve):
+        action.add_argument("--job", required=True)
+    render = operations.add_parser("preview", help="Render draft boxes on a native keyframe")
+    _paths(render, "packet", "response", "output")
+    render.add_argument("--crop", type=int, nargs=4)
+    for action in (ingest, status, segment, dense, discover, extract, annotate_cmd, resolve):
+        action.add_argument("--db", type=Path, default=Path("artifacts/harvest.sqlite3"))
     data = commands.add_parser("data", help="Acquire, annotate, validate and prepare datasets")
     data_commands = data.add_subparsers(dest="operation", required=True)
     _paths(
@@ -239,6 +291,28 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
     if args.command == "doctor":
         report = doctor()
         return report, 0 if report["h264_render_verified"] else 1
+    if args.command == "harvest":
+        if args.operation == "preview":
+            preview(args.packet, args.response.read_text(), args.output, args.crop)
+            return {"output": str(args.output)}, 0
+        queue = HarvestQueue(args.db)
+        if args.operation == "extract":
+            return extract_one(
+                queue, args.owner, args.stage, args.domain, args.overlay, args.job
+            ), 0
+        if args.operation == "annotate":
+            return annotate(queue, args.slot, args.owner, args.job, args.response, args.reviewer), 0
+        if args.operation == "reconcile":
+            return reconcile(queue, args.job, args.output), 0
+        if args.operation == "ingest":
+            return queue.ingest(args.source, args.url), 0
+        if args.operation == "discover":
+            return review_one(queue, args.owner, args.reviewer, job_id=args.job), 0
+        if args.operation == "segment":
+            return run_segment(queue, args.owner), 0
+        if args.operation == "recheck":
+            return {"job": recheck(queue, args.source, args.start, args.end)}, 0
+        return queue.status(), 0
     if args.command == "data":
         if args.operation == "acquire":
             return acquire(args.sources, args.output), 0
@@ -310,6 +384,7 @@ def main() -> int:
         return 130
     except (
         OSError,
+        sqlite3.Error,
         ValueError,
         RuntimeError,
         ImportError,
