@@ -192,6 +192,10 @@
     "T-058": {
       "authority": "docs/keyframe-annotation.md",
       "sha256": "347d617ec7706eba9d4edf05ccb0581d33a9bb03e86c6b9c49281ec93d12cf51"
+    },
+    "T-060": {
+      "authority": "docs/field-v2-cohort-run.md",
+      "sha256": "2482069b72b6e5a00ead1cd1be16eebddc619eeafd0cb5422c6bff0be9886285"
     }
   }
 }
