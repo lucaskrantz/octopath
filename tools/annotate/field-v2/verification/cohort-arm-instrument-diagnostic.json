@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "ticket": "T-036",
+  "recorded": "2026-12-12",
+  "host": {
+    "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "torch_threads": 4,
+    "gpu": "none"
+  },
+  "preregistration": {
+    "path": "tools/annotate/field-v2/verification/cohort-arm-preregistration.json",
+    "sha256": "bceb0ab85c82b6b325db6dc4ca1402a8149bbf2817be14a6635ad7f54fe05be7",
+    "commit": "c3e9254",
+    "status": "not superseded and never spent"
+  },
+  "decision": {
+    "reserved_field_v2_split_spent": false,
+    "field_v2_frames_decoded_or_inferred_by_either_arm": 0,
+    "development_side_read_taken": true,
+    "reason": "The pre-registered instrument check failed: the video-only control fitted on this host scores AP50 71.86% and 119 of 208 boxes at confidence 0.50 against the published 71.08% and 110, so the reserved split was not read. Scoring the test groups under a failed instrument would spend the single allowed read on a run that cannot be tied to the published control.",
+    "handed_to": "owner",
+    "owner_question": "Spend the reserved field-v2 split on a host whose control matches the recipe but not the published development instrument, or repeat the run on the freezing Apple M3 host where the committed datasets install byte for byte and the published control reproduces?"
+  },
+  "local_dataset_rebuilds": {
+    "field_v1": {
+      "committed_benchmark_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+      "local_benchmark_fingerprint": "f16b6bd1538f5d01bccb92046fb2101f75ef5a7c04d05792c1a04905158a9554",
+      "committed_split_fingerprint": "7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53",
+      "local_split_fingerprint": "9d37d574efb836698d093d88bed67cf1cbece1d3ea75de965c60cb86c3465bc1",
+      "committed_prepared_fingerprint": "8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b",
+      "local_prepared_fingerprint": "9a1d10c3f12fcc0c064e7f9542da8ad6b6a815badd60b7eca28649bd52bfc471",
+      "committed_duplicate_check": {
+        "method": "all decoded BGR frames",
+        "cross_split_matches": 0
+      },
+      "local_duplicate_check": {
+        "method": "all decoded BGR frames",
+        "cross_split_matches": 0
+      },
+      "clips_ranges_labels_splits_identical": true,
+      "divergent_fields": [
+        "benchmark_fingerprint",
+        "prepared_fingerprint",
+        "split_fingerprint"
+      ],
+      "divergence_cause": "the committed manifests hash decoded-pixel evidence: review-pack frame hashes, lossless FFV1 excerpt media hashes and their derived split/prepared/benchmark fingerprints. This host's PyAV FFmpeg YUV->BGR conversion differs from the freezing host's by a median of one grey level, so those pixel hashes differ while every clip, source frame range, label fingerprint, split assignment and count is identical.",
+      "local_rebuild_record": {
+        "host": "linux x86-64",
+        "committed_fingerprint": "0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20",
+        "local_fingerprint": "f16b6bd1538f5d01bccb92046fb2101f75ef5a7c04d05792c1a04905158a9554",
+        "differences": [
+          ".clips[0].media_sha256: 'b8099c1d7af060f67f2da412a29c270d933337bca989087d8a75c2a73a20e0b0' != '27666ce20dff3e821049278763a83fc6d5beabe75e77f226615858aff82c250e'",
+          ".clips[1].media_sha256: '9b5b177065c6e39c00bf0bbcca5f7a832d8f257f99d63ff0c9401a3ecdbbc881' != '360273f6e3dd11380da6052a7e2a2f69757d54fc02c0a7c07ede543c47a5f55d'",
+          ".clips[2].media_sha256: '05b0bfa64c08d57aa34aca9f96751b2d915cec9fb34bae845fc66da8244241c9' != '566939df9a7ee587fa74864e80d8af2b927e74d757349ba71f4ba3f663b844ce'",
+          ".clips[3].media_sha256: 'b47b5c100d3e6944c7ae0e049df11943c98d813157a9dc560a56de2301ec3fd9' != 'dff943b947cc9b3feb3bba2d42c0a525432f6170fa03bb0e781dc1765558c409'",
+          ".clips[4].media_sha256: 'c1bba1261d9247e5d19aa21ee838a92833831180215092c160c9e9385e3f135f' != '73d187307fe9fed8ad41a3a3d2976460b4e813dd6fd74d4d2e3d405d9bff8993'",
+          ".clips[5].media_sha256: 'eb62bbc42db8cd2cdd062db43d81a2ada4db8e1b22ebeac04f8354c4a1efa0f0' != 'f7c0a3604f39fe609e0de08e31f4f7710065bb6cae5763268735e06a75304467'",
+          ".fingerprint: 'f16b6bd1538f5d01bccb92046fb2101f75ef5a7c04d05792c1a04905158a9554' != '0ab35ceea32bbffbdd164e5f91bfec6606aa36d04e163962aa1660da1c4e3c20'",
+          ".prepared_fingerprint: '9a1d10c3f12fcc0c064e7f9542da8ad6b6a815badd60b7eca28649bd52bfc471' != '8db1fc6c450186fc1bc319787af1ee5e03dfdc7573966cc01e5a843afe58b42b'",
+          ".split_fingerprint: '9d37d574efb836698d093d88bed67cf1cbece1d3ea75de965c60cb86c3465bc1' != '7bffe11f07ba1671ccb91ca817ba905bed2a51fe6996632f8fcf895bb0381d53'"
+        ],
+        "difference_count": 9
+      }
+    },
+    "field_v2": {
+      "committed_benchmark_fingerprint": "5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372",
+      "local_benchmark_fingerprint": "98d5fdb59256180a7613a8fb61113f9a28822b589ff5a771f5e320f676c3a15f",
+      "committed_split_fingerprint": "2438d2ebe1c8a02e63187d4e79c2bb11955d26850eca051c89f094104764c9c2",
+      "local_split_fingerprint": "eff161ec2839866c82532f962285a155a311b0c317aecc2ff94e96967bbc510c",
+      "committed_prepared_fingerprint": "4f697064388d2b867db803b4b3bc98bba8083089a47083646984f6f8ff45d400",
+      "local_prepared_fingerprint": "f574b126bec52ac14b5970e39ba415520e70e9c2685b85d372a28fac4b6410cf",
+      "committed_duplicate_check": {
+        "method": "exact decoded pixel SHA-256 plus 64-bit DCT perceptual hash, every decoded benchmark frame",
+        "frames": 807,
+        "frame_count_by_split": {
+          "test": 44,
+          "train": 725,
+          "val": 38
+        },
+        "cross_split_exact_matches": 0,
+        "minimum_cross_split_perceptual_distance": [
+          16,
+          18,
+          22
+        ],
+        "perceptual_rejection_distance": 5,
+        "degenerate_perceptual_hashes": {},
+        "pairs": [
+          "train/val",
+          "train/test",
+          "val/test"
+        ]
+      },
+      "local_duplicate_check": {
+        "method": "exact decoded pixel SHA-256 plus 64-bit DCT perceptual hash, every decoded benchmark frame",
+        "frames": 807,
+        "frame_count_by_split": {
+          "test": 44,
+          "train": 725,
+          "val": 38
+        },
+        "cross_split_exact_matches": 0,
+        "minimum_cross_split_perceptual_distance": [
+          18,
+          16,
+          20
+        ],
+        "perceptual_rejection_distance": 5,
+        "degenerate_perceptual_hashes": {},
+        "pairs": [
+          "train/val",
+          "train/test",
+          "val/test"
+        ]
+      },
+      "clips_ranges_labels_splits_identical": true,
+      "divergent_fields": [
+        "benchmark_fingerprint",
+        "prepared_fingerprint",
+        "split_fingerprint"
+      ],
+      "divergence_cause": "the committed manifests hash decoded-pixel evidence: review-pack frame hashes, lossless FFV1 excerpt media hashes and their derived split/prepared/benchmark fingerprints. This host's PyAV FFmpeg YUV->BGR conversion differs from the freezing host's by a median of one grey level, so those pixel hashes differ while every clip, source frame range, label fingerprint, split assignment and count is identical.",
+      "local_rebuild_record": {
+        "host": "linux x86-64",
+        "committed_fingerprint": "5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372",
+        "local_fingerprint": "98d5fdb59256180a7613a8fb61113f9a28822b589ff5a771f5e320f676c3a15f",
+        "differences": [
+          ".clips[0].media_sha256: '2907e4640462a9123b6fe559d6649ed67abbbd45d2f0a6fed11a4a08f9780bbe' != 'b1520900cc1e05376155a233a5454f113db44888c308eaa738e099e131cebbda'",
+          ".clips[1].media_sha256: '63432430d3491d2f2f138b38de45d2bc1325404d50950ed8e9dc1bf41bb50b19' != '1dab572933a46cb8422000b88258b10778eae4ad2b675810bc65b720f6dab561'",
+          ".clips[2].media_sha256: '26c4734170489b1de6faa10d4edab2f923b2f4853524bfb7c30cc51b1713afa5' != '70142655e2596a09424be8cfdab6ddde083e93f6f5a2d25987247d5299d4ba77'",
+          ".clips[3].media_sha256: '21354d676e0252f3bf6bac42a8bdaf107568dd93d315788b176b6a6154ee27a5' != '171cff8c62cf5831548c5fd8bffe210216bdbf47ccb4844da7a30969e25cca69'",
+          ".clips[4].media_sha256: '1fd00312854977fa1bcab89ddf619b60b6c032578bd9e97107965409a2f9b435' != '51cd7ee34b9788fa52af071ee6912a9ed4b0a6416f9dc599426dcf3a7239fc77'",
+          ".duplicate_check.minimum_cross_split_perceptual_distance[0]: 18 != 16",
+          ".duplicate_check.minimum_cross_split_perceptual_distance[1]: 16 != 18",
+          ".duplicate_check.minimum_cross_split_perceptual_distance[2]: 20 != 22",
+          ".fingerprint: '98d5fdb59256180a7613a8fb61113f9a28822b589ff5a771f5e320f676c3a15f' != '5c286a00755b56af432f80757500a8063778ba7f5ff891ac5cdd572f9b17f372'",
+          ".prepared_fingerprint: 'f574b126bec52ac14b5970e39ba415520e70e9c2685b85d372a28fac4b6410cf' != '4f697064388d2b867db803b4b3bc98bba8083089a47083646984f6f8ff45d400'",
+          ".split_fingerprint: 'eff161ec2839866c82532f962285a155a311b0c317aecc2ff94e96967bbc510c' != '2438d2ebe1c8a02e63187d4e79c2bb11955d26850eca051c89f094104764c9c2'"
+        ],
+        "difference_count": 11
+      }
+    },
+    "cohort": {
+      "committed_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+      "local_fingerprint": "db5f8d39e1a8d8b2aa48f21d4110ac4c73940c4336c6f2f43318e4d001359e97",
+      "local_prepared_fingerprint": "f545384e76513bc0be3a37b7fdf4396226637abe243a9439cdd3addfd8e5cbe2",
+      "committed_prepared_fingerprint": "e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0",
+      "frames_counts_groups_identical": true,
+      "local_rebuild_record": {
+        "host": "linux x86-64",
+        "committed_fingerprint": "425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f",
+        "local_fingerprint": "db5f8d39e1a8d8b2aa48f21d4110ac4c73940c4336c6f2f43318e4d001359e97",
+        "differences": [
+          ".fingerprint: 'db5f8d39e1a8d8b2aa48f21d4110ac4c73940c4336c6f2f43318e4d001359e97' != '425896474b9f071a229e152be9e93744c62d365f089ce9f671fcfb7abf73150f'",
+          ".prepared_fingerprint: 'f545384e76513bc0be3a37b7fdf4396226637abe243a9439cdd3addfd8e5cbe2' != 'e159b439ed8f43878af979b88ee62a5f79bd5d8d6c1b3e3318afa35ee59e39e0'",
+          ".split_fingerprint: 'de4dbe69d92eac70070de0b491fb84f7bae0a44669a5f90e32e6f599bb38ecfa' != '3ed7ac73eeabbb194d689d06bb5e210b56a6b719c63aa220ae1498b02c9c0bdc'"
+        ],
+        "difference_count": 3
+      }
+    },
+    "reviewed_development_rows_match_t021": true,
+    "reviewed_rows_fingerprint": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec",
+    "t021_reviewed_rows_fingerprint": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec"
+  },
+  "control_fit": {
+    "arm": "video-only",
+    "schedule": {
+      "images": 37,
+      "minibatches": 9,
+      "epochs": 30,
+      "updates": 270
+    },
+    "completed_epochs": 30,
+    "best_epoch_by_own_validation": 20,
+    "scored_checkpoint": "training/weights/last.pt (final-epoch rule)",
+    "last_checkpoint_sha256": "f9f091bfb8ef461fa04fd8e5132c680bacffa4dad35b2c56e57c83d64e889dbe",
+    "best_checkpoint_sha256": "60a61a03b31618277d267b6c8c11daef9ca11bfd1c3ce4ec802499b924195257",
+    "last_weights_sha256": {
+      "model": "8be27a9a81649f67e12526251fe02f40e76a1d598ae195643e94422e89220677",
+      "train_model": "5c56a47cd2a7f97966d6aec4a5f4055804b6621612474241b0b8c264f4faafcd",
+      "ema": "8be27a9a81649f67e12526251fe02f40e76a1d598ae195643e94422e89220677"
+    },
+    "t021_last_weights_sha256": {
+      "model": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0",
+      "train_model": "f1808706389ff5d115f9db7171d5b6aadff7d8ce6ac2e69441404191dd2ecd4e",
+      "ema": "1d8b3431a645d4e59ada4d4db7cfc44edd7eaa683c32e704981a45aa09c4e7f0"
+    },
+    "elapsed_seconds": 1782.437,
+    "training_fingerprint": "72d995efa15516f7c2851cc829801323eca784b62f72fbbae89eceda99a2486f",
+    "t021_training_fingerprint": "121b19057f7bea14412bccbc1b9ac41a97f55d5367a35d5e5fbeda117796a2e6",
+    "validator_final_epoch_ap50": 0.6345709369105575,
+    "validator_final_epoch_ap50_95": 0.45056079506122826,
+    "published_validator_selected_epoch_ap50": 0.6487
+  },
+  "development": {
+    "measured": {
+      "ap50": 0.7185878412717752,
+      "ap50_95": 0.513691177542994,
+      "precision_at_0_50": 0.9596774193548387,
+      "recall_at_0_50": 0.5721153846153846,
+      "true_positives_at_0_50": 119,
+      "false_positives_at_0_50": 5,
+      "reference_boxes": 208,
+      "false_positives_on_negative_frames_at_0_50": 1,
+      "precision_at_0_10": 0.3802469135802469,
+      "recall_at_0_10": 0.7403846153846154,
+      "true_positives_at_0_10": 154,
+      "false_positives_on_negative_frames_at_0_10": 55,
+      "matched_small_boxes_at_0_50": 0,
+      "matched_camouflage_boxes_at_0_10": 1
+    },
+    "published": {
+      "ap50": 0.7107655906852971,
+      "ap50_95": 0.5092534475468926,
+      "precision_at_0_50": 0.9322033898305084,
+      "recall_at_0_50": 0.5288461538461539,
+      "true_positives_at_0_50": 110,
+      "false_positives_at_0_50": 8,
+      "reference_boxes": 208,
+      "false_positives_on_negative_frames_at_0_50": 1,
+      "precision_at_0_10": 0.41530054644808745,
+      "recall_at_0_10": 0.7307692307692307,
+      "true_positives_at_0_10": 152,
+      "false_positives_on_negative_frames_at_0_10": 37,
+      "matched_small_boxes_at_0_50": 0,
+      "matched_camouflage_boxes_at_0_10": 1
+    },
+    "per_clip_measured": {
+      "field-v1-reef-exit": {
+        "ap50": 0.9658774276323686,
+        "ap50_95": 0.7357622187726345,
+        "precision_at_0_50": 0.9910714285714286,
+        "recall_at_0_50": 0.8671875,
+        "true_positives_at_0_50": 111,
+        "false_positives_at_0_50": 1,
+        "reference_boxes": 128,
+        "false_positives_on_negative_frames_at_0_50": 0,
+        "precision_at_0_10": 0.8551724137931035,
+        "recall_at_0_10": 0.96875,
+        "true_positives_at_0_10": 124,
+        "false_positives_on_negative_frames_at_0_10": 0,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 0
+      },
+      "field-v1-observatory-kelp": {
+        "ap50": 0.23310503280032677,
+        "ap50_95": 0.11971068821786446,
+        "precision_at_0_50": 0.3333333333333333,
+        "recall_at_0_50": 0.06666666666666667,
+        "true_positives_at_0_50": 1,
+        "false_positives_at_0_50": 2,
+        "reference_boxes": 15,
+        "false_positives_on_negative_frames_at_0_50": 1,
+        "precision_at_0_10": 0.09090909090909091,
+        "recall_at_0_10": 0.7333333333333333,
+        "true_positives_at_0_10": 11,
+        "false_positives_on_negative_frames_at_0_10": 48,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 0
+      },
+      "field-v1-red-sea-camouflage": {
+        "ap50": 0.056745425822111874,
+        "ap50_95": 0.022091276714352404,
+        "precision_at_0_50": 0.0,
+        "recall_at_0_50": 0.0,
+        "true_positives_at_0_50": 0,
+        "false_positives_at_0_50": 2,
+        "reference_boxes": 38,
+        "false_positives_on_negative_frames_at_0_50": 0,
+        "precision_at_0_10": 0.037383177570093455,
+        "recall_at_0_10": 0.10526315789473684,
+        "true_positives_at_0_10": 4,
+        "false_positives_on_negative_frames_at_0_10": 0,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 1
+      },
+      "field-v1-mimic-reappearance": {
+        "ap50": 0.4679917753004879,
+        "ap50_95": 0.2498837564922945,
+        "precision_at_0_50": 1.0,
+        "recall_at_0_50": 0.25925925925925924,
+        "true_positives_at_0_50": 7,
+        "false_positives_at_0_50": 0,
+        "reference_boxes": 27,
+        "false_positives_on_negative_frames_at_0_50": 0,
+        "precision_at_0_10": 0.46875,
+        "recall_at_0_10": 0.5555555555555556,
+        "true_positives_at_0_10": 15,
+        "false_positives_on_negative_frames_at_0_10": 7,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 0
+      }
+    },
+    "per_clip_published": {
+      "field-v1-reef-exit": {
+        "ap50": 0.9541500123698968,
+        "ap50_95": 0.7375177138551663,
+        "precision_at_0_50": 0.9716981132075472,
+        "recall_at_0_50": 0.8046875,
+        "true_positives_at_0_50": 103,
+        "false_positives_at_0_50": 3,
+        "reference_boxes": 128,
+        "false_positives_on_negative_frames_at_0_50": 0,
+        "precision_at_0_10": 0.7560975609756098,
+        "recall_at_0_10": 0.96875,
+        "true_positives_at_0_10": 124,
+        "false_positives_on_negative_frames_at_0_10": 0,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 0
+      },
+      "field-v1-observatory-kelp": {
+        "ap50": 0.2659333249740962,
+        "ap50_95": 0.10444483728926598,
+        "precision_at_0_50": 0.2,
+        "recall_at_0_50": 0.06666666666666667,
+        "true_positives_at_0_50": 1,
+        "false_positives_at_0_50": 4,
+        "reference_boxes": 15,
+        "false_positives_on_negative_frames_at_0_50": 1,
+        "precision_at_0_10": 0.12658227848101267,
+        "recall_at_0_10": 0.6666666666666666,
+        "true_positives_at_0_10": 10,
+        "false_positives_on_negative_frames_at_0_10": 30,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 0
+      },
+      "field-v1-red-sea-camouflage": {
+        "ap50": 0.06970614568434548,
+        "ap50_95": 0.02496420321643758,
+        "precision_at_0_50": 0.0,
+        "recall_at_0_50": 0.0,
+        "true_positives_at_0_50": 0,
+        "false_positives_at_0_50": 1,
+        "reference_boxes": 38,
+        "false_positives_on_negative_frames_at_0_50": 0,
+        "precision_at_0_10": 0.0425531914893617,
+        "recall_at_0_10": 0.10526315789473684,
+        "true_positives_at_0_10": 4,
+        "false_positives_on_negative_frames_at_0_10": 0,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 1
+      },
+      "field-v1-mimic-reappearance": {
+        "ap50": 0.46873145305339237,
+        "ap50_95": 0.2594939857485483,
+        "precision_at_0_50": 1.0,
+        "recall_at_0_50": 0.2222222222222222,
+        "true_positives_at_0_50": 6,
+        "false_positives_at_0_50": 0,
+        "reference_boxes": 27,
+        "false_positives_on_negative_frames_at_0_50": 0,
+        "precision_at_0_10": 0.4827586206896552,
+        "recall_at_0_10": 0.5185185185185185,
+        "true_positives_at_0_10": 14,
+        "false_positives_on_negative_frames_at_0_10": 7,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 0
+      }
+    },
+    "instrument_flags": {
+      "identical_matched_counts": false,
+      "ap50_matches_published_precision": false,
+      "ap50_95_matches_published_precision": false,
+      "precision_matches_published_precision": false,
+      "recall_matches_published_precision": false,
+      "same_reviewed_rows": true,
+      "same_weights": false,
+      "same_training_fingerprint": false
+    }
+  },
+  "published_seed_spread_same_recipe": {
+    "source": "docs/field-hard-clip-seed-variance.md",
+    "video_only": {
+      "seed_42": {
+        "ap50": 0.7108,
+        "recall_true_positives": 110
+      },
+      "seed_7": {
+        "ap50": 0.7188,
+        "recall_true_positives": 118
+      },
+      "seed_2024": {
+        "ap50": 0.6908,
+        "recall_true_positives": 111
+      }
+    },
+    "reading": "the published control's own three-seed envelope spans AP50 69.08-71.88% and 110-118 confidence-0.50 matches; this host's control (71.86%, 119) sits at the top of that envelope, one match outside it"
+  },
+  "diagnosis": "The frozen recipe, schedule, seed, labels and development rows all reproduce here (the 252 reviewed development rows fingerprint identically to T-021). The fitted weights do not. This host cannot rebuild the committed decoded-pixel hashes because its PyAV FFmpeg YUV->BGR conversion differs from the Apple M3 host's by a median of one grey level, which changes the prepared JPEG inputs, and x86 CPU reduction order is not bit-identical to arm64 either. The resulting metric deviation is the size of a published process-seed change, so the recipe is not cross-host bit-reproducible and an exact instrument reproduction is unreachable from a locally rebuilt dataset.",
+  "completion_path": {
+    "where": "a host with the frozen field-v1, field-v2 and cohort-training-v1 datasets installed byte for byte (the Apple M3 that froze them)",
+    "commands": [
+      "measure_cohort.py --field-v1 <frozen> --field-v2 <frozen> --cohort <frozen> --output artifacts/cohort-arms prepare",
+      "measure_cohort.py ... run --fit video-only --checkpoint <rf-detr-nano.pth>",
+      "measure_cohort.py ... run --fit video-plus-cohort --checkpoint <rf-detr-nano.pth>",
+      "measure_cohort.py ... score --fit video-only --split val",
+      "measure_cohort.py ... score --fit video-plus-cohort --split val",
+      "measure_cohort.py ... score --fit video-only --split test",
+      "measure_cohort.py ... score --fit video-plus-cohort --split test",
+      "measure_cohort.py ... replay --fit video-only",
+      "measure_cohort.py ... replay --fit video-plus-cohort",
+      "measure_cohort.py ... report"
+    ],
+    "note": "the runner refuses to fit unless the pre-registration matches, and the score and replay commands refuse to run unless the pre-registration file is present. The control fit raises before writing run.json when the instrument fails, so the test-scoring commands are unreachable after a failed instrument check."
+  },
+  "development_side_read": {
+    "what": "both pre-registered arms scored on the field-v1 development split, the same 252 reviewed frames and 44 explicit negatives the instrument check uses. This is the only split the frozen recipe may still be compared on without spending field-v2; it was taken after the decision and the owner question were committed in 7c37504, and it does not change either",
+    "not_the_gate": true,
+    "field_v2_frames_involved": 0,
+    "arms": {
+      "video-only": {
+        "schedule": {
+          "images": 37,
+          "minibatches": 9,
+          "epochs": 30,
+          "updates": 270
+        },
+        "ap50": 0.7185878412717752,
+        "ap50_95": 0.513691177542994,
+        "precision_at_0_50": 0.9596774193548387,
+        "recall_at_0_50": 0.5721153846153846,
+        "true_positives_at_0_50": 119,
+        "false_positives_at_0_50": 5,
+        "reference_boxes": 208,
+        "false_positives_on_negative_frames_at_0_50": 1,
+        "precision_at_0_10": 0.3802469135802469,
+        "recall_at_0_10": 0.7403846153846154,
+        "true_positives_at_0_10": 154,
+        "false_positives_on_negative_frames_at_0_10": 55,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 1
+      },
+      "video-plus-cohort": {
+        "schedule": {
+          "images": 216,
+          "minibatches": 54,
+          "epochs": 5,
+          "updates": 270,
+          "derivation": "216 // 4 = 54 minibatches per epoch and 270 / 54 = 5 epochs, so the treatment arm spends exactly the control's 270 optimizer updates; the largest image count at most 213 cohort video frames + 37 control images that satisfies images // 4 | 270 is 216 (219 would also give 54 minibatches but spend three images per epoch that the loader drops)"
+        },
+        "completed_epochs": 5,
+        "best_epoch_by_own_validation": 3,
+        "elapsed_seconds": 1801.2304861489974,
+        "last_weights_sha256": {
+          "model": "76d90662e9b86af4fe4fa703b25fee1d583f24852a93ebf2b438cf6715398321",
+          "train_model": "22914fd5e30108661aceb09e95a2cd36498d215f5ea081ae331f2ac64bacbc5a",
+          "ema": "76d90662e9b86af4fe4fa703b25fee1d583f24852a93ebf2b438cf6715398321"
+        },
+        "ap50": 0.6534645158960587,
+        "ap50_95": 0.47665135398539793,
+        "precision_at_0_50": 0.978021978021978,
+        "recall_at_0_50": 0.42788461538461536,
+        "true_positives_at_0_50": 89,
+        "false_positives_at_0_50": 2,
+        "reference_boxes": 208,
+        "false_positives_on_negative_frames_at_0_50": 1,
+        "precision_at_0_10": 0.15904761904761905,
+        "recall_at_0_10": 0.8028846153846154,
+        "true_positives_at_0_10": 167,
+        "false_positives_on_negative_frames_at_0_10": 152,
+        "matched_small_boxes_at_0_50": 0,
+        "matched_camouflage_boxes_at_0_10": 9
+      }
+    },
+    "delta_treatment_minus_control": {
+      "ap50": -0.06512332537571652,
+      "ap50_95": -0.03703982355759605,
+      "true_positives_at_0_50": -30,
+      "precision_at_0_50": 0.018344558667139244,
+      "recall_at_0_10": 0.0625,
+      "precision_at_0_10": -0.22119929453262788
+    },
+    "per_clip": {
+      "measured": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9432010885215187,
+          "ap50_95": 0.733709896111128,
+          "precision_at_0_50": 1.0,
+          "recall_at_0_50": 0.671875,
+          "true_positives_at_0_50": 86,
+          "false_positives_at_0_50": 0,
+          "reference_boxes": 128,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.34540389972144847,
+          "recall_at_0_10": 0.96875,
+          "true_positives_at_0_10": 124,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.10470617336536939,
+          "ap50_95": 0.04053611245792142,
+          "precision_at_0_50": 0.0,
+          "recall_at_0_50": 0.0,
+          "true_positives_at_0_50": 0,
+          "false_positives_at_0_50": 1,
+          "reference_boxes": 15,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.03765690376569038,
+          "recall_at_0_10": 0.6,
+          "true_positives_at_0_10": 9,
+          "false_positives_on_negative_frames_at_0_10": 83,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.07106014420791318,
+          "ap50_95": 0.02359037754708098,
+          "precision_at_0_50": null,
+          "recall_at_0_50": 0.0,
+          "true_positives_at_0_50": 0,
+          "false_positives_at_0_50": 0,
+          "reference_boxes": 38,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.07633587786259542,
+          "recall_at_0_10": 0.5263157894736842,
+          "true_positives_at_0_10": 20,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 9
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.31397832014805843,
+          "ap50_95": 0.16960865034233427,
+          "precision_at_0_50": 0.75,
+          "recall_at_0_50": 0.1111111111111111,
+          "true_positives_at_0_50": 3,
+          "false_positives_at_0_50": 1,
+          "reference_boxes": 27,
+          "false_positives_on_negative_frames_at_0_50": 1,
+          "precision_at_0_10": 0.07368421052631578,
+          "recall_at_0_10": 0.5185185185185185,
+          "true_positives_at_0_10": 14,
+          "false_positives_on_negative_frames_at_0_10": 69,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        }
+      },
+      "control": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9658774276323686,
+          "ap50_95": 0.7357622187726345,
+          "precision_at_0_50": 0.9910714285714286,
+          "recall_at_0_50": 0.8671875,
+          "true_positives_at_0_50": 111,
+          "false_positives_at_0_50": 1,
+          "reference_boxes": 128,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.8551724137931035,
+          "recall_at_0_10": 0.96875,
+          "true_positives_at_0_10": 124,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.23310503280032677,
+          "ap50_95": 0.11971068821786446,
+          "precision_at_0_50": 0.3333333333333333,
+          "recall_at_0_50": 0.06666666666666667,
+          "true_positives_at_0_50": 1,
+          "false_positives_at_0_50": 2,
+          "reference_boxes": 15,
+          "false_positives_on_negative_frames_at_0_50": 1,
+          "precision_at_0_10": 0.09090909090909091,
+          "recall_at_0_10": 0.7333333333333333,
+          "true_positives_at_0_10": 11,
+          "false_positives_on_negative_frames_at_0_10": 48,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.056745425822111874,
+          "ap50_95": 0.022091276714352404,
+          "precision_at_0_50": 0.0,
+          "recall_at_0_50": 0.0,
+          "true_positives_at_0_50": 0,
+          "false_positives_at_0_50": 2,
+          "reference_boxes": 38,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.037383177570093455,
+          "recall_at_0_10": 0.10526315789473684,
+          "true_positives_at_0_10": 4,
+          "false_positives_on_negative_frames_at_0_10": 0,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 1
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.4679917753004879,
+          "ap50_95": 0.2498837564922945,
+          "precision_at_0_50": 1.0,
+          "recall_at_0_50": 0.25925925925925924,
+          "true_positives_at_0_50": 7,
+          "false_positives_at_0_50": 0,
+          "reference_boxes": 27,
+          "false_positives_on_negative_frames_at_0_50": 0,
+          "precision_at_0_10": 0.46875,
+          "recall_at_0_10": 0.5555555555555556,
+          "true_positives_at_0_10": 15,
+          "false_positives_on_negative_frames_at_0_10": 7,
+          "matched_small_boxes_at_0_50": 0,
+          "matched_camouflage_boxes_at_0_10": 0
+        }
+      }
+    },
+    "reading": "at the matched 270 updates the cohort arm is worse at confidence 0.50 on the field-v1 development groups (89 against 119 matches, AP50 65.35% against 71.86%) and better only at confidence 0.10 recall (167 against 154) at a large precision and empty-frame cost (883 false positives and 55 to 152 negative-frame false positives). It is a development read, not a field-v2 answer, and it is directionally consistent with the T-021 convergence finding: the larger per-epoch cohort converges more slowly under a fixed 270-update budget."
+  }
+}

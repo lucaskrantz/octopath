@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "ticket": "T-036",
+  "recorded": "2026-12-12",
+  "purpose": "Pre-register the arms, the matched optimizer-update schedule, the frame-selection rule, the operating point and the report shape for the single recorded spend of the reserved field-v2 test split, before any field-v2 frame is decoded by either arm. Committed before the first fit and before the first reserved-test inference pass.",
+  "single_spend": {
+    "split": "field-v2 test",
+    "groups": [
+      "commons-eggs-of-giant-pacific-octopus",
+      "commons-giant-pacific-octopus-in-washington",
+      "commons-octopus-vulgaris-poulpe-commun"
+    ],
+    "rule": "One recorded run scores both pre-registered arms on the three reserved field-v2 test groups. After this run the split is spent: no threshold, checkpoint, recipe, frame selection or camera policy may be selected, tuned, re-scored or re-read with the test numbers in hand.",
+    "test_frames_decoded_before_this_record": 0,
+    "test_numbers_seen_before_this_record": 0,
+    "manifest_spent_flag": "the frozen benchmark manifest keeps reserved_split_rule.spent: false; spending is recorded by this ticket, and the benchmark doc is not edited to imply reusability"
+  },
+  "recipe": {
+    "model": "RF-DETR Nano, one octopus class",
+    "initial_checkpoint": "https://repo.roboflow.com/rfdetr/nano_coco/checkpoint_best_regular.pth",
+    "initial_checkpoint_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d",
+    "input_size": 384,
+    "encoder": "DINOv2 frozen (freeze=backbone.encoder)",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "batch": 4,
+    "process_seed": 42,
+    "ema": 0.993,
+    "amp": false,
+    "multi_scale": false,
+    "early_stop": "none; patience equals the epoch budget so every arm runs its whole schedule",
+    "checkpoint_selection": "final-epoch (T-021): score training/weights/last.pt, the checkpoint saved at the end of the last scheduled epoch, for both arms",
+    "matched_optimizer_updates": 270,
+    "development_export": "both arms use the frozen field-v1 prepared development export (23 images) as images/val; nothing but the training images differs between the arms"
+  },
+  "schedule": {
+    "video-only": {
+      "training_images": 37,
+      "minibatches_per_epoch": 9,
+      "epochs": 30,
+      "optimizer_updates": 270,
+      "batch": 4,
+      "training_source": "the frozen field-v1 prepared training export (furvus-eyebrow-01, recording group furvus-tci-ethogram-pilot)"
+    },
+    "video-plus-cohort": {
+      "training_images": 216,
+      "minibatches_per_epoch": 54,
+      "epochs": 5,
+      "optimizer_updates": 270,
+      "batch": 4,
+      "training_source": "179 selected T-035 cohort video frames plus the control's 37 images",
+      "arithmetic": "images // 4 = 54 minibatches per epoch and 270 / 54 = 5 epochs. The largest image count at most the cohort's 213 admitted video frames plus the control's 37 is 216; 219 would also give 54 minibatches but spend three images per epoch that the loader drops. The 34 remaining admitted video frames and all 17 still observations are excluded by this divisibility requirement, not by any measured performance."
+    }
+  },
+  "frame_selection_rule": {
+    "rule": "Proportional largest-remainder allocation of 179 frames across the T-035 cohort's five admitted video recording groups by their frozen prepared frame counts, then an even index stride (rounded to the nearest integer) inside each group's frames ordered by (asset_id, frame_index). The rule reads only the committed cohort manifest, the update arithmetic and the group proportions.",
+    "allocation": {
+      "commons-atlantic-white-spotted-vember-2026": 15,
+      "commons-caribbean-dwarf-octopus-260622": 25,
+      "commons-noaa-flapjack-octopus-seafloor": 37,
+      "commons-noaa-very-deep-ghostli--moana-2016": 36,
+      "figshare-1558261": 66
+    },
+    "total": 179,
+    "excluded": "34 admitted video frames and 17 still observations (counted toward no floor)",
+    "not_informed_by": "no field-v2 frame, score, label, clip identity or metadata, and no field-v1 test score"
+  },
+  "operating_point": {
+    "confidence": 0.5,
+    "match_iou": 0.5,
+    "rule": "The primary operating point this run reports is confidence 0.50 with one-to-one IoU 0.50 matching: the pipeline's configured display threshold (render.visible_confidence 0.50) and the field-v1 final-test gates' configured point, chosen before any field-v2 frame was scored.",
+    "also_reported_confidence": 0.1,
+    "also_reported_rule": "confidence 0.10 with the same IoU 0.50 one-to-one matching, the pipeline's configured low-confidence threshold; both values are pre-registered and neither is tuned after scoring",
+    "ap_rule": "AP50 and AP50-95 are the project's score-ranked, 101-point interpolated AP over the IoU 0.50-0.95 grid, from up to 100 detections per frame above a 0.01 confidence floor",
+    "not_informed_by": "no field-v2 detection, label or score informed either confidence level or the matching IoU"
+  },
+  "reporting": {
+    "metric": "AP50 on the reserved field-v2 test groups, per clip and in aggregate, for both arms",
+    "per_clip_and_aggregate": [
+      "AP50",
+      "AP50-95",
+      "precision at 0.50",
+      "recall at 0.50",
+      "true positives and false positives at 0.50",
+      "precision at 0.10",
+      "recall at 0.10",
+      "true positives and false positives at 0.10"
+    ],
+    "strata": {
+      "small": "reference boxes covering at most 1% of the frame, matched at IoU 0.50",
+      "camouflage": "reference boxes on frames the frozen field-v2 review flags as camouflage, matched at IoU 0.50",
+      "empty_frames": "not reported on field-v2: the reserved split has zero explicit negatives, so an empty-frame false-positive rate is unmeasurable there"
+    },
+    "static_group": "the brooding-macro group's per-clip AP is a fixed-camera presence read on one wholly occluded and truncated 12-frame macro track and must not be read as static-camera, BRUV or deployment-view evidence (T-038)",
+    "tracking": "ByteTrack matched instances and matched forecast-ready histories per clip and in aggregate under the camera policy below",
+    "decision": "the comparison is the treatment-minus-control delta on the reserved test groups; a null or negative result is reported as the finding"
+  },
+  "tracking": {
+    "tracker": "bytetrack",
+    "camera_policy": "auto",
+    "camera_policy_rule": "the pipeline's clip-independent default mode, pre-registered here before the first reserved-test inference pass; no test detection or tracking score informed it",
+    "matched_instances": "ground-truth instances matched by an observed confirmed track at IoU 0.50"
+  },
+  "instrument_check": {
+    "requirement": "before any field-v2 number is read, the video-only control must reproduce the published field-v1 development instrument on the four field-v1 development recordings: AP50 71.08%, AP50-95 50.93%, precision 93.22%, recall 110/208 at confidence 0.50",
+    "pass_rule": "identical matched counts (110 true positives of 208 reference boxes) and AP50, AP50-95, precision and recall equal to the published values at their published precision (71.08, 50.93, 93.22, 52.88 percent)",
+    "cross_platform_note": "the published control was fitted on an Apple M3 and this run is on Linux x86-64. The frozen datasets are rebuilt locally with structure-identical manifests whose decoded-pixel hashes differ by about one grey level (PyAV FFmpeg YUV->BGR conversion), so byte-level weight and observation equality is recorded as evidence rather than required, and the published metric precision is the pass rule."
+  }
+}

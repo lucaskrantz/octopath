@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-58 tickets: 12 open, 0 doing, 0 owner, 0 blocked, 44 done, 1 obsolete, 1 superseded.
+60 tickets: 13 open, 0 doing, 0 owner, 0 blocked, 44 done, 1 obsolete, 2 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -22,7 +22,6 @@ _Empty._
 
 | Ticket | Priority | Milestone | Done when |
 | --- | --- | --- | --- |
-| [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | high | M6 | A matched-optimizer-update RF-DETR Nano run trained on the T-035 cohort reports whether AP50 on the field-v2 reserved test groups improves over the 37-frame single-clip recipe, at a single pre-registered operating point, with both arms fitted and scored under the same rule. |
 | [`T-026`](T-026-acquire-remaining-empty-interval-scenes.md) Acquire the remaining empty-interval negatives for the 20-scene pool | normal | M1 | At least twenty independent empty underwater scenes across at least three recording groups with verified training rights and no broadcast overlay are acquired, registered and reviewed under the T-020 abstention rules, and the cohort is frozen with its fingerprint and duplicate audit. |
 | [`T-043`](T-043-complete-video-census.md) Complete the documentary scene census | normal | M2 | Each of the four unsegmented probes has a complete scene ledger with cut boundaries, sampled evidence, classification and reason. Recheck the 711 broad no-octopus rejections for presenter, animation, aquarium and overlay scenes. Preserve the frozen training pool. |
 | [`T-045`](T-045-documentary-exposure.md) Test whether more updates recover documentary development performance | normal | M2 | Compare T-044's 120-image treatment at nine and 30 epochs with the original 30-epoch control. Quantify how much of the development AP50 and recall loss remains after both recipes have made 30 passes over the original images. Report the extra compute separately. |
@@ -31,6 +30,7 @@ _Empty._
 | [`T-055`](T-055-indexed-rechecks.md) Seek to late review intervals without decoding the entire prefix | normal | M1 | A 5 Hz recheck can start from an indexed preceding keyframe with sufficient neighboring frames to reproduce cut scores. Preserve global frame numbers, exact timestamps and pixel hashes. Fall back to the sequential path when exact alignment cannot be established. |
 | [`T-056`](T-056-fade-boundaries.md) Flag fades between shots before temporal propagation | normal | M1 | A versioned sampler flags fade-through-black transitions as continuity breaks. Preserve existing discovery evidence and prevent automatic track propagation across breaks until reviewed. |
 | [`T-058`](T-058-annotation-model-benchmark.md) Benchmark visual annotation models on the same blind keyframes | normal | M1 | Compare Codex and at least one other image-capable model on identical blind packets against independently adjudicated references. Publish per-model and paired-review quality, coverage, latency and cost, with a reproducible recommendation for primary review and escalation or an explicit inconclusive result. |
+| [`T-060`](T-060-cross-host-benchmark.md) Validate frozen dataset rebuilds across hosts | normal | M0 | Rebuild field-v1, field-v2 and cohort-training-v1 on Linux and Apple silicon with identical manifests or a validated separation of stable source and label metadata from host-specific pixel hashes. Preserve existing benchmark identities and reservations. |
 
 ## In progress
 
@@ -47,6 +47,7 @@ _None._
 | [`T-051`](T-051-harvest-export.md) Independently verify and export versioned datasets | T-050 | yes |
 | [`T-052`](T-052-documentary-pilot.md) Run the complete two-documentary harvest pilot | T-051, T-041 | yes |
 | [`T-053`](T-053-documentary-training.md) Evaluate the curated pool across training budgets | T-052, T-044, T-045 | yes |
+| [`T-059`](T-059-field-v2-confirmation.md) Reserve field-v2 for a stronger development model | T-034, T-038, T-053 | yes |
 
 ## Done
 
@@ -106,3 +107,4 @@ noise to delete.
 | --- | --- | --- |
 | [`T-023`](T-023-acquire-broader-empty-interval-pool.md) Acquire a broader empty-interval negative pool | obsolete | The 20-scene target cannot be met from reachable licensed sources. The audit admitted 6 independent scenes across 3 disjoint training-permitted groups after inspecting 27 candidate clips in 23 recording groups and sweeping 578 figshare habitat articles, and every remaining pool rejects on burned-in overlay, non-training permission or an identifiable animal in every frame. The achievable pool is frozen and registered, and the unmet target plus the licensing decision it needs are carried by T-026. |
 | [`T-001`](T-001-review-pilot-annotations.md) Review and import annotations for the three pilot clips | superseded | replaced by T-005 |
+| [`T-036`](T-036-measure-larger-cohort.md) Measure whether the larger training cohort lifts the final-test gates | superseded | replaced by T-059 |
