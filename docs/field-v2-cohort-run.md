@@ -149,15 +149,8 @@ matched-update rule charges it for the size. It is a development-only read and d
 to the reserved groups, but it does mean the owner's decision is not one where a null result is
 surprising: nothing measured here suggests the cohort lifts the configured operating point.
 
-## How to complete the measurement
+## Decision on 2026-12-17
 
-Run the same pre-registration on a host that installs the frozen field-v1, field-v2 and
-cohort-training-v1 datasets byte for byte — the Apple M3 host that froze them — where the
-committed installers pass and the control reproduces T-021. The runner is committed at
-[measure_cohort.py](../tools/annotate/field-v2/measure_cohort.py); the diagnostic record lists the
-command sequence (`prepare`, two `run`s, four `score`s, two `replay`s, `report`). One caveat for
-that run is already recorded: 15 of the 179 treatment frames come from
-`commons-atlantic-white-spotted-vember-2026`, one of field-v2's two development groups, so the
-**development** read is partly in-sample for the treatment arm. The benchmark doc permits
-development use and the reserved test groups are unaffected; no field-v2 development number was
-used for training, epoch choice, the operating point or this report.
+The owner retired this comparison. Field-v2 remains unspent. [T-059](../tickets/T-059-field-v2-confirmation.md)
+reserves confirmation for a stronger candidate after the development budget study.
+[T-060](../tickets/T-060-cross-host-benchmark.md) covers cross-host rebuild validation.
