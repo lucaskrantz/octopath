@@ -12,6 +12,15 @@
 **Owner action:** Either (a) run the committed runner on the freezing Apple M3 host, where the frozen field-v1, field-v2 and cohort-training-v1 datasets install byte for byte and the control reproduces T-021, and collect the field-v2 report there; or (b) authorise spending the single allowed read on this host, accepting that the absolute AP50 cannot be tied to the published control while the treatment-minus-control delta is still measured under one matched-update rule. Reply with (a) or (b); the pre-registration `c3e9254` stays valid for either.
 **Reviewed:** 2026-12-12 — confirm after T-038. The ticket still applies unchanged: the cohort comparison is still unmeasured and T-038 moved no field-v2 clip, range, label, split assignment or fingerprint, so the reserved test groups are still unspent. Only the reading of the static group changes: its per-group AP must be reported as a fixed-camera presence read on one wholly occluded and truncated macro track and must not be cited as static-camera, BRUV or deployment-view evidence ([static group caveat](../docs/field-v2-benchmark.md), [plan.json](../tools/annotate/field-v2/plan.json)). Previously reviewed 2026-12-11 — new ticket from T-027. No honest measurement of the cohort is possible on field-v1, whose reserved split has been spent, so this waits for the field-v2 benchmark.
 
+## Guard verification
+
+On 2026-12-17 the runner was changed to check both fit records and revalidate the
+field-v1 control before either arm can score or replay field-v2. Previously a treatment
+checkpoint alone could reach those commands. The [regression tests](../tests/unit/test_cohort_gate.py)
+exercise both arms and both commands, the published scores, and failures in AP50 or match count.
+`make check` passed 92 tests with one opt-in case deselected. No field-v2 frames were read.
+This fixes the bypass and leaves the measurement pending.
+
 ## Attempt record
 
 The comparison was pre-registered in commit `c3e9254` before any field-v2 frame was decoded:

@@ -1167,14 +1167,11 @@ def verify_replay(
     }
 
 
-def report(output: Path, v1_dataset: Path, v2_dataset: Path) -> dict:
-    prepared = read_json(output / "prepared.json")
-    body = preregistration(CONTROL)
-    v1_benchmark, v1_prepared, v1_rebuild = frozen_field_v1(v1_dataset)
-    v2_benchmark, v2_prepared, v2_rebuild = frozen_field_v2(v2_dataset)
-    fits, development_v1, development_v2, test, replay = {}, {}, {}, {}, {}
-    instrument = None
+def require_matched_fits(output: Path, v1_dataset: Path) -> dict:
+    """Check both fits and the development control before either arm can access field-v2."""
+    benchmark, prepared, _ = frozen_field_v1(v1_dataset)
     for name in ARMS:
+        body = preregistration(name)
         checkpoint, record = final_checkpoint(output, name)
         resolved = yaml.safe_load(
             (output / "fits" / name / "training/train_config.yaml").read_text()
@@ -1191,6 +1188,23 @@ def report(output: Path, v1_dataset: Path, v2_dataset: Path) -> dict:
             or record["preregistration_sha256"] != body["sha256"]
         ):
             raise ValueError(f"{name} did not run and save the pre-registered schedule")
+    checkpoint, record = final_checkpoint(output, CONTROL)
+    development = output / "fits" / CONTROL / "field-v1-development"
+    verify_scores(
+        v1_dataset, development, CONTROL, "val", checkpoint, benchmark, prepared, FIELD_V1 / "reviews"
+    )
+    return instrument_check(read_json(development / "scores.json"), record, prepared)
+
+
+def report(output: Path, v1_dataset: Path, v2_dataset: Path) -> dict:
+    prepared = read_json(output / "prepared.json")
+    body = preregistration(CONTROL)
+    v1_benchmark, v1_prepared, v1_rebuild = frozen_field_v1(v1_dataset)
+    instrument = require_matched_fits(output, v1_dataset)
+    v2_benchmark, v2_prepared, v2_rebuild = frozen_field_v2(v2_dataset)
+    fits, development_v1, development_v2, test, replay = {}, {}, {}, {}, {}
+    for name in ARMS:
+        checkpoint, record = final_checkpoint(output, name)
         fits[name] = {
             key: record[key]
             for key in (
@@ -1249,12 +1263,6 @@ def report(output: Path, v1_dataset: Path, v2_dataset: Path) -> dict:
             v2_benchmark,
             v2_prepared,
         )
-        if name == CONTROL:
-            instrument = instrument_check(
-                read_json(output / "fits" / name / "field-v1-development/scores.json"),
-                record,
-                v1_prepared,
-            )
 
     control_test, treatment_test = test[CONTROL], test[TREATMENT]
     deltas = {
@@ -1400,7 +1408,7 @@ def main() -> None:
     elif args.command == "run":
         run_fit(args.output, args.fit, args.checkpoint, args.field_v1)
     elif args.command == "score":
-        preregistration(args.fit)
+        require_matched_fits(args.output, args.field_v1)
         checkpoint, _ = final_checkpoint(args.output, args.fit)
         benchmark, prepared, _ = frozen_field_v2(args.field_v2)
         print(
@@ -1415,7 +1423,7 @@ def main() -> None:
             )
         )
     elif args.command == "replay":
-        preregistration(args.fit)
+        require_matched_fits(args.output, args.field_v1)
         checkpoint, _ = final_checkpoint(args.output, args.fit)
         benchmark, prepared, _ = frozen_field_v2(args.field_v2)
         print(
