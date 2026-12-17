@@ -32,13 +32,13 @@ def validate_scores(scores, assets, checkpoint, observations):
     )
 
 
-def arm(run, score_dir, record, assets, count, epochs):
+def arm(run, score_dir, record, assets, count, epochs, *, expected_updates=270):
     checkpoint = run / "training/weights/last.pt"
     scores = read_json(score_dir / "scores.json")
     validate_scores(scores, assets, checkpoint, score_dir / "observations.json")
     updates = rf.torch_load(checkpoint)["ema_updates"]
     require(
-        updates == (count // 4) * epochs == 270
+        updates == (count // 4) * epochs == expected_updates
         and record["completed_epochs"] == epochs
         and record["requested_training"]["batch_size"] == 4
         and record["last_checkpoint_sha256"] == scores["checkpoint_sha256"],
