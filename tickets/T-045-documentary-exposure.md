@@ -1,7 +1,8 @@
 # T-045 — Test whether more updates recover documentary development performance
 
-**Status:** doing — claimed in a ticket worktree.
-**Claimed:** 2026-12-17
+**Status:** done
+**Completed:** 2026-12-17
+**Evidence:** The [pre-registered](../tools/annotate/video-v1/verification/exposure-plan.md) [exposure diagnostic](../docs/documentary-exposure.md) verified the original 270-update fits and the new 900-update checkpoint with identical initialization, seed, validation images and scoring rows. AP50 fell from 51.24% to 30.99% against 71.86% for control. Recall recovered 6.73 points but remained 43.27 points behind control. The [report](../tools/annotate/video-v1/verification/exposure.json) rebuilt twice byte for byte. No reserved groups entered the run. `make check` passed 138 tests with one deselected. No new ticket is needed because T-053 already covers seed variation and both budgets on the curated pool.
 **Milestone:** M2
 **Priority:** normal
 **Safe to build:** yes
