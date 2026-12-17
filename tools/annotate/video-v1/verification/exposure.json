@@ -1,0 +1,263 @@
+{
+  "ticket": "T-045",
+  "plan_sha256": "9aca26be8e7291c1f287a9857f728b1da38a8d19328d7d1fee935355ebcb275b",
+  "original_report_sha256": "2831214c2427cf502cf285fca75e9c13955dde7be93f9a8a235c65ae28ab5e47",
+  "train_digest": "86cc3df3f9c40011f26f87243fe2975ff72d5cc740738a14c726c13188946121",
+  "val_digest": "852a08c919b9c8b21cf13b268055082ef61d69e0efb59e1b71836a3057bb631a",
+  "initial_checkpoint_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d",
+  "common_config_sha256": "93685a6dbb6c3823ca6ccf5dae1687c852d1839c38d9d13bb212ec4d4dfaec84",
+  "process_seed": 42,
+  "confidence": 0.3,
+  "match_iou": 0.5,
+  "isolation": {
+    "field_groups_used": [
+      "commons-an-octopus-is-visiting-00384-49520",
+      "commons-kora27-red-sea",
+      "commons-mimic-octopus-video",
+      "commons-octopus-vulgaris-5919",
+      "furvus-tci-ethogram-pilot"
+    ],
+    "supplement_sources": [
+      "mbari-garden",
+      "natgeo-inside-brain",
+      "natgeo-social",
+      "noaa-nursery"
+    ],
+    "excluded_test_groups": [
+      "commons-eggs-of-giant-pacific-octopus",
+      "commons-giant-pacific-octopus-in-washington",
+      "commons-noaa-wk215-deep-sea-octopuses",
+      "commons-octopus-vulgaris-poulpe-commun",
+      "figshare-34021392"
+    ],
+    "scored_assets": [
+      "field-v1-mimic-reappearance",
+      "field-v1-observatory-kelp",
+      "field-v1-red-sea-camouflage",
+      "field-v1-reef-exit"
+    ],
+    "duplicate_audit_sha256": "74f9c6cd07743d46319581d97fc72d7b9a84cd1f4e2a375d1319a3efae2f1ba8",
+    "minimum_distance_bits": 12
+  },
+  "arms": {
+    "control": {
+      "train_images": 37,
+      "epochs": 30,
+      "optimizer_updates": 270,
+      "weights_sha256": {
+        "model": "8be27a9a81649f67e12526251fe02f40e76a1d598ae195643e94422e89220677",
+        "train_model": "5c56a47cd2a7f97966d6aec4a5f4055804b6621612474241b0b8c264f4faafcd",
+        "ema": "8be27a9a81649f67e12526251fe02f40e76a1d598ae195643e94422e89220677"
+      },
+      "scores_sha256": "a7b970f2eee40ce39f1f28d785b3530b3707d8bb7052e3a828323c3d7db60f9c",
+      "checkpoint_sha256": "00dfa9cbb5b8e2c3e416dfd320022cde95389de5140b39ec51b81f7e3241997b",
+      "observations_sha256": "9261a0096f6d596c829c9b42153a2ea80547656440c9a066dfd2dad0ca937269",
+      "reviewed_rows_fingerprint": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec",
+      "benchmark_fingerprint": "f16b6bd1538f5d01bccb92046fb2101f75ef5a7c04d05792c1a04905158a9554",
+      "coverage": {
+        "decoded_frames": {
+          "field-v1-reef-exit": 150,
+          "field-v1-observatory-kelp": 27,
+          "field-v1-red-sea-camouflage": 38,
+          "field-v1-mimic-reappearance": 42
+        },
+        "reviewed_frames": 252,
+        "reference_boxes": 208,
+        "explicit_negative_frames": 44
+      },
+      "elapsed_seconds": 1659.604936669988,
+      "pooled": {
+        "ap50": 0.7185878412717752,
+        "precision": 0.8397435897435898,
+        "recall": 0.6298076923076923,
+        "matches": 131,
+        "boxes": 208,
+        "empty_false_positives": 7
+      },
+      "per_clip": {
+        "field-v1-reef-exit": {
+          "ap50": 0.9658774276323686,
+          "precision": 0.9833333333333333,
+          "recall": 0.921875,
+          "matches": 118,
+          "boxes": 128,
+          "empty_false_positives": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.23310503280032677,
+          "precision": 0.3125,
+          "recall": 0.3333333333333333,
+          "matches": 5,
+          "boxes": 15,
+          "empty_false_positives": 4
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.056745425822111874,
+          "precision": 0.0,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 38,
+          "empty_false_positives": 0
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.4679917753004879,
+          "precision": 0.7272727272727273,
+          "recall": 0.2962962962962963,
+          "matches": 8,
+          "boxes": 27,
+          "empty_false_positives": 3
+        }
+      }
+    },
+    "supplement_9": {
+      "train_images": 120,
+      "epochs": 9,
+      "optimizer_updates": 270,
+      "weights_sha256": {
+        "model": "51e24c13593c17bb9a52d2bad1f6a583e8be56c8d5a8211a4447e9cdcc03646c",
+        "train_model": "9c7461c8dbe5f29bfc885fff92dda898e1582fb4c64934a7055da0606cc75979",
+        "ema": "51e24c13593c17bb9a52d2bad1f6a583e8be56c8d5a8211a4447e9cdcc03646c"
+      },
+      "scores_sha256": "2a2826814c518f661dbc1534968880463b60e24460db8d145e02a5672bc85b05",
+      "checkpoint_sha256": "815081541554175c8ba17f2b4c87eee267ca3403bee2ae927d42f0df56098970",
+      "observations_sha256": "c04e27bc9a17b0ed1463f474c6eac90d04815749676a849437977ff7bf680d3e",
+      "reviewed_rows_fingerprint": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec",
+      "benchmark_fingerprint": "f16b6bd1538f5d01bccb92046fb2101f75ef5a7c04d05792c1a04905158a9554",
+      "coverage": {
+        "decoded_frames": {
+          "field-v1-reef-exit": 150,
+          "field-v1-observatory-kelp": 27,
+          "field-v1-red-sea-camouflage": 38,
+          "field-v1-mimic-reappearance": 42
+        },
+        "reviewed_frames": 252,
+        "reference_boxes": 208,
+        "explicit_negative_frames": 44
+      },
+      "elapsed_seconds": 1441.6227015609911,
+      "pooled": {
+        "ap50": 0.512417322223489,
+        "precision": 0.9,
+        "recall": 0.12980769230769232,
+        "matches": 27,
+        "boxes": 208,
+        "empty_false_positives": 0
+      },
+      "per_clip": {
+        "field-v1-reef-exit": {
+          "ap50": 0.7624467039084837,
+          "precision": 0.9,
+          "recall": 0.2109375,
+          "matches": 27,
+          "boxes": 128,
+          "empty_false_positives": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.08882427582630266,
+          "precision": null,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 15,
+          "empty_false_positives": 0
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.04456676142954827,
+          "precision": null,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 38,
+          "empty_false_positives": 0
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.28552979876926143,
+          "precision": null,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 27,
+          "empty_false_positives": 0
+        }
+      }
+    },
+    "supplement_30": {
+      "train_images": 120,
+      "epochs": 30,
+      "optimizer_updates": 900,
+      "weights_sha256": {
+        "model": "286a7afe9c6fea77cb753072b61aecc97c06f8930948c8388ca4fd32d260aab2",
+        "train_model": "748bc8b78386ae9456943945506f8d1d31ac6d33066252b69779e6aebab53744",
+        "ema": "286a7afe9c6fea77cb753072b61aecc97c06f8930948c8388ca4fd32d260aab2"
+      },
+      "scores_sha256": "1eb4fca563c46f20beee72935184162fa0d6806e19786dd91da61a4b85c87772",
+      "checkpoint_sha256": "1fbb3724f1885483978c8077581dd88e4176f70f45bd55714fad36273015da24",
+      "observations_sha256": "a91fcf3cb49bbd967c8751f10effd0fa0ff13d9d9132d18716654d6e27336553",
+      "reviewed_rows_fingerprint": "dc31f86b1161bd27f5270f7170677925170dbf9ae71a6b96dca9706488506fec",
+      "benchmark_fingerprint": "f16b6bd1538f5d01bccb92046fb2101f75ef5a7c04d05792c1a04905158a9554",
+      "coverage": {
+        "decoded_frames": {
+          "field-v1-reef-exit": 150,
+          "field-v1-observatory-kelp": 27,
+          "field-v1-red-sea-camouflage": 38,
+          "field-v1-mimic-reappearance": 42
+        },
+        "reviewed_frames": 252,
+        "reference_boxes": 208,
+        "explicit_negative_frames": 44
+      },
+      "elapsed_seconds": 4667.6517895929865,
+      "pooled": {
+        "ap50": 0.30992363396059486,
+        "precision": 0.4880952380952381,
+        "recall": 0.1971153846153846,
+        "matches": 41,
+        "boxes": 208,
+        "empty_false_positives": 7
+      },
+      "per_clip": {
+        "field-v1-reef-exit": {
+          "ap50": 0.4761953353876402,
+          "precision": 0.5540540540540541,
+          "recall": 0.3203125,
+          "matches": 41,
+          "boxes": 128,
+          "empty_false_positives": 0
+        },
+        "field-v1-observatory-kelp": {
+          "ap50": 0.1351666440320189,
+          "precision": 0.0,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 15,
+          "empty_false_positives": 3
+        },
+        "field-v1-red-sea-camouflage": {
+          "ap50": 0.05901734344596299,
+          "precision": 0.0,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 38,
+          "empty_false_positives": 0
+        },
+        "field-v1-mimic-reappearance": {
+          "ap50": 0.09877628277231695,
+          "precision": 0.0,
+          "recall": 0.0,
+          "matches": 0,
+          "boxes": 27,
+          "empty_false_positives": 4
+        }
+      }
+    }
+  },
+  "pooled_changes": {
+    "ap50": {
+      "original_loss_pp": 20.61705190482862,
+      "recovered_pp": -20.249368826289416,
+      "remaining_loss_pp": 40.86642073111803
+    },
+    "recall": {
+      "original_loss_pp": 50.0,
+      "recovered_pp": 6.730769230769229,
+      "remaining_loss_pp": 43.269230769230774
+    }
+  }
+}
