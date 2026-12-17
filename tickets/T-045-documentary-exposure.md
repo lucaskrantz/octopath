@@ -1,6 +1,7 @@
 # T-045 — Test whether more updates recover documentary development performance
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-17
 **Milestone:** M2
 **Priority:** normal
 **Safe to build:** yes
