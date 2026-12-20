@@ -1,6 +1,7 @@
 # T-050 — Propagate annotations and flag tracking failures
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-20
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
