@@ -1,0 +1,538 @@
+{
+  "backend": "sparse-lk-box-v1",
+  "resets": 28,
+  "stops": {
+    "occlusion": 1,
+    "lost": 2,
+    "cut": 13
+  },
+  "rows": [
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 2,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        538,
+        226,
+        775,
+        425
+      ],
+      "iou": 0.94526684441043
+    },
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 235,
+      "group": "boundary",
+      "review": "visible",
+      "box": [
+        38,
+        498,
+        517,
+        698
+      ],
+      "iou": 0.0
+    },
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 237,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        635,
+        291,
+        889,
+        477
+      ],
+      "iou": 0.9419980912246675
+    },
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 470,
+      "group": "boundary",
+      "review": "visible",
+      "box": [
+        0,
+        192,
+        264,
+        398
+      ],
+      "iou": 0.0
+    },
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 472,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        626,
+        297,
+        947,
+        525
+      ],
+      "iou": 0.9258882077406317
+    },
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 705,
+      "group": "boundary",
+      "review": "visible",
+      "box": [
+        173,
+        11,
+        1013,
+        575
+      ],
+      "iou": 0.12316038702188871
+    },
+    {
+      "asset": "furvus-bipedal-04",
+      "frame": 707,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        539,
+        394,
+        873,
+        614
+      ],
+      "iou": 0.8496013126535122
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 2,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        430,
+        393,
+        1120,
+        728
+      ],
+      "iou": 0.9481850614417577
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 181,
+      "group": "boundary",
+      "review": "visible",
+      "box": [
+        442,
+        580,
+        1254,
+        971
+      ],
+      "iou": 0.7806031333072959
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 183,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        510,
+        619,
+        1239,
+        966
+      ],
+      "iou": 0.9467964510727951
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 362,
+      "group": "boundary",
+      "review": "visible",
+      "box": [
+        182,
+        486,
+        1229,
+        984
+      ],
+      "iou": 0.8150371572785572
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 364,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        287,
+        461,
+        1217,
+        982
+      ],
+      "iou": 0.9438844204427655
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 543,
+      "group": "boundary",
+      "review": "visible",
+      "box": [
+        550,
+        480,
+        1302,
+        892
+      ],
+      "iou": 0.6292084971731305
+    },
+    {
+      "asset": "furvus-eyebrow-01",
+      "frame": 545,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        381,
+        478,
+        1288,
+        1004
+      ],
+      "iou": 0.9840240274139016
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 2,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        162,
+        231,
+        1048,
+        966
+      ],
+      "iou": 0.903592044115674
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 286,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 288,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        371,
+        467,
+        1445,
+        966
+      ],
+      "iou": 0.9147683413443567
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 572,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 574,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        569,
+        564,
+        1187,
+        863
+      ],
+      "iou": 0.8818523521199404
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 858,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "furvus-trumpetfish-06",
+      "frame": 860,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        671,
+        466,
+        1139,
+        999
+      ],
+      "iou": 0.9404383726472958
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 2,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 611,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 613,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        787,
+        513,
+        1124,
+        833
+      ],
+      "iou": 0.8523295695379478
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 1222,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 1224,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 1833,
+      "group": "boundary",
+      "review": "no_visible_octopus",
+      "box": null,
+      "iou": null
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1592",
+      "frame": 1835,
+      "group": "interior",
+      "review": "no_visible_octopus",
+      "box": null,
+      "iou": null
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 2,
+      "group": "interior",
+      "review": "uncertain",
+      "box": null,
+      "iou": null
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 971,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 973,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 1942,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 1944,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        839,
+        364,
+        1077,
+        596
+      ],
+      "iou": 0.9023395772413868
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 2913,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1708",
+      "frame": 2915,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 2,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        732,
+        390,
+        1528,
+        1063
+      ],
+      "iou": 0.9858037587641028
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 337,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 339,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 674,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 676,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 1011,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1712",
+      "frame": 1013,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        860,
+        420,
+        1421,
+        672
+      ],
+      "iou": 0.9350077885395468
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 2,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 577,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 579,
+      "group": "interior",
+      "review": "visible",
+      "box": [
+        585,
+        363,
+        1035,
+        657
+      ],
+      "iou": 0.9193505628725587
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 1154,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 1156,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 1731,
+      "group": "boundary",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    },
+    {
+      "asset": "krake-octopus-vulgaris-im-roten-en-dscf1713",
+      "frame": 1733,
+      "group": "interior",
+      "review": "visible",
+      "box": null,
+      "iou": 0.0
+    }
+  ],
+  "interior": {
+    "frames": 28,
+    "covered": 17,
+    "positives": 26,
+    "mean_iou": 0.6046587224455104,
+    "passing": 17,
+    "corrections": 9,
+    "false_boxes": 0,
+    "uncertain": 1
+  },
+  "boundary": {
+    "frames": 21,
+    "covered": 6,
+    "positives": 20,
+    "mean_iou": 0.11740045873904362,
+    "passing": 3,
+    "corrections": 17,
+    "false_boxes": 0,
+    "uncertain": 0
+  }
+}
