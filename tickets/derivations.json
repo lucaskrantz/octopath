@@ -175,15 +175,15 @@
     },
     "T-054": {
       "authority": "docs/harvest.md",
-      "sha256": "8ec28bfb5748513be4ead0469a5d57f4d909bdcf44725d4068e349aa7a2f7c30"
+      "sha256": "36ecdc9b109ef46d0e5078c242cd8a5ae7cf59d5af5d513c43681b5b3bccf3a9"
     },
     "T-055": {
       "authority": "docs/harvest.md",
-      "sha256": "8ec28bfb5748513be4ead0469a5d57f4d909bdcf44725d4068e349aa7a2f7c30"
+      "sha256": "36ecdc9b109ef46d0e5078c242cd8a5ae7cf59d5af5d513c43681b5b3bccf3a9"
     },
     "T-056": {
       "authority": "docs/discovery.md",
-      "sha256": "c300eab2f362c8177fb7d9f3e456a15702420796449b76b3691792e5c53e58f0"
+      "sha256": "1e8c609c2f65a2a9c450ba1c669413594be835b57d974f743daad9564aa4f4e7"
     },
     "T-057": {
       "authority": "docs/keyframe-annotation.md",
@@ -199,7 +199,7 @@
     },
     "T-061": {
       "authority": "docs/propagation.md",
-      "sha256": "7045179ebf4b89021d15a59565b0574c3cecab39eead671c76b967941f158ddb"
+      "sha256": "d9bcc98067b5c763208b910f04871744d6eb566c9d5748c7511ad073ce38bdb3"
     }
   }
 }

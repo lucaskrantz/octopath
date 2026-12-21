@@ -11,10 +11,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from octopus.harvest import SEGMENT_DEFAULTS, HarvestQueue
+from octopus.harvest import SEGMENT_DEFAULTS, SEGMENT_V1, HarvestQueue
 from octopus.io import checksum, fingerprint, write_json
 from octopus.types import VideoFrame
 from octopus.video.decode import Decoder
+from octopus.video.fades import FadeDetector, thumbnail
 
 COLS, ROWS = 4, 6
 WIDTH, HEIGHT, LABEL = 384, 216, 26
@@ -32,36 +33,40 @@ def recheck(queue: HarvestQueue, source: str, start: float, end: float) -> str:
 
 def _timeline(
     decoder: Decoder,
-) -> Generator[tuple[VideoFrame, Fraction, Fraction, float | None], None, None]:
+    detect_fades: bool,
+) -> Generator[tuple[VideoFrame, Fraction, Fraction, float | None, bool], None, None]:
     """Score each transition against the quieter of its two neighbors."""
     with closing(decoder.__iter__()) as frames:
         current = next(frames)
         origin = current.pts * current.time_base
         start = Fraction(0)
-        thumb = cv2.resize(current.image, (96, 54))
+        thumb = thumbnail(current.image)
+        fades = FadeDetector() if detect_fades else None
+        if fades:
+            fades.update(thumb)
         gap = None
         pending = None
         before = 0.0
         for following in frames:
             end = following.pts * following.time_base - origin
-            other = cv2.resize(following.image, (96, 54))
+            other = thumbnail(following.image)
             difference = float(cv2.absdiff(thumb, other).mean()) / 255
             # A one-frame shot creates two adjacent spikes. Compare each to the
             # quieter side to preserve both, but discount sustained camera motion.
             if pending is not None:
-                frame, begin, delta = pending
-                yield frame, begin, start, delta - min(before, difference)
+                frame, begin, delta, fade = pending
+                yield frame, begin, start, delta - min(before, difference), fade
                 before = delta
-            pending = current, start, difference
+            pending = current, start, difference, fades.update(other) if fades else False
             gap = end - start
             current, start, thumb = following, end, other
         if pending is not None:
-            frame, begin, delta = pending
-            yield frame, begin, start, delta
+            frame, begin, delta, fade = pending
+            yield frame, begin, start, delta, fade
         duration = current.duration or gap
         if not duration:
             raise ValueError("no duration for single-frame video")
-        yield current, start, start + duration, None
+        yield current, start, start + duration, None, False
 
 
 def _save(path: Path, image: np.ndarray) -> dict:
@@ -116,7 +121,7 @@ def sample(
     """Sample the displayed frame at each tick. Keep every shot's two edges as well."""
     hz = settings["hz"]
     threshold = settings["threshold"]
-    if hz not in (2, 5) or not 0 < threshold <= 1 or settings["version"] != 1:
+    if hz not in (2, 5) or not 0 < threshold <= 1 or settings["version"] not in (1, 2):
         raise ValueError("unsupported sampling settings")
     lo = Fraction(str(settings.get("start_s", 0)))
     hi = Fraction(str(settings["end_s"])) if "end_s" in settings else None
@@ -128,8 +133,8 @@ def sample(
     first = True
     tick = 0
     last_end = None
-    with closing(_timeline(Decoder(path))) as spans:
-        for frame, start, end, difference in spans:
+    with closing(_timeline(Decoder(path), settings["version"] == 2)) as spans:
+        for frame, start, end, difference, fade in spans:
             heartbeat()
             # Intervals copied from JSON can round a rational PTS either way.
             if float(end) == float(lo):
@@ -144,7 +149,7 @@ def sample(
                 scenes.append({"start_s": float(begin), "first_frame": frame.index})
             # Grid is anchored to the requested interval. A long VFR hold needs only one tile.
             until = math.ceil((stop - lo) * hz)
-            last = difference is None or difference >= threshold or stop == hi
+            last = fade or difference is None or difference >= threshold or stop == hi
             if first or last or tick < until:
                 entry = {
                     "scene": len(scenes) - 1,
@@ -163,6 +168,8 @@ def sample(
             tick = until
             if last:
                 scenes[-1].update(end_s=float(stop), last_frame=frame.index)
+                if fade and stop == end:
+                    scenes[-1]["break_after"] = "fade"
             first = last
             last_end = stop
             if stop == hi:
@@ -200,7 +207,7 @@ def run_segment(queue: HarvestQueue, owner: str) -> dict:
 
     try:
         path = queue.source_path(job["source"])
-        settings = {**SEGMENT_DEFAULTS, **job["inputs"]}
+        settings = {**SEGMENT_V1, **job["inputs"]}
         manifest = sample(path, job["source"], settings, directory, heartbeat)
         if checksum(path) != job["source"]:
             raise ValueError("media changed during segmentation")
