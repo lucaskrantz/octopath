@@ -66,8 +66,10 @@ Version 2 is the default for new jobs. It retains the v1 cut rule and adds
 a [fade check](../src/octopus/video/fades.py) on every native frame, including
 the prefix before a dense interval. On a 0–255 scale it looks for at least
 two drops in mean channel level of 0.5 or more without a comparable rise,
-reaching black (mean ≤1). On leaving black, compare the emerging thumbnail
-with the last one at level ≥8. Divide each by its own mean and cap values
+reaching black (mean ≤1). Keep the last thumbnail at level ≥8 before
+black. Wait until the incoming view also reaches level 8 before comparing
+the two, since the first faint frame can hide a change of view. Divide each
+by its own mean and cap values
 at 4 to limit bright graphics. A mean absolute difference above 0.4 ends
 the old scene with `"break_after": "fade"` and starts another at that frame.
 An unchanged view can survive an exposure dip. Noise or movement can mimic

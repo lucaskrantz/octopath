@@ -7,7 +7,7 @@ from pathlib import Path
 
 import av
 
-from octopus.harvest import SEGMENT_DEFAULTS, HarvestQueue
+from octopus.harvest import SEGMENT_V1, HarvestQueue
 from octopus.io import checksum, fingerprint, read_json, write_json
 
 PACK = Path(__file__).resolve().parent
@@ -34,7 +34,7 @@ def verify(queue, jobs, source, prior_scenes):
         for j in jobs
         if j["stage"] == "segment"
         and j["source"] == digest
-        and j["inputs"] in ({}, SEGMENT_DEFAULTS)
+        and j["inputs"] in ({}, SEGMENT_V1)
     ]
     check(parent["state"] == "done", "segmentation incomplete")
     evidence = parent["evidence"]
@@ -43,8 +43,8 @@ def verify(queue, jobs, source, prior_scenes):
     data = read_json(index)
     check(
         data["source"] == digest
-        and data["settings"] == SEGMENT_DEFAULTS
-        and data["input_sha256"] == fingerprint([digest, SEGMENT_DEFAULTS]),
+        and data["settings"] == SEGMENT_V1
+        and data["input_sha256"] == fingerprint([digest, SEGMENT_V1]),
         "wrong input",
     )
     check(data["start_s"] == 0 and data["end_s"] == times[-1], "source extent")

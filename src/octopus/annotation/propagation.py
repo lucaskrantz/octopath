@@ -134,7 +134,7 @@ def propagate(folder: Path, inputs: Path, selection: Selection) -> dict:
             or sha256(frame.image.tobytes()).hexdigest() != row["pixels_sha256"]
         ):
             raise ValueError("frame mismatch")
-        if fade and index > begin:
+        if index > begin and (fade or (fades.pending and index == finish)):
             return stop(index, "fade")
         h, w = frame.image.shape[:2]
         current = gray(frame.image)
@@ -171,6 +171,7 @@ def propagate(folder: Path, inputs: Path, selection: Selection) -> dict:
                 if result["endpoint_iou"] < 0.5:
                     return stop(index, "identity_conflict")
                 return result
-            result["proposals"].append(dict(**row, track_id=first.track_id, bbox_xyxy=box))
+            if not fades.pending:
+                result["proposals"].append(dict(**row, track_id=first.track_id, bbox_xyxy=box))
         previous = current
     raise ValueError("incomplete clip")

@@ -2,7 +2,7 @@
 
 **Status:** done
 **Completed:** 2026-12-21
-**Evidence:** The [5 Hz recheck](../docs/discovery.md#fade-recheck) split Social Life at frame 372 and preserved all four earlier cuts in frames 0–490. Both T-047 index hashes matched before and after. Neither sampler split any of four synthetic controls. [Draft tracking](../tests/unit/test_propagation.py) stopped between sampled labels even with uninterrupted simulated flow. The manual exclusion remains. `make check` passed (157 tests, one deselected).
+**Evidence:** The [5 Hz recheck](../docs/discovery.md#fade-recheck) split Social Life at frame 374 and preserved all four earlier cuts in frames 0–490. Both T-047 index hashes matched before and after. Neither sampler split any of four synthetic controls. [Draft tracking](../tests/unit/test_propagation.py) stopped between sampled labels even with uninterrupted simulated flow. The manual exclusion remains. Regression tests cover slow recovery, windows ending in darkness and T-047 replay of legacy and explicit v1 jobs alongside v2. `make check` passed (161 tests, one deselected).
 **Claimed:** 2026-12-21
 **Milestone:** M1
 **Priority:** normal

@@ -7,8 +7,9 @@ references at IoU ≥ 0.50 in **each** set. Forward tracking failed both sets.
 No dataset labels, queue records or training admissions changed.
 
 Version 2 checks every decoded frame for [fades](harvest.md#sampling-and-scene-boundaries)
-even on clips from older indices. A detected fade stops flow before the new
-view and requests correction. Inspect the transition and select separate
+even on clips from older indices. It omits drafts while the view is too
+dark to compare. A changed view or a window ending before the comparison
+requests correction. Inspect the transition and select separate
 verified windows. Scene boundaries and manual exclusions still veto a window.
 
 ## Measurements on Apple M3, 2026-12-20

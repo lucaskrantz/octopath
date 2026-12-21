@@ -73,14 +73,15 @@ def pilot(data):
                     raise ValueError("pilot mismatch")
                 target = ref["boxes"][0]["bbox_xyxy"] if ref["boxes"] else None
                 if index != min(records):
-                    score = (iou(box, target) if box else 0.0) if target else None
+                    proposal = None if fades.pending else box
+                    score = (iou(proposal, target) if proposal else 0.0) if target else None
                     rows.append(
                         dict(
                             asset=asset,
                             frame=index,
                             group="boundary" if anchor else "interior",
                             review=ref["review"],
-                            box=box,
+                            box=proposal,
                             iou=score,
                         )
                     )
