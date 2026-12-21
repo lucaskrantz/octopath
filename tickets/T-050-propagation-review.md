@@ -1,6 +1,9 @@
 # T-050 — Propagate annotations and flag tracking failures
 
-**Status:** open
+**Status:** done
+**Completed:** 2026-12-20
+**Evidence:** The [propagation report](../docs/propagation.md) records 17/26 passing pilot interiors, 3/20 boundaries and 3/3 corrected documentary interiors with one endpoint conflict. Replayed drafts and scores matched byte for byte. make check passed 150 tests with one deselected. T-061 covers suspected cuts and long-gap drift. T-026, T-055 and T-058 remain independent of propagated drafts.
+**Claimed:** 2026-12-20
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes

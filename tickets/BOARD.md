@@ -9,7 +9,7 @@
 
 > See the [roadmap](<../docs/status.md>) for project milestones.
 
-60 tickets: 12 open, 0 doing, 0 owner, 0 blocked, 45 done, 1 obsolete, 2 superseded.
+61 tickets: 12 open, 0 doing, 0 owner, 0 blocked, 46 done, 1 obsolete, 2 superseded.
 
 ## Owner inbox — only a human can settle these
 
@@ -24,12 +24,13 @@ _Empty._
 | --- | --- | --- | --- |
 | [`T-026`](T-026-acquire-remaining-empty-interval-scenes.md) Acquire the remaining empty-interval negatives for the 20-scene pool | normal | M1 | At least twenty independent empty underwater scenes across at least three recording groups with verified training rights and no broadcast overlay are acquired, registered and reviewed under the T-020 abstention rules, and the cohort is frozen with its fingerprint and duplicate audit. |
 | [`T-043`](T-043-complete-video-census.md) Complete the documentary scene census | normal | M2 | Each of the four unsegmented probes has a complete scene ledger with cut boundaries, sampled evidence, classification and reason. Recheck the 711 broad no-octopus rejections for presenter, animation, aquarium and overlay scenes. Preserve the frozen training pool. |
-| [`T-050`](T-050-propagation-review.md) Propagate annotations and flag tracking failures | normal | M1 | A versioned propagation backend generates draft masks or boxes between verified keyframes. Flag jumps, lost masks, cuts, occlusions, identity conflicts and graphic overlap for correction. Keep propagated drafts separate from reviewed labels. |
+| [`T-051`](T-051-harvest-export.md) Independently verify and export versioned datasets | normal | M1 | Independent review and adjudication gate every admitted annotation. Export diverse detection samples and contiguous tracking and forecast windows with timestamps, provenance, rights, recording-group splits and exact and perceptual duplicate audits against reserved data. |
 | [`T-054`](T-054-macos-video-libraries.md) Resolve duplicate macOS video library classes | normal | M0 | In a clean locked macOS arm64 environment the CLI loads its video dependencies without duplicate AVFFrameReceiver or AVFAudioReceiver warnings and preserves decoding and encoding behavior. |
 | [`T-055`](T-055-indexed-rechecks.md) Seek to late review intervals without decoding the entire prefix | normal | M1 | A 5 Hz recheck can start from an indexed preceding keyframe with sufficient neighboring frames to reproduce cut scores. Preserve global frame numbers, exact timestamps and pixel hashes. Fall back to the sequential path when exact alignment cannot be established. |
 | [`T-056`](T-056-fade-boundaries.md) Flag fades between shots before temporal propagation | normal | M1 | A versioned sampler flags fade-through-black transitions as continuity breaks. Preserve existing discovery evidence and prevent automatic track propagation across breaks until reviewed. |
 | [`T-058`](T-058-annotation-model-benchmark.md) Benchmark visual annotation models on the same blind keyframes | normal | M1 | Compare Codex and at least one other image-capable model on identical blind packets against independently adjudicated references. Publish per-model and paired-review quality, coverage, latency and cost, with a reproducible recommendation for primary review and escalation or an explicit inconclusive result. |
 | [`T-060`](T-060-cross-host-benchmark.md) Validate frozen dataset rebuilds across hosts | normal | M0 | Rebuild field-v1, field-v2 and cohort-training-v1 on Linux and Apple silicon with identical manifests or a validated separation of stable source and label metadata from host-specific pixel hashes. Preserve existing benchmark identities and reservations. |
+| [`T-061`](T-061-propagation-drift.md) Audit propagation stops and measure shorter reset intervals | normal | M1 | Classify the 13 suspected cuts against the original clips, distinguish false stops from drift and compare the frozen route with shorter verified anchor spacing. Report whether any tested spacing meets both pilot agreement gates at lower review cost than direct review. |
 
 ## In progress
 
@@ -43,7 +44,6 @@ _None._
 
 | Ticket | Depends on | Safe to build |
 | --- | --- | --- |
-| [`T-051`](T-051-harvest-export.md) Independently verify and export versioned datasets | T-050 | yes |
 | [`T-052`](T-052-documentary-pilot.md) Run the complete two-documentary harvest pilot | T-051, T-041 | yes |
 | [`T-053`](T-053-documentary-training.md) Evaluate the curated pool across training budgets | T-052, T-044, T-045 | yes |
 | [`T-059`](T-059-field-v2-confirmation.md) Reserve field-v2 for a stronger development model | T-034, T-038, T-053 | yes |
@@ -96,6 +96,7 @@ _None._
 | [`T-040`](T-040-container-ci.md) Build the container image in CI | 2026-12-11 | `.github/workflows/container.yml` builds the image on Linux x86-64 for pushes to main, pull requests and manual dispatch when any image input changes (`Dockerfile`, `.dockerignore`, `pyproject.toml`, `uv.lock`, `src/**`, `configs/**`, the workflow itself), then runs the shipped entrypoint `octopus doctor` inside the image, imports `transformers` and `libreyolo` to prove the RF-DETR extras are present, and prints the image size. The job is a separate workflow with its own trigger paths, so a pull request that cannot break the image still gets the normal CPU check without paying for a container build. The build is the same one verified by hand on a 4-vCPU GPU-less host in T-037, where it produced a 3.05 GiB image that processed a 45-frame clip end to end. |
 | [`T-045`](T-045-documentary-exposure.md) Test whether more updates recover documentary development performance | 2026-12-17 | The [pre-registered](../tools/annotate/video-v1/verification/exposure-plan.md) [exposure diagnostic](../docs/documentary-exposure.md) verified the original 270-update fits and the new 900-update checkpoint with identical initialization, seed, validation images and scoring rows. AP50 fell from 51.24% to 30.99% against 71.86% for control. Recall recovered 6.73 points but remained 43.27 points behind control. The [report](../tools/annotate/video-v1/verification/exposure.json) rebuilt twice byte for byte. No reserved groups entered the run. `make check` passed 138 tests with one deselected. No new ticket is needed because T-053 already covers seed variation and both budgets on the curated pool. |
 | [`T-049`](T-049-candidate-annotation.md) Extract native clips and annotate verified keyframes | 2026-12-15 | The [pilot](../docs/keyframe-annotation.md) verified 172 source frames and exact relative timestamps. Eight Codex reviews yielded one draft, two abstentions, one overlay exclusion and no negatives. The [ledger](../tools/annotate/video-v1/verification/annotation-pilot.json) replayed exactly on dev. make check passed 127 tests with one deselected. [T-057](T-057-propagation-references.md) covers the missing paired references. |
+| [`T-050`](T-050-propagation-review.md) Propagate annotations and flag tracking failures | 2026-12-20 | The [propagation report](../docs/propagation.md) records 17/26 passing pilot interiors, 3/20 boundaries and 3/3 corrected documentary interiors with one endpoint conflict. Replayed drafts and scores matched byte for byte. make check passed 150 tests with one deselected. T-061 covers suspected cuts and long-gap drift. T-026, T-055 and T-058 remain independent of propagated drafts. |
 | [`T-057`](T-057-propagation-references.md) Build reviewed reference windows for propagation | 2026-12-15 | The [replay report](../docs/propagation-references.md) records two byte-identical dev builds, 24 verified source frames, two independent endpoint reviews per endpoint, three held-out interiors and four exclusion cases. make check passed 130 tests with one deselected. T-050 covers propagation and T-058 covers annotation benchmarking. No further ticket is needed for this single-track fixture. |
 
 ## Closed without building

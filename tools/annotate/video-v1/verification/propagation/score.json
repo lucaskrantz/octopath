@@ -1,0 +1,46 @@
+{
+  "predictions_sha256": "e7bdccd3192b657c0236c66e4f10e481021bf968814f2d3bb9631f35717c7de1",
+  "rows": [
+    {
+      "frame": 6,
+      "review": "visible",
+      "box": [
+        608,
+        187,
+        1499,
+        982
+      ],
+      "iou": 0.8618336767207742
+    },
+    {
+      "frame": 12,
+      "review": "visible",
+      "box": [
+        664,
+        166,
+        1492,
+        884
+      ],
+      "iou": 0.7535821687599504
+    },
+    {
+      "frame": 17,
+      "review": "visible",
+      "box": [
+        715,
+        156,
+        1484,
+        803
+      ],
+      "iou": 0.8557928856527273
+    }
+  ],
+  "frames": 3,
+  "covered": 3,
+  "positives": 3,
+  "mean_iou": 0.8237362437111506,
+  "passing": 3,
+  "corrections": 0,
+  "false_boxes": 0,
+  "uncertain": 0
+}
