@@ -1,4 +1,5 @@
 import hashlib
+import runpy
 from fractions import Fraction
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import numpy as np
 import pytest
 
 from octopus import sampling
-from octopus.harvest import SEGMENT_DEFAULTS, HarvestQueue
+from octopus.harvest import SEGMENT_DEFAULTS, SEGMENT_V1, HarvestQueue
 from octopus.io import checksum, read_json
 from octopus.types import VideoFrame
 from octopus.video.decode import Decoder
@@ -162,3 +163,65 @@ def test_cli_legacy_job_and_recheck(synthetic_video, tmp_path, monkeypatch):
     assert cli("segment")["job"] == follow["job"]
     assert cli("segment") == {"claimed": False}
     assert cli("status")["counts"]["done"] == 2
+
+
+@pytest.mark.parametrize("case", ["fade", "slow", "dark", "occlusion", "exposure", "same_view"])
+def test_fade_comparison(case, tmp_path, monkeypatch):
+    # All changes are below the hard-cut threshold. The two views have equal means.
+    left = np.zeros((54, 96, 3), np.uint8)
+    left[:, :48] = 1
+    right = 1 - left
+    levels = [80, 64, 48, 32, 16, 0, 0, 0, 16, 32, 48, 64, 80]
+    if case == "slow":
+        levels[8:10] = [4, 8]
+    if case == "dark":
+        levels = [0] * len(levels)
+    if case == "exposure":
+        levels = [max(8, n) for n in levels]
+
+    def frames(_path):
+        for i, level in enumerate(levels):
+            view = right if (i >= 8 and case == "fade") or (i >= 9 and case == "slow") else left
+            image = view * level
+            if case == "occlusion":
+                image[:, :24] = 80
+            yield VideoFrame(i, i, Fraction(1, 24), Fraction(1, 24), image)
+
+    monkeypatch.setattr(sampling, "Decoder", frames)
+    for version in (1, 2):
+        settings = dict(SEGMENT_DEFAULTS, version=version)
+        out = tmp_path / str(version)
+        m = sampling.sample(tmp_path, "fixture", settings, out, lambda: None)
+        assert m["ticks"] == 2
+        if case in ("fade", "slow") and version == 2:
+            boundary = 8 if case == "fade" else 10
+            assert [s["first_frame"] for s in m["scenes"]] == [0, boundary]
+            assert m["scenes"][0]["break_after"] == "fade"
+            assert [t["frame"] for t in m["sheets"][0]["tiles"]] == [0, boundary - 1, boundary, 12]
+        else:
+            assert len(m["scenes"]) == 1
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_v1_evidence_survives_v2_ingest(shots, tmp_path, monkeypatch, legacy):
+    db = HarvestQueue(tmp_path / "work.db")
+    with monkeypatch.context() as patch:
+        patch.setattr("octopus.harvest.SEGMENT_DEFAULTS", {} if legacy else SEGMENT_V1)
+        old = db.ingest(shots)
+    original = sampling.run_segment(db, "worker")
+    index = Path(original["index"])
+    assert read_json(index)["settings"]["version"] == 1
+    audit = Path(__file__).resolve().parents[2] / "tools/annotate/video-v1/verify_sampling.py"
+    verify = runpy.run_path(str(audit))["verify"]
+    source = {"media_sha256": old["sha256"], "source_id": "fixture"}
+    report = verify(db, db.status()["jobs"], source, [])
+    assert report["index_sha256"] == original["index_sha256"]
+    if legacy:
+        db.enqueue(old["sha256"], "segment", SEGMENT_DEFAULTS)
+    else:
+        assert db.ingest(shots)["job"] != old["job"]
+    new = sampling.run_segment(db, "worker")
+    assert new["input_sha256"] != original["input_sha256"]
+    assert checksum(index) == original["index_sha256"]
+    report = verify(db, db.status()["jobs"], source, [])
+    assert report["index_sha256"] == original["index_sha256"]

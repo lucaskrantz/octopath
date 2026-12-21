@@ -8,9 +8,11 @@
 **Done when:** Both T-041 National Geographic episodes are screened end to end. Publish interval coverage, uncertain-case resolution, yield by scene and domain, costs, error samples, exclusions and reproducible export manifests.
 **Verify:** Reconcile every interval with the source timeline and review ledger. Audit a stratified sample of rejections, compare to T-041, rebuild twice, check split isolation and report any shortfall against 100 scenes, 3000 positives, 1000 verified negatives and 50 tracking sequences.
 **Depends on:** T-051, T-041
-**Reviewed:** 2026-12-20 — confirmed. Include propagation stops and corrections in the review ledger. Keep untracked gaps uncertain.
+**Reviewed:** 2026-12-21 — amended. Log sampler version and review fade boundaries alongside propagation stops. Keep uncertain gaps and the published v1 ledger intact.
 
 ## Context
+
+Previous review on 2026-12-20 — confirmed. Include propagation stops and corrections in the review ledger. Keep untracked gaps uncertain.
 
 Previous review on 2026-12-15 — confirmed. Resume from 499 original sheets and six remaining extraction jobs. Reconcile [four completed clips](../docs/keyframe-annotation.md) against the discovery ledger without double-counting dense intervals.
 

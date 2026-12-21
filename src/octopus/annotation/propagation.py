@@ -13,8 +13,9 @@ from octopus.harvest import SEGMENT_DEFAULTS
 from octopus.io import checksum, fingerprint, read_json
 from octopus.types import Image, iou
 from octopus.video.decode import Decoder
+from octopus.video.fades import FadeDetector, thumbnail
 
-BACKEND = "sparse-lk-box-v1"
+BACKEND = "sparse-lk-box-v2"
 
 
 def gray(image: Image) -> Image:
@@ -120,8 +121,10 @@ def propagate(folder: Path, inputs: Path, selection: Selection) -> dict:
             return stop(index, "graphic_overlap")
     previous = None
     box = first.bbox_xyxy
+    fades = FadeDetector()
     for frame in Decoder(clip):
         index = frame.index
+        fade = fades.update(thumbnail(frame.image))
         if index < begin:
             continue
         row = rows[index]
@@ -131,6 +134,8 @@ def propagate(folder: Path, inputs: Path, selection: Selection) -> dict:
             or sha256(frame.image.tobytes()).hexdigest() != row["pixels_sha256"]
         ):
             raise ValueError("frame mismatch")
+        if index > begin and (fade or (fades.pending and index == finish)):
+            return stop(index, "fade")
         h, w = frame.image.shape[:2]
         current = gray(frame.image)
         if previous is None:
@@ -166,6 +171,7 @@ def propagate(folder: Path, inputs: Path, selection: Selection) -> dict:
                 if result["endpoint_iou"] < 0.5:
                     return stop(index, "identity_conflict")
                 return result
-            result["proposals"].append(dict(**row, track_id=first.track_id, bbox_xyxy=box))
+            if not fades.pending:
+                result["proposals"].append(dict(**row, track_id=first.track_id, bbox_xyxy=box))
         previous = current
     raise ValueError("incomplete clip")

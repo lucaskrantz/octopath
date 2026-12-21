@@ -93,4 +93,35 @@ real sheets.
 The initial scene 3 includes a dark crevice, a fade through black and a new view
 underneath an octopus. Dense frames 347–370 remain uncertain while frame 375
 already shows arms and suckers. Keep the two views separate for tracking.
-[T-056](../tickets/T-056-fade-boundaries.md) tracks automatic fade handling.
+Keep the manual exclusion of frames 347–382 in the propagation reference.
+
+### Fade recheck
+
+On 2026-12-21 we ran [sample](../src/octopus/sampling.py) in separate temporary
+directories on the SHA-256 verified Social Life source from the
+[T-047 audit](../tools/annotate/video-v1/verification/sampling.json).
+Use 5 Hz, threshold 0.08 and half-open bounds in seconds computed as
+frame number × 1001 / 24000. The table gives scene starts in source frames.
+
+| Interval | Ticks each | Version 1 | Version 2 |
+| --- | ---: | --- | --- |
+| [347, 384) | 8 | 347 | 347, 374 |
+| [0, 491) | 103 | 0, 150, 197, 253, 443 | 0, 150, 197, 253, 374, 443 |
+
+The new boundary supplies edge frames 373 and 374 at the transition
+(15.598917 s), before the clear view at 375. No other splits were added in
+the pilot interval. Across four [synthetic controls](../tests/unit/test_sampling.py)
+(sustained black, partial occlusion, exposure variation and return to the
+same view through black), both versions produced zero false splits. Only
+v2 separated the distinct synthetic views in both the ordinary and slow fade-ins.
+This small check cannot
+estimate an episode-wide false split rate.
+
+Fresh copies of both published indices before and after the recheck matched
+the audit byte hashes in both reads. Social Life retained
+`b7be4a56b3cd69aabe6f0f315e46a1d4af45b3d9b67ec5904a114c139e6af53b`
+and Inside the Brain retained
+`2bd32269ca50eaceaddbfe4f69bc3f87f7fb429369016d9f4e4012141adda15f`.
+The original discovery jobs and decisions remain in place. The
+[T-047 replay](../tools/annotate/video-v1/verify_sampling.py) selects v1 jobs
+and validates their v1 settings and fingerprint even when a v2 job exists.

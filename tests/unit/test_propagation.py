@@ -34,13 +34,16 @@ def window(tmp_path, monkeypatch):
         write_json(
             tmp_path / "map.json",
             dict(
-                **common, frames=rows, overlays=overlays, scene=dict(first_frame=10, last_frame=13)
+                **common,
+                frames=rows,
+                overlays=overlays,
+                scene=dict(first_frame=10, last_frame=9 + len(frames)),
             ),
         )
         selection = Selection(
             source=common["source"],
             map_sha256=checksum(tmp_path / "map.json"),
-            frames=[10, 11, 13],
+            frames=[10, 11, 9 + len(frames)],
             exclusions=[],
         )
         obj = dict(
@@ -53,7 +56,7 @@ def window(tmp_path, monkeypatch):
                 version=1,
                 **common,
                 map_sha256=selection.map_sha256,
-                endpoints=[dict(**rows[i], object=obj, iou=1.0) for i in (0, 3)],
+                endpoints=[dict(**rows[i], object=obj, iou=1.0) for i in (0, -1)],
             ),
         )
         return tmp_path, inputs, selection
@@ -145,3 +148,33 @@ def test_jump(window, monkeypatch):
     monkeypatch.setattr(flow.cv2, "estimateAffinePartial2D", move)
     image = flow.gray(frames[0].image)
     assert flow.advance(image, image, (10, 10, 90, 90), (140, 100)) == (None, "jump")
+
+
+@pytest.mark.parametrize("slow", [False, True])
+def test_unmarked_legacy_fade_stops_flow(window, monkeypatch, slow):
+    frames, build = window
+    levels = [32, 16, 0, 4, 8, 16, 32] if slow else [32, 16, 0, 16, 32]
+    for i in range(len(frames), len(levels)):
+        frames.append(VideoFrame(i, i, Fraction(1, 24), None, frames[0].image.copy()))
+    for frame, level in zip(frames, levels, strict=True):
+        frame.image.fill(0)
+        if frame.index >= (4 if slow else 3):
+            frame.image[:, 70:] = level
+        else:
+            frame.image[:, :70] = level
+    # Even perfect apparent flow through black cannot authorize a crossing.
+    monkeypatch.setattr(flow, "advance", lambda prev, cur, box, size: (box, None))
+    result = flow.propagate(*build())
+    assert result["corrections"] == [dict(clip_frame=5 if slow else 3, reason="fade")]
+    assert all(row["clip_frame"] < 3 for row in result["proposals"])
+    assert "endpoint_iou" not in result
+
+
+def test_window_ending_during_fade_needs_review(window, monkeypatch):
+    frames, build = window
+    for frame, level in zip(frames, [16, 8, 0, 2], strict=True):
+        frame.image.fill(level)
+    monkeypatch.setattr(flow, "advance", lambda prev, cur, box, size: (box, None))
+    result = flow.propagate(*build())
+    assert result["corrections"] == [dict(clip_frame=3, reason="fade")]
+    assert [row["clip_frame"] for row in result["proposals"]] == [1]
