@@ -162,3 +162,51 @@ def test_cli_legacy_job_and_recheck(synthetic_video, tmp_path, monkeypatch):
     assert cli("segment")["job"] == follow["job"]
     assert cli("segment") == {"claimed": False}
     assert cli("status")["counts"]["done"] == 2
+
+
+@pytest.mark.parametrize("case", ["fade", "dark", "occlusion", "exposure", "same_view"])
+def test_fade_comparison(case, tmp_path, monkeypatch):
+    # All changes are below the hard-cut threshold. The two views have equal means.
+    left = np.zeros((54, 96, 3), np.uint8)
+    left[:, :48] = 1
+    right = 1 - left
+    levels = [80, 64, 48, 32, 16, 0, 0, 0, 16, 32, 48, 64, 80]
+    if case == "dark":
+        levels = [0] * len(levels)
+    if case == "exposure":
+        levels = [max(8, n) for n in levels]
+
+    def frames(_path):
+        for i, level in enumerate(levels):
+            view = right if i >= 8 and case == "fade" else left
+            image = view * level
+            if case == "occlusion":
+                image[:, :24] = 80
+            yield VideoFrame(i, i, Fraction(1, 24), Fraction(1, 24), image)
+
+    monkeypatch.setattr(sampling, "Decoder", frames)
+    for version in (1, 2):
+        settings = dict(SEGMENT_DEFAULTS, version=version)
+        out = tmp_path / str(version)
+        m = sampling.sample(tmp_path, "fixture", settings, out, lambda: None)
+        assert m["ticks"] == 2
+        if case == "fade" and version == 2:
+            assert [s["first_frame"] for s in m["scenes"]] == [0, 8]
+            assert m["scenes"][0]["break_after"] == "fade"
+            assert [t["frame"] for t in m["sheets"][0]["tiles"]] == [0, 7, 8, 12]
+        else:
+            assert len(m["scenes"]) == 1
+
+
+def test_v1_evidence_survives_v2_ingest(shots, tmp_path, monkeypatch):
+    db = HarvestQueue(tmp_path / "work.db")
+    with monkeypatch.context() as patch:
+        patch.setattr("octopus.harvest.SEGMENT_DEFAULTS", dict(SEGMENT_DEFAULTS, version=1))
+        old = db.ingest(shots)
+    original = sampling.run_segment(db, "worker")
+    index = Path(original["index"])
+    assert read_json(index)["settings"]["version"] == 1
+    assert db.ingest(shots)["job"] != old["job"]
+    new = sampling.run_segment(db, "worker")
+    assert new["input_sha256"] != original["input_sha256"]
+    assert checksum(index) == original["index_sha256"]

@@ -62,6 +62,21 @@ new scene. This favors abrupt changes over sustained movement and keeps both
 edges of a one-frame shot. Gradual edits can be missed and abrupt camera motion
 can resemble a cut. Reviewers should inspect transitions even within one scene ID.
 
+Version 2 is the default for new jobs. It retains the v1 cut rule and adds
+a [fade check](../src/octopus/video/fades.py) on every native frame, including
+the prefix before a dense interval. On a 0–255 scale it looks for at least
+two drops in mean channel level of 0.5 or more without a comparable rise,
+reaching black (mean ≤1). On leaving black, compare the emerging thumbnail
+with the last one at level ≥8. Divide each by its own mean and cap values
+at 4 to limit bright graphics. A mean absolute difference above 0.4 ends
+the old scene with `"break_after": "fade"` and starts another at that frame.
+An unchanged view can survive an exposure dip. Noise or movement can mimic
+a new view, and dissolves or similar views can escape detection. Review
+both edges before choosing new track anchors.
+
+Explicit v1 and empty legacy inputs retain v1 behavior. Recheck with new
+settings to get a separate index and job. Never renumber published scenes.
+
 Each scene contributes its first and last frame even if no tick falls inside it.
 The worker saves full-size boundary JPEGs and places those frames on the sheets
 in timestamp order. Long holds and edges mean a page need not span 12 seconds.

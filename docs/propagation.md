@@ -1,10 +1,15 @@
 # Box propagation for independent review
 
-Use `sparse-lk-box-v1` for offline correction proposals on short, verified
+Use `sparse-lk-box-v2` for offline correction proposals on short, verified
 single-animal shots. Keep direct review for longer gaps. The
 [annotation pilot](annotation-automation.md) requires at least 80% of positive
 references at IoU ≥ 0.50 in **each** set. Forward tracking failed both sets.
 No dataset labels, queue records or training admissions changed.
+
+Version 2 checks every decoded frame for [fades](harvest.md#sampling-and-scene-boundaries)
+even on clips from older indices. A detected fade stops flow before the new
+view and requests correction. Inspect the transition and select separate
+verified windows. Scene boundaries and manual exclusions still veto a window.
 
 ## Measurements on Apple M3, 2026-12-20
 
@@ -61,6 +66,9 @@ an empty correction list approves a draft. T-051 must independently verify
 each admitted frame and resolve all conflicts.
 
 ## Replay
+
+For byte comparisons against the frozen v1 measurements above, use commit
+`0496c2c`. With v2, omit the comparison loop and review any new stops.
 
 Set DATA to the acquired data directory with pilot JPEGs and EXTRACTION to
 the [T-057 extraction](propagation-references.md#replay). Use fresh outputs.

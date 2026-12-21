@@ -11,7 +11,8 @@ from uuid import uuid4
 from octopus.io import checksum, fingerprint
 from octopus.video.decode import Decoder
 
-SEGMENT_DEFAULTS = {"version": 1, "hz": 2, "threshold": 0.08}
+SEGMENT_V1 = {"version": 1, "hz": 2, "threshold": 0.08}
+SEGMENT_DEFAULTS = {**SEGMENT_V1, "version": 2}
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
