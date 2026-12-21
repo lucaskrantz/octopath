@@ -1,6 +1,7 @@
 # T-051 — Independently verify and export versioned datasets
 
-**Status:** open
+**Status:** doing — claimed in a ticket worktree.
+**Claimed:** 2026-12-21
 **Milestone:** M1
 **Priority:** normal
 **Safe to build:** yes
