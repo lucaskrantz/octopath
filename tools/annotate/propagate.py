@@ -12,6 +12,7 @@ from octopus.annotation.references import Selection
 from octopus.io import checksum, read_json, write_json
 from octopus.types import iou
 from octopus.video.decode import Decoder
+from octopus.video.fades import FadeDetector, thumbnail
 
 ROOT = Path(__file__).parent
 PILOT = ROOT / "evidence"
@@ -47,13 +48,18 @@ def pilot(data):
         if checksum(path) != media[asset]["sha256"]:
             raise ValueError(asset)
         box = previous = None
+        fades = FadeDetector()
         for frame in Decoder(path):
             index = frame.index
+            fade = fades.update(thumbnail(frame.image))
             if index < min(records):
                 continue
             current = gray(frame.image)
             if box is not None:
-                box, reason = advance(previous, current, box, frame.image.shape[1::-1])
+                if fade:
+                    box, reason = None, "fade"
+                else:
+                    box, reason = advance(previous, current, box, frame.image.shape[1::-1])
                 if reason:
                     stops[reason] += 1
             previous = current
