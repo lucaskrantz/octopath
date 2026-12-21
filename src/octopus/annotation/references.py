@@ -12,6 +12,7 @@ from octopus.annotation.extract import packet_for
 from octopus.annotation.review import Strict, validate
 from octopus.annotation.worker import compare
 from octopus.io import checksum, fingerprint, read_json, write_json
+from octopus.sampling import continuous_frames
 from octopus.video.decode import Decoder
 
 
@@ -71,12 +72,16 @@ def check_window(record: dict, selection: Selection) -> None:
             raise ValueError(f"window intersects {item.reason}")
 
 
-def verify_source(source: Path, record: dict) -> None:
+def verify_source(
+    source: Path, record: dict, temporal_window: tuple[int, int] | None = None
+) -> None:
     """Replay the contiguous extraction against the original decoded timeline."""
     rows = record["frames"]
     first = rows[0]["source_frame"]
     origin = begin = Fraction(0)
-    for frame in Decoder(source):
+    decoder = Decoder(source)
+    frames = continuous_frames(decoder, *temporal_window) if temporal_window else decoder
+    for frame in frames:
         stamp = frame.pts * frame.time_base
         if frame.index == 0:
             origin = stamp

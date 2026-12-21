@@ -89,40 +89,49 @@ def packet_for(clip: Path, rows: list[dict], key: int, packet: Path) -> dict:
             )
         if row["source_frame"] != key:
             continue
-        h, w = image.shape[:2]
-        request = dict(
-            version=1,
-            prompt=PROMPT,
-            schema=Answer.model_json_schema(),
-            width=w,
-            height=h,
-            pixels_sha256=row["pixels_sha256"],
-        )
-        grid = image.copy()
-        for x in range(0, w, 100):
-            cv2.line(grid, (x, 0), (x, h), (60, 220, 210))
-        for y in range(0, h, 100):
-            cv2.line(grid, (0, y), (w, y), (60, 220, 210))
-        for y in range(0, h, 200):
-            for x in range(0, w, 200):
-                for color, thick in [((0, 0, 0), 3), ((255, 255, 255), 1)]:
-                    cv2.putText(
-                        grid,
-                        f"{x},{y}",
-                        (x + 2, y + 16),
-                        cv2.FONT_HERSHEY_SIMPLEX,
-                        0.45,
-                        color,
-                        thick,
-                    )
-        if not cv2.imwrite(str(packet / "key.png"), image) or not cv2.imwrite(
-            str(packet / "grid.png"), grid
-        ):
-            raise OSError("could not write keyframe")
+        request = render_key(image, row["pixels_sha256"], packet)
     if not request:
         raise ValueError("keyframe outside clip")
     if not cv2.imwrite(str(packet / "context.jpg"), np.hstack(context)):
         raise OSError("could not write context")
+    return finish_request(packet, request)
+
+
+def render_key(image: np.ndarray, pixels_sha256: str, packet: Path) -> dict:
+    h, w = image.shape[:2]
+    request = dict(
+        version=1,
+        prompt=PROMPT,
+        schema=Answer.model_json_schema(),
+        width=w,
+        height=h,
+        pixels_sha256=pixels_sha256,
+    )
+    grid = image.copy()
+    for x in range(0, w, 100):
+        cv2.line(grid, (x, 0), (x, h), (60, 220, 210))
+    for y in range(0, h, 100):
+        cv2.line(grid, (0, y), (w, y), (60, 220, 210))
+    for y in range(0, h, 200):
+        for x in range(0, w, 200):
+            for color, thick in [((0, 0, 0), 3), ((255, 255, 255), 1)]:
+                cv2.putText(
+                    grid,
+                    f"{x},{y}",
+                    (x + 2, y + 16),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.45,
+                    color,
+                    thick,
+                )
+    if not cv2.imwrite(str(packet / "key.png"), image) or not cv2.imwrite(
+        str(packet / "grid.png"), grid
+    ):
+        raise OSError("could not write keyframe")
+    return request
+
+
+def finish_request(packet: Path, request: dict) -> dict:
     request["images"] = {
         name: checksum(packet / name) for name in ("key.png", "grid.png", "context.jpg")
     }
