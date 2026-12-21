@@ -17,6 +17,7 @@ from octopus.annotation.worker import annotate, reconcile
 from octopus.config import DetectorConfig, ForecastConfig, PipelineConfig, RenderConfig, load_config
 from octopus.datasets.acquire import acquire
 from octopus.datasets.convert import import_labels
+from octopus.datasets.harvest_export import export
 from octopus.datasets.split import prepare
 from octopus.datasets.validate import validate
 from octopus.detection.family import MODEL_FAMILIES, build_detector
@@ -134,6 +135,11 @@ def parser() -> argparse.ArgumentParser:
     resolve.add_argument("--output", type=Path, required=True)
     for action in (extract, annotate_cmd, resolve):
         action.add_argument("--job", required=True)
+    _paths(
+        operations.add_parser("export", help="Verify and export inspected harvest windows"),
+        "plan",
+        "output",
+    )
     render = operations.add_parser("preview", help="Render draft boxes on a native keyframe")
     _paths(render, "packet", "response", "output")
     render.add_argument("--crop", type=int, nargs=4)
@@ -292,6 +298,8 @@ def dispatch(args: argparse.Namespace) -> tuple[dict, int]:
         report = doctor()
         return report, 0 if report["h264_render_verified"] else 1
     if args.command == "harvest":
+        if args.operation == "export":
+            return export(args.plan, args.output), 0
         if args.operation == "preview":
             preview(args.packet, args.response.read_text(), args.output, args.crop)
             return {"output": str(args.output)}, 0
