@@ -287,6 +287,35 @@ def test_adjudicate_detection(plan, tmp_path):
     assert saved == pair
 
 
+@pytest.mark.parametrize("donor_review", ["a", "b", "adjudication"])
+def test_overlay_donor_intersects_other_review(plan, tmp_path, donor_review):
+    item = plan["admissions"][0]
+    pair = item["pairs"][0]
+    item.update(continuity="detection_only", origin=None, pairs=[pair])
+    wide = pair["a"]["response"]
+    narrow = json.loads(wide)
+    narrow["objects"][0]["bbox_xyxy"][3] = 50
+    pair["a"]["response"] = pair["b"]["response"] = json.dumps(narrow)
+    if donor_review == "adjudication":
+        pair["adjudication"] = dict(reviewer="carol", response=wide)
+    else:
+        pair[donor_review]["response"] = wide
+        pair["chosen"] = "b" if donor_review == "a" else "a"
+
+    # Neither box overlaps the graphic. Only the wider box overlaps its donor.
+    map_path = tmp_path / "clip/map.json"
+    record = read_json(map_path)
+    record["overlays"] = [[9, 51, 28, 52]]
+    write_json(map_path, record)
+    item["map_sha256"] = checksum(map_path)
+    path = tmp_path / "plan.json"
+    write_json(path, plan)
+    out = tmp_path / "bad"
+    with pytest.raises(ValueError, match="unsafe overlay donor"):
+        export(path, out)
+    assert not out.exists()
+
+
 @pytest.mark.real
 def test_reserved_benchmarks(plan, tmp_path):
     import os

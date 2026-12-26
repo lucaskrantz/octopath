@@ -69,8 +69,8 @@ one-based clip ID and original source frame. Its map preserves source and
 clip PTS, rational time bases and hashes. Frame rows include the native
 annotations, PNG path, PNG checksum and pixel hashes. The final hash in
 each list describes the exported pixels. A declared graphic is replaced
-with the mirrored band above it. Exclude samples if that band crosses an
-object, another graphic or the frame edge.
+with the mirrored band above it. Exclude samples if that band crosses a
+box from either reviewer or the adjudicator, another graphic or the frame edge.
 
 | Index | Selection |
 | --- | --- |
@@ -96,6 +96,9 @@ Run `uv run --no-sync pytest -s tests/unit/test_harvest_export.py -m 'not real'`
 Two fresh builds of the six-frame fixture matched byte for byte, including
 the PNGs. The tests also exercise disagreement, abstention, missing evidence,
 split leakage, graphic collisions, altered reservations and duplicate footage.
+The December 26 review fix adds three regressions for a donor crossing only
+reviewer A's, reviewer B's or the adjudicator's box. All three failed before
+the fix and now reject the export. Both builds retain the fingerprints below.
 
 | Artifact | Fingerprint or file SHA-256 |
 | --- | --- |

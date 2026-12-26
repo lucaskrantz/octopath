@@ -11,7 +11,7 @@ from pydantic import Field
 
 from octopus.annotation.extract import finish_request, packet_for, render_key
 from octopus.annotation.references import Exclusion, Pair, Review, verify_source
-from octopus.annotation.review import Answer, Strict, check_rect, validate
+from octopus.annotation.review import Answer, Rect, Strict, check_rect, validate
 from octopus.annotation.worker import compare
 from octopus.datasets.acquire import image_perceptual_hash
 from octopus.datasets.manifest import Asset, Source, load_rows, provenance_error
@@ -108,7 +108,9 @@ def _reserve(root: Path, plan: Plan, audit: DuplicateAudit) -> tuple[set[str], s
     return groups, media
 
 
-def _decide(pair: Decision, inspector: str, request: dict, overlays: list) -> Answer:
+def _decide(
+    pair: Decision, inspector: str, request: dict, overlays: list
+) -> tuple[Answer, list[Rect]]:
     if len({s.casefold() for s in (pair.a.reviewer, pair.b.reviewer, inspector)}) != 3:
         raise ValueError("independent reviewers and inspector required")
     a, b = (validate(r.response, request) for r in (pair.a, pair.b))
@@ -116,6 +118,7 @@ def _decide(pair: Decision, inspector: str, request: dict, overlays: list) -> An
     if status in ("excluded_overlay", "abstain"):
         raise ValueError(f"inadmissible review: {status}")
     chosen = a if pair.chosen == "a" else b
+    reviews = [a, b]
     if status in ("adjudicate", "refine") and not pair.adjudication:
         raise ValueError("unresolved disagreement")
     if pair.adjudication is not None:
@@ -124,10 +127,12 @@ def _decide(pair: Decision, inspector: str, request: dict, overlays: list) -> An
         third = validate(pair.adjudication.response, request)
         if compare(chosen, third, overlays)[0] not in ("positive", "negative"):
             raise ValueError("adjudication does not support chosen answer")
-    return chosen
+        reviews.append(third)
+    # All reviewed boxes constrain overlay repair, even when another answer is chosen.
+    return chosen, [obj.bbox_xyxy for review in reviews for obj in review.objects]
 
 
-def _clean(image: Image, overlays: list, answer: Answer) -> Image:
+def _clean(image: Image, overlays: list, reviewed_boxes: list[Rect]) -> Image:
     """Mirror the band above a graphic only when it contains clean background."""
     clean = image.copy()
     h, w = image.shape[:2]
@@ -137,7 +142,7 @@ def _clean(image: Image, overlays: list, answer: Answer) -> Image:
         donor = (x, 2 * y - b, a, y)
         check_rect(donor, w, h)
         if any(iou(donor, r) > 0 for r in overlays) or any(
-            iou(donor, obj.bbox_xyxy) > 0 for obj in answer.objects
+            iou(donor, box) > 0 for box in reviewed_boxes
         ):
             raise ValueError("unsafe overlay donor")
         clean[y:b, x:a] = image[donor[1] : y, x:a][::-1]
@@ -178,10 +183,10 @@ def _review(
             request = finish_request(packet, render_key(frame.image, row["pixels_sha256"], packet))
             if checksum(packet / "request.json") != pair.request_sha256:
                 raise ValueError("review packet changed")
-            answer = _decide(pair, item.inspector, request, record["overlays"])
+            answer, reviewed_boxes = _decide(pair, item.inspector, request, record["overlays"])
             if temporal and len(answer.objects) != 1:
                 raise ValueError("one visible track required")
-            image = _clean(frame.image, record["overlays"], answer)
+            image = _clean(frame.image, record["overlays"], reviewed_boxes)
             hashes = audit.add([frame.image, image], number)
             name = f"frames/{number:05d}-{index:09d}.png"
             if not cv2.imwrite(str(out / name), image):
