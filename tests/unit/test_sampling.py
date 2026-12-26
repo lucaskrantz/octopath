@@ -225,3 +225,16 @@ def test_v1_evidence_survives_v2_ingest(shots, tmp_path, monkeypatch, legacy):
     assert checksum(index) == original["index_sha256"]
     report = verify(db, db.status()["jobs"], source, [])
     assert report["index_sha256"] == original["index_sha256"]
+
+
+def test_continuity_replay_includes_pre_window_fade_history():
+    def frames(levels):
+        for i, level in enumerate(levels):
+            image = np.full((32, 48, 3), level, np.uint8)
+            yield VideoFrame(i, i, Fraction(1, 24), Fraction(1, 24), image)
+
+    with pytest.raises(ValueError, match="fade"):
+        list(sampling.continuous_frames(frames([16, 8, 0, 2, 4, 8]), 3, 5))
+    with pytest.raises(ValueError, match="cut"):
+        list(sampling.continuous_frames(frames([16, 16, 128, 128]), 1, 3))
+    assert len(list(sampling.continuous_frames(frames([16, 16, 128, 128]), 2, 3))) == 4

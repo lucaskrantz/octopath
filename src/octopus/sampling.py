@@ -69,6 +69,24 @@ def _timeline(
         yield current, start, start + duration, None, False
 
 
+def continuous_frames(decoder: Decoder, first: int, last: int) -> Generator[VideoFrame]:
+    """Replay the source prefix and veto cuts or unresolved darkness in a window."""
+    fades = FadeDetector()
+    with closing(_timeline(decoder, detect_fades=False)) as spans:
+        for frame, _, _, score, _ in spans:
+            fade = fades.update(thumbnail(frame.image))
+            if first <= frame.index <= last:
+                if fades.pending or (fade and frame.index > first):
+                    raise ValueError("unresolved fade in temporal window")
+                if (
+                    frame.index < last
+                    and score is not None
+                    and score >= SEGMENT_DEFAULTS["threshold"]
+                ):
+                    raise ValueError("temporal window crosses a cut")
+            yield frame
+
+
 def _save(path: Path, image: np.ndarray) -> dict:
     if not cv2.imwrite(str(path), image, [cv2.IMWRITE_JPEG_QUALITY, 92]):
         raise OSError(f"cannot write {path}")
